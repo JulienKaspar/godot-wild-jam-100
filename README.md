@@ -1,2 +1,3 @@
-# godot-wild-jam-100
-Jamming with friends
+# Godot Wild Jam #100 Entry
+
+https://itch.io/jam/godot-wild-jam-100
