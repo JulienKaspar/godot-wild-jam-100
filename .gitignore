@@ -15,4 +15,4 @@ export_credentials.cfg
 .DS_Store
 
 # Export directory
-builds/
+_builds/
