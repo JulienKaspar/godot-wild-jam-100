@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
+
+[node name="SceneRoot" type="Node" unique_id=1428671702]
+
+[node name="UI (will be an instanced scene one day)" type="Control" parent="." unique_id=722316676]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Node2D (game stuff, maybe lives here)" type="Node2D" parent="." unique_id=2124886661]
