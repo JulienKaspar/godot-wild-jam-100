@@ -1,16 +1,17 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cjf741f4vn1n8"]
 
+[ext_resource type="Texture2D" uid="uid://bk7nwlbcuxn5a" path="res://assets/celestial_bodies/animations/faces/jules_bad/jules_bad_0000.png" id="1_1bcqa"]
 [ext_resource type="Texture2D" uid="uid://ctneqcnl3utl4" path="res://assets/celestial_bodies/animations/faces/sun_displeased/sun_displeased_0000.png" id="1_ctrsa"]
 [ext_resource type="Texture2D" uid="uid://bnp0adnq84eq6" path="res://assets/celestial_bodies/animations/faces/sun_pissed/sun_pissed_0000.png" id="2_1bcqa"]
+[ext_resource type="Texture2D" uid="uid://dxxv3gst8kef3" path="res://assets/celestial_bodies/animations/faces/jules_good/jules_good_0000.png" id="2_8hj31"]
 [ext_resource type="Texture2D" uid="uid://ch2kigc5ukcho" path="res://assets/celestial_bodies/animations/faces/sun_pleased/sun_pleased_0000.png" id="3_8hj31"]
+[ext_resource type="Texture2D" uid="uid://c1p6b0faww3kn" path="res://assets/celestial_bodies/animations/faces/jules_neutral/jules_neutral_0000.png" id="3_qi3et"]
 [ext_resource type="Texture2D" uid="uid://7xwrl3lvuudy" path="res://assets/celestial_bodies/animations/faces/sun_pleased/sun_pleased_0005.png" id="4_qi3et"]
 [ext_resource type="Texture2D" uid="uid://b1g68fg5gbya6" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0000.png" id="5_osk7o"]
 [ext_resource type="Texture2D" uid="uid://cci7vfv15poc5" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0003.png" id="6_upgs7"]
 [ext_resource type="Texture2D" uid="uid://d0oomxmxj50b" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0006.png" id="7_xeiv5"]
 [ext_resource type="Texture2D" uid="uid://c8hevjsvxf83b" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0009.png" id="8_0mktt"]
 [ext_resource type="Texture2D" uid="uid://deb83ojqm6261" path="res://assets/celestial_bodies/animations/faces/sun_sleepy/sun_sleepy_0000.png" id="9_b6th6"]
-[ext_resource type="Texture2D" path="res://assets/celestial_bodies/animations/faces/test_face_neutral/test_face_neutral_0000.png" id="10_bmeje"]
-[ext_resource type="Texture2D" path="res://assets/celestial_bodies/animations/faces/test_face_neutral/test_face_neutral_0005.png" id="11_t4xsm"]
 
 [resource]
 resource_local_to_scene = true
@@ -19,6 +20,30 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1bcqa")
+}],
+"loop": 1,
+"name": &"jules_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8hj31")
+}],
+"loop": 1,
+"name": &"jules_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qi3et")
+}],
+"loop": 1,
+"name": &"jules_neutral",
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -71,15 +96,4 @@ animations = [{
 "loop": 1,
 "name": &"sun_sleepy",
 "speed": 30.0
-}, {
-"frames": [{
-"duration": 5.0,
-"texture": ExtResource("10_bmeje")
-}, {
-"duration": 5.0,
-"texture": ExtResource("11_t4xsm")
-}],
-"loop": 1,
-"name": &"test_face_neutral",
-"speed": 10.0
 }]
