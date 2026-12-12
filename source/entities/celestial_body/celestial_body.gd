@@ -3,9 +3,10 @@ extends Node2D
 class_name CelestialBody
 
 enum BodyTypes {
-	SUN = 1,
-	TERRA = 2,
-	BARREN = 3,
+	SUN = 0,
+	TERRA = 1,
+	WATER = 2,
+	FIRE = 3,
 }
 
 enum EyeTypes {

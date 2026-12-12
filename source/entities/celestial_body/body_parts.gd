@@ -2,7 +2,10 @@
 extends Node2D
 class_name BodyParts
 
-@onready var body: AnimatedSprite2D = %Body
+@export var body_water_frames: SpriteFrames
+@export var body_fire_frames: SpriteFrames
+
+@onready var body: ImportableSprite2D = %Body
 @onready var mouth: AnimatedSprite2D = %Mouth
 @onready var eyes: AnimatedSprite2D = %Eyes
 
@@ -10,11 +13,11 @@ class_name BodyParts
 func init_body_type(type: CelestialBody.BodyTypes) -> void:
 	match type:
 		CelestialBody.BodyTypes.SUN:
-			body.play("body_sun")
-		CelestialBody.BodyTypes.TERRA:
-			body.play("body_terra")
-		CelestialBody.BodyTypes.BARREN:
-			body.play("body_barren")
+			body.play("sun_neutral")
+		CelestialBody.BodyTypes.WATER:
+			body.play("water_neutral")
+		CelestialBody.BodyTypes.FIRE:
+			body.play("fire_neutral")
 
 
 func init_eyes_type(type: CelestialBody.EyeTypes) -> void:
