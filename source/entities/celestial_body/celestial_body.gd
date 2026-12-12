@@ -1,31 +1,39 @@
+@tool
 extends Node2D
 class_name CelestialBody
 
 enum BodyTypes {
 	SUN = 1,
 	TERRA = 2,
-	LUNA = 3,
+	BARREN = 3,
 }
 
 enum EyeTypes {
-	ONE = 1,
-	TWO = 2,
-	THREE = 3
+	BIG = 1,
+	TIRED = 2,
+	ALERT = 3
 }
 
 enum MouthTypes {
-	ONE = 1,
-	TWO = 2,
-	THREE = 3
+	SMALL = 1,
+	FROWN = 2,
+	SMILE = 3
 }
 
 # Configuration
 @export_group("Body Parts")
-@export var body_type := BodyTypes.TERRA
-@export var eye_type := EyeTypes.ONE
-@export var mouth_type := MouthTypes.ONE
+@export var body_type := BodyTypes.TERRA:
+	set(value):
+		body_type = value
+		body_parts.init_body_type(value)
+@export var eye_type := EyeTypes.BIG:
+	set(value):
+		eye_type = value
+		body_parts.init_eyes_type(value)
+@export var mouth_type := MouthTypes.SMALL:
+	set(value):
+		mouth_type = value
+		body_parts.init_mouth_type(value)
 
 # Local reference variables
-@onready var body_sprite : Sprite2D = %Body
-@onready var mouth: Sprite2D = %Mouth
-@onready var eyes: Sprite2D = %Eyes
+@onready var body_parts: BodyParts = %BodyParts

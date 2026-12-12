@@ -1,0 +1,87 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cbmup3pp05fvl"]
+
+[ext_resource type="Texture2D" uid="uid://ins6cj7cm4l2" path="res://assets/celestial_bodies/temp_art/bodies/body_barren.png" id="1_w5lhg"]
+[ext_resource type="Texture2D" uid="uid://d3tvfnghjh68w" path="res://assets/celestial_bodies/temp_art/bodies/body_sun.png" id="2_vcgcx"]
+[ext_resource type="Texture2D" uid="uid://bgldthbtwqtbb" path="res://assets/celestial_bodies/temp_art/bodies/body_terra.png" id="3_er113"]
+[ext_resource type="Texture2D" uid="uid://b2wad3r1j3xjh" path="res://assets/celestial_bodies/temp_art/eyes/eyes_alert.png" id="4_xkuou"]
+[ext_resource type="Texture2D" uid="uid://c0qa7o63u2gw1" path="res://assets/celestial_bodies/temp_art/eyes/eyes_big.png" id="5_rw4u4"]
+[ext_resource type="Texture2D" uid="uid://7cj0rj3k68ts" path="res://assets/celestial_bodies/temp_art/eyes/eyes_tired.png" id="6_nx5fj"]
+[ext_resource type="Texture2D" uid="uid://byf016g8iaajs" path="res://assets/celestial_bodies/temp_art/mouths/mouth_frown.png" id="7_h3sqy"]
+[ext_resource type="Texture2D" uid="uid://ll5amn3cqkyw" path="res://assets/celestial_bodies/temp_art/mouths/mouth_small.png" id="8_xw7m2"]
+[ext_resource type="Texture2D" uid="uid://bdgjunsfyf75l" path="res://assets/celestial_bodies/temp_art/mouths/mouth_smile.png" id="9_wavnl"]
+
+[resource]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w5lhg")
+}],
+"loop": 1,
+"name": &"body_barren",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vcgcx")
+}],
+"loop": 1,
+"name": &"body_sun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_er113")
+}],
+"loop": 1,
+"name": &"body_terra",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xkuou")
+}],
+"loop": 1,
+"name": &"eyes_alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rw4u4")
+}],
+"loop": 2,
+"name": &"eyes_big",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_nx5fj")
+}],
+"loop": 1,
+"name": &"eyes_tired",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_h3sqy")
+}],
+"loop": 1,
+"name": &"mouth_frown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_xw7m2")
+}],
+"loop": 1,
+"name": &"mouth_small",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_wavnl")
+}],
+"loop": 1,
+"name": &"mouth_smile",
+"speed": 5.0
+}]
