@@ -36,4 +36,3 @@ frame_progress = 0.88402843
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
 
 [node name="TestMoon" parent="Moons" unique_id=454407711 instance=ExtResource("4_x25v2")]
-distance = 250.0

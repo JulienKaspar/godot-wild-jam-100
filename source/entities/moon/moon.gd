@@ -1,7 +1,17 @@
+@tool
 extends Node2D
 class_name Moon
 
-@export var speed_multiplier := 1.0
-@export var direction := 1 ## Either 1 or -1 pretty please.
-@export var distance := 100.0 ## In pixels.
-@export var starting_rotation := 0.0 ## In degrees.
+@export var speed_multiplier := 0.5 ## Use negative value for the opposite direction
+@export var distance := 250.0: ## In pixels.
+	set(value):
+		distance = value
+		if moon_pivot:
+			moon_pivot.update_distance(value)
+@export var angle := 0.0: ## In degrees.
+	set(value):
+		angle = value
+		if moon_pivot:
+			moon_pivot.update_rotation(value)
+
+@onready var moon_pivot: MoonPivot = $MoonPivot
