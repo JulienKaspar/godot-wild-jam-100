@@ -8,9 +8,8 @@
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
-body_type = 3
-eye_type = 3
-mouth_type = 2
+eye_type = 2
+mouth_type = 3
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true
@@ -20,19 +19,22 @@ script = ExtResource("2_5glci")
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_fu2dv")
 animation = &"body_terra"
+frame_progress = 0.80139446
 
 [node name="Mouth" type="AnimatedSprite2D" parent="BodyParts" unique_id=867497285]
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_fu2dv")
-animation = &"mouth_frown"
-frame_progress = 0.56284297
+animation = &"mouth_smile"
+frame_progress = 0.3474512
 
 [node name="Eyes" type="AnimatedSprite2D" parent="BodyParts" unique_id=479233948]
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_fu2dv")
-animation = &"eyes_alert"
-frame_progress = 0.88402843
+animation = &"eyes_tired"
+frame_progress = 0.35678196
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
 
 [node name="TestMoon" parent="Moons" unique_id=454407711 instance=ExtResource("4_x25v2")]
+speed_multiplier = -0.59
+angle = -2.98

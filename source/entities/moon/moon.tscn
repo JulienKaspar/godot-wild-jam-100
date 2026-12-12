@@ -6,21 +6,19 @@
 
 [node name="Moon" type="Node2D" unique_id=454407711]
 script = ExtResource("1_jjo2c")
-speed_multiplier = 1.0
-distance = 100.0
 
 [node name="MoonSprite" type="Sprite2D" parent="." unique_id=427042236]
 unique_name_in_owner = true
-position = Vector2(-53.358418, 84.574684)
+position = Vector2(-136.313, -209.56802)
 scale = Vector2(0.1887283, 0.1887283)
 texture = ExtResource("1_qr514")
 
 [node name="MoonPivot" type="Node2D" parent="." unique_id=641479534]
-rotation = 14.7
+rotation = 104.666664
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("2_jjo2c")
 metadata/_custom_type_script = "uid://lxna2fkdamkd"
 
 [node name="MoonPosition" type="Marker2D" parent="MoonPivot" unique_id=1191676832]
 unique_name_in_owner = true
-position = Vector2(100, 0)
+position = Vector2(250, 0)
