@@ -1,9 +1,28 @@
 [gd_scene format=3 uid="uid://dg427th03uea4"]
 
 [ext_resource type="Script" uid="uid://b8kc2288kpy58" path="res://source/audio/audio.gd" id="1_f7g1b"]
+[ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_1cp5b"]
+[ext_resource type="AudioStream" uid="uid://dnkpd18085282" path="res://assets/audio/music/test_loop-base.ogg" id="2_hvx25"]
+[ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
+[ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
+[ext_resource type="AudioStream" uid="uid://cnsrjuye3l0cd" path="res://assets/audio/music/test_loop-night.ogg" id="3_r5qcu"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_hvx25"]
+stream_count = 2
+stream_0/stream = ExtResource("2_hvx25")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_hsm0m")
+stream_1/volume = 0.0
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_1cp5b"]
+polyphony = 16
 
 [node name="Audio" type="Node" unique_id=1342918911]
 script = ExtResource("1_f7g1b")
+ui_audio_select = ExtResource("2_1cp5b")
+ui_audio_focus = ExtResource("3_8gs74")
+music_track_day = SubResource("AudioStreamSynchronized_hvx25")
+music_track_night = ExtResource("3_r5qcu")
 
 [node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1955253065]
 bus = &"Music"
@@ -12,6 +31,7 @@ bus = &"Music"
 bus = &"Music"
 
 [node name="UI" type="AudioStreamPlayer" parent="." unique_id=206088955]
+stream = SubResource("AudioStreamPolyphonic_1cp5b")
 bus = &"UI"
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1107655106]

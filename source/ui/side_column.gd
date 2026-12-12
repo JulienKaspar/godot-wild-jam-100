@@ -1,5 +1,5 @@
 @tool
-extends VSplitContainer
+extends TextureRect
 
 enum ColumnMode {
 	LORE,
@@ -8,6 +8,8 @@ enum ColumnMode {
 
 @onready var preferences_ui = %Preferences
 @onready var lore_ui = %Lore
+@onready var but_info = %InfoButton
+@onready var but_prefs = %PreferencesButton
 
 @export var column_mode: ColumnMode:
 	set = set_column_mode
@@ -18,11 +20,15 @@ func set_column_mode(mode: ColumnMode):
 		return
 	match mode:
 		ColumnMode.LORE:
+			but_prefs.button_pressed = false
+			but_info.button_pressed = true
 			preferences_ui.visible = false
 			lore_ui.visible = true
 		ColumnMode.PREFERENCES:
+			but_info.button_pressed = false
+			but_prefs.button_pressed = true
 			preferences_ui.visible = true
 			lore_ui.visible = false
 
 func _ready():
-	column_mode = column_mode
+	but_prefs.press()

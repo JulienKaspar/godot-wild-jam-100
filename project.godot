@@ -17,9 +17,13 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="uid://clsk1a70mwkue"
 
-[debug]
+[audio]
 
-settings/stdout/print_fps=true
+buses/default_bus_layout="uid://dujkfyhgcfo6"
+
+[autoload]
+
+Audio="*uid://dg427th03uea4"
 
 [display]
 
@@ -32,6 +36,17 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://_builds/": "gray",
+"res://addons/": "gray",
+"res://assets/": "orange",
+"res://resources/": "yellow",
+"res://source/": "red",
+"res://tools/": "green"
+}
 
 [gui]
 

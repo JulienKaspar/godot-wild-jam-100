@@ -1,74 +1,107 @@
 [gd_scene format=3 uid="uid://drbpl5tsfl2hl"]
 
 [ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="1_ganyp"]
+[ext_resource type="Texture2D" uid="uid://dr71m8d6xs08f" path="res://assets/ui/frame_character_overview.png" id="1_reqyo"]
 [ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column.gd" id="1_sguob"]
 [ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/preference_item.tscn" id="2_0juqn"]
+[ext_resource type="Texture2D" uid="uid://8oa3qp0j3d7j" path="res://assets/ui/issues_button_neutral.png" id="5_r7dam"]
+[ext_resource type="Texture2D" uid="uid://c23tr1wpq311b" path="res://assets/ui/issues_button_active.png" id="6_bxacf"]
+[ext_resource type="Texture2D" uid="uid://dcsl3ouupm525" path="res://assets/ui/issues_button_hovered.png" id="7_4cy3r"]
+[ext_resource type="Texture2D" uid="uid://c4m8pre4yim0" path="res://assets/ui/preferences_button_neutral.png" id="8_cdp5i"]
+[ext_resource type="Texture2D" uid="uid://cuji40sl56xdy" path="res://assets/ui/preferences_button_active.png" id="9_wo83f"]
+[ext_resource type="Texture2D" uid="uid://bs7g3ean7ottl" path="res://assets/ui/preferences_button_hovered.png" id="10_lixdi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7dam"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n4oiw"]
 
-[node name="SideColumn" type="VSplitContainer" unique_id=571757311]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1536.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 0
-theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
-split_offsets = PackedInt32Array(384, 385)
-dragging_enabled = false
-split_offset = 384
+[node name="SideColumn" type="TextureRect" unique_id=1869114870]
+custom_minimum_size = Vector2(510, 974)
+offset_right = 510.0
+offset_bottom = 974.0
+texture = ExtResource("1_reqyo")
+expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1623378961]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=92294586]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 58
+theme_override_constants/margin_top = 33
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 30
+
+[node name="PanelCon_BG" type="PanelContainer" parent="MarginContainer" unique_id=1690292830]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r7dam")
+
+[node name="VSplit_Main" type="VSplitContainer" parent="MarginContainer/PanelCon_BG" unique_id=571757311]
+custom_minimum_size = Vector2(412, 905)
+layout_mode = 2
+theme_override_constants/separation = 0
+theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
+split_offsets = PackedInt32Array(404)
+dragging_enabled = false
+split_offset = 404
+
+[node name="Margin_Portrait" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1476599515]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 3
+
+[node name="TexRect_Portrait" type="TextureRect" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait" unique_id=1623378961]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 texture = ExtResource("1_ganyp")
-expand_mode = 4
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=660757323]
+[node name="Margin_Info" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1442131557]
 layout_mode = 2
-alignment = 1
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 69
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 26
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1006539365]
-layout_mode = 2
-theme_override_constants/separation = 44
-alignment = 1
-
-[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=308859023]
-custom_maximum_size = Vector2(65, 65)
-layout_mode = 2
-texture_normal = ExtResource("1_ganyp")
-stretch_mode = 0
-
-[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1429458999]
-custom_maximum_size = Vector2(65, 65)
-layout_mode = 2
-texture_normal = ExtResource("1_ganyp")
-stretch_mode = 0
-
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=925080253]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info" unique_id=925080253]
+custom_maximum_size = Vector2(-1, 500)
 layout_mode = 2
 
-[node name="Preferences" type="VBoxContainer" parent="ScrollContainer" unique_id=1792933797]
+[node name="Preferences" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=1792933797]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PreferenceItem" parent="ScrollContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 complaint_visible = true
 
-[node name="PreferenceItem2" parent="ScrollContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem2" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 complaint_visible = true
 
-[node name="PreferenceItem3" parent="ScrollContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem3" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 
-[node name="PreferenceItem4" parent="ScrollContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem4" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 
-[node name="Lore" type="RichTextLabel" parent="ScrollContainer" unique_id=603394344]
+[node name="Lore" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=603394344]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -76,5 +109,51 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "Elias 2-24 b, the baby planet is still growing in its natal disk of whirling dust and gas surrounding its young host star"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/TextureButton" to="." method="set_column_mode" binds= [0]]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/TextureButton2" to="." method="set_column_mode" binds= [1]]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=192679547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 141
+theme_override_constants/margin_top = 416
+theme_override_constants/margin_right = 74
+theme_override_constants/margin_bottom = 475
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=988771172]
+layout_mode = 2
+
+[node name="InfoButton" type="TextureButton" parent="MarginContainer2/HBoxContainer" unique_id=308859023]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+action_mode = 0
+texture_normal = ExtResource("5_r7dam")
+texture_pressed = ExtResource("6_bxacf")
+texture_hover = ExtResource("7_4cy3r")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=1591958634]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreferencesButton" type="TextureButton" parent="MarginContainer2/HBoxContainer" unique_id=1429458999]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(177.475, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+texture_normal = ExtResource("8_cdp5i")
+texture_pressed = ExtResource("9_wo83f")
+texture_hover = ExtResource("10_lixdi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/InfoButton" to="." method="set_column_mode" binds= [0]]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/PreferencesButton" to="." method="set_column_mode" binds= [1]]

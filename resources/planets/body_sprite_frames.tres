@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c1ju1bcknwm06"]
+
+[ext_resource type="Texture2D" uid="uid://c53q4mfp4err6" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0000.png" id="1_ij76w"]
+[ext_resource type="Texture2D" uid="uid://dq5n1shcpijwh" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0004.png" id="2_w1oqj"]
+[ext_resource type="Texture2D" uid="uid://dq6gby0dt7k4x" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0008.png" id="3_qbdqn"]
+[ext_resource type="Texture2D" uid="uid://cbe8lpyjcwby5" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_body_neutral_0000.png" id="4_exk5m"]
+[ext_resource type="Texture2D" uid="uid://bx6rdlci10whc" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_body_neutral_0005.png" id="5_4tjl2"]
+[ext_resource type="Texture2D" uid="uid://cth4kyri6qipj" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0000.png" id="6_igkx8"]
+[ext_resource type="Texture2D" uid="uid://fhhtmdymlyvi" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0005.png" id="7_4k3tl"]
+[ext_resource type="Texture2D" uid="uid://dti1glus06tne" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0010.png" id="8_csgmt"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("1_ij76w")
+}, {
+"duration": 4.0,
+"texture": ExtResource("2_w1oqj")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_qbdqn")
+}],
+"loop": 1,
+"name": &"fire_neutral",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("4_exk5m")
+}, {
+"duration": 5.0,
+"texture": ExtResource("5_4tjl2")
+}],
+"loop": 1,
+"name": &"sun_neutral",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("6_igkx8")
+}, {
+"duration": 5.0,
+"texture": ExtResource("7_4k3tl")
+}, {
+"duration": 4.0,
+"texture": ExtResource("8_csgmt")
+}],
+"loop": 1,
+"name": &"water_neutral",
+"speed": 10.0
+}]
