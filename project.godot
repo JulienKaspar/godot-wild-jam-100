@@ -29,6 +29,17 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://_builds/": "gray",
+"res://addons/": "gray",
+"res://assets/": "orange",
+"res://resources/": "yellow",
+"res://source/": "red",
+"res://tools/": "green"
+}
+
 [gui]
 
 common/snap_controls_to_pixels=false
