@@ -31,3 +31,8 @@ enum FaceTypes {
 
 # Local reference variables
 @onready var body_parts: BodyParts = %BodyParts
+
+
+func _ready() -> void:
+	body_parts.init_body_type(body_type)
+	body_parts.init_face_type(face_type)
