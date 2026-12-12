@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq5n1shcpijwh"
-path="res://.godot/imported/fire_body_0004.png-7e3cd2522938bbeb51c463ae207deafd.ctex"
+uid="uid://dti1glus06tne"
+path="res://.godot/imported/water_body_0010.png-caf63370eacd619c4a0d1b8cab42f66b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/bodies/fire_body/neutral/fire_body_0004.png"
-dest_files=["res://.godot/imported/fire_body_0004.png-7e3cd2522938bbeb51c463ae207deafd.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0010.png"
+dest_files=["res://.godot/imported/water_body_0010.png-caf63370eacd619c4a0d1b8cab42f66b.ctex"]
 
 [params]
 
