@@ -1,6 +1,6 @@
 @tool
-extends AnimatedSprite3D
-class_name ImportableSprite3D
+extends AnimatedSprite2D
+class_name ImportableSprite2D
 
 @export_tool_button("Import frames") var import_frames_callable: Callable = _handle_tool_button_pressed
 @export_dir() var frames_folder: String
@@ -21,7 +21,8 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 		else:
 			sprite_frames.add_animation(imported_anim.animation_name)
 			
-		sprite_frames.set_animation_speed(imported_anim.animation_name, 60)
+		sprite_frames.set_animation_speed(imported_anim.animation_name, imported_anim.fps)
+		sprite_frames.set_animation_loop(imported_anim.animation_name, imported_anim.looping)
 		for imported_frame in imported_anim.frames:
 			var current_frame_number := int(imported_frame.resource_name.split("_")[-1].get_basename())
 			var next_frame_number: int
@@ -33,8 +34,8 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 					next_frame_number = current_frame_number + 1
 					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
 				else:
-					var previous_frame_number: int = int(frames[previous_frame_index].resource_name.split("_")[-1].get_basename())
-					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture,current_frame_number - previous_frame_number)
+					#var previous_frame_number: int = int(frames[previous_frame_index].resource_name.split("_")[-1].get_basename())
+					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, imported_anim.frame_end)
 			else:
 				next_frame_number = int(frames[next_frame_index].resource_name.split("_")[-1].get_basename())
 				sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
@@ -56,7 +57,14 @@ static func _load_imported_animations_from_file(frame_folder: String) -> Array[I
 			var anim_frame: AnimationFrame = AnimationFrame.new(frame_name, texture)
 			frames.append(anim_frame)
 		
-		animations.append(ImportedAnimation.new(animation_name, frames))
+		# Read metadata
+		var json_string: String = FileAccess.open(frame_folder + "/" + directory + "/metadata.json", FileAccess.READ).get_as_text()
+		var metadata: Dictionary = JSON.parse_string(json_string)
+		var fps: int = metadata["fps"]
+		var frame_end: int = metadata["frame_end"]
+		var looping: bool = metadata["looping"]
+		
+		animations.append(ImportedAnimation.new(animation_name, frames, fps, frame_end, looping))
 	return animations
 
 
@@ -72,7 +80,20 @@ class AnimationFrame:
 class ImportedAnimation:
 	var animation_name: String
 	var frames: Array[AnimationFrame]
+	var fps: int
+	var frame_end: int
+	var looping: bool
 	
-	func _init(_animation_name: String, _frames: Array[AnimationFrame]) -> void:
+	func _init(
+				_animation_name: String, 
+				_frames: Array[AnimationFrame], 
+				_fps: int, 
+				_frame_end: int,
+				_looping: bool
+			) -> void:
+		
 		animation_name = _animation_name
 		frames = _frames
+		fps = _fps
+		frame_end = _frame_end
+		looping = _looping
