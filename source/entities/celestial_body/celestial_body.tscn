@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
-[ext_resource type="SpriteFrames" uid="uid://cbmup3pp05fvl" path="res://source/entities/celestial_body/body_part_sprites.tres" id="3_fu2dv"]
+[ext_resource type="SpriteFrames" uid="uid://cbmup3pp05fvl" path="res://resources/planets/body_part_sprites.tres" id="3_fu2dv"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="4_x25v2"]
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
