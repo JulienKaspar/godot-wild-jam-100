@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c76mbq0t7m5ei"]
+
+[ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
+[ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="2_fkrrb"]
+
+[node name="CelestialBody" type="Node2D" unique_id=1609519883]
+script = ExtResource("1_ao8w3")
+
+[node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
+
+[node name="Body" type="Sprite2D" parent="BodyParts" unique_id=1626613858]
+unique_name_in_owner = true
+texture = ExtResource("2_fkrrb")
+
+[node name="Mouth" type="Sprite2D" parent="BodyParts" unique_id=1340190861]
+unique_name_in_owner = true
+texture = ExtResource("2_fkrrb")
+
+[node name="Eyes" type="Sprite2D" parent="BodyParts" unique_id=1666282034]
+unique_name_in_owner = true
+texture = ExtResource("2_fkrrb")
