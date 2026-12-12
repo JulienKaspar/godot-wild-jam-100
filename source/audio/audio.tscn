@@ -6,9 +6,13 @@
 script = ExtResource("1_f7g1b")
 
 [node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1955253065]
+bus = &"Music"
 
 [node name="Music2" type="AudioStreamPlayer" parent="." unique_id=429398218]
+bus = &"Music"
 
 [node name="UI" type="AudioStreamPlayer" parent="." unique_id=206088955]
+bus = &"UI"
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1107655106]
+bus = &"SFX"
