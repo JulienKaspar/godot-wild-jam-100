@@ -35,7 +35,7 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
 				else:
 					#var previous_frame_number: int = int(frames[previous_frame_index].resource_name.split("_")[-1].get_basename())
-					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, imported_anim.frame_end)
+					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, imported_anim.frame_end - current_frame_number)
 			else:
 				next_frame_number = int(frames[next_frame_index].resource_name.split("_")[-1].get_basename())
 				sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
@@ -60,11 +60,14 @@ static func _load_imported_animations_from_file(frame_folder: String) -> Array[I
 		# Read metadata
 		var json_string: String = FileAccess.open(frame_folder + "/" + directory + "/metadata.json", FileAccess.READ).get_as_text()
 		var metadata: Dictionary = JSON.parse_string(json_string)
-		var fps: int = metadata["fps"]
-		var frame_end: int = metadata["frame_end"]
-		var looping: bool = metadata["looping"]
 		
-		animations.append(ImportedAnimation.new(animation_name, frames, fps, frame_end, looping))
+		animations.append(ImportedAnimation.new(
+			animation_name, 
+			frames, metadata["fps"], 
+			metadata["frame_start"], 
+			metadata["frame_end"], 
+			metadata["looping"]
+		))
 	return animations
 
 
@@ -81,6 +84,7 @@ class ImportedAnimation:
 	var animation_name: String
 	var frames: Array[AnimationFrame]
 	var fps: int
+	var frame_start: int
 	var frame_end: int
 	var looping: bool
 	
@@ -88,6 +92,7 @@ class ImportedAnimation:
 				_animation_name: String, 
 				_frames: Array[AnimationFrame], 
 				_fps: int, 
+				_frame_start: int,
 				_frame_end: int,
 				_looping: bool
 			) -> void:
@@ -95,5 +100,6 @@ class ImportedAnimation:
 		animation_name = _animation_name
 		frames = _frames
 		fps = _fps
+		frame_start = _frame_start
 		frame_end = _frame_end
 		looping = _looping
