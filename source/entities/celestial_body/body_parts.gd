@@ -21,13 +21,7 @@ func init_body_type(type: CelestialBody.BodyTypes) -> void:
 
 func init_face_type(type: CelestialBody.FaceTypes) -> void:
 	match type:
-		CelestialBody.FaceTypes.NEUTRAL:
-			face.play("sun_sleepy")
-		CelestialBody.FaceTypes.DISPLEASED:
-			face.play("sun_displeased")
-		CelestialBody.FaceTypes.PISSED:
-			face.play("sun_pissed")
-		CelestialBody.FaceTypes.SCREAMING:
-			face.play("sun_screaming")
-		CelestialBody.FaceTypes.SLEEPY:
-			face.play("sun_sleepy")
+		CelestialBody.FaceTypes.SUN:
+			face.play("sun_pleased")
+		CelestialBody.FaceTypes.JULES:
+			face.play("jules_neutral")

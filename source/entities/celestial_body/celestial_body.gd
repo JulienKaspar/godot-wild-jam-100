@@ -9,11 +9,8 @@ enum BodyTypes {
 	FIRE = 3,
 }
 enum FaceTypes {
-	NEUTRAL = 0,
-	DISPLEASED = 1,
-	PISSED = 2,
-	SCREAMING = 3,
-	SLEEPY = 4,
+	SUN = 0,
+	JULES = 1,
 }
 
 # Configuration
@@ -23,12 +20,11 @@ enum FaceTypes {
 		body_type = value
 		if body_parts:
 			body_parts.init_body_type(value)
-@export var face_type := FaceTypes.NEUTRAL:
+@export var face_type := FaceTypes.SUN:
 	set(value):
 		face_type = value
 		if body_parts:
 			body_parts.init_face_type(value)
-
 
 # Local reference variables
 @onready var body_parts: BodyParts = %BodyParts

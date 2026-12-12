@@ -11,8 +11,8 @@
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
-body_type = 0
-face_type = 3
+body_type = 3
+face_type = 1
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true
@@ -21,8 +21,8 @@ script = ExtResource("2_5glci")
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=337055998]
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_boabu")
-animation = &"sun_neutral"
-frame_progress = 0.046374243
+animation = &"fire_neutral"
+frame_progress = 0.115822166
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -30,8 +30,8 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 [node name="Face" type="AnimatedSprite2D" parent="BodyParts" unique_id=1779542436]
 unique_name_in_owner = true
 sprite_frames = ExtResource("12_5a4we")
-animation = &"sun_screaming"
-frame_progress = 0.25707725
+animation = &"jules_neutral"
+frame_progress = 0.42772785
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
