@@ -2,71 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
-[ext_resource type="SpriteFrames" uid="uid://cbmup3pp05fvl" path="res://resources/planets/body_part_test_sprites.tres" id="3_fu2dv"]
-[ext_resource type="Texture2D" uid="uid://c53q4mfp4err6" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0000.png" id="3_psq5j"]
+[ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
-[ext_resource type="Texture2D" uid="uid://dq5n1shcpijwh" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0004.png" id="4_eujp8"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="4_x25v2"]
-[ext_resource type="Texture2D" uid="uid://dq6gby0dt7k4x" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0008.png" id="5_h7pn5"]
-[ext_resource type="Texture2D" uid="uid://cbe8lpyjcwby5" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_body_neutral_0000.png" id="6_5a4we"]
-[ext_resource type="Texture2D" uid="uid://bx6rdlci10whc" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_body_neutral_0005.png" id="7_psq5j"]
-[ext_resource type="Texture2D" uid="uid://cth4kyri6qipj" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0000.png" id="9_s6h5l"]
-[ext_resource type="Texture2D" uid="uid://fhhtmdymlyvi" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0005.png" id="10_ejx7a"]
-[ext_resource type="Texture2D" uid="uid://dti1glus06tne" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0010.png" id="11_i2lrl"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_vuo2i"]
-animations = [{
-"frames": [],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 4.0,
-"texture": ExtResource("3_psq5j")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_eujp8")
-}, {
-"duration": 3.0,
-"texture": ExtResource("5_h7pn5")
-}],
-"loop": 1,
-"name": &"fire_neutral",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 5.0,
-"texture": ExtResource("6_5a4we")
-}, {
-"duration": 5.0,
-"texture": ExtResource("7_psq5j")
-}],
-"loop": 1,
-"name": &"sun_neutral",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 5.0,
-"texture": ExtResource("9_s6h5l")
-}, {
-"duration": 5.0,
-"texture": ExtResource("10_ejx7a")
-}, {
-"duration": 4.0,
-"texture": ExtResource("11_i2lrl")
-}],
-"loop": 1,
-"name": &"water_neutral",
-"speed": 10.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/face_sprite_frames.tres" id="12_5a4we"]
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
-body_type = 2
-eye_type = 3
-mouth_type = 2
+body_type = 0
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true
@@ -74,24 +18,21 @@ script = ExtResource("2_5glci")
 
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=337055998]
 unique_name_in_owner = true
-sprite_frames = SubResource("SpriteFrames_vuo2i")
-animation = &"water_neutral"
-frame_progress = 0.38572782
+sprite_frames = ExtResource("3_boabu")
+animation = &"sun_neutral"
+frame_progress = 0.56613487
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="Mouth" type="AnimatedSprite2D" parent="BodyParts" unique_id=867497285]
+[node name="Face" type="AnimatedSprite2D" parent="BodyParts" unique_id=1779542436]
 unique_name_in_owner = true
-sprite_frames = ExtResource("3_fu2dv")
-animation = &"mouth_frown"
-frame_progress = 0.18022272
-
-[node name="Eyes" type="AnimatedSprite2D" parent="BodyParts" unique_id=479233948]
-unique_name_in_owner = true
-sprite_frames = ExtResource("3_fu2dv")
-animation = &"eyes_alert"
-frame_progress = 0.50029457
+sprite_frames = ExtResource("12_5a4we")
+animation = &"sun_sleepy"
+frame_progress = 0.92146677
+script = ExtResource("4_5glci")
+frames_folder = "res://assets/celestial_bodies/animations/faces"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
 

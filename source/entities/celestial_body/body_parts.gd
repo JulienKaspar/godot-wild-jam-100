@@ -6,8 +6,7 @@ class_name BodyParts
 @export var body_fire_frames: SpriteFrames
 
 @onready var body: ImportableSprite2D = %Body
-@onready var mouth: AnimatedSprite2D = %Mouth
-@onready var eyes: AnimatedSprite2D = %Eyes
+@onready var face: ImportableSprite2D = %Face
 
 
 func init_body_type(type: CelestialBody.BodyTypes) -> void:
@@ -20,21 +19,15 @@ func init_body_type(type: CelestialBody.BodyTypes) -> void:
 			body.play("fire_neutral")
 
 
-func init_eyes_type(type: CelestialBody.EyeTypes) -> void:
+func init_face_type(type: CelestialBody.FaceTypes) -> void:
 	match type:
-		CelestialBody.EyeTypes.BIG:
-			eyes.play("eyes_big")
-		CelestialBody.EyeTypes.TIRED:
-			eyes.play("eyes_tired")
-		CelestialBody.EyeTypes.ALERT:
-			eyes.play("eyes_alert")
-
-
-func init_mouth_type(type: CelestialBody.MouthTypes) -> void:
-	match type:
-		CelestialBody.MouthTypes.SMALL:
-			mouth.play("mouth_small")
-		CelestialBody.MouthTypes.FROWN:
-			mouth.play("mouth_frown")
-		CelestialBody.MouthTypes.SMILE:
-			mouth.play("mouth_smile")
+		CelestialBody.FaceTypes.NEUTRAL:
+			face.play("sun_sleepy")
+		CelestialBody.FaceTypes.DISPLEASED:
+			face.play("sun_displeased")
+		CelestialBody.FaceTypes.PISSED:
+			face.play("sun_pissed")
+		CelestialBody.FaceTypes.SCREAMING:
+			face.play("sun_screaming")
+		CelestialBody.FaceTypes.SLEEPY:
+			face.play("sun_sleepy")

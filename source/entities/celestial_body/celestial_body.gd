@@ -8,17 +8,12 @@ enum BodyTypes {
 	WATER = 2,
 	FIRE = 3,
 }
-
-enum EyeTypes {
-	BIG = 1,
-	TIRED = 2,
-	ALERT = 3
-}
-
-enum MouthTypes {
-	SMALL = 1,
-	FROWN = 2,
-	SMILE = 3
+enum FaceTypes {
+	NEUTRAL = 0,
+	DISPLEASED = 1,
+	PISSED = 2,
+	SCREAMING = 3,
+	SLEEPY = 4,
 }
 
 # Configuration
@@ -28,16 +23,11 @@ enum MouthTypes {
 		body_type = value
 		if body_parts:
 			body_parts.init_body_type(value)
-@export var eye_type := EyeTypes.BIG:
+@export var face_type := FaceTypes.NEUTRAL:
 	set(value):
-		eye_type = value
+		face_type = value
 		if body_parts:
-			body_parts.init_eyes_type(value)
-@export var mouth_type := MouthTypes.SMALL:
-	set(value):
-		mouth_type = value
-		if body_parts:
-			body_parts.init_mouth_type(value)
+			body_parts.init_face_type(value)
 
 # Local reference variables
 @onready var body_parts: BodyParts = %BodyParts
