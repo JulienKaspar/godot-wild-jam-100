@@ -5,12 +5,14 @@
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="4_x25v2"]
+[ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/face_sprite_frames.tres" id="12_5a4we"]
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
 body_type = 0
+face_type = 3
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true
@@ -20,7 +22,7 @@ script = ExtResource("2_5glci")
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_boabu")
 animation = &"sun_neutral"
-frame_progress = 0.76277727
+frame_progress = 0.046374243
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -28,15 +30,20 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 [node name="Face" type="AnimatedSprite2D" parent="BodyParts" unique_id=1779542436]
 unique_name_in_owner = true
 sprite_frames = ExtResource("12_5a4we")
-animation = &"sun_sleepy"
-frame_progress = 0.4714399
+animation = &"sun_screaming"
+frame_progress = 0.25707725
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
+unique_name_in_owner = true
 
 [node name="TestMoon" parent="Moons" unique_id=454407711 instance=ExtResource("4_x25v2")]
 speed_multiplier = -0.59
 distance = 350.0
 angle = -2.98
+
+[node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
+script = ExtResource("7_cy22x")
+metadata/_custom_type_script = "uid://ba5uh0crehvgx"
