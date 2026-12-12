@@ -1,6 +1,6 @@
 {
-    "fps": 11,
+    "fps": 10,
     "frame_start": 0,
-    "frame_end": 10,
+    "frame_end": 14,
     "looping" : true,
 }
