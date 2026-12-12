@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
 [ext_resource type="SpriteFrames" uid="uid://cbmup3pp05fvl" path="res://source/entities/celestial_body/body_part_sprites.tres" id="3_fu2dv"]
+[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="4_x25v2"]
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
+position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
 body_type = 3
 eye_type = 3
@@ -17,8 +19,7 @@ script = ExtResource("2_5glci")
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=1654802430]
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_fu2dv")
-animation = &"body_barren"
-frame_progress = 0.788307
+animation = &"body_terra"
 
 [node name="Mouth" type="AnimatedSprite2D" parent="BodyParts" unique_id=867497285]
 unique_name_in_owner = true
@@ -31,3 +32,8 @@ unique_name_in_owner = true
 sprite_frames = ExtResource("3_fu2dv")
 animation = &"eyes_alert"
 frame_progress = 0.88402843
+
+[node name="Moons" type="Node2D" parent="." unique_id=838857290]
+
+[node name="TestMoon" parent="Moons" unique_id=454407711 instance=ExtResource("4_x25v2")]
+distance = 250.0

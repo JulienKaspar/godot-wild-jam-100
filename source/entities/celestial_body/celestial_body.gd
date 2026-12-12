@@ -25,15 +25,18 @@ enum MouthTypes {
 @export var body_type := BodyTypes.TERRA:
 	set(value):
 		body_type = value
-		body_parts.init_body_type(value)
+		if body_parts:
+			body_parts.init_body_type(value)
 @export var eye_type := EyeTypes.BIG:
 	set(value):
 		eye_type = value
-		body_parts.init_eyes_type(value)
+		if body_parts:
+			body_parts.init_eyes_type(value)
 @export var mouth_type := MouthTypes.SMALL:
 	set(value):
 		mouth_type = value
-		body_parts.init_mouth_type(value)
+		if body_parts:
+			body_parts.init_mouth_type(value)
 
 # Local reference variables
 @onready var body_parts: BodyParts = %BodyParts

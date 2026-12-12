@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b54b1xv1kjp4s"]
+
+[ext_resource type="Script" uid="uid://bpio1bkui5w7q" path="res://source/entities/moon/moon.gd" id="1_jjo2c"]
+[ext_resource type="Texture2D" uid="uid://ins6cj7cm4l2" path="res://assets/celestial_bodies/temp_art/bodies/body_barren.png" id="1_qr514"]
+[ext_resource type="Script" uid="uid://lxna2fkdamkd" path="res://source/entities/moon/moon_pivot.gd" id="2_jjo2c"]
+
+[node name="Moon" type="Node2D" unique_id=454407711]
+script = ExtResource("1_jjo2c")
+
+[node name="MoonSprite" type="Sprite2D" parent="." unique_id=427042236]
+unique_name_in_owner = true
+scale = Vector2(0.1887283, 0.1887283)
+texture = ExtResource("1_qr514")
+
+[node name="MoonPivot" type="Marker2D" parent="." unique_id=1304073001]
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("2_jjo2c")
+
+[node name="MoonPosition" type="Marker2D" parent="MoonPivot" unique_id=1191676832]
+unique_name_in_owner = true
+position = Vector2(238, 0)
