@@ -1,3 +1,32 @@
 [gd_scene format=3 uid="uid://bfo2mml4tcaal"]
 
+[ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="1_c2gr3"]
+[ext_resource type="PackedScene" uid="uid://dd6uc2k3lfgro" path="res://assets/level/test_level/ben_test/test_body.tscn" id="2_5xu1j"]
+
 [node name="BenTestLevel" type="Node2D" unique_id=1752676581]
+
+[node name="OrbitSolver" type="Node2D" parent="." unique_id=844924053]
+unique_name_in_owner = true
+script = ExtResource("1_c2gr3")
+
+[node name="Bodies" type="Node2D" parent="." unique_id=1438795915]
+
+[node name="TestBody3" parent="Bodies" unique_id=1815072614 instance=ExtResource("2_5xu1j")]
+position = Vector2(-1007, 315)
+interaction_radius = 10000.0
+mass = 10.0
+initial_velocity = Vector2(10, -10)
+
+[node name="TestBody" parent="Bodies" unique_id=2048840532 instance=ExtResource("2_5xu1j")]
+position = Vector2(164, 1232)
+interaction_radius = 100.0
+mass = 1.0
+initial_velocity = Vector2(-10, 10)
+
+[node name="TestBody2" parent="Bodies" unique_id=295126054 instance=ExtResource("2_5xu1j")]
+position = Vector2(-406, 849)
+interaction_radius = 100000.85
+mass = 1000008.23
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1708438418]
+zoom = Vector2(0.26, 0.26)

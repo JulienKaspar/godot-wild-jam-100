@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dd6uc2k3lfgro"]
+
+[ext_resource type="Script" uid="uid://bb540qxp7tj7q" path="res://source/orbiting/orbiting_body.gd" id="1_dkhnf"]
+[ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="2_fo1ug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fo1ug"]
+size = Vector2(270, 272)
+
+[node name="TestBody" type="Node2D" unique_id=2048840532]
+script = ExtResource("1_dkhnf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1645912614]
+texture = ExtResource("2_fo1ug")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1812140790]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=698484490]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_fo1ug")
+
+[connection signal="input_event" from="Sprite2D/Area2D" to="." method="_on_area_2d_input_event"]
