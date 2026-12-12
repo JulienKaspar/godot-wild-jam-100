@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://drbpl5tsfl2hl"]
+
+[ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="1_ganyp"]
+[ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column.gd" id="1_sguob"]
+[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/preference_item.tscn" id="2_0juqn"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n4oiw"]
+
+[node name="SideColumn" type="VSplitContainer" unique_id=571757311]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1536.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
+split_offsets = PackedInt32Array(384, 385)
+dragging_enabled = false
+split_offset = 384
+script = ExtResource("1_sguob")
+column_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1623378961]
+layout_mode = 2
+texture = ExtResource("1_ganyp")
+expand_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=660757323]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1006539365]
+layout_mode = 2
+theme_override_constants/separation = 44
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=308859023]
+custom_maximum_size = Vector2(65, 65)
+layout_mode = 2
+texture_normal = ExtResource("1_ganyp")
+stretch_mode = 0
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1429458999]
+custom_maximum_size = Vector2(65, 65)
+layout_mode = 2
+texture_normal = ExtResource("1_ganyp")
+stretch_mode = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=925080253]
+layout_mode = 2
+
+[node name="Preferences" type="VBoxContainer" parent="ScrollContainer" unique_id=1792933797]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PreferenceItem" parent="ScrollContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
+layout_mode = 2
+complaint_visible = true
+
+[node name="PreferenceItem2" parent="ScrollContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
+layout_mode = 2
+complaint_visible = true
+
+[node name="PreferenceItem3" parent="ScrollContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
+layout_mode = 2
+
+[node name="PreferenceItem4" parent="ScrollContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
+layout_mode = 2
+
+[node name="Lore" type="RichTextLabel" parent="ScrollContainer" unique_id=603394344]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Elias 2-24 b, the baby planet is still growing in its natal disk of whirling dust and gas surrounding its young host star"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/TextureButton" to="." method="set_column_mode" binds= [0]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/TextureButton2" to="." method="set_column_mode" binds= [1]]

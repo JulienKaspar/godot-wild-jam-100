@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
+[ext_resource type="PackedScene" uid="uid://bfo2mml4tcaal" path="res://assets/level/test_level/ben_test/ben_test_level.tscn" id="1_n3iyj"]
+[ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
+
 [node name="SceneRoot" type="Node" unique_id=1428671702]
 
-[node name="UI (will be an instanced scene one day)" type="Control" parent="." unique_id=722316676]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="BenTestLevel" parent="." unique_id=1752676581 instance=ExtResource("1_n3iyj")]
 
-[node name="Node2D (game stuff, maybe lives here)" type="Node2D" parent="." unique_id=2124886661]
+[node name="UI" parent="." unique_id=1275971305 instance=ExtResource("2_h5hv5")]

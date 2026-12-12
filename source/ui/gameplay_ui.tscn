@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bxjvs6jj14byp"]
+
+[ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column.tscn" id="1_mcman"]
+
+[node name="UI" type="Control" unique_id=1275971305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SideColumn" parent="." unique_id=571757311 instance=ExtResource("1_mcman")]
+custom_minimum_size = Vector2(384, 1080)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -540.0
+offset_right = 0.0
+offset_bottom = 540.0
+grow_horizontal = 0
