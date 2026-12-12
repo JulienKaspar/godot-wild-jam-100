@@ -41,12 +41,6 @@ func _ready() -> void:
 	body_parts.init_face_type(face_type)
 
 
-class Bias:
-	
-	
-	func _init() -> void:
-		pass
-
 class Traits:
 	enum PlanetTypes {
 		NEUTRAL = 0,
