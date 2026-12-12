@@ -12,9 +12,13 @@ func _handle_tool_button_pressed() -> void:
 
 func generate_animations_sprite_3d(frame_folder: String) -> void:
 	var imported_animations: Array[ImportedAnimation] = _load_imported_animations_from_file(frame_folder)
+	
+	if sprite_frames == null: 
+		sprite_frames = SpriteFrames.new()
+	else:
+		sprite_frames.clear_all()
+	
 	for imported_anim in imported_animations:
-		if sprite_frames == null: 
-			sprite_frames = SpriteFrames.new()
 			
 		if sprite_frames.has_animation(imported_anim.animation_name):
 			sprite_frames.clear(imported_anim.animation_name)
@@ -41,7 +45,7 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 				sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
 
 
-static func _load_imported_animations_from_file(frame_folder: String) -> Array[ImportedAnimation]:
+func _load_imported_animations_from_file(frame_folder: String) -> Array[ImportedAnimation]:
 	var folder := DirAccess.open(frame_folder)
 
 	var animation_directories := folder.get_directories()
