@@ -17,6 +17,10 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="uid://clsk1a70mwkue"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
 window/size/viewport_width=1920

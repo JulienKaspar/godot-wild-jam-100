@@ -11,22 +11,38 @@ script = ExtResource("1_c2gr3")
 
 [node name="Bodies" type="Node2D" parent="." unique_id=1438795915]
 
-[node name="TestBody3" parent="Bodies" unique_id=1815072614 instance=ExtResource("2_5xu1j")]
-position = Vector2(-1007, 315)
-interaction_radius = 10000.0
-mass = 10.0
-initial_velocity = Vector2(10, -10)
+[node name="TestBody6" parent="Bodies" unique_id=1787927694 instance=ExtResource("2_5xu1j")]
+position = Vector2(-1064, -500)
+initial_velocity = Vector2(3.84, 0)
 
-[node name="TestBody" parent="Bodies" unique_id=2048840532 instance=ExtResource("2_5xu1j")]
-position = Vector2(164, 1232)
-interaction_radius = 100.0
-mass = 1.0
-initial_velocity = Vector2(-10, 10)
+[node name="TestBody7" parent="Bodies" unique_id=1325733084 instance=ExtResource("2_5xu1j")]
+position = Vector2(-1064, -500)
+initial_velocity = Vector2(3.84, 0)
+
+[node name="TestBody8" parent="Bodies" unique_id=185022348 instance=ExtResource("2_5xu1j")]
+position = Vector2(-4256, -2000)
+initial_velocity = Vector2(3.84, 0)
+
+[node name="TestBody9" parent="Bodies" unique_id=1028690034 instance=ExtResource("2_5xu1j")]
+position = Vector2(-3192, -1500)
+initial_velocity = Vector2(3.84, 0)
+
+[node name="TestBody5" parent="Bodies" unique_id=1300548953 instance=ExtResource("2_5xu1j")]
+position = Vector2(-2128, -1000)
+initial_velocity = Vector2(3.84, 0)
+
+[node name="TestBody4" parent="Bodies" unique_id=2048840532 instance=ExtResource("2_5xu1j")]
+position = Vector2(-2128, -1000)
+initial_velocity = Vector2(3.84, 0)
+
+[node name="TestBody3" parent="Bodies" unique_id=380634529 instance=ExtResource("2_5xu1j")]
+position = Vector2(-1055, -1114)
+interaction_radius = 10000.0
+mass = 10000.0
 
 [node name="TestBody2" parent="Bodies" unique_id=295126054 instance=ExtResource("2_5xu1j")]
-position = Vector2(-406, 849)
-interaction_radius = 100000.85
-mass = 1000008.23
+position = Vector2(-1064, -500)
+initial_velocity = Vector2(120.84, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1708438418]
 zoom = Vector2(0.26, 0.26)

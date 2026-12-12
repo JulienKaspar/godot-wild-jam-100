@@ -5,8 +5,10 @@ class_name OrbitingBody
 @export var interaction_radius:float
 @export var mass:float
 @export var initial_velocity:Vector2
+@export var path:Path2D
+@export var line:Line2D
 
-@export var drag_accelleration:float = 1
+@export var drag_acceleration:float = 100
 
 var selected := false
 var start_pos :Vector2
@@ -26,8 +28,15 @@ func _process(delta):
 		
 	if selected:
 		var mouse_to_object = (get_viewport().get_mouse_position() - start_pos)
-		solver.body_impulse(self, mouse_to_object * drag_accelleration * delta)
+		solver.body_acceleration(self, mouse_to_object * drag_acceleration * delta)
+		
+	var future_pos:Array[Vector2] = solver.get_body_future_state_range(self, 0, solver.compute_ahead_time)
+	line.clear_points()
+	for pos:Vector2 in future_pos:
+		line.add_point(to_local(pos))
 
+	#line.points = path.points
+	
 func _input(event:InputEvent) -> void:
 	if !selected:
 		return
