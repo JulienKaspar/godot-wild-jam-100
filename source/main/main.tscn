@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
+[ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://bfo2mml4tcaal" path="res://assets/level/test_level/ben_test/ben_test_level.tscn" id="1_n3iyj"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
 
-[node name="SceneRoot" type="Node" unique_id=1428671702]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=421814679]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1385211436]
+z_index = -4096
+texture_repeat = 2
+position = Vector2(-18500, -18500)
+scale = Vector2(0.365, 0.365)
+texture = ExtResource("1_h5hv5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 100000, 100000)
 
 [node name="BenTestLevel" parent="." unique_id=1752676581 instance=ExtResource("1_n3iyj")]
 
