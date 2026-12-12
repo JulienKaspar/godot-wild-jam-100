@@ -61,9 +61,17 @@ func _load_imported_animations_from_file(frame_folder: String) -> Array[Imported
 			var anim_frame: AnimationFrame = AnimationFrame.new(frame_name, texture)
 			frames.append(anim_frame)
 		
-		# Read metadata
-		var json_string: String = FileAccess.open(frame_folder + "/" + directory + "/metadata.json", FileAccess.READ).get_as_text()
-		var metadata: Dictionary = JSON.parse_string(json_string)
+		# Default metadata that can be overwritten
+		var metadata := {
+			"fps" : 30,
+			"frame_start" : 1,
+			"frame_end" : 1,
+			"looping" : true
+		}
+		var json_file := FileAccess.open(frame_folder + "/" + directory + "/metadata.json", FileAccess.READ)
+		if json_file:
+			var json_string: String = json_file.get_as_text()
+			metadata = JSON.parse_string(json_string)
 		
 		animations.append(ImportedAnimation.new(
 			animation_name, 
