@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://boblwlosqw3sv"]
 
 [ext_resource type="Script" uid="uid://df8w5eav8436u" path="res://source/audio/audio_tests.gd" id="1_wvij0"]
+[ext_resource type="PackedScene" uid="uid://dg427th03uea4" path="res://source/audio/audio.tscn" id="2_illia"]
 
 [node name="AudioTests" type="Node2D" unique_id=146155531]
 script = ExtResource("1_wvij0")
+
+[node name="Audio" parent="." unique_id=1342918911 instance=ExtResource("2_illia")]
 
 [node name="Control" type="Control" parent="." unique_id=1234914182]
 layout_mode = 3
@@ -29,22 +32,27 @@ size_flags_vertical = 20
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Test"
+text = "Test Day Track"
 
 [node name="Button2" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=870246776]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Test"
+text = "Test Night Track"
 
 [node name="Button3" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1783607553]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Test"
+text = "Dim music for pause menu"
 
 [node name="Button4" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=883763259]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Test"
+text = "Bring music back"
+
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button4" to="." method="_on_button_4_pressed"]

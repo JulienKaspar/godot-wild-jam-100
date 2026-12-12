@@ -39,9 +39,25 @@ func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
 	
-	#play_music(music_track_main_menu)
-	#pause_menu_dim(true)
-	pass
+
+#region UI Audio
+func play_ui_audio(audio: AudioStream) -> void:
+	if ui_audio_player:
+		ui.pitch_scale = randf_range(0.8, 1.6)
+		ui_audio_player.play_stream(audio)
+
+func play_ui_focus():
+	play_ui_audio(ui_audio_focus)
+	
+func play_ui_select():
+	play_ui_audio(ui_audio_select)
+	
+func setup_ui_audio(node: Node) -> void:
+	for n in node.find_children("*", "Control"):
+		if n is Button:
+			n.pressed.connect(play_ui_select)
+			n.mouse_entered.connect(play_ui_focus)
+#endregion
 
 #region SFX Stuff
 func play_spacial_sfx(audio: AudioStream, position: Vector2) -> void:
@@ -55,6 +71,9 @@ func play_spacial_sfx(audio: AudioStream, position: Vector2) -> void:
 #endregion
 	
 #region Music Track Management
+func play_music_day() -> void:
+	play_music(music_track_day)
+
 func play_music(audio: AudioStream) -> void:
 	var current_audio_player: AudioStreamPlayer = get_music_player(current_track)
 	
