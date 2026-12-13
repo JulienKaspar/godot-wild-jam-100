@@ -12,7 +12,6 @@
 radius = 60.0
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
-position = Vector2(281, 187)
 script = ExtResource("1_ao8w3")
 
 [node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
@@ -28,7 +27,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.18406998
+frame_progress = 0.48471096
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -41,7 +40,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.70950896
+frame_progress = 0.8170262
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
