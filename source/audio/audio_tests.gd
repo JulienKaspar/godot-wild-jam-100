@@ -4,6 +4,7 @@ extends Node2D
 
 func _ready() -> void:
 	Audio.setup_ui_audio(control)
+	Audio.start_music_player()
 	pass
 
 func _on_button_pressed() -> void:
@@ -19,4 +20,4 @@ func _on_button_4_pressed() -> void:
 	Audio.pause_menu_dim(false)
 
 func _on_button_5_pressed() -> void:
-	Audio.start_music_player()
+	Audio.stop_music_player()
