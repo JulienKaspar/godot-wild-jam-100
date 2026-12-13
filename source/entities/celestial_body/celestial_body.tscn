@@ -8,7 +8,7 @@
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
-radius = 114.05
+radius = 60.0
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 script = ExtResource("1_ao8w3")
