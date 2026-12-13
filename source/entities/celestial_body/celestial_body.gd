@@ -12,6 +12,7 @@ enum BodyTypes {
 enum FaceTypes {
 	SUN = 0,
 	JULES = 1,
+	BUBU = 2,
 }
 
 # Configuration
