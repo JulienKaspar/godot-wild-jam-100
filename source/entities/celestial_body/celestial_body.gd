@@ -31,13 +31,11 @@ enum FaceTypes {
 @onready var moons: Node2D = %Moons
 @onready var traits := Traits.new(self)
 
-
 func _ready() -> void:
 	body_parts.init_body_type(body_type)
 	body_parts.init_face_type(face_type)
 
-
-class Traits:
+class Traits extends Resource:
 	enum PlanetTypes {
 		NEUTRAL = 0,
 		HOSPITABLE = 1,
@@ -46,17 +44,20 @@ class Traits:
 		WATER = 4,
 		FIRE = 5,
 		ICE = 6,
+		MAX = 7 # Last value of this enum
 	}
 	enum Sizes {
 		AVERAGE = 0,
 		SMALL = 1,
-		BIG = 2,
+		BIG = 2, 
+		MAX = 3 # Last value of this enum
 	}
 	enum Satelites {
 		NONE = 0,
 		MOON = 1,
 		MANY_MOONS = 2,
-		RING = 3
+		RING = 3,
+		MAX = 4 # Last value of this enum
 	}
 	
 	var planet_type: PlanetTypes

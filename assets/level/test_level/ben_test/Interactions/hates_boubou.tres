@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cyq14sppvsd61"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_j1akk"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_4unu6"]
+
+[resource]
+script = ExtResource("1_j1akk")
+planet_name = "Boubou"
+strength = -50.0
+distance = 700.0
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

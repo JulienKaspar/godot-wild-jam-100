@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="1_c2gr3"]
 [ext_resource type="PackedScene" uid="uid://dd6uc2k3lfgro" path="res://assets/level/test_level/ben_test/test_body.tscn" id="2_5xu1j"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="3_karwk"]
+[ext_resource type="Resource" uid="uid://yl8i7b7pn5ry" path="res://assets/level/test_level/ben_test/Interactions/fire_interaction_hates.tres" id="4_oo2fj"]
+[ext_resource type="Resource" uid="uid://ijqm7amio500" path="res://assets/level/test_level/ben_test/Interactions/fire_interaction_loves.tres" id="4_pbb8a"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="5_r0a41"]
+[ext_resource type="Resource" uid="uid://cyq14sppvsd61" path="res://assets/level/test_level/ben_test/Interactions/hates_boubou.tres" id="7_pmcx1"]
+[ext_resource type="Resource" uid="uid://b0vd84gbhe2d0" path="res://assets/level/test_level/ben_test/Interactions/loves_josephine.tres" id="8_2wi8g"]
+
+[sub_resource type="Resource" id="Resource_kgp2g"]
+script = ExtResource("5_r0a41")
+planet_type = 6
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [node name="BenTestLevel" type="Node2D" unique_id=1752676581]
 
@@ -11,38 +22,31 @@ script = ExtResource("1_c2gr3")
 
 [node name="Bodies" type="Node2D" parent="." unique_id=1438795915]
 
-[node name="TestBody6" parent="Bodies" unique_id=1787927694 instance=ExtResource("2_5xu1j")]
-position = Vector2(-1064, -500)
+[node name="LovesFire" parent="Bodies" unique_id=1787927694 instance=ExtResource("2_5xu1j")]
+position = Vector2(-2366, 921)
 initial_velocity = Vector2(3.84, 0)
+interactions = Array[ExtResource("3_karwk")]([ExtResource("4_pbb8a")])
 
-[node name="TestBody7" parent="Bodies" unique_id=1325733084 instance=ExtResource("2_5xu1j")]
-position = Vector2(-1064, -500)
-initial_velocity = Vector2(3.84, 0)
+[node name="Fire" parent="Bodies" unique_id=2048840532 instance=ExtResource("2_5xu1j")]
+position = Vector2(-2121, 79)
+traits = SubResource("Resource_kgp2g")
 
-[node name="TestBody8" parent="Bodies" unique_id=185022348 instance=ExtResource("2_5xu1j")]
-position = Vector2(-4256, -2000)
-initial_velocity = Vector2(3.84, 0)
+[node name="HatesFire" parent="Bodies" unique_id=1325733084 instance=ExtResource("2_5xu1j")]
+position = Vector2(-1847, -577)
+initial_velocity = Vector2(-3.84, 0)
+interactions = Array[ExtResource("3_karwk")]([ExtResource("4_oo2fj")])
 
-[node name="TestBody9" parent="Bodies" unique_id=1028690034 instance=ExtResource("2_5xu1j")]
-position = Vector2(-3192, -1500)
-initial_velocity = Vector2(3.84, 0)
+[node name="Josephine" parent="Bodies" unique_id=964232679 instance=ExtResource("2_5xu1j")]
+position = Vector2(1212, -912)
+initial_velocity = Vector2(-3.84, 0)
+body_name = "Josephine"
+interactions = Array[ExtResource("3_karwk")]([ExtResource("7_pmcx1")])
 
-[node name="TestBody5" parent="Bodies" unique_id=1300548953 instance=ExtResource("2_5xu1j")]
-position = Vector2(-2128, -1000)
-initial_velocity = Vector2(3.84, 0)
-
-[node name="TestBody4" parent="Bodies" unique_id=2048840532 instance=ExtResource("2_5xu1j")]
-position = Vector2(-2128, -1000)
-initial_velocity = Vector2(3.84, 0)
-
-[node name="TestBody3" parent="Bodies" unique_id=380634529 instance=ExtResource("2_5xu1j")]
-position = Vector2(-1055, -1114)
-interaction_radius = 10000.0
-mass = 10000.0
-
-[node name="TestBody2" parent="Bodies" unique_id=295126054 instance=ExtResource("2_5xu1j")]
-position = Vector2(-1064, -500)
-initial_velocity = Vector2(120.84, 0)
+[node name="Boubou" parent="Bodies" unique_id=1978615364 instance=ExtResource("2_5xu1j")]
+position = Vector2(1784, -230)
+initial_velocity = Vector2(-3.84, 0)
+body_name = "Boubou"
+interactions = Array[ExtResource("3_karwk")]([ExtResource("8_2wi8g")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1708438418]
 zoom = Vector2(0.26, 0.26)

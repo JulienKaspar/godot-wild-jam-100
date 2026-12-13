@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bbkdvn43m545o"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_i2ejs"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_34sf4"]
+
+[resource]
+script = ExtResource("1_i2ejs")
+strength = -100.0
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

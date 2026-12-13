@@ -25,6 +25,10 @@ buses/default_bus_layout="uid://dujkfyhgcfo6"
 
 Audio="*uid://dg427th03uea4"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
 window/size/viewport_width=1920

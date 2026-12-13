@@ -8,7 +8,12 @@ class_name OrbitingBody
 @export var path:Path2D
 @export var line:Line2D
 
+@export var body_name:String = ""
+@export var traits:BodyTraits
+
 @export var drag_acceleration:float = 100
+
+@export var interactions:Array[BodyInteraction]
 
 var selected := false
 var start_pos :Vector2
@@ -19,7 +24,17 @@ func _ready() -> void:
 	if !solver:
 		return
 		
-	solver.register_body(self, initial_velocity)
+	var solver_iteractions:Array[OrbitSolver.InteractionResource]
+	for interaction in interactions:
+		solver_iteractions.append(interaction.to_solver_resource())
+	
+	var unique_id := -1	
+	if body_name != "":
+		unique_id = body_name.hash()
+	var trait_mask = 0
+	if traits:
+		trait_mask = traits.trait_to_mask()
+	solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
 
 func _process(delta):
 	var solver = %OrbitSolver as OrbitSolver
@@ -28,7 +43,7 @@ func _process(delta):
 		
 	if selected:
 		var mouse_to_object = (get_viewport().get_mouse_position() - start_pos)
-		solver.body_acceleration(self, mouse_to_object * drag_acceleration * delta)
+		solver.set_body_acceleration(self, mouse_to_object * drag_acceleration * delta)
 		
 	var future_pos:Array[Vector2] = solver.get_body_future_state_range(self, 0, solver.compute_ahead_time)
 	line.clear_points()

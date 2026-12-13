@@ -2,25 +2,36 @@ extends Node2D
 
 class_name OrbitSolver
 
-var bodies:Array[SimulatedBody]
-
-static var cGravPull:float 			= 100000
-static var cStep:float 				= 0.033
-@export var cSubStepFrequency:float = 1
-@export var compute_ahead_time:float = 20
+static var cGravPull:float 				= 100
+static var cStep:float 					= 0.033
+@export var cSubStepFrequency:float 	= 3
+@export_range(0.01, 1.0) var dt_mult:float = 1.0
+@export var compute_ahead_time:float 	= 20
 
 class BodyState:
 	var position:Vector2
 	var velocity:Vector2
 	var acceleration:Vector2
 	
+class InteractionResource:
+	var sim_body:SimulatedBody					# The source body of this interaction
+	var interaction_mask_opt:int 	= -1		# The mask of the interaction
+	var interaction_mask_req:int 	= 0			# The mask of the interaction
+	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
+	var strength:float				= 1.0   	# The strength of the interaction. Negative means push
+	var distance:float				= 400.0 	# The distance to start the interaction
+
 class SimulatedBody:
-	var sim_state:BodyState
+	var id:int 					= 0	# The id of that body resource. Can change when we add or remove bodies
+	var sim_state:BodyState		
+	var property_mask:int 		= 0	# Property mask of the interaction
+	var uid:int 				= 0	# The unique id of that body resource
 	var body:OrbitingBody
 
-class Interaction:
-	var body_a_id:int 
+class FoundInteraction:
+	var body_a_id:int
 	var body_b_id:int
+	var interaction:InteractionResource
 	
 var name_cache:Array[String]
 var current_state:Array[Vector2]
@@ -28,25 +39,50 @@ var cache_state:Array[Vector2]
 
 var next_body_state:Array[BodyState]
 
+var bodies:Array[SimulatedBody]
+var possible_interactions:Array[InteractionResource]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 func solve_step():
-	var interactions:Array[Interaction]
+	var interactions:Array[FoundInteraction]
 	
-	# Resolve our interactions
-	for body_a_id in range(bodies.size()):
-		for body_b_id in range(body_a_id+1, bodies.size()):
-			var distance:float = bodies[body_a_id].sim_state.position.distance_to(bodies[body_b_id].sim_state.position)
-			#print("solve distance, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body, ", pos_a : ", bodies[body_a_id].sim_state.position, ", pos_b : ", bodies[body_b_id].sim_state.position)
-			if distance < bodies[body_a_id].body.interaction_radius or distance < bodies[body_b_id].body.interaction_radius:
-				#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
-				var interaction:Interaction = Interaction.new()
-				interaction.body_a_id = body_a_id
-				interaction.body_b_id = body_b_id
-				interactions.append(interaction)
+	# Resolve the interactions for the frame
+	for possible_interaction in possible_interactions:
+		var source_body := possible_interaction.sim_body
+		for i in range(bodies.size()):
+			var dest_body := bodies[i]
+			
+			if dest_body == possible_interaction.sim_body:
+				continue
+			
+			# Ignore interactions we don't care about
+			# UID check
+			if 	(possible_interaction.interaction_uid >= 0) && (possible_interaction.interaction_uid != dest_body.uid):
+				continue
+				
+			# Optional interaction mask check
+			if (possible_interaction.interaction_mask_opt != 0) && ((possible_interaction.interaction_mask_opt & dest_body.property_mask) == 0):
+				continue
+				
+			# Required interaction mask check
+			if (possible_interaction.interaction_mask_req != 0  && (possible_interaction.interaction_mask_req & dest_body.property_mask) == possible_interaction.interaction_mask_req):
+				continue
+			
+			# Now check the distance
+			var distance:float = source_body.sim_state.position.distance_to(dest_body.sim_state.position)
+			if distance > possible_interaction.distance:
+				continue
+			
+			# Interaction found, compute the properties
+			#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
+			var interaction:FoundInteraction = FoundInteraction.new()
+			interaction.body_a_id = source_body.id
+			interaction.body_b_id = dest_body.id
+			interaction.interaction = possible_interaction
+			interactions.append(interaction)
 		
 	# Simulate	
 	var substep_dt := cStep / cSubStepFrequency
@@ -60,8 +96,7 @@ func solve_step():
 			
 			var dir:Vector2 = (body_b.sim_state.position - body_a.sim_state.position).normalized()
 			var dist:float = body_a.sim_state.position.distance_to(body_b.sim_state.position)
-			body_a.sim_state.acceleration += dir * ((cGravPull * body_b.body.mass) / (dist * dist)) * substep_dt
-			body_b.sim_state.acceleration += -dir * ((cGravPull * body_a.body.mass) / (dist * dist)) * substep_dt
+			body_a.sim_state.acceleration += dir * ((cGravPull * interactions[i].interaction.strength)) * substep_dt
 			#print("Solve interaction body_a : ", body_a.body, ", b-ody_b : ", body_b.body, ", accell_a : ", body_a.sim_state.acceleration, ", accell_b : ", body_b.sim_state.acceleration)
 
 		# Integrate
@@ -87,25 +122,44 @@ func find_body_id(body:OrbitingBody) -> int:
 			
 	return -1
 
-func body_acceleration(body:OrbitingBody, acceleration:Vector2):
+func set_body_acceleration(body:OrbitingBody, acceleration:Vector2):
 	next_body_state[find_body_id(body)].acceleration += acceleration
 		
-func register_body(body:OrbitingBody, initialVelocity:Vector2):
+func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
 	var sim_body:SimulatedBody = SimulatedBody.new()
 	sim_body.body = body
 	sim_body.sim_state = BodyState.new()
 	sim_body.sim_state.position = body.global_position
-	sim_body.sim_state.velocity = initialVelocity
+	sim_body.sim_state.velocity = initial_velocity
+	sim_body.id = bodies.size()
+	sim_body.uid = uid
+	sim_body.property_mask = property_mask
 	bodies.append(sim_body)
 	
 	var next_state:BodyState = BodyState.new()
 	next_state.position = body.global_position
-	next_state.velocity = initialVelocity
+	next_state.velocity = initial_velocity
 	next_body_state.append(next_state)
+	
+	for interaction in available_interactions:
+		interaction.sim_body = sim_body
+		
+	possible_interactions.append_array(available_interactions)
 	
 func remove_body(body:OrbitingBody):
 	bodies.erase(body)
 	next_body_state.erase(body)
+	
+	# Update the body index of all bodies to have a quick packed lookup
+	for i in range(bodies.size()):
+		bodies[i].id = i
+			
+	var interactions_to_remove:Array[int]
+	for i in range(possible_interactions.size()):
+		if possible_interactions[i].sim_body.body == body:
+			interactions_to_remove.append(i)
+	for i in interactions_to_remove:
+		possible_interactions.remove_at(i)
 			
 func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> Array[Vector2]:
 	var iteration_start:int = floor(start / cStep)
@@ -120,7 +174,7 @@ func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> 
 	return res
 			
 func get_body_future_state(body:OrbitingBody, delta: float) -> Vector2:
-	var float_iteration_count = delta / cStep
+	var float_iteration_count = (delta * dt_mult) / cStep
 	var interp:float = floor(float_iteration_count) - float_iteration_count
 	var interation_end:int = ceil(float_iteration_count)
 	var id:int = find_body_id(body)
@@ -178,7 +232,7 @@ func _process(delta: float) -> void:
 	compute_future_state(compute_ahead_time)
 	
 	# Apply the state on each body
-	var frame_state:Array[Vector2] = get_future_state(delta)
+	var frame_state:Array[Vector2] = get_future_state(delta * dt_mult)
 	for i in range(bodies.size()):
 		#print("save position : ", bodies[i].body, ", pos : ",current_state[i])
 		bodies[i].body.global_position = frame_state[i]

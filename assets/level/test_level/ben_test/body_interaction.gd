@@ -1,0 +1,26 @@
+extends Resource
+
+class_name BodyInteraction
+
+@export var trait_all:Array[BodyTraits]	# The traits taht will trigger the interaction if all are present
+@export var trait_any:Array[BodyTraits]	# The traits that will trigger the interaction if any is present
+@export var planet_name:String		 	= ""		# The name of the other planet
+@export var strength:float				= 1.0   	# The strength of the interaction. Negative means push
+@export var distance:float				= 400.0 	# The distance to start the interaction
+
+func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
+	var res:int = 0
+	for t:BodyTraits in traits:
+		res |= t.trait_to_mask()
+		
+	return res
+
+func to_solver_resource() -> OrbitSolver.InteractionResource:
+	var solver_iteraction:OrbitSolver.InteractionResource = OrbitSolver.InteractionResource.new()
+	solver_iteraction.interaction_mask_req = trait_list_to_mask(trait_all)
+	solver_iteraction.interaction_mask_opt = trait_list_to_mask(trait_any)
+	if planet_name != "":
+		solver_iteraction.interaction_uid = planet_name.hash()
+	solver_iteraction.distance 			= distance
+	solver_iteraction.strength			= strength
+	return solver_iteraction

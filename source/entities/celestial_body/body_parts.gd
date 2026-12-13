@@ -6,7 +6,6 @@ class_name BodyParts
 @onready var body: ImportableSprite2D = %Body
 @onready var face: ImportableSprite2D = %Face
 
-
 ## Set a default body animation based on the set type.
 func init_body_type(type: CelestialBody.BodyTypes) -> void:
 	match type:

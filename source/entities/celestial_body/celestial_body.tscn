@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
+[ext_resource type="AudioStream" uid="uid://dnkpd18085282" path="res://assets/audio/music/test_loop-base.ogg" id="2_fgwbo"]
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/body_sprite_frames.tres" id="3_boabu"]
+[ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_wm8xj"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="4_x25v2"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
@@ -13,6 +15,10 @@ position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
 body_type = 3
 face_type = 1
+dict = Dictionary[int, AudioStream]({
+1: ExtResource("3_wm8xj"),
+2: ExtResource("2_fgwbo")
+})
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true
@@ -22,7 +28,7 @@ script = ExtResource("2_5glci")
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_boabu")
 animation = &"fire_neutral"
-frame_progress = 0.115822166
+frame_progress = 0.97160506
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -31,7 +37,7 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 unique_name_in_owner = true
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.42772785
+frame_progress = 0.053406697
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
