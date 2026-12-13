@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_4ys16"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_x2u2u")
 planet_name = "Sun"
 distance = 1000000.0

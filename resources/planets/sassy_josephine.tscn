@@ -5,30 +5,30 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_qw3nb"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_cmbof"]
 
-[sub_resource type="Resource" id="Resource_l8evl"]
+[sub_resource type="Resource" id="Resource_qw3nb"]
 resource_local_to_scene = true
 script = ExtResource("3_cmbof")
 size = 1
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_4tyyw"]
+[sub_resource type="Resource" id="Resource_cmbof"]
 resource_local_to_scene = true
 script = ExtResource("2_qw3nb")
-trait_any = Array[ExtResource("3_cmbof")]([SubResource("Resource_l8evl")])
+trait_any = Array[ExtResource("3_cmbof")]([SubResource("Resource_qw3nb")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [node name="SassyJosephine" unique_id=1609519883 instance=ExtResource("1_4tyyw")]
 body_type = 3
 face_type = 5
-interactions = Array[ExtResource("2_qw3nb")]([SubResource("Resource_4tyyw")])
+interactions = Array[ExtResource("2_qw3nb")]([SubResource("Resource_cmbof")])
 
-[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 animation = &"fire_neutral"
-frame_progress = 0.5496183
+frame_progress = 0.4612981
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"josephine_neutral"
-frame_progress = 0.50289476
+frame_progress = 0.83958626
 
 [node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("2_l8evl")]
 size = 0.041

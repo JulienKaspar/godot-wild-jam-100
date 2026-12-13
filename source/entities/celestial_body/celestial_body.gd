@@ -50,7 +50,8 @@ enum FaceTypes {
 @onready var traits := BodyTraits.new()
 
 @export_group("Orbit Physics")
-@export var initial_velocity := Vector2.RIGHT * 3.0
+@export var initial_velocity := Vector2.RIGHT * 10.0
+@export var sun_interaction : BodyInteraction
 var drag_acceleration: float = 10.0
 
 var selected := false
@@ -75,6 +76,8 @@ func _ready() -> void:
 	
 	if body_type == BodyTypes.SUN: 
 		drag_acceleration = 0.0
+	else:
+		interactions.append(sun_interaction)
 	
 	_register_in_orbit_solver()
 
@@ -87,7 +90,7 @@ func _register_in_orbit_solver() -> void:
 	if not game_level.orbit_solver: 
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
-		
+	
 	var solver_iteractions:Array[OrbitSolver.InteractionResource]
 	for interaction in interactions:
 		solver_iteractions.append(interaction.to_solver_resource())
