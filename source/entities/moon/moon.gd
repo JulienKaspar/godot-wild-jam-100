@@ -2,6 +2,11 @@
 extends Node2D
 class_name Moon
 
+@export var size := 0.2:
+	set(value):
+		size = value
+		if moon_sprite:
+			moon_sprite.scale = Vector2.ONE * value
 @export var speed_multiplier := 0.5 ## Use negative value for the opposite direction
 @export var distance := 250.0: ## In pixels.
 	set(value):
@@ -15,3 +20,4 @@ class_name Moon
 			moon_pivot.update_rotation(value)
 
 @onready var moon_pivot: MoonPivot = $MoonPivot
+@onready var moon_sprite: Sprite2D = %MoonSprite
