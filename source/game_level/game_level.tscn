@@ -10,40 +10,40 @@
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="6_qbs4g"]
 [ext_resource type="Resource" uid="uid://c3o1fis0nxh53" path="res://resources/planets/BodyInteractions/sun_gravity.tres" id="7_qbs4g"]
 
-[sub_resource type="Resource" id="Resource_mefaf"]
+[sub_resource type="Resource" id="Resource_qbs4g"]
 resource_local_to_scene = true
 script = ExtResource("6_qbs4g")
 size = 1
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_mefaf"]
+resource_local_to_scene = true
+script = ExtResource("5_xma0w")
+trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_qbs4g")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [sub_resource type="Resource" id="Resource_kjerm"]
 resource_local_to_scene = true
-script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_mefaf")])
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
+script = ExtResource("6_qbs4g")
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [sub_resource type="Resource" id="Resource_i281q"]
 resource_local_to_scene = true
-script = ExtResource("6_qbs4g")
-size = 1
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+script = ExtResource("5_xma0w")
+trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_kjerm")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [sub_resource type="Resource" id="Resource_eao57"]
 resource_local_to_scene = true
-script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_i281q")])
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
-
-[sub_resource type="Resource" id="Resource_dqt1j"]
-resource_local_to_scene = true
 script = ExtResource("6_qbs4g")
 size = 1
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_i3opu"]
+[sub_resource type="Resource" id="Resource_dqt1j"]
 resource_local_to_scene = true
 script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_dqt1j")])
+trait_any = Array[ExtResource("6_qbs4g")]([SubResource("Resource_eao57")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
@@ -64,14 +64,14 @@ unique_name_in_owner = true
 
 [node name="GassyJules" parent="Planets" unique_id=1970822201 instance=ExtResource("4_furgi")]
 position = Vector2(599, 640)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_kjerm"), ExtResource("7_qbs4g")])
+interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_mefaf"), ExtResource("7_qbs4g")])
 initial_velocity = Vector2(2, 0)
 
 [node name="OldHenri" parent="Planets" unique_id=790858036 instance=ExtResource("5_wjqkv")]
 position = Vector2(862, 882)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_eao57"), ExtResource("7_qbs4g")])
+interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_i281q"), ExtResource("7_qbs4g")])
 
 [node name="SassyJosephine" parent="Planets" unique_id=1495987836 instance=ExtResource("6_jb073")]
 position = Vector2(1451, 651)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_i3opu"), ExtResource("7_qbs4g")])
+interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_dqt1j"), ExtResource("7_qbs4g")])
 initial_velocity = Vector2(5, 0)
