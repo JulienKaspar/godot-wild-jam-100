@@ -61,21 +61,6 @@ func _process(delta: float) -> void:
 
 		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 
-	### EDGE SCROLL
-	var speed_factor := 0.0
-	if mouse_ratio.x < -1.0 + EDGE_SIZE:
-		speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
-	elif mouse_ratio.x > 1.0 - EDGE_SIZE:
-		speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
-	elif mouse_ratio.y < -1.0 + EDGE_SIZE:
-		speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
-	elif mouse_ratio.y > 1.0 - EDGE_SIZE:
-		speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
-
-	if speed_factor > 0.0:
-		speed_factor = clamp(speed_factor, 0.0, 1.0)
-		goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
-
 	### WASD
 	var move_x = Input.get_axis("move_cam_left", "move_cam_right")
 	var move_y = Input.get_axis("move_cam_up", "move_cam_down")
@@ -87,10 +72,26 @@ func _process(delta: float) -> void:
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
 	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
-	### MOUSE DRAG
 	if Input.is_mouse_button_pressed(DRAG_MOUSE):
+		### MOUSE DRAG
 		goal_offset -= get_mouse_delta()
 		prev_mouse_pos = get_viewport().get_mouse_position()
+	else:
+		### EDGE SCROLL
+		var speed_factor := 0.0
+		if mouse_ratio.x < -1.0 + EDGE_SIZE:
+			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
+		elif mouse_ratio.x > 1.0 - EDGE_SIZE:
+			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
+		elif mouse_ratio.y < -1.0 + EDGE_SIZE:
+			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
+		elif mouse_ratio.y > 1.0 - EDGE_SIZE:
+			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
+
+		if speed_factor > 0.0:
+			speed_factor = clamp(speed_factor, 0.0, 1.0)
+			goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
+
 
 	### Apply Smoothed offset
 	var offset_delta: Vector2 = goal_offset-offset
