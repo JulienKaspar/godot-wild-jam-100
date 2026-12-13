@@ -7,6 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://dh18elqrtdjfy" path="res://assets/audio/emote/emote_crowd_gasp1.ogg" id="3_8lbfo"]
 [ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
 [ext_resource type="AudioStream" uid="uid://cnsrjuye3l0cd" path="res://assets/audio/music/test_loop-night.ogg" id="3_r5qcu"]
+[ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="4_yxn8h"]
+[ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="5_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://ciql2fv7at4c8" path="res://assets/audio/music/loop_quiet1-dulci.ogg" id="7_r88ro"]
 [ext_resource type="AudioStream" uid="uid://dqmrra28or48t" path="res://assets/audio/music/loop_quiet2-more rhythmic.ogg" id="8_8lbfo"]
 [ext_resource type="AudioStream" uid="uid://c584b5ujrg7bf" path="res://assets/audio/music/loop_quiet3-more_danger.ogg" id="9_7q52i"]
@@ -16,8 +18,10 @@
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yxn8h"]
 random_pitch = 1.03736
-streams_count = 1
+streams_count = 3
 stream_0/stream = ExtResource("3_8lbfo")
+stream_1/stream = ExtResource("4_yxn8h")
+stream_2/stream = ExtResource("5_bv7a7")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
 clip_count = 8
