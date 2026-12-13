@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://c3o1fis0nxh53"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_x2u2u"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_4ys16"]
+
+[resource]
+script = ExtResource("1_x2u2u")
+planet_name = "Sun"
+distance = 1000000.0
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

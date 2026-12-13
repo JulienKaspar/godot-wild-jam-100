@@ -37,22 +37,21 @@ enum FaceTypes {
 			_body_parts.init_face_type(value)
 
 # Likes & Dislikes
-@export var interactions:Array[BodyInteraction]
+@export var interactions: Array[BodyInteraction]
 
 # Local reference variables
 @onready var game_level: GameLevel = owner
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
-@onready var clickable_area: Area2D = %ClickableArea
-@onready var state: PlanetState = $PlanetState
-#@onready var traits := Traits.new(self)
-@export var traits: BodyTraits # TASK
 @onready var path: Path2D = %OrbitPath
 @onready var line: Line2D = %OrbitLine
+@onready var clickable_area: Area2D = %ClickableArea
+@onready var state: PlanetState = $PlanetState
+@onready var traits := BodyTraits.new()
 
 @export_group("Orbit Physics")
-@export var initial_velocity:Vector2
-var drag_acceleration:float = 100 # TASK: Force this to be 0 when it's a sun
+@export var initial_velocity := Vector2.RIGHT * 3.0
+var drag_acceleration: float = 10.0
 
 var selected := false
 var start_pos :Vector2
@@ -61,6 +60,7 @@ var start_pos :Vector2
 
 
 func _ready() -> void:
+	traits.init_from_starting_configuration(self)
 	
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
@@ -136,59 +136,3 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
 	start_pos = get_viewport().get_mouse_position()
-
-
-
-class Traits:
-	enum PlanetTypes {
-		NONE = 0 ,
-		NEUTRAL = 1,
-		HOSPITABLE = 2,
-		RADIOACTIVE = 3,
-		GAS = 4,
-		WATER = 5,
-		FIRE = 6,
-		ICE = 7,
-	}
-	enum Sizes {
-		NONE = 0,
-		AVERAGE = 1,
-		SMALL = 2,
-		BIG = 3,
-	}
-	enum Satelites {
-		NONE = 0,
-		MOON = 1,
-		MANY_MOONS = 2,
-		RING = 3
-	}
-	
-	var planet_type: PlanetTypes
-	var size: Sizes
-	var satelite: Satelites
-	
-	
-	func _init(planet: CelestialBody) -> void:
-		
-		match planet.body_type:
-			CelestialBody.BodyTypes.TERRA:
-				planet_type = PlanetTypes.HOSPITABLE
-			CelestialBody.BodyTypes.WATER:
-				planet_type = PlanetTypes.WATER
-			CelestialBody.BodyTypes.FIRE:
-				planet_type = PlanetTypes.FIRE
-			CelestialBody.BodyTypes.GAS:
-				planet_type = PlanetTypes.GAS
-			_:
-				planet_type = PlanetTypes.NEUTRAL
-		
-		# TODO: Size TBA
-		
-		var moon_amount := planet.moons.get_children().size()
-		if moon_amount > 1:
-			satelite = Satelites.MANY_MOONS
-		elif moon_amount > 0:
-			satelite = Satelites.MOON
-		# TODO: RINGS TBA
-		else:
-			satelite = Satelites.NONE
