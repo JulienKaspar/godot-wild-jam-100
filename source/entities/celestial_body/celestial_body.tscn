@@ -14,8 +14,7 @@ radius = 367.00137
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
-body_type = 2
-face_type = 1
+body_type = 4
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
 unique_name_in_owner = true

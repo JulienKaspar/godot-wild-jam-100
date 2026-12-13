@@ -22,6 +22,9 @@ func init_body_type(type: CelestialBody.BodyTypes) -> void:
 		CelestialBody.BodyTypes.FIRE:
 			body.play("fire_neutral")
 			body_prefix = "fire"
+		CelestialBody.BodyTypes.GAS:
+			body.play("gas_neutral")
+			body_prefix = "gas"
 
 
 ## Set a default face animation based on the set type.

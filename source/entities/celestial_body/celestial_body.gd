@@ -7,6 +7,7 @@ enum BodyTypes {
 	TERRA = 1,
 	WATER = 2,
 	FIRE = 3,
+	GAS = 4,
 }
 enum FaceTypes {
 	SUN = 0,
@@ -15,12 +16,12 @@ enum FaceTypes {
 
 # Configuration
 @export_group("Body Parts")
-@export var body_type := BodyTypes.TERRA:
+@export var body_type := BodyTypes.WATER:
 	set(value):
 		body_type = value
 		if _body_parts:
 			_body_parts.init_body_type(value)
-@export var face_type := FaceTypes.SUN:
+@export var face_type := FaceTypes.JULES:
 	set(value):
 		face_type = value
 		if _body_parts:
