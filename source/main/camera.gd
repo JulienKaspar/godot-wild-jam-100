@@ -10,17 +10,21 @@ const ZOOM_SPEED_MIN := 0.1
 const ZOOM_SPEED_MAX := 15.0
 
 # How much of the screen's edge should result in edge scrolling, as a ratio.
-const EDGE_SIZE := 0.04
+const EDGE_SIZE := 0.05
 const EDGE_SPEED_MIN := 50
-const EDGE_SPEED_MAX := 1500
+const EDGE_SPEED_MAX := 1000
+
+const WASD_SPEED = 1000
+const WASD_MULT = 3
 
 # We smoothly zoom towards this in _process
 var goal_zoom_level := 1.0:
 	set(value):
 		goal_zoom_level = clampf(value, ZOOM_MIN, ZOOM_MAX)
 
-var last_zoom_position := Vector2.ZERO
+var goal_offset := Vector2.ZERO
 
+var last_zoom_position := Vector2.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	var zoom_command = Input.get_axis("zoom_out", "zoom_in")
@@ -48,7 +52,7 @@ func _process(delta: float) -> void:
 		var prev_zoom = zoom.x
 		zoom = Vector2(new_zoom, new_zoom)
 
-		offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
+		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 
 	### EDGE SCROLL
 	var speed_factor := 0.0
@@ -63,11 +67,26 @@ func _process(delta: float) -> void:
 
 	if speed_factor > 0.0:
 		speed_factor = clamp(speed_factor, 0.0, 1.0)
-		offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
+		goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
+
+	### WASD
+	var move_x = Input.get_axis("move_cam_left", "move_cam_right")
+	var move_y = Input.get_axis("move_cam_up", "move_cam_down")
+	var wasd_speed = WASD_SPEED
+	if Input.is_action_pressed("faster"):
+		wasd_speed *= WASD_MULT
+	goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
 
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
+	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
-	offset = offset.clamp(-offset_limit, offset_limit)
+	### Apply Smoothed offset
+	var offset_delta: Vector2 = goal_offset-offset
+	var MAX_SPEED = 2000.0
+	var offset_hurry: float = lerp(0.1, MAX_SPEED, inverse_lerp(0, 300, offset_delta.length()))
+
+	offset += offset_delta.normalized() * offset_hurry * delta	
+
 
 func get_mouse_as_ratio() -> Vector2:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
