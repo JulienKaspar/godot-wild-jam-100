@@ -81,12 +81,12 @@ func setup_ui_audio(node: Node) -> void:
 #endregion
 
 #region SFX Stuff
-func play_spacial_sfx(audio: AudioStream, position: Vector2) -> void:
+func play_spacial_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	var audio_player = AudioStreamPlayer2D.new()
 	add_child(audio_player)
-	audio_player.bus = BUS_SFX
+	audio_player.bus = "SFX"
 	audio_player.global_position = position
-	audio_player.stream = audio
+	audio_player.stream = sfx_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
 #endregion

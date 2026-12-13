@@ -3,7 +3,6 @@ extends Node2D
 @onready var control: Control = $Control
 
 func _ready() -> void:
-	Audio.setup_ui_audio(control)
 	Audio.start_music_player()
 	pass
 
@@ -21,3 +20,7 @@ func _on_button_4_pressed() -> void:
 
 func _on_button_5_pressed() -> void:
 	Audio.stop_music_player()
+
+
+func _on_button_6_pressed() -> void:
+	Audio.play_spacial_sfx(Audio.SFX_SOUNDS.SLAP, control.global_position)

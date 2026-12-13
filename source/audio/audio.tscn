@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8kc2288kpy58" path="res://source/audio/audio.gd" id="1_f7g1b"]
 [ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_1cp5b"]
+[ext_resource type="AudioStream" uid="uid://d21jhd5xi6xhj" path="res://assets/audio/sfx/sfx_slap.ogg" id="2_r88ro"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
 [ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
 [ext_resource type="AudioStream" uid="uid://cnsrjuye3l0cd" path="res://assets/audio/music/test_loop-night.ogg" id="3_r5qcu"]
@@ -56,7 +57,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 0: null,
 1: null,
 2: null,
-3: null,
+3: ExtResource("2_r88ro"),
 4: null,
 5: null,
 6: null,
