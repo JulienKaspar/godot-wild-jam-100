@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://cp5alliv37g0n"]
+
+[ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="1_qlsk2"]
+[ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_qdnw1"]
+
+[resource]
+BaseButton/sounds/focus_sound = ExtResource("1_qlsk2")
+BaseButton/sounds/hover_sound = ExtResource("1_qlsk2")
+BaseButton/sounds/pressed_sound = ExtResource("2_qdnw1")

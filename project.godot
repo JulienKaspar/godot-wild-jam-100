@@ -20,6 +20,7 @@ config/icon="uid://clsk1a70mwkue"
 [audio]
 
 buses/default_bus_layout="uid://dujkfyhgcfo6"
+buses/gui_theme_bus=&"UI"
 
 [autoload]
 
@@ -56,6 +57,7 @@ folder_colors={
 
 common/snap_controls_to_pixels=false
 common/auto_focus_strategy=1
+theme/custom="uid://cp5alliv37g0n"
 
 [input]
 
