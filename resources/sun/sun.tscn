@@ -2,14 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_5306i"]
 
-[node name="GassyJules" unique_id=1609519883 instance=ExtResource("1_5306i")]
+[node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
 body_type = 0
 face_type = 0
 
-[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
-animation = &"sun_neutral"
-frame_progress = 0.12812892
+[node name="BodyParts" parent="." index="1" unique_id=162607902]
+scale = Vector2(2.326416, 2.326416)
 
-[node name="Face" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="1" unique_id=1779542436]
+[node name="Body" parent="BodyParts" index="0" unique_id=337055998]
+animation = &"sun_neutral"
+frame_progress = 0.6222728
+
+[node name="Face" parent="BodyParts" index="1" unique_id=1779542436]
 animation = &"sun_pleased"
-frame_progress = 0.6003527
+frame_progress = 0.09449382

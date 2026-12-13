@@ -93,6 +93,7 @@ class Traits:
 	var size: Sizes
 	var satelite: Satelites
 	
+	
 	func _init(planet: CelestialBody) -> void:
 		
 		match planet.body_type:

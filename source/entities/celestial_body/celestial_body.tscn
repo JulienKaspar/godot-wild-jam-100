@@ -8,10 +8,9 @@
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
-radius = 367.00137
+radius = 114.05
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
-position = Vector2(651, 500)
 script = ExtResource("1_ao8w3")
 
 [node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
@@ -24,18 +23,20 @@ script = ExtResource("2_5glci")
 
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=337055998]
 unique_name_in_owner = true
+scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.02907399
+frame_progress = 0.5586499
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Face" type="AnimatedSprite2D" parent="BodyParts" unique_id=1779542436]
 unique_name_in_owner = true
+scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.480699
+frame_progress = 0.042645365
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
