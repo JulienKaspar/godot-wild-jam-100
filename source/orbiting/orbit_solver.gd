@@ -9,9 +9,9 @@ static var cStep:float 					= 0.033
 @export var compute_ahead_time:float 	= 20
 
 class BodyState:
-	var position:Vector2
-	var velocity:Vector2
-	var acceleration:Vector2
+	var position:Vector2 		= Vector2.ZERO
+	var velocity:Vector2 		= Vector2.ZERO
+	var acceleration:Vector2 	= Vector2.ZERO
 	
 class InteractionResource:
 	var sim_body:SimulatedBody					# The source body of this interaction
@@ -33,27 +33,32 @@ class FoundInteraction:
 	var body_b_id:int
 	var interaction:InteractionResource
 	
+var all_interactions:Array[FoundInteraction]
+var found_interactions:Array[FoundInteraction]
+	
 var name_cache:Array[String]
 var current_state:Array[Vector2]
-var cache_state:Array[Vector2]
 
-var next_body_state:Array[BodyState]
+var cache_state:Array[BodyState]
+var possible_interactions:Array[InteractionResource]
 
 var bodies:Array[SimulatedBody]
-var possible_interactions:Array[InteractionResource]
+var state_change:Dictionary[SimulatedBody,BodyState]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
-func solve_step():
-	var interactions:Array[FoundInteraction]
+func solve_step(step_state:Array[BodyState], step_interactions:Array[InteractionResource]):
+	var interaction_count = 0
 	
 	# Resolve the interactions for the frame
 	for possible_interaction in possible_interactions:
-		var source_body := possible_interaction.sim_body
+		var source_body  := possible_interaction.sim_body
+		var source_state := step_state[source_body.id]
 		for i in range(bodies.size()):
 			var dest_body := bodies[i]
+			var dest_state := step_state[dest_body.id]
 			
 			if dest_body == possible_interaction.sim_body:
 				continue
@@ -72,41 +77,41 @@ func solve_step():
 				continue
 			
 			# Now check the distance
-			var distance:float = source_body.sim_state.position.distance_to(dest_body.sim_state.position)
+			var distance:float = source_state.position.distance_to(dest_state.position)
 			if distance > possible_interaction.distance:
 				continue
 			
 			# Interaction found, compute the properties
 			#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
-			var interaction:FoundInteraction = FoundInteraction.new()
-			interaction.body_a_id = source_body.id
-			interaction.body_b_id = dest_body.id
-			interaction.interaction = possible_interaction
-			interactions.append(interaction)
+			step_interactions[interaction_count].body_a_id 	 = source_body.id
+			step_interactions[interaction_count].body_b_id 	 = dest_body.id
+			step_interactions[interaction_count].interaction = possible_interaction
+			
 		
 	# Simulate	
 	var substep_dt := cStep / cSubStepFrequency
 	for substep in range(cSubStepFrequency):
 		#print("Substep ", substep)
-		
+				
 		# Solve forces
-		for i in range(interactions.size()):
-			var body_a :SimulatedBody = bodies[interactions[i].body_a_id]
-			var body_b :SimulatedBody = bodies[interactions[i].body_b_id]
+		for i in range(step_interactions.size()):
+			var body_a_state :BodyState	= step_state[step_interactions[i].body_a_id]
+			var body_b_state :BodyState	= step_state[step_interactions[i].body_b_id]
 			
-			var dir:Vector2 = (body_b.sim_state.position - body_a.sim_state.position).normalized()
-			var dist:float = body_a.sim_state.position.distance_to(body_b.sim_state.position)
-			body_a.sim_state.acceleration += dir * ((cGravPull * interactions[i].interaction.strength)) * substep_dt
+			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
+			#var dist:float = body_a_state.position.distance_to(body_b_state.position)
+			body_a_state.acceleration += dir * ((cGravPull * step_interactions[i].interaction.strength)) * substep_dt
 			#print("Solve interaction body_a : ", body_a.body, ", b-ody_b : ", body_b.body, ", accell_a : ", body_a.sim_state.acceleration, ", accell_b : ", body_b.sim_state.acceleration)
 
 		# Integrate
 		for body in bodies:
-			body.sim_state.velocity += body.sim_state.acceleration * substep_dt
-			body.sim_state.position += body.sim_state.velocity * substep_dt
+			var sim_state :BodyState = step_state[body.id]
+			sim_state.velocity += sim_state.acceleration * substep_dt
+			sim_state.position += sim_state.velocity * substep_dt
 			#print("Integrate body : ", body, ", position : ", body.sim_state.position)
 			
 	for body in bodies:
-		body.sim_state.acceleration = Vector2.ZERO
+		step_state[body.id].acceleration = Vector2.ZERO
 
 func find_body(body:OrbitingBody) -> SimulatedBody:
 	var id = find_body_id(body)
@@ -123,23 +128,20 @@ func find_body_id(body:OrbitingBody) -> int:
 	return -1
 
 func set_body_acceleration(body:OrbitingBody, acceleration:Vector2):
-	next_body_state[find_body_id(body)].acceleration += acceleration
+	var sim_body := bodies[find_body_id(body)]
+	var new_state:BodyState = state_change.get_or_add(sim_body, BodyState.new())
+	new_state.acceleration += acceleration
 		
 func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
 	var sim_body:SimulatedBody = SimulatedBody.new()
+	sim_body.id = bodies.size()
+	sim_body.uid = uid
 	sim_body.body = body
 	sim_body.sim_state = BodyState.new()
 	sim_body.sim_state.position = body.global_position
 	sim_body.sim_state.velocity = initial_velocity
-	sim_body.id = bodies.size()
-	sim_body.uid = uid
 	sim_body.property_mask = property_mask
 	bodies.append(sim_body)
-	
-	var next_state:BodyState = BodyState.new()
-	next_state.position = body.global_position
-	next_state.velocity = initial_velocity
-	next_body_state.append(next_state)
 	
 	for interaction in available_interactions:
 		interaction.sim_body = sim_body
@@ -148,7 +150,6 @@ func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, propert
 	
 func remove_body(body:OrbitingBody):
 	bodies.erase(body)
-	next_body_state.erase(body)
 	
 	# Update the body index of all bodies to have a quick packed lookup
 	for i in range(bodies.size()):
@@ -160,55 +161,68 @@ func remove_body(body:OrbitingBody):
 			interactions_to_remove.append(i)
 	for i in interactions_to_remove:
 		possible_interactions.remove_at(i)
+	
+func get_cache_value(body_id:int, iteration:int) -> BodyState:
+	var total_iterations = ceil(compute_ahead_time / cStep)
+	return cache_state[body_id + clamp(iteration, 0, total_iterations) * bodies.size()]
+			
+func get_cache_value_interp(body_id:int, value:float) -> BodyState:
+	var float_iteration_count = value / cStep
+	var interp:float = float_iteration_count - floor(float_iteration_count)
+	var iteration_end:int = ceil(float_iteration_count)
+	
+	var state_b:BodyState = get_cache_value(body_id, iteration_end)
+	var state_a:BodyState
+
+	# We are close enough to the delta passed, no need to interpolate
+	if is_zero_approx(interp):
+		state_a = state_b
+	else:
+		# Otherwise get the previous tick and interpolate
+		state_a = get_cache_value(body_id, iteration_end-1)
+		
+	var state:BodyState = BodyState.new()
+	state.position 		= lerp(state_a.position, state_b.position, interp)
+	state.velocity 		= lerp(state_a.velocity, state_b.velocity, interp)
+	state.acceleration 	= lerp(state_a.acceleration, state_b.acceleration, interp)
+	return state
 			
 func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> Array[Vector2]:
-	var iteration_start:int = floor(start / cStep)
-	var iteration_end:int = ceil(end / cStep)
-	var iteration_count:int = iteration_end - iteration_start
-	var id:int = find_body_id(body)
-	
 	var res:Array[Vector2]
-	res.resize(iteration_count)
-	for i in range(iteration_count):
-		res[i] = cache_state[id + (i + iteration_start) * bodies.size()]
+	var body_id:int = find_body_id(body)
+	
+	var istart:int 	= floor(start / cStep)
+	var iend:int 	= ceil(end / cStep)
+	res.resize(iend - istart)
+	for i in range(istart, iend):
+		res.append(get_cache_value(body_id, i).position)
 	return res
 			
 func get_body_future_state(body:OrbitingBody, delta: float) -> Vector2:
-	var float_iteration_count = (delta * dt_mult) / cStep
-	var interp:float = floor(float_iteration_count) - float_iteration_count
-	var interation_end:int = ceil(float_iteration_count)
-	var id:int = find_body_id(body)
-	
-	return lerp(cache_state[id + (interation_end-1) * bodies.size()], cache_state[id + interation_end * bodies.size()], interp)
+	var body_id:int = find_body_id(body)
+	return get_cache_value_interp(body_id, delta).position
 	
 func get_future_state(delta: float) -> Array[Vector2]:
-	var float_iteration_count = delta / cStep
-	var interp:float = float_iteration_count - floor(float_iteration_count)
-	var iteration_end:int = ceil(float_iteration_count)
-	var state_b:Array[Vector2]  = cache_state.slice(iteration_end * bodies.size(), iteration_end * bodies.size() + bodies.size())
-	
-	# We are close enough to the delta passed, no need to interpolate
-	if is_zero_approx(interp):
-		return state_b
-		
-	# Otherwise get the previous tick and interpolate
-	var state_a:Array[Vector2]  = cache_state.slice((iteration_end-1) * bodies.size(), (iteration_end-1) * bodies.size() + bodies.size())
 	var res:Array[Vector2]
-	res.resize(state_a.size())
-	for i in range(state_a.size()):
-		res[i] = lerp(state_a[i], state_b[i], interp)
-		
+	for i in range(bodies.size()):
+		res.append(get_cache_value_interp(i, delta).position)
 	return res
 	
 func compute_future_state(delta: float):
 	# Computing no iteration is not supported
 	assert(delta > 0)
-	
+		
+	for object:SimulatedBody in state_change:
+		var new_state:BodyState = state_change[object]
+		
+		# for now only update acceleration
+		cache_state[object.id].sim_state.acceleration = new_state.acceleration
+		
 	if next_body_state.size():
 		for j in bodies.size():
-			bodies[j].sim_state.position = next_body_state[j].position
-			bodies[j].sim_state.velocity = next_body_state[j].velocity
-			bodies[j].sim_state.acceleration = next_body_state[j].acceleration
+			bodies[j].sim_state.position 		= next_body_state[j].position
+			bodies[j].sim_state.velocity 		= next_body_state[j].velocity
+			bodies[j].sim_state.acceleration 	= next_body_state[j].acceleration
 	
 	var interation_count:int = ceil(delta / cStep)
 	cache_state.resize((interation_count+1) * bodies.size())
@@ -226,6 +240,8 @@ func compute_future_state(delta: float):
 				
 		for j in bodies.size():
 			cache_state[(i+1) * bodies.size() + j] = bodies[j].sim_state.position
+	
+	state_change.clear()
 			
 func _process(delta: float) -> void:
 	# Fist compute the state of the sim for n frames

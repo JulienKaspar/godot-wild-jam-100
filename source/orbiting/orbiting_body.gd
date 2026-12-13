@@ -24,9 +24,9 @@ func _ready() -> void:
 	if !solver:
 		return
 		
-	var solver_iteractions:Array[OrbitSolver.InteractionResource]
+	var solver_interactions:Array[OrbitSolver.InteractionResource]
 	for interaction in interactions:
-		solver_iteractions.append(interaction.to_solver_resource())
+		solver_interactions.append(interaction.to_solver_resource())
 	
 	var unique_id := -1	
 	if body_name != "":
@@ -34,7 +34,7 @@ func _ready() -> void:
 	var trait_mask = 0
 	if traits:
 		trait_mask = traits.trait_to_mask()
-	solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
+	solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_interactions)
 
 func _process(delta):
 	var solver = %OrbitSolver as OrbitSolver

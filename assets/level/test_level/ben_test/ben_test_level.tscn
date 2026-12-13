@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="5_r0a41"]
 [ext_resource type="Resource" uid="uid://cyq14sppvsd61" path="res://assets/level/test_level/ben_test/Interactions/hates_boubou.tres" id="7_pmcx1"]
 [ext_resource type="Resource" uid="uid://b0vd84gbhe2d0" path="res://assets/level/test_level/ben_test/Interactions/loves_josephine.tres" id="8_2wi8g"]
+[ext_resource type="Script" uid="uid://svws1rub7y0s" path="res://assets/level/test_level/ben_test/drop_shadow.gd" id="8_a1g5q"]
+[ext_resource type="Texture2D" uid="uid://ba84lxw4hc6y4" path="res://assets/celestial_bodies/animations/faces/bubu_good/bubu_good_0000.png" id="9_f57qm"]
 
 [sub_resource type="Resource" id="Resource_kgp2g"]
 script = ExtResource("5_r0a41")
@@ -19,6 +21,9 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [node name="OrbitSolver" type="Node2D" parent="." unique_id=844924053]
 unique_name_in_owner = true
 script = ExtResource("1_c2gr3")
+cSubStepFrequency = null
+dt_mult = null
+compute_ahead_time = null
 
 [node name="Bodies" type="Node2D" parent="." unique_id=1438795915]
 
@@ -37,16 +42,25 @@ initial_velocity = Vector2(-3.84, 0)
 interactions = Array[ExtResource("3_karwk")]([ExtResource("4_oo2fj")])
 
 [node name="Josephine" parent="Bodies" unique_id=964232679 instance=ExtResource("2_5xu1j")]
-position = Vector2(1212, -912)
+position = Vector2(1783, -224)
 initial_velocity = Vector2(-3.84, 0)
 body_name = "Josephine"
 interactions = Array[ExtResource("3_karwk")]([ExtResource("7_pmcx1")])
 
+[node name="Sprite2D2" type="Sprite2D" parent="Bodies/Josephine" unique_id=582120982]
+script = ExtResource("8_a1g5q")
+
 [node name="Boubou" parent="Bodies" unique_id=1978615364 instance=ExtResource("2_5xu1j")]
-position = Vector2(1784, -230)
+position = Vector2(1124, -310)
 initial_velocity = Vector2(-3.84, 0)
 body_name = "Boubou"
 interactions = Array[ExtResource("3_karwk")]([ExtResource("8_2wi8g")])
 
+[node name="Sprite2D" parent="Bodies/Boubou" index="0" unique_id=1645912614]
+texture = ExtResource("9_f57qm")
+metadata/_edit_pinned_properties_ = [&"texture"]
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1708438418]
 zoom = Vector2(0.26, 0.26)
+
+[editable path="Bodies/Boubou"]
