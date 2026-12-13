@@ -25,3 +25,4 @@ region_rect = Rect2(0, 0, 100000, 100000)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
 [node name="UI" parent="CanvasLayer" unique_id=1275971305 instance=ExtResource("2_h5hv5")]
+metadata/_edit_lock_ = true

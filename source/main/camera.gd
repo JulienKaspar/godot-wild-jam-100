@@ -17,6 +17,9 @@ const EDGE_SPEED_MAX := 1000
 const WASD_SPEED = 1000
 const WASD_MULT = 3
 
+const DRAG_MOUSE = MouseButton.MOUSE_BUTTON_RIGHT
+var prev_mouse_pos: Vector2
+
 # We smoothly zoom towards this in _process
 var goal_zoom_level := 1.0:
 	set(value):
@@ -31,6 +34,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if zoom_command != 0.0:
 		goal_zoom_level += zoom_command * ZOOM_INCREMENT
 		last_zoom_position = get_mouse_as_ratio()
+
+	# Start of a mouse drag.
+	if event is InputEventMouseButton and event.button_index == DRAG_MOUSE and event.is_pressed():
+		prev_mouse_pos = event.position
 
 func _process(delta: float) -> void:
 	var screen_size: Vector2 = get_viewport().get_visible_rect().size
@@ -80,6 +87,11 @@ func _process(delta: float) -> void:
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
 	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
+	### MOUSE DRAG
+	if Input.is_mouse_button_pressed(DRAG_MOUSE):
+		goal_offset -= get_mouse_delta()
+		prev_mouse_pos = get_viewport().get_mouse_position()
+
 	### Apply Smoothed offset
 	var offset_delta: Vector2 = goal_offset-offset
 	var MAX_SPEED = 2000.0
@@ -87,10 +99,15 @@ func _process(delta: float) -> void:
 
 	offset += offset_delta.normalized() * offset_hurry * delta	
 
-
 func get_mouse_as_ratio() -> Vector2:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	return to_screenspace_relative(mouse_pos)
+
+func get_mouse_delta() -> Vector2:
+	"""Return how much the mouse moved since previous frame."""
+	if not prev_mouse_pos:
+		return Vector2.ZERO
+	return (get_viewport().get_mouse_position() - prev_mouse_pos) / zoom.x
 
 func to_screenspace_relative(vec: Vector2) -> Vector2:
 	"""Return a screenspace absolute coordinate as -1 to +1 range."""
