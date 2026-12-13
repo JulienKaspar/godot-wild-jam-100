@@ -101,6 +101,8 @@ class Traits:
 				planet_type = PlanetTypes.WATER
 			CelestialBody.BodyTypes.FIRE:
 				planet_type = PlanetTypes.FIRE
+			CelestialBody.BodyTypes.GAS:
+				planet_type = PlanetTypes.GAS
 			_:
 				planet_type = PlanetTypes.NEUTRAL
 		
