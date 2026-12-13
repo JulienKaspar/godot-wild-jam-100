@@ -10,7 +10,7 @@ const ZOOM_SPEED_MIN := 0.1
 const ZOOM_SPEED_MAX := 15.0
 
 # How much of the screen's edge should result in edge scrolling, as a ratio.
-const EDGE_SIZE := 0.05
+const EDGE_SIZE := 0.02
 const EDGE_SPEED_MIN := 50
 const EDGE_SPEED_MAX := 1000
 

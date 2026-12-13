@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxjvs6jj14byp"]
 
 [ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column.tscn" id="1_mcman"]
+[ext_resource type="PackedScene" uid="uid://b54ps1dwgv1rt" path="res://source/ui/speed_controls.tscn" id="2_mf8ie"]
 
 [node name="UI" type="Control" unique_id=1275971305]
 layout_mode = 3
@@ -24,3 +25,15 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
+
+[node name="SpeedControls" parent="." unique_id=263906310 instance=ExtResource("2_mf8ie")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 332.0
+offset_bottom = 95.0
+grow_horizontal = 1
+grow_vertical = 1

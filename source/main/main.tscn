@@ -19,6 +19,7 @@ texture = ExtResource("1_h5hv5")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100000, 100000)
+metadata/_edit_lock_ = true
 
 [node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("2_l81uv")]
 

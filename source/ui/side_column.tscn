@@ -4,9 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dr71m8d6xs08f" path="res://assets/ui/frame_character_overview.png" id="1_reqyo"]
 [ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column.gd" id="1_sguob"]
 [ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/preference_item.tscn" id="2_0juqn"]
-[ext_resource type="Texture2D" uid="uid://8oa3qp0j3d7j" path="res://assets/ui/issues_button_neutral.png" id="5_r7dam"]
-[ext_resource type="Texture2D" uid="uid://c23tr1wpq311b" path="res://assets/ui/issues_button_active.png" id="6_bxacf"]
-[ext_resource type="Texture2D" uid="uid://dcsl3ouupm525" path="res://assets/ui/issues_button_hovered.png" id="7_4cy3r"]
+[ext_resource type="ButtonGroup" uid="uid://dfjv0mm1niarj" path="res://source/ui/side_column_butt_group.tres" id="5_bxacf"]
+[ext_resource type="Texture2D" uid="uid://dslarqhvkm2eu" path="res://assets/ui/lore_button_neutral.png" id="5_r7dam"]
+[ext_resource type="Texture2D" uid="uid://y8monibgvwjn" path="res://assets/ui/lore_button_active.png" id="6_bxacf"]
+[ext_resource type="Texture2D" uid="uid://tu3ro7gp53v1" path="res://assets/ui/lore_button_hovered.png" id="7_4cy3r"]
 [ext_resource type="Texture2D" uid="uid://c4m8pre4yim0" path="res://assets/ui/preferences_button_neutral.png" id="8_cdp5i"]
 [ext_resource type="Texture2D" uid="uid://cuji40sl56xdy" path="res://assets/ui/preferences_button_active.png" id="9_wo83f"]
 [ext_resource type="Texture2D" uid="uid://bs7g3ean7ottl" path="res://assets/ui/preferences_button_hovered.png" id="10_lixdi"]
@@ -133,6 +134,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 toggle_mode = true
 action_mode = 0
+button_group = ExtResource("5_bxacf")
 texture_normal = ExtResource("5_r7dam")
 texture_pressed = ExtResource("6_bxacf")
 texture_hover = ExtResource("7_4cy3r")
@@ -151,6 +153,7 @@ mouse_default_cursor_shape = 2
 toggle_mode = true
 button_pressed = true
 action_mode = 0
+button_group = ExtResource("5_bxacf")
 texture_normal = ExtResource("8_cdp5i")
 texture_pressed = ExtResource("9_wo83f")
 texture_hover = ExtResource("10_lixdi")

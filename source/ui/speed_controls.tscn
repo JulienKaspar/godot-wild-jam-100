@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b54ps1dwgv1rt"]
+
+[ext_resource type="Script" uid="uid://c88y24ci384j8" path="res://source/ui/speed_controls.gd" id="1_bh62k"]
+[ext_resource type="Texture2D" uid="uid://bokut0fvi03qr" path="res://assets/ui/pause_and_play_buttons/pause_neutral.png" id="1_hj3bw"]
+[ext_resource type="Texture2D" uid="uid://dinm7xiun7d7q" path="res://assets/ui/pause_and_play_buttons/pause_active.png" id="2_bh62k"]
+[ext_resource type="ButtonGroup" uid="uid://da0qy5idkqsre" path="res://source/ui/speed_button_group.tres" id="2_hieg8"]
+[ext_resource type="Texture2D" uid="uid://pft5eampbpm0" path="res://assets/ui/pause_and_play_buttons/pause_hovered.png" id="3_hieg8"]
+[ext_resource type="Texture2D" uid="uid://o1hobf453v3f" path="res://assets/ui/pause_and_play_buttons/play_1_neutral.png" id="4_36mn3"]
+[ext_resource type="Texture2D" uid="uid://bhtfidma6uhx2" path="res://assets/ui/pause_and_play_buttons/play_1_active.png" id="5_sgdoh"]
+[ext_resource type="Texture2D" uid="uid://7wpyr635w5ef" path="res://assets/ui/pause_and_play_buttons/play_1_hovered.png" id="6_s4y2m"]
+[ext_resource type="Texture2D" uid="uid://bdhx6wwmvmtxa" path="res://assets/ui/pause_and_play_buttons/play_2_neutral.png" id="7_lm2ar"]
+[ext_resource type="Texture2D" uid="uid://b1qb82g23h17x" path="res://assets/ui/pause_and_play_buttons/play_2_active.png" id="8_7eqte"]
+[ext_resource type="Texture2D" uid="uid://ccdypn7c44v3u" path="res://assets/ui/pause_and_play_buttons/play_2_hovered.png" id="9_e1kcx"]
+[ext_resource type="Texture2D" uid="uid://b6xjhl174tcp1" path="res://assets/ui/pause_and_play_buttons/play_3_neutral.png" id="10_wdgrs"]
+[ext_resource type="Texture2D" uid="uid://dh05gao4x4d1a" path="res://assets/ui/pause_and_play_buttons/play_3_active.png" id="11_1fw32"]
+[ext_resource type="Texture2D" uid="uid://c1vaawc46w06s" path="res://assets/ui/pause_and_play_buttons/play_3_hovered.png" id="12_40oxq"]
+[ext_resource type="Script" uid="uid://bud0n6l056qy5" path="res://source/ui/better_texture_button.gd" id="15_36mn3"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_7eqte"]
+action = &"speed_pause"
+
+[sub_resource type="Shortcut" id="Shortcut_lm2ar"]
+events = [SubResource("InputEventAction_7eqte")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_sgdoh"]
+action = &"speed_1"
+
+[sub_resource type="Shortcut" id="Shortcut_36mn3"]
+events = [SubResource("InputEventAction_sgdoh")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_lm2ar"]
+action = &"speed_2"
+
+[sub_resource type="Shortcut" id="Shortcut_s4y2m"]
+events = [SubResource("InputEventAction_lm2ar")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_s4y2m"]
+action = &"speed_3"
+
+[sub_resource type="Shortcut" id="Shortcut_sgdoh"]
+events = [SubResource("InputEventAction_s4y2m")]
+
+[node name="SpeedControls" type="HBoxContainer" unique_id=263906310]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1554.0
+offset_bottom = -1005.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bh62k")
+
+[node name="Pause" type="TextureButton" parent="." unique_id=679129790]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_lm2ar")
+shortcut_in_tooltip = false
+texture_normal = ExtResource("1_hj3bw")
+texture_pressed = ExtResource("2_bh62k")
+texture_hover = ExtResource("3_hieg8")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Speed1" type="TextureButton" parent="." unique_id=526376674]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_36mn3")
+shortcut_in_tooltip = false
+texture_normal = ExtResource("4_36mn3")
+texture_pressed = ExtResource("5_sgdoh")
+texture_hover = ExtResource("6_s4y2m")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Speed2" type="TextureButton" parent="." unique_id=812566475]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_s4y2m")
+shortcut_in_tooltip = false
+texture_normal = ExtResource("7_lm2ar")
+texture_pressed = ExtResource("8_7eqte")
+texture_hover = ExtResource("9_e1kcx")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Speed3" type="TextureButton" parent="." unique_id=747977922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_sgdoh")
+shortcut_in_tooltip = false
+texture_normal = ExtResource("10_wdgrs")
+texture_pressed = ExtResource("11_1fw32")
+texture_hover = ExtResource("12_40oxq")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("15_36mn3")
