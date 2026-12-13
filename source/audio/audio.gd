@@ -1,34 +1,48 @@
 extends Node
 
 @export_group("SFX")
-@export var sfx_collide: AudioStream
+enum SFX_SOUNDS {
+	PLANET_ENTER = 0,
+	BONK,
+	SWISH, 
+	SLAP,
+	NOTI_GOOD,
+	NOTI_BAD, 
+	GAME_FAIL, 
+	GAME_WIN
+}
+@export var sfx_sound_selector: Dictionary[SFX_SOUNDS, AudioStream]
 
-@export_group("UI Sounds")
-@export var ui_main_menu_enter: AudioStream
-@export var ui_main_menu_exit: AudioStream
-
-@export var ui_pause_menu_enter: AudioStream
-@export var ui_pause_menu_exit: AudioStream
-
-@export var ui_audio_select: AudioStream
-@export var ui_audio_focus: AudioStream
-
+@export_group("UI")
+enum UI_SOUNDS {
+	BUTTON_PRESSED = 0,
+	BUTTON_FOCUS,
+	MENU_MAIN_ENTER, 
+	MENU_PAUSE_ENTER,
+	MENU_MAIN_EXIT, 
+	MENU_PAUSE_EXIT
+}
+@export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
 @export_group("Music")
-@export var music_track_day: AudioStream
-@export var music_track_night: AudioStream
-@export var music_track_main_menu: AudioStream
+enum MUSIC_TRACKS {
+	LOOP_MENU_MAIN = 0,
+	LOOP_CALM_1, 
+	LOOP_CALM_2 
+}
+
+@export var music_tracks: MUSIC_TRACKS
 
 @onready var ui: AudioStreamPlayer = $UI
 @onready var sfx: AudioStreamPlayer = $SFX
-@onready var music_1: AudioStreamPlayer = $Music1
-@onready var music_2: AudioStreamPlayer = $Music2
+@onready var music: AudioStreamPlayer = $Music
 
 @onready var BUS_SFX = AudioServer.get_bus_index("SFX")
 @onready var BUS_MUSIC = AudioServer.get_bus_index("Music")
 @onready var BUS_UI = AudioServer.get_bus_index("UI")
 
 @onready var ui_audio_player: AudioStreamPlaybackPolyphonic
+@onready var music_player: AudioStreamPlaybackInteractive
 
 @onready var current_track: int = 0
 @onready var music_tweens: Array[Tween]
@@ -38,25 +52,22 @@ extends Node
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
-	
+	start_music_player()
 
 #region UI Audio
-func play_ui_audio(audio: AudioStream) -> void:
+func play_ui_audio(index: UI_SOUNDS) -> void:
 	if ui_audio_player:
 		ui.pitch_scale = randf_range(0.8, 1.6)
-		ui_audio_player.play_stream(audio)
+		ui_audio_player.play_stream(ui_sound_selector[index])
 
 func play_ui_focus():
-	play_ui_audio(ui_audio_focus)
-	
-func play_ui_select():
-	play_ui_audio(ui_audio_select)
-	
+	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED)
+	pass
+
+		
 func setup_ui_audio(node: Node) -> void:
-	for n in node.find_children("*", "Control"):
-		if n is Button:
-			n.pressed.connect(play_ui_select)
-			n.mouse_entered.connect(play_ui_focus)
+	for n in node.find_children("*", "Button"):
+		n.connect("button_pressed", play_ui_audio.bind(UI_SOUNDS.BUTTON_FOCUS))
 #endregion
 
 #region SFX Stuff
@@ -71,46 +82,16 @@ func play_spacial_sfx(audio: AudioStream, position: Vector2) -> void:
 #endregion
 	
 #region Music Track Management
-func play_music_day() -> void:
-	play_music(music_track_day)
-
-func play_music(audio: AudioStream) -> void:
-	var current_audio_player: AudioStreamPlayer = get_music_player(current_track)
-	
-	if current_audio_player.stream == audio:
-		return
-	
-	var next_track: int = wrapi(current_track + 1, 0, 2)
-	var next_audio_player: AudioStreamPlayer = get_music_player(next_track)
-	
-	next_audio_player.stream = audio
-	next_audio_player.play()
-	
-	for tween in music_tweens:
-		tween.kill()
-	music_tweens.clear()
-	fade_track_out(current_audio_player)
-	fade_track_in(next_audio_player)
-	
-	current_track = next_track
-	pass
-	
-func get_music_player(index: int) -> AudioStreamPlayer:
-	if index == 0:
-		return music_1
-	else:
-		return music_2
+func cue_music_track(track_index: MUSIC_TRACKS) -> void:
+	if music_player:
+		music_player.switch_to_clip(track_index)
 		
-func fade_track_in(player: AudioStreamPlayer) -> void:
-	var tween: Tween = create_tween()
-	music_tweens.append(tween)
-	tween.tween_property(player, "volume_linear", 1, music_fade_duration)
+func start_music_player() -> void:
+	music.play()
+	music_player = music.get_stream_playback()
 	
-func fade_track_out(player: AudioStreamPlayer) -> void:
-	var tween: Tween = create_tween()
-	music_tweens.append(tween)
-	tween.tween_property(player, "volume_linear", 0, music_fade_duration)
-	tween.tween_callback(player.stop)
+func stop_music_player() -> void:
+	music.stop()
 #endregion
 
 #region Audio Bus Shenanigans

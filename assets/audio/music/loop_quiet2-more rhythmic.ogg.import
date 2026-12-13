@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqmrra28or48t"
+path="res://.godot/imported/loop_quiet2-more rhythmic.ogg-39f96ada170d248c8c8bfe5ab6d98e4b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/loop_quiet2-more rhythmic.ogg"
+dest_files=["res://.godot/imported/loop_quiet2-more rhythmic.ogg-39f96ada170d248c8c8bfe5ab6d98e4b.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=160.0
+beat_count=0
+bar_beats=3

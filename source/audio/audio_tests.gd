@@ -1,19 +1,22 @@
 extends Node2D
 
-@onready var audio: Node = $Audio
 @onready var control: Control = $Control
 
 func _ready() -> void:
-	audio.setup_ui_audio(control)
+	Audio.setup_ui_audio(control)
+	pass
 
 func _on_button_pressed() -> void:
-	audio.play_music(audio.music_track_day)
+	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_CALM_1)
 
 func _on_button_2_pressed() -> void:
-	audio.play_music(audio.music_track_night)
+	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_CALM_2)
 
 func _on_button_3_pressed() -> void:
-	audio.pause_menu_dim(true)
+	Audio.pause_menu_dim(true)
 
 func _on_button_4_pressed() -> void:
-	audio.pause_menu_dim(false)
+	Audio.pause_menu_dim(false)
+
+func _on_button_5_pressed() -> void:
+	Audio.start_music_player()
