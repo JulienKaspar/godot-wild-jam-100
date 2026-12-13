@@ -26,7 +26,7 @@ class SimulatedBody:
 	var sim_state:BodyState		
 	var property_mask:int 		= 0	# Property mask of the interaction
 	var uid:int 				= 0	# The unique id of that body resource
-	var body:OrbitingBody
+	var body:CelestialBody
 
 class FoundInteraction:
 	var body_a_id:int
@@ -108,24 +108,24 @@ func solve_step():
 	for body in bodies:
 		body.sim_state.acceleration = Vector2.ZERO
 
-func find_body(body:OrbitingBody) -> SimulatedBody:
+func find_body(body:CelestialBody) -> SimulatedBody:
 	var id = find_body_id(body)
 	if (id < 0):
 		return null
 			
 	return bodies[id]
 
-func find_body_id(body:OrbitingBody) -> int:
+func find_body_id(body:CelestialBody) -> int:
 	for i in range(bodies.size()):
 		if bodies[i].body == body:
 			return i
 			
 	return -1
 
-func set_body_acceleration(body:OrbitingBody, acceleration:Vector2):
+func set_body_acceleration(body:CelestialBody, acceleration:Vector2):
 	next_body_state[find_body_id(body)].acceleration += acceleration
 		
-func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
+func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
 	var sim_body:SimulatedBody = SimulatedBody.new()
 	sim_body.body = body
 	sim_body.sim_state = BodyState.new()
@@ -146,7 +146,7 @@ func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, propert
 		
 	possible_interactions.append_array(available_interactions)
 	
-func remove_body(body:OrbitingBody):
+func remove_body(body:CelestialBody):
 	bodies.erase(body)
 	next_body_state.erase(body)
 	
@@ -161,7 +161,10 @@ func remove_body(body:OrbitingBody):
 	for i in interactions_to_remove:
 		possible_interactions.remove_at(i)
 			
-func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> Array[Vector2]:
+func get_body_future_state_range(body:CelestialBody, start:float, end: float) -> Array[Vector2]:
+	if cache_state.size() == 0:
+		return []
+	
 	var iteration_start:int = floor(start / cStep)
 	var iteration_end:int = ceil(end / cStep)
 	var iteration_count:int = iteration_end - iteration_start
@@ -170,10 +173,10 @@ func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> 
 	var res:Array[Vector2]
 	res.resize(iteration_count)
 	for i in range(iteration_count):
-		res[i] = cache_state[id + (i + iteration_start) * bodies.size()]
+		res[i] = cache_state[min(id + (i + iteration_start) * bodies.size(), cache_state.size())]
 	return res
 			
-func get_body_future_state(body:OrbitingBody, delta: float) -> Vector2:
+func get_body_future_state(body:CelestialBody, delta: float) -> Vector2:
 	var float_iteration_count = (delta * dt_mult) / cStep
 	var interp:float = floor(float_iteration_count) - float_iteration_count
 	var interation_end:int = ceil(float_iteration_count)

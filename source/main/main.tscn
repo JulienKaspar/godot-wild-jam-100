@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_h5hv5"]
-[ext_resource type="PackedScene" uid="uid://bfo2mml4tcaal" path="res://assets/level/test_level/ben_test/ben_test_level.tscn" id="1_n3iyj"]
 [ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam.tscn" id="1_qkuhj"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
-[ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="5_qkuhj"]
-[ext_resource type="Texture2D" uid="uid://c0qa7o63u2gw1" path="res://assets/celestial_bodies/temp_art/eyes/eyes_big.png" id="6_420hx"]
+[ext_resource type="PackedScene" uid="uid://bq52c15avvrl6" path="res://source/game_level/game_level.tscn" id="2_l81uv"]
 
 [node name="Node2D" type="Node2D" unique_id=1745432324]
 
 [node name="ZoomyCam" parent="." unique_id=109402963 instance=ExtResource("1_qkuhj")]
+position = Vector2(967, 541)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1385211436]
 z_index = -4096
@@ -21,14 +20,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100000, 100000)
 
-[node name="BenTestLevel" parent="." unique_id=1752676581 instance=ExtResource("1_n3iyj")]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=115130733]
-texture = ExtResource("5_qkuhj")
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=539275366]
-position = Vector2(704, 341)
-texture = ExtResource("6_420hx")
+[node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("2_l81uv")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
