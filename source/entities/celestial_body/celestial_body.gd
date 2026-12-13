@@ -39,12 +39,26 @@ enum FaceTypes {
 # Local reference variables
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
+@onready var clickable_area: Area2D = %ClickableArea
+@onready var state: PlanetState = $PlanetState
 @onready var traits := Traits.new(self)
 
 
 func _ready() -> void:
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
+	
+	clickable_area.input_event.connect(_on_clicked)
+	
+	state.got_happy.connect(_body_parts.play_happy_animation)
+	state.got_neutral.connect(_body_parts.play_neutral_animation)
+	state.got_sad.connect(_body_parts.play_sad_animation)
+
+
+func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is not InputEventMouseButton: return
+	state.start_happyness()
+
 
 
 class Traits:
