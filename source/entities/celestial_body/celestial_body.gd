@@ -134,7 +134,6 @@ func _update_orbit_and_position(delta: float) -> void:
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton: return
-	state.start_happyness()
 	
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
