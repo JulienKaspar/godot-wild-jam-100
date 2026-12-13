@@ -51,6 +51,7 @@ func _ready() -> void:
 	
 	clickable_area.input_event.connect(_on_clicked)
 	
+	# Connect animations playing when state changes
 	state.got_happy.connect(_body_parts.play_happy_animation)
 	state.got_neutral.connect(_body_parts.play_neutral_animation)
 	state.got_sad.connect(_body_parts.play_sad_animation)
