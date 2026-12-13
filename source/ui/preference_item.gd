@@ -1,4 +1,5 @@
 @tool
+class_name UI_PreferenceItem
 extends HBoxContainer
 
 @onready var exclamation = %Exclamation

@@ -33,6 +33,7 @@ texture = ExtResource("1_reqyo")
 expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=92294586]
 z_index = -1
@@ -120,6 +121,7 @@ theme_override_constants/margin_left = 141
 theme_override_constants/margin_top = 416
 theme_override_constants/margin_right = 74
 theme_override_constants/margin_bottom = 475
+metadata/_edit_lock_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=988771172]
 layout_mode = 2

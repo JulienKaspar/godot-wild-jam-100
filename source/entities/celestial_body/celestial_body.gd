@@ -136,3 +136,5 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
 	start_pos = get_viewport().get_mouse_position()
+
+	EventBus.active_body_changed.emit(self)

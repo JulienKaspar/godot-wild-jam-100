@@ -25,10 +25,7 @@ buses/gui_theme_bus=&"UI"
 [autoload]
 
 Audio="*uid://dg427th03uea4"
-
-[debug]
-
-settings/stdout/print_fps=true
+EventBus="*uid://c1j2xhe5s62ld"
 
 [display]
 
