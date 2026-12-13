@@ -38,6 +38,15 @@ func init_face_type(type: CelestialBody.FaceTypes) -> void:
 
 ## Uses the configured body and face types to choose the matching animation.
 func play_animation(animation_name: String) -> void:
-	print(animation_name)
 	body.play(body_prefix + "_" + animation_name)
 	face.play(face_prefix + "_" + animation_name)
+
+
+func play_emote(animation_name: String) -> void:
+	emotes.show()
+	emotes.play(animation_name)
+
+
+func stop_emotes() -> void:
+	emotes.stop()
+	emotes.hide()
