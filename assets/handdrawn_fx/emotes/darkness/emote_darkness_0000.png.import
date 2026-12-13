@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ll5amn3cqkyw"
-path="res://.godot/imported/mouth_small.png-af8beb95a1897ce6dde815f8b5052190.ctex"
+uid="uid://c1d00t0ua43pl"
+path="res://.godot/imported/emote_darkness_0000.png-7669c0c9cfb09432bb37925cadf9a7ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/temp_art/mouths/mouth_small.png"
-dest_files=["res://.godot/imported/mouth_small.png-af8beb95a1897ce6dde815f8b5052190.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/darkness/emote_darkness_0000.png"
+dest_files=["res://.godot/imported/emote_darkness_0000.png-7669c0c9cfb09432bb37925cadf9a7ff.ctex"]
 
 [params]
 

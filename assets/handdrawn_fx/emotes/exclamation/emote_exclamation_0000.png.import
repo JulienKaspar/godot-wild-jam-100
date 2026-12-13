@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0qa7o63u2gw1"
-path="res://.godot/imported/eyes_big.png-b990ce28fc15fc131d28eb313bb56ed6.ctex"
+uid="uid://b886rv1n1qtvn"
+path="res://.godot/imported/emote_exclamation_0000.png-31a3c8ecc9f4a04b5ef566e246c45701.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/temp_art/eyes/eyes_big.png"
-dest_files=["res://.godot/imported/eyes_big.png-b990ce28fc15fc131d28eb313bb56ed6.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/exclamation/emote_exclamation_0000.png"
+dest_files=["res://.godot/imported/emote_exclamation_0000.png-31a3c8ecc9f4a04b5ef566e246c45701.ctex"]
 
 [params]
 

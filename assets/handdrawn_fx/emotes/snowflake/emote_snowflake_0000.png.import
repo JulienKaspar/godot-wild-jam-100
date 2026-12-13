@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2wad3r1j3xjh"
-path="res://.godot/imported/eyes_alert.png-77dcebc110493ee107beb0b3c8c8125f.ctex"
+uid="uid://cgo8gld5uiwng"
+path="res://.godot/imported/emote_snowflake_0000.png-a5e527751040e12e84e2902ac4b8111d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/temp_art/eyes/eyes_alert.png"
-dest_files=["res://.godot/imported/eyes_alert.png-77dcebc110493ee107beb0b3c8c8125f.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/snowflake/emote_snowflake_0000.png"
+dest_files=["res://.godot/imported/emote_snowflake_0000.png-a5e527751040e12e84e2902ac4b8111d.ctex"]
 
 [params]
 

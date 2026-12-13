@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgldthbtwqtbb"
-path="res://.godot/imported/body_terra.png-61c661fd7c4c134035d21c6d1da16082.ctex"
+uid="uid://c0a3vp3lrvhvw"
+path="res://.godot/imported/emote_arrow_0000.png-0dceacac6921fd0ff880e2ad0907c224.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/temp_art/bodies/body_terra.png"
-dest_files=["res://.godot/imported/body_terra.png-61c661fd7c4c134035d21c6d1da16082.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/arrow/emote_arrow_0000.png"
+dest_files=["res://.godot/imported/emote_arrow_0000.png-0dceacac6921fd0ff880e2ad0907c224.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdgjunsfyf75l"
-path="res://.godot/imported/mouth_smile.png-57a94f6ee05d7671e3237504993616e7.ctex"
+uid="uid://b1uwxcqc1oyyq"
+path="res://.godot/imported/emote_fire_0000.png-a9b3e977e8877cfacce5ed5f90e6d1d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/temp_art/mouths/mouth_smile.png"
-dest_files=["res://.godot/imported/mouth_smile.png-57a94f6ee05d7671e3237504993616e7.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/fire/emote_fire_0000.png"
+dest_files=["res://.godot/imported/emote_fire_0000.png-a9b3e977e8877cfacce5ed5f90e6d1d2.ctex"]
 
 [params]
 
