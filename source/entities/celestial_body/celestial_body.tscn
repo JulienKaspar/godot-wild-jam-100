@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
 [ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
+[ext_resource type="SpriteFrames" uid="uid://bup7b3jw5djoc" path="res://resources/planets/animations/emote_sprite_frames.tres" id="9_fgwbo"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
 [sub_resource type="Curve2D" id="Curve2D_cy22x"]
@@ -57,6 +58,15 @@ animation = &"jules_neutral"
 frame_progress = 0.2986615
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Emotes" type="AnimatedSprite2D" parent="BodyParts" unique_id=1009490546]
+unique_name_in_owner = true
+position = Vector2(30.000002, -91)
+scale = Vector2(0.53239584, 0.53239584)
+sprite_frames = ExtResource("9_fgwbo")
+script = ExtResource("4_5glci")
+frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]

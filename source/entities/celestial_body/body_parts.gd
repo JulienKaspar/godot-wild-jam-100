@@ -6,9 +6,14 @@ class_name BodyParts
 @onready var planet: CelestialBody = owner
 @onready var body: ImportableSprite2D = %Body
 @onready var face: ImportableSprite2D = %Face
+@onready var emotes: ImportableSprite2D = %Emotes
 
 @onready var body_prefix: String
 @onready var face_prefix: String
+
+
+func _ready() -> void:
+	emotes.hide()
 
 
 func init_body_tint(color: Color) -> void:

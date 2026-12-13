@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bup7b3jw5djoc"]
+
+[ext_resource type="Texture2D" uid="uid://c0a3vp3lrvhvw" path="res://assets/handdrawn_fx/emotes/arrow/emote_arrow_0000.png" id="1_sbyb2"]
+[ext_resource type="Texture2D" uid="uid://c1d00t0ua43pl" path="res://assets/handdrawn_fx/emotes/darkness/emote_darkness_0000.png" id="2_w5704"]
+[ext_resource type="Texture2D" uid="uid://b886rv1n1qtvn" path="res://assets/handdrawn_fx/emotes/exclamation/emote_exclamation_0000.png" id="3_kj16d"]
+[ext_resource type="Texture2D" uid="uid://d2hpn7fen68mm" path="res://assets/handdrawn_fx/emotes/fight/emote_fight_0000.png" id="4_4nufo"]
+[ext_resource type="Texture2D" uid="uid://b1uwxcqc1oyyq" path="res://assets/handdrawn_fx/emotes/fire/emote_fire_0000.png" id="5_pnbd2"]
+[ext_resource type="Texture2D" uid="uid://t2krs4g8rror" path="res://assets/handdrawn_fx/emotes/heart/emote_heart_0000.png" id="6_u32im"]
+[ext_resource type="Texture2D" uid="uid://cgo8gld5uiwng" path="res://assets/handdrawn_fx/emotes/snowflake/emote_snowflake_0000.png" id="7_ucxod"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sbyb2")
+}],
+"loop": 1,
+"name": &"arrow",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w5704")
+}],
+"loop": 1,
+"name": &"darkness",
+"speed": 30.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kj16d")
+}],
+"loop": 1,
+"name": &"exclamation",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4nufo")
+}],
+"loop": 1,
+"name": &"fight",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pnbd2")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_u32im")
+}],
+"loop": 1,
+"name": &"heart",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ucxod")
+}],
+"loop": 1,
+"name": &"snowflake",
+"speed": 30.0
+}]
