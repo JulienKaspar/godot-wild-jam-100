@@ -14,6 +14,8 @@ enum FaceTypes {
 	JULES = 1,
 	BUBU = 2,
 	HUGO = 3,
+	HENRI = 4,
+	JOSEPHINE = 5,
 }
 
 # Configuration

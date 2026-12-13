@@ -47,6 +47,12 @@ func init_face_type(type: CelestialBody.FaceTypes) -> void:
 		CelestialBody.FaceTypes.HUGO:
 			face.play("hugo_neutral")
 			face_prefix = "hugo"
+		CelestialBody.FaceTypes.HENRI:
+			face.play("henri_neutral")
+			face_prefix = "henri"
+		CelestialBody.FaceTypes.JOSEPHINE:
+			face.play("josephine_neutral")
+			face_prefix = "josephine"
 
 
 func play_neutral_animation() -> void:
