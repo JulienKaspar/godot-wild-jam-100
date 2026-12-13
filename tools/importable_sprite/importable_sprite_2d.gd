@@ -43,6 +43,7 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 			else:
 				next_frame_number = int(frames[next_frame_index].resource_name.split("_")[-1].get_basename())
 				sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
+		ResourceSaver.save(sprite_frames)
 
 
 func _load_imported_animations_from_file(frame_folder: String) -> Array[ImportedAnimation]:

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cbxqkjd3eslv4"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_4tyyw"]
+[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="2_l8evl"]
+
+[node name="SassyJosephine" unique_id=1609519883 instance=ExtResource("1_4tyyw")]
+body_type = 3
+face_type = 5
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
+animation = &"fire_neutral"
+frame_progress = 0.5496183
+
+[node name="Face" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="1" unique_id=1779542436]
+animation = &"josephine_neutral"
+frame_progress = 0.50289476
+
+[node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("2_l8evl")]
+size = 0.041
+speed_multiplier = 4.38
+distance = 90.0

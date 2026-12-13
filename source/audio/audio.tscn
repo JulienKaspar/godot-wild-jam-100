@@ -2,32 +2,85 @@
 
 [ext_resource type="Script" uid="uid://b8kc2288kpy58" path="res://source/audio/audio.gd" id="1_f7g1b"]
 [ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_1cp5b"]
-[ext_resource type="AudioStream" uid="uid://dnkpd18085282" path="res://assets/audio/music/test_loop-base.ogg" id="2_hvx25"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
 [ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
 [ext_resource type="AudioStream" uid="uid://cnsrjuye3l0cd" path="res://assets/audio/music/test_loop-night.ogg" id="3_r5qcu"]
+[ext_resource type="AudioStream" uid="uid://ciql2fv7at4c8" path="res://assets/audio/music/loop_quiet1-dulci.ogg" id="7_r88ro"]
+[ext_resource type="AudioStream" uid="uid://dqmrra28or48t" path="res://assets/audio/music/loop_quiet2-more rhythmic.ogg" id="8_8lbfo"]
+[ext_resource type="AudioStream" uid="uid://c584b5ujrg7bf" path="res://assets/audio/music/loop_quiet3-more_danger.ogg" id="9_7q52i"]
+[ext_resource type="AudioStream" uid="uid://c6eky1fn0tf40" path="res://assets/audio/music/loop_quiet3-much_tuba.ogg" id="10_yxn8h"]
+[ext_resource type="AudioStream" uid="uid://b0ukqcllv6tsv" path="res://assets/audio/music/loop_pompous-fluut.ogg" id="11_bv7a7"]
+[ext_resource type="AudioStream" uid="uid://c40e6ci7bhhbs" path="res://assets/audio/music/loop_pompous-less_fluut.ogg" id="12_5e477"]
 
-[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_hvx25"]
-stream_count = 2
-stream_0/stream = ExtResource("2_hvx25")
-stream_0/volume = 0.0
-stream_1/stream = ExtResource("3_hsm0m")
-stream_1/volume = 0.0
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
+clip_count = 8
+clip_0/name = &"Test Loop Night"
+clip_0/stream = ExtResource("3_r5qcu")
+clip_0/auto_advance = 0
+clip_1/name = &"Loop Quiet 1 Dulci"
+clip_1/stream = ExtResource("7_r88ro")
+clip_1/auto_advance = 0
+clip_2/name = &"Loop Quiet 2 More Rhythmic"
+clip_2/stream = ExtResource("8_8lbfo")
+clip_2/auto_advance = 0
+clip_3/name = &"Loop Quiet 3 More Danger"
+clip_3/stream = ExtResource("9_7q52i")
+clip_3/auto_advance = 0
+clip_4/name = &"Loop Quiet 3 Much Tuba"
+clip_4/stream = ExtResource("10_yxn8h")
+clip_4/auto_advance = 0
+clip_5/name = &"Loop Pompous Fluut"
+clip_5/stream = ExtResource("11_bv7a7")
+clip_5/auto_advance = 0
+clip_6/name = &"Loop Pompous Less Fluut"
+clip_6/stream = ExtResource("12_5e477")
+clip_6/auto_advance = 0
+clip_7/name = &"Loop Menu Main"
+clip_7/stream = ExtResource("3_hsm0m")
+clip_7/auto_advance = 0
+_transitions = {
+Vector2i(-1, -1): {
+"fade_beats": 0.5,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+}
+}
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_1cp5b"]
 polyphony = 16
 
 [node name="Audio" type="Node" unique_id=1342918911]
 script = ExtResource("1_f7g1b")
-ui_audio_select = ExtResource("2_1cp5b")
-ui_audio_focus = ExtResource("3_8gs74")
-music_track_day = SubResource("AudioStreamSynchronized_hvx25")
-music_track_night = ExtResource("3_r5qcu")
+sfx_sound_selector = Dictionary[int, AudioStream]({
+0: null,
+1: null,
+2: null,
+3: null,
+4: null,
+5: null,
+6: null,
+7: null
+})
+emote_sound_selector = Dictionary[int, AudioStream]({
+0: null,
+1: null,
+2: null,
+3: null,
+4: null,
+5: null
+})
+ui_sound_selector = Dictionary[int, AudioStream]({
+0: ExtResource("2_1cp5b"),
+1: ExtResource("3_8gs74"),
+2: null,
+3: null,
+4: null,
+5: null
+})
 
-[node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1955253065]
-bus = &"Music"
-
-[node name="Music2" type="AudioStreamPlayer" parent="." unique_id=429398218]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1653701577]
+stream = SubResource("AudioStreamInteractive_qxxm6")
 bus = &"Music"
 
 [node name="UI" type="AudioStreamPlayer" parent="." unique_id=206088955]
