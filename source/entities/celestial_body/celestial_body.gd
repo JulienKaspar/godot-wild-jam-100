@@ -18,39 +18,51 @@ enum FaceTypes {
 @export var body_type := BodyTypes.TERRA:
 	set(value):
 		body_type = value
-		if body_parts:
-			body_parts.init_body_type(value)
+		if _body_parts:
+			_body_parts.init_body_type(value)
 @export var face_type := FaceTypes.SUN:
 	set(value):
 		face_type = value
-		if body_parts:
-			body_parts.init_face_type(value)
+		if _body_parts:
+			_body_parts.init_face_type(value)
+
+
+# Likes & Dislikes
+@export_group("Likes & Dislikes")
+@export var likes_body_type := Traits.PlanetTypes.NONE
+@export var likes_size := Traits.Sizes.NONE
+@export var likes_satelites := Traits.Satelites.NONE
+@export var dislikes_body_type := Traits.PlanetTypes.NONE
+@export var dislikes_size := Traits.Sizes.NONE
+@export var dislikes_satelites := Traits.Satelites.NONE
 
 # Local reference variables
-@onready var body_parts: BodyParts = %BodyParts
+@onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
 @onready var traits := Traits.new(self)
 
 
 func _ready() -> void:
-	body_parts.init_body_type(body_type)
-	body_parts.init_face_type(face_type)
+	_body_parts.init_body_type(body_type)
+	_body_parts.init_face_type(face_type)
 
 
 class Traits:
 	enum PlanetTypes {
-		NEUTRAL = 0,
-		HOSPITABLE = 1,
-		RADIOACTIVE = 2,
-		GAS = 3,
-		WATER = 4,
-		FIRE = 5,
-		ICE = 6,
+		NONE = 0 ,
+		NEUTRAL = 1,
+		HOSPITABLE = 2,
+		RADIOACTIVE = 3,
+		GAS = 4,
+		WATER = 5,
+		FIRE = 6,
+		ICE = 7,
 	}
 	enum Sizes {
-		AVERAGE = 0,
-		SMALL = 1,
-		BIG = 2,
+		NONE = 0,
+		AVERAGE = 1,
+		SMALL = 2,
+		BIG = 3,
 	}
 	enum Satelites {
 		NONE = 0,
