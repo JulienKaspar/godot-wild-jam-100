@@ -13,6 +13,17 @@ enum SFX_SOUNDS {
 }
 @export var sfx_sound_selector: Dictionary[SFX_SOUNDS, AudioStream]
 
+@export_group("Emotes")
+enum EMOTE_SOUNDS {
+	REACT_JOY = 0, 
+	REACT_ANGER, 
+	REACT_CROWD,
+	REACT_GIGGLE,
+	REACT_CHUCKLE, 
+	REACT_SMOOTCH
+}
+@export var emote_sound_selector: Dictionary[EMOTE_SOUNDS, AudioStream]
+
 @export_group("UI")
 enum UI_SOUNDS {
 	BUTTON_PRESSED = 0,
