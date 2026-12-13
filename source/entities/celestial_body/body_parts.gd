@@ -10,6 +10,11 @@ class_name BodyParts
 @onready var body_prefix: String
 @onready var face_prefix: String
 
+
+func init_body_tint(color: Color) -> void:
+	body.modulate = color
+
+
 ## Set a default body animation based on the set type.
 func init_body_type(type: CelestialBody.BodyTypes) -> void:
 	match type:

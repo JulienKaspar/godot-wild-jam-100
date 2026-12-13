@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="2_14o5l"]
 
 [node name="GassyJules" unique_id=1609519883 instance=ExtResource("1_2lqlp")]
+color_tint = Color(0.93233335, 1, 0.71000004, 1)
 body_type = 4
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
+modulate = Color(0.93233335, 1, 0.71000004, 1)
 animation = &"gas_neutral"
 frame_progress = 0.23214611
 

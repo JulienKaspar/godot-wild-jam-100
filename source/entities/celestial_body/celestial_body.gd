@@ -18,6 +18,11 @@ enum FaceTypes {
 
 # Configuration
 @export_group("Body Parts")
+@export var color_tint := Color.WHITE:
+	set(value):
+		color_tint = value
+		if _body_parts:
+			_body_parts.init_body_tint(value)
 @export var body_type := BodyTypes.WATER:
 	set(value):
 		body_type = value
@@ -48,6 +53,7 @@ enum FaceTypes {
 
 
 func _ready() -> void:
+	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	
