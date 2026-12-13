@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/animations/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
+[ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
@@ -11,6 +12,7 @@
 radius = 60.0
 
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
+position = Vector2(281, 187)
 script = ExtResource("1_ao8w3")
 
 [node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
@@ -26,17 +28,20 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.5586499
+frame_progress = 0.18406998
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="Face" type="AnimatedSprite2D" parent="BodyParts" unique_id=1779542436]
+[node name="FacePivot" type="Node2D" parent="BodyParts" unique_id=1121051676]
+script = ExtResource("6_cy22x")
+
+[node name="Face" type="AnimatedSprite2D" parent="BodyParts/FacePivot" unique_id=1779542436]
 unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.042645365
+frame_progress = 0.70950896
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
