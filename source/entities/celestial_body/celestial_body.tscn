@@ -11,6 +11,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
 radius = 60.0
 
+[sub_resource type="Curve2D" id="Curve2D_cy22x"]
+
 [node name="CelestialBody" type="Node2D" unique_id=1609519883]
 script = ExtResource("1_ao8w3")
 
@@ -27,7 +29,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.48471096
+frame_progress = 0.9700722
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -40,7 +42,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.8170262
+frame_progress = 0.22110544
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -54,3 +56,10 @@ unique_name_in_owner = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickableArea" unique_id=678217347]
 shape = SubResource("CircleShape2D_cy22x")
 debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="OrbitPath" type="Path2D" parent="." unique_id=76740027]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_cy22x")
+
+[node name="OrbitLine" type="Line2D" parent="OrbitPath" unique_id=686229439]
+unique_name_in_owner = true

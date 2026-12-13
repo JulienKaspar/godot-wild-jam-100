@@ -1,5 +1,4 @@
 extends Node2D
-
 class_name OrbitingBody
 
 @export var interaction_radius:float

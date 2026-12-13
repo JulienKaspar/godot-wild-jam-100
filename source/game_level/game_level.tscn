@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cyxlgpjcyhgju" path="res://resources/planets/old_henri.tscn" id="5_wjqkv"]
 [ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/sassy_josephine.tscn" id="6_jb073"]
 
-[node name="GameLevel" type="Node2D" unique_id=615979922]
+[node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 script = ExtResource("1_ilp1r")
+orbit_solver = NodePath("OrbitSolver")
 metadata/_custom_type_script = "uid://do3dew46ybfw5"
 
 [node name="OrbitSolver" type="Node2D" parent="." unique_id=2143317504]
@@ -23,9 +24,12 @@ unique_name_in_owner = true
 
 [node name="GassyJules" parent="Planets" unique_id=1970822201 instance=ExtResource("4_furgi")]
 position = Vector2(599, 640)
+initial_velocity = Vector2(2, 0)
 
 [node name="OldHenri" parent="Planets" unique_id=790858036 instance=ExtResource("5_wjqkv")]
 position = Vector2(862, 882)
+initial_velocity = Vector2(3, 0)
 
 [node name="SassyJosephine" parent="Planets" unique_id=1495987836 instance=ExtResource("6_jb073")]
 position = Vector2(1451, 651)
+initial_velocity = Vector2(5, 0)
