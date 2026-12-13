@@ -55,3 +55,4 @@ unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickableArea" unique_id=678217347]
 shape = SubResource("CircleShape2D_cy22x")
+debug_color = Color(0, 0.6, 0.69803923, 0)
