@@ -25,17 +25,27 @@
 [ext_resource type="Texture2D" uid="uid://bkt5r3bqc25o3" path="res://assets/celestial_bodies/animations/faces/hugo_neutral/hugo_neutral_0000.png" id="9_alwqf"]
 [ext_resource type="Texture2D" uid="uid://deb83ojqm6261" path="res://assets/celestial_bodies/animations/faces/sun_sleepy/sun_sleepy_0000.png" id="9_b6th6"]
 [ext_resource type="Texture2D" uid="uid://dbrvslghg40ou" path="res://assets/celestial_bodies/animations/faces/josephine_bad/josephine_bad_0000.png" id="13_3yfm8"]
+[ext_resource type="Texture2D" uid="uid://dx12sltmfus1o" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0000.png" id="13_ofcti"]
 [ext_resource type="Texture2D" uid="uid://dk363owkh16ot" path="res://assets/celestial_bodies/animations/faces/josephine_good/josephine_good_0000.png" id="14_0i550"]
+[ext_resource type="Texture2D" uid="uid://w7r8acaqca0u" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0001.png" id="14_0qh4c"]
 [ext_resource type="Texture2D" uid="uid://cg0g3od18fugr" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0000.png" id="15_1iil1"]
+[ext_resource type="Texture2D" uid="uid://bfs3cd0ehcuw8" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0002.png" id="15_47cx2"]
 [ext_resource type="Texture2D" uid="uid://1auudencxh4u" path="res://assets/celestial_bodies/animations/faces/josephine_neutral/josephine_neutral_0000.png" id="15_boi0x"]
+[ext_resource type="Texture2D" uid="uid://kcdj0ckv4kv5" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0003.png" id="16_hsnfu"]
 [ext_resource type="Texture2D" uid="uid://bkgj686aihwkf" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0001.png" id="16_otqr2"]
+[ext_resource type="Texture2D" uid="uid://cjpq82jiq80al" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0004.png" id="17_afo27"]
 [ext_resource type="Texture2D" uid="uid://bjuhj78bhkhep" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0002.png" id="17_ofcti"]
+[ext_resource type="Texture2D" uid="uid://dlwmjsdssu70o" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0005.png" id="18_0ni2b"]
 [ext_resource type="Texture2D" uid="uid://c2gkx8dg67yhg" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0003.png" id="18_0qh4c"]
 [ext_resource type="Texture2D" uid="uid://dy6afm7ywy7h" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0004.png" id="19_47cx2"]
 [ext_resource type="Texture2D" uid="uid://drh2f1jivn5pj" path="res://assets/celestial_bodies/animations/faces/louis_bad/louis_bad_0000.png" id="19_c0mqw"]
+[ext_resource type="Texture2D" uid="uid://boigp4nen0csj" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0006.png" id="19_r3spi"]
 [ext_resource type="Texture2D" uid="uid://b7ke63n4o8shf" path="res://assets/celestial_bodies/animations/faces/louis_good/louis_good_0000.png" id="20_1iil1"]
 [ext_resource type="Texture2D" uid="uid://52oysvsrsy60" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0005.png" id="20_hsnfu"]
+[ext_resource type="Texture2D" uid="uid://cq71ygifqs827" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0007.png" id="20_nlaeh"]
+[ext_resource type="Texture2D" uid="uid://vcafjyrxlbww" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0008.png" id="21_d7ddr"]
 [ext_resource type="Texture2D" uid="uid://ccxmop4fqr1q4" path="res://assets/celestial_bodies/animations/faces/louis_neutral/louis_neutral_0000.png" id="21_otqr2"]
+[ext_resource type="Texture2D" uid="uid://cet25p81s5mnv" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0009.png" id="22_1jad1"]
 
 [resource]
 resource_local_to_scene = true
@@ -125,6 +135,41 @@ animations = [{
 "loop": 1,
 "name": &"hugo_neutral",
 "speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_ofcti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_0qh4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_47cx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_hsnfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_afo27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0ni2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_r3spi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_nlaeh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_d7ddr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1jad1")
+}],
+"loop": 0,
+"name": &"josephine_aggravated",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
