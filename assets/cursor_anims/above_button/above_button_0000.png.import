@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cca2whndt53dq"
-path="res://.godot/imported/above_button_1.png-36b46494a3cee30d5ca7fe31b33d4a66.ctex"
+uid="uid://bopg24yr12ojp"
+path="res://.godot/imported/above_button_0000.png-94043c3eba0d22a2f741be4f0665523a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cursor_anims/above_button_1.png"
-dest_files=["res://.godot/imported/above_button_1.png-36b46494a3cee30d5ca7fe31b33d4a66.ctex"]
+source_file="res://assets/cursor_anims/above_button/above_button_0000.png"
+dest_files=["res://.godot/imported/above_button_0000.png-94043c3eba0d22a2f741be4f0665523a.ctex"]
 
 [params]
 

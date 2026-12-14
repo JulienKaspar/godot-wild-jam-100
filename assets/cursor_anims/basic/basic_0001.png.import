@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5dx864e5j7ft"
-path="res://.godot/imported/holding_planet_1.png-eb8002423a611273593fe9726a302fd3.ctex"
+uid="uid://dn573ifvi63d3"
+path="res://.godot/imported/basic_0001.png-d8d8b099e03f74e7fa1c36188e7ee851.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cursor_anims/holding_planet_1.png"
-dest_files=["res://.godot/imported/holding_planet_1.png-eb8002423a611273593fe9726a302fd3.ctex"]
+source_file="res://assets/cursor_anims/basic/basic_0001.png"
+dest_files=["res://.godot/imported/basic_0001.png-d8d8b099e03f74e7fa1c36188e7ee851.ctex"]
 
 [params]
 

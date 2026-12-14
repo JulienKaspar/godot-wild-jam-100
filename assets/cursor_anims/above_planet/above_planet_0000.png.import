@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk3718g7pr3f4"
-path="res://.godot/imported/basic_idle_2.png-82771a61cd4152ae2a46ae704dfb1e2c.ctex"
+uid="uid://bme3cisycw1vk"
+path="res://.godot/imported/above_planet_0000.png-84491818ee51d68738f9c450d08b2c76.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cursor_anims/basic_idle_2.png"
-dest_files=["res://.godot/imported/basic_idle_2.png-82771a61cd4152ae2a46ae704dfb1e2c.ctex"]
+source_file="res://assets/cursor_anims/above_planet/above_planet_0000.png"
+dest_files=["res://.godot/imported/above_planet_0000.png-84491818ee51d68738f9c450d08b2c76.ctex"]
 
 [params]
 
