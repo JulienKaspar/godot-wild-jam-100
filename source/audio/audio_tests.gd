@@ -3,7 +3,7 @@ extends Node2D
 @onready var control: Control = $Control
 
 func _ready() -> void:
-	Audio.start_music_player()
+	#Audio.start_music_player()
 	pass
 
 func _on_button_pressed() -> void:
@@ -19,8 +19,7 @@ func _on_button_4_pressed() -> void:
 	Audio.pause_menu_dim(false)
 
 func _on_button_5_pressed() -> void:
-	Audio.stop_music_player()
-
+	Audio.play_emote(Audio.EMOTE_SOUNDS.REACT_CROWD, control.global_position)
 
 func _on_button_6_pressed() -> void:
-	Audio.play_spacial_sfx(Audio.SFX_SOUNDS.SLAP, control.global_position)
+	Audio.play_sfx(Audio.SFX_SOUNDS.SLAP, control.global_position)

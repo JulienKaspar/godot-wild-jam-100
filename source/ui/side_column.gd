@@ -22,18 +22,13 @@ func set_column_mode(mode: ColumnMode):
 		return
 	match mode:
 		ColumnMode.LORE:
-			but_prefs.button_pressed = false
-			but_info.button_pressed = true
 			preferences_ui.visible = false
 			lore_ui.visible = true
 		ColumnMode.PREFERENCES:
-			but_info.button_pressed = false
-			but_prefs.button_pressed = true
 			preferences_ui.visible = true
 			lore_ui.visible = false
 
 func _ready():
-	but_prefs.press()
 	EventBus.active_body_changed.connect(active_body_set)
 	
 func active_body_set(body: CelestialBody):

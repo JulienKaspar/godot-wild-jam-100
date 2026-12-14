@@ -10,12 +10,15 @@ const ZOOM_SPEED_MIN := 0.1
 const ZOOM_SPEED_MAX := 15.0
 
 # How much of the screen's edge should result in edge scrolling, as a ratio.
-const EDGE_SIZE := 0.05
+const EDGE_SIZE := 0.02
 const EDGE_SPEED_MIN := 50
 const EDGE_SPEED_MAX := 1000
 
 const WASD_SPEED = 1000
 const WASD_MULT = 3
+
+const DRAG_MOUSE = MouseButton.MOUSE_BUTTON_RIGHT
+var prev_mouse_pos: Vector2
 
 # We smoothly zoom towards this in _process
 var goal_zoom_level := 1.0:
@@ -31,6 +34,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if zoom_command != 0.0:
 		goal_zoom_level += zoom_command * ZOOM_INCREMENT
 		last_zoom_position = get_mouse_as_ratio()
+
+	# Start of a mouse drag.
+	if event is InputEventMouseButton and event.button_index == DRAG_MOUSE and event.is_pressed():
+		prev_mouse_pos = event.position
 
 func _process(delta: float) -> void:
 	var screen_size: Vector2 = get_viewport().get_visible_rect().size
@@ -54,21 +61,6 @@ func _process(delta: float) -> void:
 
 		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 
-	### EDGE SCROLL
-	var speed_factor := 0.0
-	if mouse_ratio.x < -1.0 + EDGE_SIZE:
-		speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
-	elif mouse_ratio.x > 1.0 - EDGE_SIZE:
-		speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
-	elif mouse_ratio.y < -1.0 + EDGE_SIZE:
-		speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
-	elif mouse_ratio.y > 1.0 - EDGE_SIZE:
-		speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
-
-	if speed_factor > 0.0:
-		speed_factor = clamp(speed_factor, 0.0, 1.0)
-		goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
-
 	### WASD
 	var move_x = Input.get_axis("move_cam_left", "move_cam_right")
 	var move_y = Input.get_axis("move_cam_up", "move_cam_down")
@@ -80,6 +72,27 @@ func _process(delta: float) -> void:
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
 	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
+	if Input.is_mouse_button_pressed(DRAG_MOUSE):
+		### MOUSE DRAG
+		goal_offset -= get_mouse_delta()
+		prev_mouse_pos = get_viewport().get_mouse_position()
+	else:
+		### EDGE SCROLL
+		var speed_factor := 0.0
+		if mouse_ratio.x < -1.0 + EDGE_SIZE:
+			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
+		elif mouse_ratio.x > 1.0 - EDGE_SIZE:
+			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
+		elif mouse_ratio.y < -1.0 + EDGE_SIZE:
+			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
+		elif mouse_ratio.y > 1.0 - EDGE_SIZE:
+			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
+
+		if speed_factor > 0.0:
+			speed_factor = clamp(speed_factor, 0.0, 1.0)
+			goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
+
+
 	### Apply Smoothed offset
 	var offset_delta: Vector2 = goal_offset-offset
 	var MAX_SPEED = 2000.0
@@ -87,10 +100,15 @@ func _process(delta: float) -> void:
 
 	offset += offset_delta.normalized() * offset_hurry * delta	
 
-
 func get_mouse_as_ratio() -> Vector2:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	return to_screenspace_relative(mouse_pos)
+
+func get_mouse_delta() -> Vector2:
+	"""Return how much the mouse moved since previous frame."""
+	if not prev_mouse_pos:
+		return Vector2.ZERO
+	return (get_viewport().get_mouse_position() - prev_mouse_pos) / zoom.x
 
 func to_screenspace_relative(vec: Vector2) -> Vector2:
 	"""Return a screenspace absolute coordinate as -1 to +1 range."""

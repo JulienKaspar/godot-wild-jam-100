@@ -16,8 +16,8 @@
 [ext_resource type="AudioStream" uid="uid://b0ukqcllv6tsv" path="res://assets/audio/music/loop_pompous-fluut.ogg" id="11_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://c40e6ci7bhhbs" path="res://assets/audio/music/loop_pompous-less_fluut.ogg" id="12_5e477"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yxn8h"]
-random_pitch = 1.03736
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r88ro"]
+random_pitch = 1.0408412
 streams_count = 3
 stream_0/stream = ExtResource("3_8lbfo")
 stream_1/stream = ExtResource("4_yxn8h")
@@ -75,7 +75,8 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 })
 emote_sound_selector = Dictionary[int, AudioStream]({
 0: null,
-2: SubResource("AudioStreamRandomizer_yxn8h"),
+1: null,
+2: SubResource("AudioStreamRandomizer_r88ro"),
 3: null,
 4: null,
 5: null

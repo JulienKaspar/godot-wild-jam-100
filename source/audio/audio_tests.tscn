@@ -14,52 +14,42 @@ offset_bottom = 40.0
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=500069759]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 9.375
-anchor_bottom = 14.35
+anchor_left = 18.05
+anchor_top = 1.025
+anchor_right = 31.225
+anchor_bottom = 25.575
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=676569154]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 19
 size_flags_vertical = 20
 
 [node name="Button" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=730498507]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Test Track1"
 
 [node name="Button2" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=870246776]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Test Track2"
 
 [node name="Button3" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1783607553]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Dim music for pause menu"
 
 [node name="Button4" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=883763259]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 text = "Bring music back"
 
 [node name="Button5" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1550437163]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Start Music Player"
+text = "The GASP Button"
 
 [node name="Button6" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=4823877]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Play spacial SFX"
+text = "Play Spacial SFX"
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
