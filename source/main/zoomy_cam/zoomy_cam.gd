@@ -106,12 +106,12 @@ func get_mouse_as_ratio() -> Vector2:
 	return to_screenspace_relative(mouse_pos)
 
 func get_mouse_delta() -> Vector2:
-	"""Return how much the mouse moved since previous frame."""
+	# Return how much the mouse moved since previous frame.
 	if not prev_mouse_pos:
 		return Vector2.ZERO
 	return (get_viewport().get_mouse_position() - prev_mouse_pos) / zoom.x
 
 func to_screenspace_relative(vec: Vector2) -> Vector2:
-	"""Return a screenspace absolute coordinate as -1 to +1 range."""
+	# Return a screenspace absolute coordinate as -1 to +1 range.
 	var screen_size: Vector2 = get_viewport().get_visible_rect().size
 	return vec / screen_size * 2.0 - Vector2.ONE

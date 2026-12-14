@@ -36,15 +36,24 @@ func init_face_type(type: CelestialBody.FaceTypes) -> void:
 	play_animation("neutral")
 
 
+func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
+		sprite.play(animation_name)
+	else:
+		push_warning("%s has no animation '%s'" % [name, animation_name])
+
+
 ## Uses the configured body and face types to choose the matching animation.
 func play_animation(animation_name: String) -> void:
-	body.play(body_prefix + "_" + animation_name)
-	face.play(face_prefix + "_" + animation_name)
+	if body_prefix:
+		_play_if_exists(body, body_prefix + "_" + animation_name)
+	if face_prefix:
+		_play_if_exists(face, face_prefix + "_" + animation_name)
 
 
 func play_emote(animation_name: String) -> void:
 	emotes.show()
-	emotes.play(animation_name)
+	_play_if_exists(emotes, animation_name)
 
 
 func stop_emotes() -> void:

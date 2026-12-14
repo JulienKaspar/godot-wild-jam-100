@@ -41,7 +41,7 @@ func start_happyness() -> void:
 	got_happy.emit()
 	
 	
-func receive_body_interaction(reaction: Reactions) -> void:
+func receive_body_interaction(_reaction: Reactions) -> void:
 	pass
 
 
