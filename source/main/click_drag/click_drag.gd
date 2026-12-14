@@ -11,6 +11,7 @@ const MAX_DOTS = 10
 const DOTS_DISTANCE = 50.0
 
 func _ready():
+	hide()
 	EventBus.body_grab_start.connect(init_drag)
 	EventBus.body_grab_end.connect(end_drag)
 

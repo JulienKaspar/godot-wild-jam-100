@@ -8,9 +8,9 @@ var mouse_inside := true
 @export var pointing_texture: Texture2D
 
 func _ready():
+	hide()
 	if Engine.is_editor_hint():
 		return
-	hide()
 	EventBus.hide_cursor_request.connect(hide_cursor)
 	EventBus.show_cursor_request.connect(show_cursor)
 	frame_changed.connect(update_cursor)
@@ -21,11 +21,9 @@ func _ready():
 	update_cursor()
 
 func hide_cursor():
-	hide()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func show_cursor():
-	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_mouse_entered():
