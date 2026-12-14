@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5spd71xrkqpd"
-path="res://.godot/imported/emote_fight.png-1f3d337d22912ca59e796b4a5bfb6b10.ctex"
+uid="uid://331xhdfx7hao"
+path="res://.godot/imported/heart_up_0000.png-4fef83f0325545b4b7cade74dc481561.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/emote_fight.png"
-dest_files=["res://.godot/imported/emote_fight.png-1f3d337d22912ca59e796b4a5bfb6b10.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/heart_up/heart_up_0000.png"
+dest_files=["res://.godot/imported/heart_up_0000.png-4fef83f0325545b4b7cade74dc481561.ctex"]
 
 [params]
 

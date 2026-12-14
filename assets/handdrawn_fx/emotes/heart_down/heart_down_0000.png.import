@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkutwn4xxs8hg"
-path="res://.godot/imported/emote_snowflake.png-b69dbe8965621072b6c46bef0c615538.ctex"
+uid="uid://nry4xryyuxmd"
+path="res://.godot/imported/heart_down_0000.png-b1806a502b7554fca3c9a37b09253793.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/emote_snowflake.png"
-dest_files=["res://.godot/imported/emote_snowflake.png-b69dbe8965621072b6c46bef0c615538.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/heart_down/heart_down_0000.png"
+dest_files=["res://.godot/imported/heart_down_0000.png-b1806a502b7554fca3c9a37b09253793.ctex"]
 
 [params]
 
