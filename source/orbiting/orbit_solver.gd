@@ -16,8 +16,9 @@ class BodyState:
 	var acceleration:Vector2 	= Vector2.ZERO
 	
 class InteractionResource:
+	signal on_interaction 						# Connection to fire when the resource gets actevated
+	
 	var sim_body:SimulatedBody					# The source body of this interaction
-	var on_interaction:Signal					# Connection to fire when the resource gets actevated
 	var interaction_mask_opt:int 	= -1		# The mask of the interaction
 	var interaction_mask_req:int 	= 0			# The mask of the interaction
 	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
