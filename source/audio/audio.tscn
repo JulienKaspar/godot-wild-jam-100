@@ -5,16 +5,18 @@
 [ext_resource type="AudioStream" uid="uid://d21jhd5xi6xhj" path="res://assets/audio/sfx/sfx_slap.ogg" id="2_r88ro"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
 [ext_resource type="AudioStream" uid="uid://dh18elqrtdjfy" path="res://assets/audio/emote/emote_crowd_gasp1.ogg" id="3_8lbfo"]
-[ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
 [ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="4_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="5_bv7a7"]
-[ext_resource type="AudioStream" uid="uid://ciql2fv7at4c8" path="res://assets/audio/music/loop_quiet1-dulci.ogg" id="7_r88ro"]
-[ext_resource type="AudioStream" uid="uid://dqmrra28or48t" path="res://assets/audio/music/loop_quiet2-more rhythmic.ogg" id="8_8lbfo"]
-[ext_resource type="AudioStream" uid="uid://cck1hn2vh08i7" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
-[ext_resource type="AudioStream" uid="uid://c584b5ujrg7bf" path="res://assets/audio/music/loop_quiet3-more_danger.ogg" id="9_7q52i"]
-[ext_resource type="AudioStream" uid="uid://c6eky1fn0tf40" path="res://assets/audio/music/loop_quiet3-much_tuba.ogg" id="10_yxn8h"]
-[ext_resource type="AudioStream" uid="uid://b0ukqcllv6tsv" path="res://assets/audio/music/loop_pompous-fluut.ogg" id="11_bv7a7"]
-[ext_resource type="AudioStream" uid="uid://c40e6ci7bhhbs" path="res://assets/audio/music/loop_pompous-less_fluut.ogg" id="12_5e477"]
+[ext_resource type="AudioStream" uid="uid://ddwojqg83icno" path="res://assets/audio/music/loop_main_menu.ogg" id="8_5e477"]
+[ext_resource type="AudioStream" uid="uid://ddw4s8e6w0na" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
+[ext_resource type="AudioStream" uid="uid://7w0e7jtlg2a4" path="res://assets/audio/music/loop_+1.ogg" id="10_qxxm6"]
+[ext_resource type="AudioStream" uid="uid://bqsqxj018na4g" path="res://assets/audio/music/loop_++1.ogg" id="11_eo8fy"]
+[ext_resource type="AudioStream" uid="uid://be5l0ki82c8fc" path="res://assets/audio/music/loop_+++1.ogg" id="12_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://dx5dcdn6t4gk5" path="res://assets/audio/music/loop_-1.ogg" id="13_e1mn1"]
+[ext_resource type="AudioStream" uid="uid://bkoqetslkrn6f" path="res://assets/audio/music/loop_--1.ogg" id="14_anc4k"]
+[ext_resource type="AudioStream" uid="uid://cm50e32ym0mcb" path="res://assets/audio/music/loop_---1.ogg" id="15_38r0y"]
+[ext_resource type="AudioStream" uid="uid://fig3q46ffvw5" path="res://assets/audio/music/event_lose.ogg" id="16_m2y4c"]
+[ext_resource type="AudioStream" uid="uid://devqs3s4b3jan" path="res://assets/audio/music/event_win.ogg" id="17_fg5er"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r88ro"]
 random_pitch = 1.0408412
@@ -24,34 +26,760 @@ stream_1/stream = ExtResource("4_yxn8h")
 stream_2/stream = ExtResource("5_bv7a7")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
-clip_count = 8
-clip_0/name = &"Loop Neutral"
-clip_0/stream = ExtResource("8_yxn8h")
+clip_count = 10
+clip_0/name = &"Loop Main Menu"
+clip_0/stream = ExtResource("8_5e477")
 clip_0/auto_advance = 0
-clip_1/name = &"Loop Quiet 1 Dulci"
-clip_1/stream = ExtResource("7_r88ro")
+clip_1/name = &"Loop Neutral"
+clip_1/stream = ExtResource("8_yxn8h")
 clip_1/auto_advance = 0
-clip_2/name = &"Loop Quiet 2 More Rhythmic"
-clip_2/stream = ExtResource("8_8lbfo")
+clip_2/name = &"Loop Mood +"
+clip_2/stream = ExtResource("10_qxxm6")
 clip_2/auto_advance = 0
-clip_3/name = &"Loop Quiet 3 More Danger"
-clip_3/stream = ExtResource("9_7q52i")
+clip_3/name = &"Loop Mood ++"
+clip_3/stream = ExtResource("11_eo8fy")
 clip_3/auto_advance = 0
-clip_4/name = &"Loop Quiet 3 Much Tuba"
-clip_4/stream = ExtResource("10_yxn8h")
+clip_4/name = &"Loop Mood +++"
+clip_4/stream = ExtResource("12_5g0nf")
 clip_4/auto_advance = 0
-clip_5/name = &"Loop Pompous Fluut"
-clip_5/stream = ExtResource("11_bv7a7")
+clip_5/name = &"Loop Mood -"
+clip_5/stream = ExtResource("13_e1mn1")
 clip_5/auto_advance = 0
-clip_6/name = &"Loop Pompous Less Fluut"
-clip_6/stream = ExtResource("12_5e477")
+clip_6/name = &"Loop Mood --"
+clip_6/stream = ExtResource("14_anc4k")
 clip_6/auto_advance = 0
-clip_7/name = &"Loop Menu Main"
-clip_7/stream = ExtResource("3_hsm0m")
+clip_7/name = &"Loop Mood ---"
+clip_7/stream = ExtResource("15_38r0y")
 clip_7/auto_advance = 0
+clip_8/name = &"Event Lose"
+clip_8/stream = ExtResource("16_m2y4c")
+clip_8/auto_advance = 0
+clip_9/name = &"Event Win"
+clip_9/stream = ExtResource("17_fg5er")
+clip_9/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
-"fade_beats": 0.5,
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(-1, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(-1, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(-1, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(0, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(0, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(1, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(1, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(2, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(2, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(2, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(3, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(3, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(3, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(4, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(4, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(5, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(5, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(5, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(6, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(6, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(6, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(7, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(7, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(7, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(8, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(8, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(8, 9): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, -1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 0): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(9, 1): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 1,
+"to_time": 1
+},
+Vector2i(9, 2): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 3): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 4): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 5): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 6): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 7): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 8): {
+"fade_beats": 0.3,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(9, 9): {
+"fade_beats": 0.3,
 "fade_mode": 3,
 "from_time": 2,
 "to_time": 1
