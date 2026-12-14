@@ -9,12 +9,9 @@ extends HBoxContainer
 @onready var preference_label = %Complaint
 
 @export var title: String:
-	get:
-		return title_label.text
 	set(value):
-		if not title_label:
-			return
-		title_label.text = value
+		title = value
+		update()
 
 @export var is_positive := false:
 	set(value):
@@ -22,24 +19,24 @@ extends HBoxContainer
 		update()
 
 @export var preference_text: String:
-	get:
-		return preference_label.text
 	set(value):
-		if not preference_label:
-			return
-		preference_label.text = value
+		preference_text = value
+		update()
 
 @export var preference_active: bool:
 	set(value):
 		preference_active = value
-		exclamation.modulate.a = float(value)
-		preference_label.visible = value
 		update()
 
 func _ready():
-	preference_active = preference_active
+	update()
 
 func update():
-	if preference_active:
-		happy_heart.visible = is_positive
-		sad_heart.visible = not is_positive
+	if not is_node_ready():
+		return
+	title_label.text = title
+	preference_label.text = preference_text
+	preference_label.visible = preference_active
+	exclamation.modulate.a = float(preference_active)
+	happy_heart.visible = is_positive
+	sad_heart.visible = not is_positive
