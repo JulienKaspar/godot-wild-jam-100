@@ -14,15 +14,18 @@ func _ready():
 	EventBus.body_hovered.connect(on_planet_hover)
 	EventBus.body_unhovered.connect(on_planet_unhover)
 
-	EventBus.body_grab_start.connect(on_planet_grab)
+	EventBus.body_clicked.connect(on_planet_grab)
 	EventBus.body_grab_end.connect(on_planet_release)
 
 func set_anim(anim_name: String):
 	animation = anim_name
 	last_switch = Time.get_ticks_msec()
 
-func on_planet_grab(_planet: CelestialBody):
-	set_anim("holding_planet")
+func on_planet_grab(_planet: CelestialBody, event: InputEventMouseButton):
+	if event.is_action_pressed("grab"):
+		set_anim("holding_planet")
+	else:
+		set_anim("above_planet")
 
 func on_planet_release(_planet: CelestialBody):
 	set_anim("basic")

@@ -11,12 +11,22 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 	hide()
+	EventBus.hide_cursor_request.connect(hide_cursor)
+	EventBus.show_cursor_request.connect(show_cursor)
 	frame_changed.connect(update_cursor)
 	animation_changed.connect(update_cursor, CONNECT_DEFERRED)
 	get_tree().root.size_changed.connect(update_cursor)
 	get_window().mouse_entered.connect(_on_mouse_entered)
 	get_window().mouse_exited.connect(_on_mouse_exited)
 	update_cursor()
+
+func hide_cursor():
+	hide()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+func show_cursor():
+	show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_mouse_entered():
 	mouse_inside = true
