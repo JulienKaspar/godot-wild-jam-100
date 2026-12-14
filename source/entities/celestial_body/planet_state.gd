@@ -4,7 +4,8 @@ class_name PlanetState
 signal got_happy
 signal got_sad
 signal got_neutral
-signal reacted(reaction: Reactions)
+signal reacted
+#signal reacted(reaction: Reactions)
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.2
@@ -28,19 +29,25 @@ enum Reactions {
 	
 }
 var reaction_effects : Dictionary[Reactions, Callable] = {
-	Reactions.NONE 		: reset_reaction,
+	Reactions.NONE 		: func no_reaction(): pass,
 	Reactions.ANGERED 	: trigger_progressive_bad,
 	Reactions.DELIGHTED : trigger_progressive_good,
 	Reactions.STARTLED 	: trigger_one_off_bad,
 	Reactions.BEMUSED 	: trigger_one_off_good
 }
 
-var mood_meter := 0.0
+var mood_meter := 0.0:
+	set(value):
+		mood_meter = clamp(value, -1.0, 1.0)
 var current_mood := Moods.NEUTRAL
 var current_progressive_effects := ProgressiveEffects.NONE
 
+@onready var reaction_timout := _create_timer(0.5, reset_reaction)
+
 
 func _process(delta: float) -> void:
+	print("mood_meter = " + str(mood_meter))
+	
 	# Gradual shift or resetting of the mood
 	match current_progressive_effects:
 		ProgressiveEffects.NONE:
@@ -53,26 +60,45 @@ func _process(delta: float) -> void:
 
 
 func receive_body_interaction(reaction: Reactions) -> void:
-	pass
-
-
-## Instant one time hit to the mood.
-func trigger_one_off_bad() -> void:
-	mood_meter -= 0.4
-
-
-## Instant one time boost to the mood.
-func trigger_one_off_good() -> void:
-	mood_meter += 0.4
-
-
-func trigger_progressive_bad() -> void:
-	current_progressive_effects = ProgressiveEffects.NEGATIVE
-
-
-func trigger_progressive_good() -> void:
-	current_progressive_effects = ProgressiveEffects.POSITIVE
+	reaction_effects[reaction].call()
 
 
 func reset_reaction() -> void:
 	current_progressive_effects = ProgressiveEffects.NONE
+	got_neutral.emit()
+
+
+## Instant one time hit to the mood.
+func trigger_one_off_bad() -> void:
+	if not reaction_timout.is_stopped():
+		mood_meter -= 0.4
+	reaction_timout.start()
+	reacted.emit()
+
+
+## Instant one time boost to the mood.
+func trigger_one_off_good() -> void:
+	if not reaction_timout.is_stopped():
+		mood_meter += 0.4
+	reaction_timout.start()
+
+
+func trigger_progressive_bad() -> void:
+	current_progressive_effects = ProgressiveEffects.NEGATIVE
+	reaction_timout.start()
+
+
+func trigger_progressive_good() -> void:
+	current_progressive_effects = ProgressiveEffects.POSITIVE
+	reaction_timout.start()
+
+
+func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:
+	var timer := Timer.new()
+	timer.wait_time = duration
+	timer.autostart = start
+	timer.one_shot = one_shot
+	timer.timeout.connect(callback)
+	add_child(timer)
+	
+	return timer

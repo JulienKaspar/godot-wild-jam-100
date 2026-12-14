@@ -72,9 +72,10 @@ func _ready() -> void:
 	clickable_area.input_event.connect(_on_clicked)
 	
 	# Connect animations playing when state changes
-	state.got_happy.connect(_body_parts.play_animation.bind("good"))
-	state.got_neutral.connect(_body_parts.play_animation.bind("neutral"))
-	state.got_sad.connect(_body_parts.play_animation.bind("bad"))
+	state.got_happy.connect(_body_parts.play_animation.bind("sleepy"))
+	state.got_neutral.connect(_body_parts.play_animation.bind("pleased"))
+	state.got_sad.connect(_body_parts.play_animation.bind("pissed"))
+	state.reacted.connect(_body_parts.play_animation.bind("screaming"))
 	
 	if body_type == BodyTypes.SUN: 
 		drag_acceleration = 0.0
@@ -148,3 +149,6 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	start_pos = get_viewport().get_mouse_position()
 
 	EventBus.active_body_changed.emit(self)
+	
+	# TEMP: Test reaction
+	state.receive_body_interaction(PlanetState.Reactions.ANGERED)

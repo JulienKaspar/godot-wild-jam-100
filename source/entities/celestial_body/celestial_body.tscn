@@ -17,6 +17,7 @@ radius = 60.0
 
 [node name="CelestialBody" type="Node2D" unique_id=1738850127]
 script = ExtResource("1_ao8w3")
+face_type = 0
 initial_velocity = Vector2(3, 0)
 sun_interaction = ExtResource("2_isgb7")
 metadata/_custom_type_script = "uid://b8c3j8mx8lql"
@@ -42,7 +43,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.8665688
+frame_progress = 0.8389464
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -54,14 +55,15 @@ script = ExtResource("6_cy22x")
 unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
-animation = &"jules_neutral"
-frame_progress = 0.2986615
+animation = &"hugo_neutral"
+frame_progress = 0.2474728
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Emotes" type="AnimatedSprite2D" parent="BodyParts" unique_id=1009490546]
 unique_name_in_owner = true
+visible = false
 position = Vector2(30.000002, -91)
 scale = Vector2(0.53239584, 0.53239584)
 sprite_frames = ExtResource("9_fgwbo")
