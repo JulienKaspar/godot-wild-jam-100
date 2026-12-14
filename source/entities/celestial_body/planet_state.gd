@@ -52,6 +52,10 @@ func _process(delta: float) -> void:
 			mood_meter += mood_change_speed * delta
 
 
+func receive_body_interaction(reaction: Reactions) -> void:
+	pass
+
+
 ## Instant one time hit to the mood.
 func trigger_one_off_bad() -> void:
 	mood_meter -= 0.4
