@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://b6xjhl174tcp1" path="res://assets/ui/pause_and_play_buttons/play_3_neutral.png" id="10_wdgrs"]
 [ext_resource type="Texture2D" uid="uid://dh05gao4x4d1a" path="res://assets/ui/pause_and_play_buttons/play_3_active.png" id="11_1fw32"]
 [ext_resource type="Texture2D" uid="uid://c1vaawc46w06s" path="res://assets/ui/pause_and_play_buttons/play_3_hovered.png" id="12_40oxq"]
-[ext_resource type="Script" uid="uid://bud0n6l056qy5" path="res://source/ui/better_texture_button.gd" id="15_36mn3"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_7eqte"]
 action = &"speed_pause"
@@ -118,4 +117,3 @@ texture_pressed = ExtResource("11_1fw32")
 texture_hover = ExtResource("12_40oxq")
 ignore_texture_size = true
 stretch_mode = 4
-script = ExtResource("15_36mn3")

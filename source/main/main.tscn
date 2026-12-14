@@ -1,29 +1,19 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
-[ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam.tscn" id="1_qkuhj"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://bq52c15avvrl6" path="res://source/game_level/game_level.tscn" id="2_l81uv"]
+[ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
 
-[node name="Node2D" type="Node2D" unique_id=1745432324]
+[node name="Game" type="Node2D" unique_id=1745432324]
 
 [node name="ZoomyCam" parent="." unique_id=109402963 instance=ExtResource("1_qkuhj")]
 position = Vector2(967, 541)
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1385211436]
-z_index = -4096
-texture_repeat = 2
-position = Vector2(-18500, -18500)
-scale = Vector2(0.365, 0.365)
-texture = ExtResource("1_h5hv5")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 100000, 100000)
-metadata/_edit_lock_ = true
+[node name="Background" parent="." unique_id=2091759681 instance=ExtResource("5_2a4ee")]
 
 [node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("2_l81uv")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
 [node name="UI" parent="CanvasLayer" unique_id=1275971305 instance=ExtResource("2_h5hv5")]
-metadata/_edit_lock_ = true
