@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyw422vpr0od3"
-path="res://.godot/imported/fog_anim_0004.png-1f1c028ac1afd72e70dcd9a25c3e91ce.ctex"
+uid="uid://cb01v26c5mwik"
+path="res://.godot/imported/blue_fog.png-e63aab65d68d1eab353519de38c94f82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/patterns/fog_anim/fog_anim_0004.png"
-dest_files=["res://.godot/imported/fog_anim_0004.png-1f1c028ac1afd72e70dcd9a25c3e91ce.ctex"]
+source_file="res://assets/patterns/fog_anim/blue_fog.png"
+dest_files=["res://.godot/imported/blue_fog.png-e63aab65d68d1eab353519de38c94f82.ctex"]
 
 [params]
 

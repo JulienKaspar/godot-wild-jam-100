@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dl5o5j078y41i"
-path="res://.godot/imported/fog_anim_0010.png-7c1c1460d553762b969c52942e7d2336.ctex"
+uid="uid://bmgp1wi6hk0il"
+path="res://.godot/imported/pink_fog.png-dd7d33001edc8c9e6bb4837171f144d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/patterns/fog_anim/fog_anim_0010.png"
-dest_files=["res://.godot/imported/fog_anim_0010.png-7c1c1460d553762b969c52942e7d2336.ctex"]
+source_file="res://assets/patterns/fog_anim/pink_fog.png"
+dest_files=["res://.godot/imported/pink_fog.png-dd7d33001edc8c9e6bb4837171f144d7.ctex"]
 
 [params]
 
