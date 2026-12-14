@@ -17,6 +17,7 @@ class BodyState:
 	
 class InteractionResource:
 	var sim_body:SimulatedBody					# The source body of this interaction
+	var on_interaction:Signal					# Connection to fire when the resource gets actevated
 	var interaction_mask_opt:int 	= -1		# The mask of the interaction
 	var interaction_mask_req:int 	= 0			# The mask of the interaction
 	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
@@ -94,6 +95,8 @@ func solve_step(prev_cache_start:int, current_cache_start:int, step_interactions
 			step_interactions[interaction_count].body_b_id 	 = dest_body.id
 			step_interactions[interaction_count].interaction = possible_interaction
 			interaction_count += 1
+			
+			possible_interaction.on_interaction.emit()
 			
 	for body in bodies:
 		var prev_sim_state :BodyState = cache_state[prev_cache_start + body.id]

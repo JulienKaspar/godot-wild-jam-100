@@ -16,10 +16,11 @@ func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 		
 	return res
 
-func to_solver_resource() -> OrbitSolver.InteractionResource:
+func to_solver_resource(body:CelestialBody) -> OrbitSolver.InteractionResource:
 	var solver_iteraction:OrbitSolver.InteractionResource = OrbitSolver.InteractionResource.new()
 	solver_iteraction.interaction_mask_req = trait_list_to_mask(trait_all)
 	solver_iteraction.interaction_mask_opt = trait_list_to_mask(trait_any)
+	solver_iteraction.on_interaction.connect(body.interaction_found.bind(self))
 	if planet_name != "":
 		solver_iteraction.interaction_uid = planet_name.hash()
 	solver_iteraction.distance 			= distance

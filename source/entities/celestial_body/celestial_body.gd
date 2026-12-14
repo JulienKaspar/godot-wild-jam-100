@@ -97,7 +97,7 @@ func _register_in_orbit_solver() -> void:
 	
 	var solver_iteractions:Array[OrbitSolver.InteractionResource]
 	for interaction in interactions:
-		solver_iteractions.append(interaction.to_solver_resource())
+		solver_iteractions.append(interaction.to_solver_resource(self))
 	
 	var unique_id := -1	
 	if body_name != "":
