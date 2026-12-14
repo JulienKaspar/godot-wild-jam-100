@@ -3,8 +3,10 @@ class_name UI_PreferenceItem
 extends HBoxContainer
 
 @onready var exclamation = %Exclamation
+@onready var sad_heart = %SadHeart
+@onready var happy_heart = %HappyHeart
 @onready var title_label = %Title
-@onready var complaint_label = %Complaint
+@onready var preference_label = %Complaint
 
 @export var title: String:
 	get:
@@ -14,22 +16,30 @@ extends HBoxContainer
 			return
 		title_label.text = value
 
-@export var complaint: String:
-	get:
-		return complaint_label.text
+@export var is_positive := false:
 	set(value):
-		if not complaint_label:
-			return
-		complaint_label.text = value
+		is_positive = value
+		update()
 
-@export var complaint_visible: bool:
-	get: return float(complaint_visible)
+@export var preference_text: String:
+	get:
+		return preference_label.text
 	set(value):
-		complaint_visible = value
-		if not (exclamation and complaint_label):
+		if not preference_label:
 			return
+		preference_label.text = value
+
+@export var preference_active: bool:
+	set(value):
+		preference_active = value
 		exclamation.modulate.a = float(value)
-		complaint_label.visible = value
+		preference_label.visible = value
+		update()
 
 func _ready():
-	complaint_visible = complaint_visible
+	preference_active = preference_active
+
+func update():
+	if preference_active:
+		happy_heart.visible = is_positive
+		sad_heart.visible = not is_positive
