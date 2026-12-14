@@ -4,9 +4,9 @@ class_name OrbitSolver
 
 static var cGravPull:float 				= 10
 static var cStep:float 					= 0.033
-@export var cSubStepFrequency:float 	= 5
+@export var cSubStepFrequency:float 	= 2
 @export_range(0.01, 200.0) var dt_mult:float = 1.0
-@export var compute_ahead_time:float 	= 1
+@export var compute_ahead_time:float 	= 20
 
 var accum_delta = 0
 
