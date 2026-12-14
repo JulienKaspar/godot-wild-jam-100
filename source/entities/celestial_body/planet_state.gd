@@ -14,6 +14,11 @@ enum Moods {
 	BAD = 1,
 	GOOD = 2,
 }
+enum ProgressiveEffects {
+	NONE = 0,
+	NEGATIVE = 1,
+	POSITIVE = 2,
+}
 enum Reactions {
 	NONE = 0,
 	ANGERED = 1,
@@ -22,55 +27,48 @@ enum Reactions {
 	BEMUSED = 4,
 	
 }
+var reaction_effects : Dictionary[Reactions, Callable] = {
+	Reactions.NONE 		: reset_reaction,
+	Reactions.ANGERED 	: trigger_progressive_bad,
+	Reactions.DELIGHTED : trigger_progressive_good,
+	Reactions.STARTLED 	: trigger_one_off_bad,
+	Reactions.BEMUSED 	: trigger_one_off_good
+}
 
 var mood_meter := 0.0
 var current_mood := Moods.NEUTRAL
-var current_reaction := Reactions.NONE
-
-@onready var _startled_timer := _create_timer(10.0, _end_startled)
-@onready var _bemused_timer := _create_timer(10.0, _end_bemused)
+var current_progressive_effects := ProgressiveEffects.NONE
 
 
 func _process(delta: float) -> void:
 	# Gradual shift or resetting of the mood
-	match current_reaction:
-		Reactions.NONE:
+	match current_progressive_effects:
+		ProgressiveEffects.NONE:
 			if mood_meter > 0.0:
 				mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
-		Reactions.ANGERED:
+		ProgressiveEffects.NEGATIVE:
 			mood_meter -= mood_change_speed * delta
-		Reactions.DELIGHTED:
+		ProgressiveEffects.POSITIVE:
 			mood_meter += mood_change_speed * delta
 
 
 ## Instant one time hit to the mood.
-func get_startled() -> void:
-	current_reaction = Reactions.STARTLED
+func trigger_one_off_bad() -> void:
 	mood_meter -= 0.4
 
 
 ## Instant one time boost to the mood.
-func get_bemused() -> void:
-	current_reaction = Reactions.STARTLED
+func trigger_one_off_good() -> void:
 	mood_meter += 0.4
 
 
-func _end_startled() -> void:
-	if current_reaction == Reactions.STARTLED:
-		current_reaction = Reactions.NONE
+func trigger_progressive_bad() -> void:
+	current_progressive_effects = ProgressiveEffects.NEGATIVE
 
 
-func _end_bemused() -> void:
-	if current_reaction == Reactions.BEMUSED:
-		current_reaction = Reactions.NONE
+func trigger_progressive_good() -> void:
+	current_progressive_effects = ProgressiveEffects.POSITIVE
 
 
-func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:
-	var timer := Timer.new()
-	timer.wait_time = duration
-	timer.autostart = start
-	timer.one_shot = one_shot
-	timer.timeout.connect(callback)
-	add_child(timer)
-	
-	return timer
+func reset_reaction() -> void:
+	current_progressive_effects = ProgressiveEffects.NONE
