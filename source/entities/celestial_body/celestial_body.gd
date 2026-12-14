@@ -8,6 +8,7 @@ enum BodyTypes {
 	WATER = 2,
 	FIRE = 3,
 	GAS = 4,
+	ICE = 5,
 }
 enum FaceTypes {
 	SUN = 0,
@@ -16,6 +17,7 @@ enum FaceTypes {
 	HUGO = 3,
 	HENRI = 4,
 	JOSEPHINE = 5,
+	LOUIS = 6,
 }
 
 # Configuration
