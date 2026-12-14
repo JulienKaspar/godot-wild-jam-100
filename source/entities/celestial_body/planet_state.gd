@@ -35,6 +35,8 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.STARTLED 	: trigger_one_off_bad,
 	Reactions.BEMUSED 	: trigger_one_off_good
 }
+## Received every game tick but processed only once per frame for performance reasons
+var received_interaction := Reactions.NONE
 
 var mood_meter := 0.0:
 	set(value):
@@ -46,6 +48,7 @@ var current_progressive_effects := ProgressiveEffects.NONE
 
 
 func _process(delta: float) -> void:
+	reaction_effects[received_interaction].call()
 	
 	# Gradual shift or resetting of the mood
 	match current_progressive_effects:
@@ -56,10 +59,13 @@ func _process(delta: float) -> void:
 			mood_meter -= mood_change_speed * delta
 		ProgressiveEffects.POSITIVE:
 			mood_meter += mood_change_speed * delta
+	
+	# Reset received interaction until next process (ticks will set it again)
+	received_interaction = Reactions.NONE
 
 
 func receive_body_interaction(reaction: Reactions) -> void:
-	reaction_effects[reaction].call()
+	received_interaction = reaction
 
 
 func reset_reaction() -> void:
