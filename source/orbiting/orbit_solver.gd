@@ -157,7 +157,7 @@ func set_body_acceleration(body:CelestialBody, acceleration:Vector2):
 	new_state.position 		= Vector2.INF
 	new_state.velocity 		= Vector2.INF
 	new_state.acceleration 	+= acceleration
-	print("Acceleration applied : ", new_state.acceleration)
+	#print("Acceleration applied : ", new_state.acceleration)
 		
 func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
 	var sim_body:SimulatedBody = SimulatedBody.new()
