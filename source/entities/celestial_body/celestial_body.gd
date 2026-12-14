@@ -146,8 +146,6 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
-
-	EventBus.active_body_changed.emit(self)
 	
 	# TEMP: Test reaction
 	state.receive_body_interaction(PlanetState.Reactions.ANGERED)
