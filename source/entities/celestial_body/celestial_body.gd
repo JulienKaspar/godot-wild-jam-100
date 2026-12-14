@@ -69,6 +69,8 @@ func _ready() -> void:
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	
+	clickable_area.mouse_entered.connect(_on_hovered)
+	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
 	
 	# Connect animations playing when state changes
@@ -142,4 +144,14 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	selected = e.pressed == true
 	start_pos = get_viewport().get_mouse_position()
 
-	EventBus.active_body_changed.emit(self)
+	EventBus.body_clicked.emit(self)
+
+
+func _on_hovered() -> void:
+	EventBus.body_hovered.emit(self)
+
+
+func _on_unhovered() -> void:
+	EventBus.body_unhovered.emit(self)
+	if Input.is_action_pressed("grab"):
+		EventBus.body_grab_start.emit(self)
