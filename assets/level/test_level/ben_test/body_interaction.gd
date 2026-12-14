@@ -7,6 +7,7 @@ class_name BodyInteraction
 @export var planet_name:String		 	= ""		# The name of the other planet
 @export var strength:float				= 1.0   	# The strength of the interaction. Negative means push
 @export var distance:float				= 400.0 	# The distance to start the interaction
+@export var reaction: PlanetState.Reactions # The mood effect and animation this interaction causes
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 	var res:int = 0
