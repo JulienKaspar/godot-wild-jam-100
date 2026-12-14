@@ -80,8 +80,19 @@ func setup_ui_audio(node: Node) -> void:
 		n.connect("button_pressed", play_ui_audio.bind(UI_SOUNDS.BUTTON_FOCUS))
 #endregion
 
+#region Emotes
+func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
+	var audio_player = AudioStreamPlayer2D.new()
+	add_child(audio_player)
+	audio_player.bus = "SFX"
+	audio_player.global_position = position
+	audio_player.stream = emote_sound_selector[audio]
+	audio_player.finished.connect(audio_player.queue_free)
+	audio_player.play()
+#endregion
+
 #region SFX Stuff
-func play_spacial_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
+func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	var audio_player = AudioStreamPlayer2D.new()
 	add_child(audio_player)
 	audio_player.bus = "SFX"
