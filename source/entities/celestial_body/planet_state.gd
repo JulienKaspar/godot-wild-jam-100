@@ -36,7 +36,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.BEMUSED 	: trigger_one_off_good
 }
 ## Received every game tick but processed only once per frame for performance reasons
-var received_interaction := Reactions.NONE
+var received_interaction : Array[Reactions]
 
 var mood_meter := 0.0:
 	set(value):
@@ -48,7 +48,18 @@ var current_progressive_effects := ProgressiveEffects.NONE
 
 
 func _process(delta: float) -> void:
-	reaction_effects[received_interaction].call()
+	# TODO: Make this a function to determine the priority. Get accumilation once Ben signals me the right amount
+	var accumilation := 1
+	if received_interaction.has(Reactions.STARTLED):
+		reaction_effects[Reactions.STARTLED].call()
+	elif received_interaction.has(Reactions.BEMUSED):
+		reaction_effects[Reactions.BEMUSED].call()
+	elif received_interaction.has(Reactions.ANGERED):
+		#accumilation = received_interaction.count(Reactions.ANGERED)
+		reaction_effects[Reactions.ANGERED].call()
+	elif received_interaction.has(Reactions.DELIGHTED):
+		#accumilation = received_interaction.count(Reactions.DELIGHTED)
+		reaction_effects[Reactions.DELIGHTED].call()
 	
 	# Gradual shift or resetting of the mood
 	match current_progressive_effects:
@@ -56,17 +67,17 @@ func _process(delta: float) -> void:
 			if mood_meter > 0.0:
 				mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
 		ProgressiveEffects.NEGATIVE:
-			mood_meter -= mood_change_speed * delta
+			mood_meter -= mood_change_speed * accumilation * delta
 		ProgressiveEffects.POSITIVE:
-			mood_meter += mood_change_speed * delta
+			mood_meter += mood_change_speed * accumilation * delta
 	
 	# Reset received interaction until next process (ticks will set it again)
-	received_interaction = Reactions.NONE
+	received_interaction.clear()
 
 
 ## Careful! Received every tick.
 func receive_body_interaction(reaction: Reactions) -> void:
-	received_interaction = reaction
+	received_interaction.append(reaction)
 
 
 func reset_reaction() -> void:
