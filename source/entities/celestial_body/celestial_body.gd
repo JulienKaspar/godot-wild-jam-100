@@ -48,13 +48,14 @@ enum FaceTypes {
 @onready var path: Path2D = %OrbitPath
 @onready var line: Line2D = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var collision_shape: CollisionShape2D = %Collision
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var sun_interaction : BodyInteraction
-var drag_acceleration: float = 10.0
+var drag_acceleration: float = 20.0
 
 var selected := false
 
@@ -125,8 +126,9 @@ func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
 	if selected:
-		var mouse_to_object = (get_viewport().get_mouse_position() - position)
-		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object * drag_acceleration * delta)
+		var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
+		var drag_length = mouse_to_object.length() - collision_shape.shape.radius
+		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object.normalized() * drag_length * drag_acceleration * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
 	line.clear_points()
