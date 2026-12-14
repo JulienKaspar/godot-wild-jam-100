@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cddlhhq62fnei"]
+
+[ext_resource type="Texture2D" uid="uid://o1hobf453v3f" path="res://assets/ui/pause_and_play_buttons/play_1_neutral.png" id="2_0u5ts"]
+[ext_resource type="Texture2D" uid="uid://bhtfidma6uhx2" path="res://assets/ui/pause_and_play_buttons/play_1_active.png" id="3_xk1ru"]
+[ext_resource type="Texture2D" uid="uid://7wpyr635w5ef" path="res://assets/ui/pause_and_play_buttons/play_1_hovered.png" id="4_5ql20"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="5_0u5ts"]
+
+[node name="CuteTexBut" type="TextureButton" unique_id=1442871199]
+custom_minimum_size = Vector2(75, 75)
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+toggle_mode = true
+action_mode = 0
+shortcut_in_tooltip = false
+texture_normal = ExtResource("2_0u5ts")
+texture_pressed = ExtResource("3_xk1ru")
+texture_hover = ExtResource("4_5ql20")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_0u5ts")
