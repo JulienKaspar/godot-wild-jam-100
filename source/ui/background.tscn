@@ -136,7 +136,7 @@ animations = [{
 [node name="Background" type="Node2D" unique_id=2091759681]
 
 [node name="FloorParallax" type="Parallax2D" parent="." unique_id=1498982356]
-scroll_scale = Vector2(0.7, 0.7)
+scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(186, 186)
 repeat_times = 20
 
@@ -148,7 +148,7 @@ texture = ExtResource("1_kr6ly")
 centered = false
 
 [node name="StarsParallax" type="Parallax2D" parent="." unique_id=1625584715]
-scroll_scale = Vector2(1.1, 1.1)
+scroll_scale = Vector2(0.75, 0.75)
 repeat_size = Vector2(372, 372)
 repeat_times = 20
 
@@ -163,16 +163,15 @@ frames_folder = "res://assets/patterns"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="FogParallax" type="Parallax2D" parent="." unique_id=96727384]
-scroll_scale = Vector2(0.8, 0.8)
-repeat_size = Vector2(372, 372)
+scale = Vector2(5, 5)
+repeat_size = Vector2(256, 256)
 repeat_times = 20
 
 [node name="Fog" type="AnimatedSprite2D" parent="FogParallax" unique_id=520191774]
-modulate = Color(1, 1, 1, 0.039215688)
-position = Vector2(960, 540)
-scale = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_usmct")
 animation = &"fog_anim"
+frame = 5
 script = ExtResource("14_n0vug")
 frames_folder = "res://assets/patterns"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
