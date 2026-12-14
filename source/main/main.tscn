@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
-[ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam.tscn" id="1_qkuhj"]
+[ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam/zoomy_cam.tscn" id="1_qkuhj"]
+[ext_resource type="PackedScene" uid="uid://bvmh5u5yda4bv" path="res://source/main/click_drag/click_drag.tscn" id="2_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://bq52c15avvrl6" path="res://source/game_level/game_level.tscn" id="2_l81uv"]
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
@@ -9,6 +10,8 @@
 
 [node name="ZoomyCam" parent="." unique_id=109402963 instance=ExtResource("1_qkuhj")]
 position = Vector2(967, 541)
+
+[node name="ClickDrag" parent="." unique_id=104409597 instance=ExtResource("2_2a4ee")]
 
 [node name="Background" parent="." unique_id=2091759681 instance=ExtResource("5_2a4ee")]
 

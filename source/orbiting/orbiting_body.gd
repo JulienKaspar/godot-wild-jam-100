@@ -1,4 +1,5 @@
 extends Node2D
+
 class_name OrbitingBody
 
 @export var interaction_radius:float
@@ -16,16 +17,16 @@ class_name OrbitingBody
 
 var selected := false
 var start_pos :Vector2
-
-# Called when the node enters the scene tree for the first time.
+#
+## Called when the node enters the scene tree for the first time.
 #func _ready() -> void:
 #	var solver = %OrbitSolver as OrbitSolver
 #	if !solver:
 #		return
 #		
-#	var solver_iteractions:Array[OrbitSolver.InteractionResource]
+#	var solver_interactions:Array[OrbitSolver.InteractionResource]
 #	for interaction in interactions:
-#		solver_iteractions.append(interaction.to_solver_resource())
+#		solver_interactions.append(interaction.to_solver_resource())
 #	
 #	var unique_id := -1	
 #	if body_name != "":
@@ -33,8 +34,8 @@ var start_pos :Vector2
 #	var trait_mask = 0
 #	if traits:
 #		trait_mask = traits.trait_to_mask()
-#	solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
-
+#	solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_interactions)
+#
 #func _process(delta):
 #	var solver = %OrbitSolver as OrbitSolver
 #	if !solver:
@@ -48,9 +49,9 @@ var start_pos :Vector2
 #	line.clear_points()
 #	for pos:Vector2 in future_pos:
 #		line.add_point(to_local(pos))
-
-	#line.points = path.points
-	
+#
+#	#line.points = path.points
+#	
 func _input(event:InputEvent) -> void:
 	if !selected:
 		return

@@ -63,6 +63,8 @@ enum MUSIC_TRACKS {
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
+	
+	start_music_player()
 
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS) -> void:

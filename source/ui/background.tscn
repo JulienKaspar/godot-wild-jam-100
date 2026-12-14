@@ -1,12 +1,6 @@
 [gd_scene format=3 uid="uid://jlqdvo4y8im2"]
 
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
-[ext_resource type="Texture2D" uid="uid://ygt08ph6625r" path="res://assets/patterns/fog_anim/fog_anim_0000.png" id="2_usmct"]
-[ext_resource type="Texture2D" uid="uid://dtn4vgr3udp1d" path="res://assets/patterns/fog_anim/fog_anim_0002.png" id="3_xfm72"]
-[ext_resource type="Texture2D" uid="uid://cyw422vpr0od3" path="res://assets/patterns/fog_anim/fog_anim_0004.png" id="4_h14lq"]
-[ext_resource type="Texture2D" uid="uid://bm3roxh8t82u0" path="res://assets/patterns/fog_anim/fog_anim_0006.png" id="5_wtw8y"]
-[ext_resource type="Texture2D" uid="uid://cth0llgrtbjdd" path="res://assets/patterns/fog_anim/fog_anim_0008.png" id="6_rp7at"]
-[ext_resource type="Texture2D" uid="uid://dl5o5j078y41i" path="res://assets/patterns/fog_anim/fog_anim_0010.png" id="7_nngfm"]
 [ext_resource type="Texture2D" uid="uid://dois8u8yunglq" path="res://assets/patterns/stars_anim/stars_anim_0000.png" id="8_3s0po"]
 [ext_resource type="Texture2D" uid="uid://dwjfrcuy8rro1" path="res://assets/patterns/stars_anim/stars_anim_0001.png" id="9_yqsqq"]
 [ext_resource type="Texture2D" uid="uid://c4jm2u5ma103e" path="res://assets/patterns/stars_anim/stars_anim_0002.png" id="10_deupb"]
@@ -14,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://coyi0ecd8nqiw" path="res://assets/patterns/stars_anim/stars_anim_0004.png" id="12_3wpqe"]
 [ext_resource type="Texture2D" uid="uid://c2oryyt7fgrm2" path="res://assets/patterns/stars_anim/stars_anim_0005.png" id="13_60a7b"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="14_n0vug"]
+[ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
+[ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kr6ly"]
 animations = [{
@@ -24,22 +20,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("2_usmct")
+"texture": null
 }, {
 "duration": 2.0,
-"texture": ExtResource("3_xfm72")
+"texture": null
 }, {
 "duration": 2.0,
-"texture": ExtResource("4_h14lq")
+"texture": null
 }, {
 "duration": 2.0,
-"texture": ExtResource("5_wtw8y")
+"texture": null
 }, {
 "duration": 2.0,
-"texture": ExtResource("6_rp7at")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_nngfm")
+"texture": null
 }],
 "loop": 1,
 "name": &"fog_anim",
@@ -82,27 +78,15 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 2.0,
-"texture": ExtResource("2_usmct")
+"duration": 0.01,
+"texture": ExtResource("15_xfm72")
 }, {
 "duration": 2.0,
-"texture": ExtResource("3_xfm72")
-}, {
-"duration": 2.0,
-"texture": ExtResource("4_h14lq")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_wtw8y")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_rp7at")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_nngfm")
+"texture": ExtResource("16_h14lq")
 }],
 "loop": 1,
 "name": &"fog_anim",
-"speed": 2.0
+"speed": 30.0
 }, {
 "frames": [],
 "loop": 1,
@@ -125,7 +109,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("12_3wpqe")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("13_60a7b")
 }],
 "loop": 1,
@@ -171,7 +155,6 @@ repeat_times = 20
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_usmct")
 animation = &"fog_anim"
-frame = 5
 script = ExtResource("14_n0vug")
 frames_folder = "res://assets/patterns"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"

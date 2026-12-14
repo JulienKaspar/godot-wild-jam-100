@@ -92,17 +92,22 @@ layout_mode = 2
 
 [node name="PreferenceItem" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
 layout_mode = 2
-complaint_visible = true
 
 [node name="PreferenceItem2" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
 layout_mode = 2
-complaint_visible = true
+title = "Hates ice planets"
+is_positive = false
+preference_text = "It's fucking COLD!"
 
 [node name="PreferenceItem3" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
 layout_mode = 2
+title = "Not triggered"
+preference_active = false
 
 [node name="PreferenceItem4" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
 layout_mode = 2
+title = "Also not triggered"
+preference_active = false
 
 [node name="Lore" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=603394344]
 unique_name_in_owner = true

@@ -57,7 +57,6 @@ enum FaceTypes {
 var drag_acceleration: float = 10.0
 
 var selected := false
-var start_pos :Vector2
 
 @onready var body_name: String = self.name
 
@@ -69,6 +68,8 @@ func _ready() -> void:
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	
+	clickable_area.mouse_entered.connect(_on_hovered)
+	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
 	
 	# Connect animations playing when state changes
@@ -114,7 +115,6 @@ func _input(event:InputEvent) -> void:
 		var e = event as InputEventMouseButton
 		if !e.pressed:
 			selected = false
-			start_pos = Vector2.ZERO
 
 
 func _process(delta: float) -> void:
@@ -126,7 +126,7 @@ func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
 	if selected:
-		var mouse_to_object = (get_viewport().get_mouse_position() - start_pos)
+		var mouse_to_object = (get_viewport().get_mouse_position() - position)
 		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object * drag_acceleration * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
@@ -146,9 +146,19 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
-	start_pos = get_viewport().get_mouse_position()
 
 	EventBus.active_body_changed.emit(self)
 	
 	# TEMP: Test reaction
 	state.receive_body_interaction(PlanetState.Reactions.ANGERED)
+	EventBus.body_clicked.emit(self, event)
+
+
+func _on_hovered() -> void:
+	EventBus.body_hovered.emit(self)
+
+
+func _on_unhovered() -> void:
+	EventBus.body_unhovered.emit(self)
+	if Input.is_action_pressed("grab") and Game.grabbed_body == null:
+		EventBus.body_grab_start.emit(self)

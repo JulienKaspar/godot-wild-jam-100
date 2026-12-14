@@ -29,7 +29,7 @@ func set_column_mode(mode: ColumnMode):
 			lore_ui.visible = false
 
 func _ready():
-	EventBus.active_body_changed.connect(active_body_set)
+	EventBus.body_clicked.connect(active_body_set)
 	
 func active_body_set(body: CelestialBody):
 	active_body = body

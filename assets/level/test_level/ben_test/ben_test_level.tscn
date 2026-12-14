@@ -19,6 +19,9 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [node name="OrbitSolver" type="Node2D" parent="." unique_id=844924053]
 unique_name_in_owner = true
 script = ExtResource("1_c2gr3")
+cSubStepFrequency = null
+dt_mult = null
+compute_ahead_time = null
 
 [node name="Bodies" type="Node2D" parent="." unique_id=1438795915]
 
@@ -37,13 +40,13 @@ initial_velocity = Vector2(-3.84, 0)
 interactions = Array[ExtResource("3_karwk")]([ExtResource("4_oo2fj")])
 
 [node name="Josephine" parent="Bodies" unique_id=964232679 instance=ExtResource("2_5xu1j")]
-position = Vector2(1212, -912)
+position = Vector2(1783, -224)
 initial_velocity = Vector2(-3.84, 0)
 body_name = "Josephine"
 interactions = Array[ExtResource("3_karwk")]([ExtResource("7_pmcx1")])
 
 [node name="Boubou" parent="Bodies" unique_id=1978615364 instance=ExtResource("2_5xu1j")]
-position = Vector2(1784, -230)
+position = Vector2(1124, -310)
 initial_velocity = Vector2(-3.84, 0)
 body_name = "Boubou"
 interactions = Array[ExtResource("3_karwk")]([ExtResource("8_2wi8g")])
