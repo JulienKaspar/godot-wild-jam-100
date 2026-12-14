@@ -13,6 +13,7 @@ const ZOOM_SPEED_MAX := 15.0
 const EDGE_SIZE := 0.02
 const EDGE_SPEED_MIN := 50
 const EDGE_SPEED_MAX := 1000
+var edge_scroll_enabled = false
 
 const WASD_SPEED = 1000
 const WASD_MULT = 3
@@ -76,7 +77,7 @@ func _process(delta: float) -> void:
 		### MOUSE DRAG
 		goal_offset -= get_mouse_delta()
 		prev_mouse_pos = get_viewport().get_mouse_position()
-	else:
+	elif edge_scroll_enabled:
 		### EDGE SCROLL
 		var speed_factor := 0.0
 		if mouse_ratio.x < -1.0 + EDGE_SIZE:
