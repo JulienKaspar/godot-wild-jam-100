@@ -10,7 +10,8 @@ enum PlanetTypes {
 	WATER = 5,
 	FIRE = 6,
 	ICE = 7,
-	MAX = 8 # Last value of this enum
+	SUN = 8,
+	MAX = 9 # Last value of this enum
 }
 enum Sizes {
 	NONE = 0,
@@ -44,6 +45,8 @@ func init_from_starting_configuration(planet: CelestialBody) -> void:
 			planet_type = PlanetTypes.FIRE
 		CelestialBody.BodyTypes.GAS:
 			planet_type = PlanetTypes.GAS
+		CelestialBody.BodyTypes.SUN:
+			planet_type = PlanetTypes.SUN
 		_:
 			planet_type = PlanetTypes.NEUTRAL
 	

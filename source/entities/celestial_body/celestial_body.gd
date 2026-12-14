@@ -77,6 +77,7 @@ func _ready() -> void:
 	state.got_happy.connect(_body_parts.play_animation.bind("good"))
 	state.got_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.got_sad.connect(_body_parts.play_animation.bind("bad"))
+	state.reacted.connect(_body_parts.play_animation)
 	
 	if body_type == BodyTypes.SUN: 
 		drag_acceleration = 0.0
@@ -139,16 +140,16 @@ func _update_orbit_and_position(delta: float) -> void:
 ## Triggered every frame where a body interaction is happening with this celestial body.
 ## Passes the relevent information on.
 func interaction_found(interaction: BodyInteraction) -> void:
+	if not interaction.reaction: return
 	state.receive_body_interaction(interaction.reaction)
 
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton: return
-	state.start_happyness()
 	
 	var e = event as InputEventMouseButton
 	selected = e.pressed == true
-
+	
 	EventBus.body_clicked.emit(self, event)
 
 
