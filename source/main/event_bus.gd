@@ -12,3 +12,5 @@ signal pressed_escape
 
 signal hide_cursor_request
 signal show_cursor_request
+
+signal button_clicked(TextureButton)

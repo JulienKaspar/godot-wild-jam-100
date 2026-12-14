@@ -52,12 +52,14 @@ shortcut = SubResource("Shortcut_lm2ar")
 texture_normal = ExtResource("1_hj3bw")
 texture_pressed = ExtResource("2_bh62k")
 texture_hover = ExtResource("3_hieg8")
+metadata/ButtonName = &"PauseButton"
 
 [node name="Speed1" parent="." unique_id=516195866 instance=ExtResource("1_hieg8")]
 layout_mode = 2
 button_pressed = true
 button_group = ExtResource("2_hieg8")
 shortcut = SubResource("Shortcut_36mn3")
+metadata/ButtonName = &"Speed1Button"
 
 [node name="Speed2" parent="." unique_id=885620913 instance=ExtResource("1_hieg8")]
 layout_mode = 2
@@ -66,6 +68,7 @@ shortcut = SubResource("Shortcut_s4y2m")
 texture_normal = ExtResource("7_lm2ar")
 texture_pressed = ExtResource("8_7eqte")
 texture_hover = ExtResource("9_e1kcx")
+metadata/ButtonName = &"Speed2Button"
 
 [node name="Speed3" parent="." unique_id=1489229643 instance=ExtResource("1_hieg8")]
 layout_mode = 2
@@ -74,3 +77,4 @@ shortcut = SubResource("Shortcut_q2nsb")
 texture_normal = ExtResource("10_wdgrs")
 texture_pressed = ExtResource("11_1fw32")
 texture_hover = ExtResource("12_40oxq")
+metadata/ButtonName = &"Speed3Button"

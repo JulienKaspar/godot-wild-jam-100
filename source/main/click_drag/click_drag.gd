@@ -31,7 +31,6 @@ func end_drag(planet: CelestialBody):
 
 func _process(_delta: float):
 	if not (is_node_ready() and visible and dots and Game.grabbed_body):
-		print("Nope.")
 		return
 	start_pos = Game.grabbed_body.position
 	end_pos = get_global_mouse_position()
