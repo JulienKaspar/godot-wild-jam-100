@@ -136,6 +136,12 @@ func _update_orbit_and_position(delta: float) -> void:
 		line.add_point(to_local(pos))
 
 
+## Triggered every frame where a body interaction is happening with this celestial body.
+## Passes the relevent information on.
+func interaction_found(interaction: BodyInteraction) -> void:
+	state.receive_body_interaction(interaction.reaction)
+
+
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton: return
 	state.start_happyness()

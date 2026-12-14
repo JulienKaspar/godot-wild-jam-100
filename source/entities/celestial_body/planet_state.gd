@@ -39,6 +39,10 @@ func start_happyness() -> void:
 	happy_wearoff_timer.start()
 	lonely_trigger_timer.stop()
 	got_happy.emit()
+	
+	
+func receive_body_interaction(reaction: Reactions) -> void:
+	pass
 
 
 func onsetting_loneliness() -> void:
