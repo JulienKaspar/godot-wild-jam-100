@@ -5,31 +5,33 @@
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="2_ys3tk"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_22hta"]
 
-[sub_resource type="Resource" id="Resource_187vo"]
+[sub_resource type="Resource" id="Resource_tlvye"]
 resource_local_to_scene = true
 script = ExtResource("3_22hta")
-size = 1
+planet_type = 8
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_lsfj1"]
+[sub_resource type="Resource" id="Resource_22hta"]
 resource_local_to_scene = true
 script = ExtResource("2_tlvye")
-trait_any = Array[ExtResource("3_22hta")]([SubResource("Resource_187vo")])
+trait_any = Array[ExtResource("3_22hta")]([SubResource("Resource_tlvye")])
+strength = 0.0
+reaction = 1
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [node name="OldHenri" unique_id=1609519883 instance=ExtResource("1_lsfj1")]
 body_type = 4
 face_type = 4
-interactions = Array[ExtResource("2_tlvye")]([SubResource("Resource_lsfj1")])
+interactions = Array[ExtResource("2_tlvye")]([SubResource("Resource_22hta")])
 
-[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 scale = Vector2(0.362509, 0.362509)
 animation = &"gas_neutral"
-frame_progress = 0.22823869
+frame_progress = 0.7158072
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.22823869
+frame_progress = 0.7158072
 
 [node name="Moon1" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("2_ys3tk")]
 size = 0.076

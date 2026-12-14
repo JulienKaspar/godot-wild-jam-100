@@ -4,7 +4,7 @@ class_name PlanetState
 signal got_happy
 signal got_sad
 signal got_neutral
-signal reacted
+signal reacted(reaction: Reactions)
 #signal reacted(reaction: Reactions)
 
 const idle_mood_deterioration := 0.03
@@ -64,6 +64,7 @@ func _process(delta: float) -> void:
 	received_interaction = Reactions.NONE
 
 
+## Careful! Received every tick.
 func receive_body_interaction(reaction: Reactions) -> void:
 	received_interaction = reaction
 

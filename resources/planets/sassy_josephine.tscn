@@ -8,13 +8,15 @@
 [sub_resource type="Resource" id="Resource_qw3nb"]
 resource_local_to_scene = true
 script = ExtResource("3_cmbof")
-size = 1
+planet_type = 8
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [sub_resource type="Resource" id="Resource_cmbof"]
 resource_local_to_scene = true
 script = ExtResource("2_qw3nb")
 trait_any = Array[ExtResource("3_cmbof")]([SubResource("Resource_qw3nb")])
+strength = 0.0
+reaction = 2
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [node name="SassyJosephine" unique_id=1609519883 instance=ExtResource("1_4tyyw")]
@@ -24,11 +26,11 @@ interactions = Array[ExtResource("2_qw3nb")]([SubResource("Resource_cmbof")])
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 animation = &"fire_neutral"
-frame_progress = 0.4612981
+frame_progress = 0.1118176
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"josephine_neutral"
-frame_progress = 0.83958626
+frame_progress = 0.15113744
 
 [node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("2_l8evl")]
 size = 0.041
