@@ -25,7 +25,7 @@ func init_drag(planet: CelestialBody):
 	start_pos = planet.position
 	EventBus.hide_cursor_request.emit()
 
-func end_drag(planet: CelestialBody):
+func end_drag(_planet: CelestialBody):
 	visible = false
 	EventBus.show_cursor_request.emit()
 

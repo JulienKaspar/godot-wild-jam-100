@@ -10,7 +10,7 @@ scale = Vector2(2.326416, 2.326416)
 
 [node name="Body" parent="BodyParts" index="0" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.7641997
+frame_progress = 0.0049054287
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_pleased"

@@ -1,5 +1,7 @@
 extends Node
 
+@warning_ignore_start("unused_signal")
+
 signal body_hovered(CelestialBody)
 signal body_unhovered(CelestialBody)
 

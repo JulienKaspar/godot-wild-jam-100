@@ -47,7 +47,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.8389464
+frame_progress = 0.6501996
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -59,8 +59,8 @@ script = ExtResource("6_cy22x")
 unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
-animation = &"hugo_neutral"
-frame_progress = 0.2474728
+animation = &"jules_neutral"
+frame_progress = 0.91020924
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -81,7 +81,8 @@ unique_name_in_owner = true
 [node name="ClickableArea" type="Area2D" parent="." unique_id=1942722888]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickableArea" unique_id=678217347]
+[node name="Collision" type="CollisionShape2D" parent="ClickableArea" unique_id=678217347]
+unique_name_in_owner = true
 shape = SubResource("CircleShape2D_cy22x")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
