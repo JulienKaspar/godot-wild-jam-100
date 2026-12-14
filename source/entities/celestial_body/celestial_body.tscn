@@ -8,12 +8,16 @@
 [ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
 [ext_resource type="SpriteFrames" uid="uid://bup7b3jw5djoc" path="res://resources/planets/animations/emote_sprite_frames.tres" id="9_fgwbo"]
+[ext_resource type="Script" uid="uid://dgwyiv7ffw44u" path="res://source/entities/celestial_body/temp_mood_bar.gd" id="10_wm8xj"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
 [sub_resource type="Curve2D" id="Curve2D_cy22x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
 radius = 60.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm8xj"]
+bg_color = Color(0.43257108, 0.68158674, 0.209434, 1)
 
 [node name="CelestialBody" type="Node2D" unique_id=1738850127]
 script = ExtResource("1_ao8w3")
@@ -80,3 +84,15 @@ unique_name_in_owner = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickableArea" unique_id=678217347]
 shape = SubResource("CircleShape2D_cy22x")
 debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=593559541]
+offset_left = -64.0
+offset_top = -88.0
+offset_right = 68.0
+offset_bottom = -54.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/fill = SubResource("StyleBoxFlat_wm8xj")
+min_value = -1.0
+max_value = 1.0
+script = ExtResource("10_wm8xj")

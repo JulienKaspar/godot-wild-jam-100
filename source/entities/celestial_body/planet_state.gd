@@ -46,7 +46,6 @@ var current_progressive_effects := ProgressiveEffects.NONE
 
 
 func _process(delta: float) -> void:
-	print("mood_meter = " + str(mood_meter))
 	
 	# Gradual shift or resetting of the mood
 	match current_progressive_effects:
