@@ -37,13 +37,19 @@ func start_happyness() -> void:
 	if current_mood == Moods.GOOD: return
 	current_mood = Moods.GOOD
 	happy_wearoff_timer.start()
+	lonely_trigger_timer.stop()
 	got_happy.emit()
+	
+	
+func receive_body_interaction(reaction: Reactions) -> void:
+	pass
 
 
 func onsetting_loneliness() -> void:
 	if current_mood == Moods.NEUTRAL: return
 	current_mood = Moods.NEUTRAL
 	lonely_trigger_timer.start()
+	happy_wearoff_timer.stop()
 	got_neutral.emit()
 
 func start_loneliness() -> void:

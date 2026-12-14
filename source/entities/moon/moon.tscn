@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b54b1xv1kjp4s"]
 
 [ext_resource type="Script" uid="uid://bpio1bkui5w7q" path="res://source/entities/moon/moon.gd" id="1_jjo2c"]
-[ext_resource type="Texture2D" uid="uid://ins6cj7cm4l2" path="res://assets/celestial_bodies/temp_art/bodies/body_barren.png" id="1_qr514"]
+[ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="2_htk73"]
 [ext_resource type="Script" uid="uid://lxna2fkdamkd" path="res://source/entities/moon/moon_pivot.gd" id="2_jjo2c"]
 
 [node name="Moon" type="Node2D" unique_id=454407711]
@@ -9,12 +9,11 @@ script = ExtResource("1_jjo2c")
 
 [node name="MoonSprite" type="Sprite2D" parent="." unique_id=427042236]
 unique_name_in_owner = true
-position = Vector2(100, 0)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("1_qr514")
+position = Vector2(-87.74047, -47.97508)
+texture = ExtResource("2_htk73")
 
 [node name="MoonPivot" type="Node2D" parent="." unique_id=641479534]
-rotation = 19.825
+rotation = 16.208334
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("2_jjo2c")
 metadata/_custom_type_script = "uid://lxna2fkdamkd"

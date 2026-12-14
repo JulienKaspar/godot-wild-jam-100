@@ -1,9 +1,8 @@
 extends Resource
-
 class_name BodyTraits
 
 enum PlanetTypes {
-	UNSPECIFIED = 0,
+	NONE = 0,
 	NEUTRAL = 1,
 	HOSPITABLE = 2,
 	RADIOACTIVE = 3,
@@ -14,15 +13,15 @@ enum PlanetTypes {
 	MAX = 8 # Last value of this enum
 }
 enum Sizes {
-	UNSPECIFIED = 0,
+	NONE = 0,
 	AVERAGE = 1,
 	SMALL = 2,
 	BIG = 3, 
 	MAX = 4 # Last value of this enum
 }
 enum Satelites {
-	UNSPECIFIED = 0,
-	NONE = 1,
+	NONE = 0,
+	NO_MOONS = 1,
 	MOON = 2,
 	MANY_MOONS = 3,
 	RING = 4,
@@ -33,17 +32,43 @@ enum Satelites {
 @export var size: Sizes
 @export var satelite: Satelites
 
+
+func init_from_starting_configuration(planet: CelestialBody) -> void:
+	
+	match planet.body_type:
+		CelestialBody.BodyTypes.TERRA:
+			planet_type = PlanetTypes.HOSPITABLE
+		CelestialBody.BodyTypes.WATER:
+			planet_type = PlanetTypes.WATER
+		CelestialBody.BodyTypes.FIRE:
+			planet_type = PlanetTypes.FIRE
+		CelestialBody.BodyTypes.GAS:
+			planet_type = PlanetTypes.GAS
+		_:
+			planet_type = PlanetTypes.NEUTRAL
+	
+	# TODO: Size TBA
+	
+	var moon_amount := planet.moons.get_children().size()
+	if moon_amount > 1:
+		satelite = Satelites.MANY_MOONS
+	elif moon_amount > 0:
+		satelite = Satelites.MOON
+	# TODO: RINGS TBA
+	else:
+		satelite = Satelites.NONE
+
 func trait_to_mask() -> int:
 	var res:int = 0
-	if planet_type != BodyTraits.PlanetTypes.UNSPECIFIED:
+	if planet_type != BodyTraits.PlanetTypes.NONE:
 		res |= (1 << planet_type)
 	
 	var planet_end := BodyTraits.PlanetTypes.MAX
-	if size != BodyTraits.Sizes.UNSPECIFIED:
+	if size != BodyTraits.Sizes.NONE:
 		res |= (1 << (size + planet_end))
 		
 	var size_end := planet_end + BodyTraits.PlanetTypes.MAX
-	if satelite != BodyTraits.Satelites.UNSPECIFIED:
+	if satelite != BodyTraits.Satelites.NONE:
 		res |= (1 << (satelite + size_end))
 	
 	assert(BodyTraits.Satelites.MAX + size_end < 64, "Traits don't fit in one 64 bit mask anymore, how did we end up with so many traits??!!")

@@ -28,7 +28,7 @@ class SimulatedBody:
 	var cache_id:int			= 0	# The id of that body resource in the state cache
 	var property_mask:int 		= 0	# Property mask of the interaction
 	var uid:int 				= 0	# The unique id of that body resource
-	var body:OrbitingBody
+	var body:CelestialBody
 
 class FoundInteraction:
 	var body_a_id:int
@@ -136,21 +136,21 @@ func solve_step(prev_cache_start:int, current_cache_start:int, step_interactions
 			sim_state.acceleration = Vector2.ZERO
 			#print("Integrate body : ", body, ", position : ", body.sim_state.position)
 			
-func find_body(body:OrbitingBody) -> SimulatedBody:
+func find_body(body:CelestialBody) -> SimulatedBody:
 	var id = find_body_id(body)
 	if (id < 0):
 		return null
 			
 	return bodies[id]
 
-func find_body_id(body:OrbitingBody) -> int:
+func find_body_id(body:CelestialBody) -> int:
 	for i in range(bodies.size()):
 		if bodies[i].body == body:
 			return i
 			
 	return -1
 
-func set_body_acceleration(body:OrbitingBody, acceleration:Vector2):
+func set_body_acceleration(body:CelestialBody, acceleration:Vector2):
 	var sim_body := bodies[find_body_id(body)]
 	var new_state:BodyState = state_change.get_or_add(sim_body, BodyState.new())
 	
@@ -159,7 +159,7 @@ func set_body_acceleration(body:OrbitingBody, acceleration:Vector2):
 	new_state.acceleration 	+= acceleration
 	print("Acceleration applied : ", new_state.acceleration)
 		
-func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
+func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, property_mask:int, available_interactions:Array[InteractionResource]):
 	var sim_body:SimulatedBody = SimulatedBody.new()
 	sim_body.id = bodies.size()
 	sim_body.cache_id = -1
@@ -178,7 +178,7 @@ func register_body(body:OrbitingBody, initial_velocity:Vector2, uid:int, propert
 		
 	possible_interactions.append_array(available_interactions)
 	
-func remove_body(body:OrbitingBody):
+func remove_body(body:CelestialBody):
 	bodies.erase(body)
 	
 	var interactions_to_remove:Array[int]
@@ -213,7 +213,7 @@ func get_cache_value_interp(body_id:int, value:float) -> BodyState:
 	state.acceleration 	= lerp(state_a.acceleration, state_b.acceleration, interp)
 	return state
 			
-func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> Array[Vector2]:
+func get_body_future_state_range(body:CelestialBody, start:float, end: float) -> Array[Vector2]:
 	var res:Array[Vector2]
 	var body_id:int = find_body_id(body)
 	
@@ -224,7 +224,7 @@ func get_body_future_state_range(body:OrbitingBody, start:float, end: float) -> 
 		res[i] = get_cache_value(bodies[body_id].cache_id, i).position
 	return res
 			
-func get_body_future_state(body:OrbitingBody, delta: float) -> Vector2:
+func get_body_future_state(body:CelestialBody, delta: float) -> Vector2:
 	var body_id:int = find_body_id(body)
 	return get_cache_value_interp(bodies[body_id].cache_id, delta).position
 	

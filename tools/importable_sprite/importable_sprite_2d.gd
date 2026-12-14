@@ -27,22 +27,25 @@ func generate_animations_sprite_3d(frame_folder: String) -> void:
 			
 		sprite_frames.set_animation_speed(imported_anim.animation_name, imported_anim.fps)
 		sprite_frames.set_animation_loop(imported_anim.animation_name, imported_anim.looping)
-		for imported_frame in imported_anim.frames:
-			var current_frame_number := int(imported_frame.resource_name.split("_")[-1].get_basename())
-			var next_frame_number: int
-			var next_frame_index: int = imported_anim.frames.find(imported_frame) + 1
-			var frames := imported_anim.frames
-			if next_frame_index == imported_anim.frames.size():
-				var previous_frame_index: int = imported_anim.frames.find(imported_frame) - 1
-				if previous_frame_index == -1: 
-					next_frame_number = current_frame_number + 1
-					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
-				else:
-					#var previous_frame_number: int = int(frames[previous_frame_index].resource_name.split("_")[-1].get_basename())
-					sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, imported_anim.frame_end - current_frame_number)
+
+		var num_frames = imported_anim.frames.size()
+		for frame_idx: int in num_frames:
+			var current_frame: AnimationFrame = imported_anim.frames[frame_idx]
+			var current_frame_number := int(current_frame.resource_name.split("_")[-1].get_basename())
+			
+			var frame_duration: int
+			if num_frames > frame_idx + 1:
+				# If there is a next frame: Duration is that frame's number minus current.
+				var next_frame: AnimationFrame = imported_anim.frames[frame_idx+1]
+				var next_frame_number := int(next_frame.resource_name.split("_")[-1].get_basename())
+				frame_duration = next_frame_number - current_frame_number
 			else:
-				next_frame_number = int(frames[next_frame_index].resource_name.split("_")[-1].get_basename())
-				sprite_frames.add_frame(imported_anim.animation_name, imported_frame.texture, next_frame_number - current_frame_number)
+				# If there's no next frame, determine duration based on frame_end in the json.
+				# The last frame is meant to play, so this needs +1.
+				# (Eg. Anim with 2 drawings: Frames 01234 and 56789. frame_end is 9, but the last frame's duration is not 9-5=4, it's 10-5=5.
+				frame_duration = (imported_anim.frame_end+1) - current_frame_number
+
+			sprite_frames.add_frame(imported_anim.animation_name, current_frame.texture, frame_duration)
 		ResourceSaver.save(sprite_frames)
 
 

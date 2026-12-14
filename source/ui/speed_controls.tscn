@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b54ps1dwgv1rt"]
+
+[ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="1_hieg8"]
+[ext_resource type="Texture2D" uid="uid://bokut0fvi03qr" path="res://assets/ui/pause_and_play_buttons/pause_neutral.png" id="1_hj3bw"]
+[ext_resource type="Texture2D" uid="uid://dinm7xiun7d7q" path="res://assets/ui/pause_and_play_buttons/pause_active.png" id="2_bh62k"]
+[ext_resource type="ButtonGroup" uid="uid://da0qy5idkqsre" path="res://source/ui/speed_button_group.tres" id="2_hieg8"]
+[ext_resource type="Texture2D" uid="uid://pft5eampbpm0" path="res://assets/ui/pause_and_play_buttons/pause_hovered.png" id="3_hieg8"]
+[ext_resource type="Texture2D" uid="uid://bdhx6wwmvmtxa" path="res://assets/ui/pause_and_play_buttons/play_2_neutral.png" id="7_lm2ar"]
+[ext_resource type="Texture2D" uid="uid://b1qb82g23h17x" path="res://assets/ui/pause_and_play_buttons/play_2_active.png" id="8_7eqte"]
+[ext_resource type="Texture2D" uid="uid://ccdypn7c44v3u" path="res://assets/ui/pause_and_play_buttons/play_2_hovered.png" id="9_e1kcx"]
+[ext_resource type="Texture2D" uid="uid://b6xjhl174tcp1" path="res://assets/ui/pause_and_play_buttons/play_3_neutral.png" id="10_wdgrs"]
+[ext_resource type="Texture2D" uid="uid://dh05gao4x4d1a" path="res://assets/ui/pause_and_play_buttons/play_3_active.png" id="11_1fw32"]
+[ext_resource type="Texture2D" uid="uid://c1vaawc46w06s" path="res://assets/ui/pause_and_play_buttons/play_3_hovered.png" id="12_40oxq"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_7eqte"]
+action = &"speed_pause"
+
+[sub_resource type="Shortcut" id="Shortcut_lm2ar"]
+events = [SubResource("InputEventAction_7eqte")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_sgdoh"]
+action = &"speed_1"
+
+[sub_resource type="Shortcut" id="Shortcut_36mn3"]
+events = [SubResource("InputEventAction_sgdoh")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_lm2ar"]
+action = &"speed_2"
+
+[sub_resource type="Shortcut" id="Shortcut_s4y2m"]
+events = [SubResource("InputEventAction_lm2ar")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_0u5ts"]
+action = &"speed_3"
+
+[sub_resource type="Shortcut" id="Shortcut_q2nsb"]
+events = [SubResource("InputEventAction_0u5ts")]
+
+[node name="SpeedControls" type="HBoxContainer" unique_id=263906310]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1554.0
+offset_bottom = -1005.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pause" parent="." unique_id=1442871199 instance=ExtResource("1_hieg8")]
+layout_mode = 2
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_lm2ar")
+texture_normal = ExtResource("1_hj3bw")
+texture_pressed = ExtResource("2_bh62k")
+texture_hover = ExtResource("3_hieg8")
+
+[node name="Speed1" parent="." unique_id=516195866 instance=ExtResource("1_hieg8")]
+layout_mode = 2
+button_pressed = true
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_36mn3")
+
+[node name="Speed2" parent="." unique_id=885620913 instance=ExtResource("1_hieg8")]
+layout_mode = 2
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_s4y2m")
+texture_normal = ExtResource("7_lm2ar")
+texture_pressed = ExtResource("8_7eqte")
+texture_hover = ExtResource("9_e1kcx")
+
+[node name="Speed3" parent="." unique_id=1489229643 instance=ExtResource("1_hieg8")]
+layout_mode = 2
+button_group = ExtResource("2_hieg8")
+shortcut = SubResource("Shortcut_q2nsb")
+texture_normal = ExtResource("10_wdgrs")
+texture_pressed = ExtResource("11_1fw32")
+texture_hover = ExtResource("12_40oxq")

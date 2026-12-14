@@ -1,13 +1,28 @@
 [gd_scene format=3 uid="uid://cx8le1w2th4nk"]
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_qoioy"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_lhgr3"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_qljfn"]
+
+[sub_resource type="Resource" id="Resource_lhgr3"]
+resource_local_to_scene = true
+script = ExtResource("3_qljfn")
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_qljfn"]
+resource_local_to_scene = true
+script = ExtResource("2_lhgr3")
+trait_any = Array[ExtResource("3_qljfn")]([SubResource("Resource_lhgr3")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
 
 [node name="LonelyJules" unique_id=1609519883 instance=ExtResource("1_qoioy")]
 color_tint = Color(0.71000004, 1, 0.71966666, 1)
+interactions = Array[ExtResource("2_lhgr3")]([SubResource("Resource_qljfn")])
 
-[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="0" unique_id=337055998]
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 modulate = Color(0.71000004, 1, 0.71966666, 1)
-frame_progress = 0.5215049
+frame_progress = 0.7397836
 
-[node name="Face" parent="BodyParts" parent_id_path=PackedInt32Array(162607902) index="1" unique_id=1779542436]
-frame_progress = 0.123092614
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+frame_progress = 0.21502654

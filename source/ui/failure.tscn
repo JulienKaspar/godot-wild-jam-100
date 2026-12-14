@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dbiige5sex6px"]
+
+[ext_resource type="Script" uid="uid://rpk7h7eb8edb" path="res://source/ui/failure.gd" id="1_jbpat"]
+[ext_resource type="Texture2D" uid="uid://dvvh1biq58jly" path="res://assets/failure_message/failure_message.png" id="1_q1fcg"]
+[ext_resource type="Texture2D" uid="uid://cp4ywa0kbrhem" path="res://assets/failure_message/retry_button_neutral.png" id="2_jbpat"]
+[ext_resource type="Texture2D" uid="uid://cgqr0q0b4nnq6" path="res://assets/failure_message/quit_after_failure_button_neutral.png" id="3_rchet"]
+
+[node name="Failure" type="ColorRect" unique_id=1894269855]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.41960785)
+script = ExtResource("1_jbpat")
+
+[node name="Control" type="Control" parent="." unique_id=998381228]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.5
+offset_top = -387.5
+offset_right = 347.5
+offset_bottom = 387.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fail" type="TextureRect" parent="Control" unique_id=192075452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+texture = ExtResource("1_q1fcg")
+expand_mode = 1
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=627391354]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -229.0
+offset_top = -279.44
+offset_right = 229.0
+offset_bottom = -98.43994
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_lock_ = true
+
+[node name="Retry" type="TextureButton" parent="Control/HBoxContainer" unique_id=505125886]
+unique_name_in_owner = true
+layout_mode = 2
+texture_normal = ExtResource("2_jbpat")
+
+[node name="Quit" type="TextureButton" parent="Control/HBoxContainer" unique_id=1567967396]
+unique_name_in_owner = true
+layout_mode = 2
+texture_normal = ExtResource("3_rchet")

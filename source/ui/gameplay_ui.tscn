@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bxjvs6jj14byp"]
 
 [ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column.tscn" id="1_mcman"]
+[ext_resource type="PackedScene" uid="uid://b54ps1dwgv1rt" path="res://source/ui/speed_controls.tscn" id="2_mf8ie"]
+[ext_resource type="PackedScene" uid="uid://dbiige5sex6px" path="res://source/ui/failure.tscn" id="3_fsirk"]
 
 [node name="UI" type="Control" unique_id=1275971305]
 layout_mode = 3
@@ -10,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="SideColumn" parent="." unique_id=571757311 instance=ExtResource("1_mcman")]
 layout_mode = 1
@@ -24,4 +27,20 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
-column_mode = 1
+
+[node name="SpeedControls" parent="." unique_id=263906310 instance=ExtResource("2_mf8ie")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 332.0
+offset_bottom = 95.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Failure" parent="." unique_id=1894269855 instance=ExtResource("3_fsirk")]
+visible = false
+layout_mode = 1
+metadata/_edit_lock_ = true

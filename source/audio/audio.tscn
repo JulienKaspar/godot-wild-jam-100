@@ -2,20 +2,31 @@
 
 [ext_resource type="Script" uid="uid://b8kc2288kpy58" path="res://source/audio/audio.gd" id="1_f7g1b"]
 [ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_1cp5b"]
+[ext_resource type="AudioStream" uid="uid://d21jhd5xi6xhj" path="res://assets/audio/sfx/sfx_slap.ogg" id="2_r88ro"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
+[ext_resource type="AudioStream" uid="uid://dh18elqrtdjfy" path="res://assets/audio/emote/emote_crowd_gasp1.ogg" id="3_8lbfo"]
 [ext_resource type="AudioStream" uid="uid://b13c48xmekbt1" path="res://assets/audio/music/test_loop-strings.ogg" id="3_hsm0m"]
-[ext_resource type="AudioStream" uid="uid://cnsrjuye3l0cd" path="res://assets/audio/music/test_loop-night.ogg" id="3_r5qcu"]
+[ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="4_yxn8h"]
+[ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="5_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://ciql2fv7at4c8" path="res://assets/audio/music/loop_quiet1-dulci.ogg" id="7_r88ro"]
 [ext_resource type="AudioStream" uid="uid://dqmrra28or48t" path="res://assets/audio/music/loop_quiet2-more rhythmic.ogg" id="8_8lbfo"]
+[ext_resource type="AudioStream" uid="uid://cck1hn2vh08i7" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://c584b5ujrg7bf" path="res://assets/audio/music/loop_quiet3-more_danger.ogg" id="9_7q52i"]
 [ext_resource type="AudioStream" uid="uid://c6eky1fn0tf40" path="res://assets/audio/music/loop_quiet3-much_tuba.ogg" id="10_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://b0ukqcllv6tsv" path="res://assets/audio/music/loop_pompous-fluut.ogg" id="11_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://c40e6ci7bhhbs" path="res://assets/audio/music/loop_pompous-less_fluut.ogg" id="12_5e477"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r88ro"]
+random_pitch = 1.0408412
+streams_count = 3
+stream_0/stream = ExtResource("3_8lbfo")
+stream_1/stream = ExtResource("4_yxn8h")
+stream_2/stream = ExtResource("5_bv7a7")
+
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
 clip_count = 8
-clip_0/name = &"Test Loop Night"
-clip_0/stream = ExtResource("3_r5qcu")
+clip_0/name = &"Loop Neutral"
+clip_0/stream = ExtResource("8_yxn8h")
 clip_0/auto_advance = 0
 clip_1/name = &"Loop Quiet 1 Dulci"
 clip_1/stream = ExtResource("7_r88ro")
@@ -56,7 +67,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 0: null,
 1: null,
 2: null,
-3: null,
+3: ExtResource("2_r88ro"),
 4: null,
 5: null,
 6: null,
@@ -65,7 +76,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 emote_sound_selector = Dictionary[int, AudioStream]({
 0: null,
 1: null,
-2: null,
+2: SubResource("AudioStreamRandomizer_r88ro"),
 3: null,
 4: null,
 5: null

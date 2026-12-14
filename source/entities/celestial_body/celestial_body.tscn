@@ -2,32 +2,47 @@
 
 [ext_resource type="Script" uid="uid://b8c3j8mx8lql" path="res://source/entities/celestial_body/celestial_body.gd" id="1_ao8w3"]
 [ext_resource type="Script" uid="uid://c2e7kkb8wry64" path="res://source/entities/celestial_body/body_parts.gd" id="2_5glci"]
+[ext_resource type="Resource" uid="uid://c3o1fis0nxh53" path="res://resources/planets/BodyInteractions/sun_gravity.tres" id="2_isgb7"]
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/animations/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
 [ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
+[ext_resource type="SpriteFrames" uid="uid://bup7b3jw5djoc" path="res://resources/planets/animations/emote_sprite_frames.tres" id="9_fgwbo"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
+
+[sub_resource type="Curve2D" id="Curve2D_cy22x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
 radius = 60.0
 
-[node name="CelestialBody" type="Node2D" unique_id=1609519883]
+[node name="CelestialBody" type="Node2D" unique_id=1738850127]
 script = ExtResource("1_ao8w3")
+initial_velocity = Vector2(3, 0)
+sun_interaction = ExtResource("2_isgb7")
+metadata/_custom_type_script = "uid://b8c3j8mx8lql"
 
 [node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
 script = ExtResource("7_cy22x")
 metadata/_custom_type_script = "uid://ba5uh0crehvgx"
 
-[node name="BodyParts" type="Node2D" parent="." unique_id=162607902]
+[node name="OrbitPath" type="Path2D" parent="." unique_id=76740027]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_cy22x")
+
+[node name="OrbitLine" type="Line2D" parent="OrbitPath" unique_id=686229439]
+unique_name_in_owner = true
+
+[node name="BodyParts" type="Node2D" parent="." unique_id=607762987]
 unique_name_in_owner = true
 script = ExtResource("2_5glci")
+metadata/_custom_type_script = "uid://c2e7kkb8wry64"
 
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=337055998]
 unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.48471096
+frame_progress = 0.8665688
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -40,9 +55,18 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.8170262
+frame_progress = 0.2986615
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Emotes" type="AnimatedSprite2D" parent="BodyParts" unique_id=1009490546]
+unique_name_in_owner = true
+position = Vector2(30.000002, -91)
+scale = Vector2(0.53239584, 0.53239584)
+sprite_frames = ExtResource("9_fgwbo")
+script = ExtResource("4_5glci")
+frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
