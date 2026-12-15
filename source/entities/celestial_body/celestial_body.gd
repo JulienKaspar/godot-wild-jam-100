@@ -25,6 +25,7 @@ enum FaceTypes {
 	HENRI = 4,
 	JOSEPHINE = 5,
 	LOUIS = 6,
+	MARGUERITE = 7,
 }
 enum RingTypes {
 	None = 0,
@@ -98,8 +99,6 @@ enum Atmospheres {
 	set(value):
 		ring_flip = value
 		_body_parts.rings.flip_h = value
-
-# Likes & Dislikes
 
 # Local reference variables
 @onready var game_level: GameLevel = owner
