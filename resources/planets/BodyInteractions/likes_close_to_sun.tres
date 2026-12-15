@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bvi7od840y2ud"]
 
-[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_aq4dj"]
-[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_w5dec"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_q6jph"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_1xcqg"]
 
 [sub_resource type="Resource" id="Resource_aq4dj"]
 resource_local_to_scene = true
-script = ExtResource("2_w5dec")
+script = ExtResource("2_1xcqg")
 planet_type = 8
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 resource_local_to_scene = true
-script = ExtResource("1_aq4dj")
-trait_any = Array[ExtResource("2_w5dec")]([SubResource("Resource_aq4dj")])
+script = ExtResource("1_q6jph")
+trait_any = Array[ExtResource("2_1xcqg")]([SubResource("Resource_aq4dj")])
 strength = 0.0
-distance = 100.0
 reaction = 4
 emote = 5
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

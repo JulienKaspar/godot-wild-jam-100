@@ -1,20 +1,18 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cc2u5b74q3jvq"]
 
-[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_8bpli"]
-[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_2r5bt"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_51shc"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_bre3t"]
 
 [sub_resource type="Resource" id="Resource_8bpli"]
 resource_local_to_scene = true
-script = ExtResource("2_2r5bt")
+script = ExtResource("2_bre3t")
 planet_type = 6
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 resource_local_to_scene = true
-script = ExtResource("1_8bpli")
-trait_any = Array[ExtResource("2_2r5bt")]([SubResource("Resource_8bpli")])
-distance = 100.0
+script = ExtResource("1_51shc")
+trait_any = Array[ExtResource("2_bre3t")]([SubResource("Resource_8bpli")])
 reaction = 3
 emote = 4
-mood_effect = -0.3
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
