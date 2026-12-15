@@ -57,7 +57,10 @@ enum FaceTypes {
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
+var is_dragged := false
 var drag_acceleration: float = 20.0
+var drag_start_pos: Vector2
+var drag_offset_accumulate: Vector2
 
 var selected := false
 
@@ -118,6 +121,10 @@ func _register_in_orbit_solver() -> void:
 func _input(event:InputEvent) -> void:
 	if !selected: return
 	
+
+	if is_dragged and event is InputEventMouseMotion:
+		drag_offset_accumulate += event.relative
+
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if !e.pressed:
@@ -133,9 +140,13 @@ func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
 	if selected and draggable:
-		var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
-		var drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object.normalized() * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
+		var drag_length: float
+		if Game.use_relative_drag:
+			drag_length = drag_offset_accumulate.length()
+		else:
+			var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
+			drag_length = mouse_to_object.length() - collision_shape.shape.radius
+		game_level.orbit_solver.set_body_acceleration(self, drag_offset_accumulate.normalized() * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
 
@@ -179,3 +190,4 @@ func _on_unhovered() -> void:
 	EventBus.body_unhovered.emit(self)
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
+		is_dragged = true
