@@ -4,7 +4,9 @@ class_name CelestialBody
 
 enum BodyTypes {
 	SUN = 0,
-	WATER = 2,
+	WATER_BODY_ADULT = 2,
+	WATER_BODY_SENIOR = 20,
+	WATER_BODY_TINY = 200,
 	FIRE_BODY_ADULT = 3,
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
@@ -38,7 +40,7 @@ enum Atmospheres {
 		color_tint = value
 		if _body_parts:
 			_body_parts.init_body_tint(value)
-@export var body_type := BodyTypes.WATER:
+@export var body_type := BodyTypes.WATER_BODY_ADULT:
 	set(value):
 		body_type = value
 		if _body_parts:
