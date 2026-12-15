@@ -54,6 +54,7 @@ enum FaceTypes {
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var sun_interaction : BodyInteraction
+@export var draggable := true
 var drag_acceleration: float = 20.0
 
 var selected := false
@@ -83,9 +84,7 @@ func _ready() -> void:
 	state.got_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
 	
-	if body_type == BodyTypes.SUN: 
-		drag_acceleration = 0.0
-	else:
+	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
 	
 	_register_in_orbit_solver()
@@ -130,7 +129,7 @@ func _process(delta: float) -> void:
 func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
-	if selected:
+	if selected and draggable:
 		var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
 		var drag_length = mouse_to_object.length() - collision_shape.shape.radius
 		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object.normalized() * drag_length * drag_acceleration * delta)
@@ -170,5 +169,5 @@ func _on_hovered() -> void:
 
 func _on_unhovered() -> void:
 	EventBus.body_unhovered.emit(self)
-	if Input.is_action_pressed("grab") and Game.grabbed_body == null:
+	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)

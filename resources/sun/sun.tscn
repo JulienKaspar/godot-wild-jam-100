@@ -4,6 +4,7 @@
 
 [node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
 body_type = 0
+draggable = false
 
 [node name="BodyParts" parent="." index="2" unique_id=607762987]
 scale = Vector2(2.326416, 2.326416)
