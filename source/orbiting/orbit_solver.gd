@@ -2,11 +2,11 @@ extends Node2D
 
 class_name OrbitSolver
 
-static var cGravPull:float 				= 10
-static var cStep:float 					= 0.033
-@export var cSubStepFrequency:float 	= 2
-@export_range(0.01, 200.0) var dt_mult:float = 1.0
-@export var compute_ahead_time:float 	= 20
+static var cGravPull:float 						= 10
+static var cStep:float 							= 0.033
+@export var cSubStepFrequency:float 			= 2
+@export_range(0.01, 200.0) var dt_mult:float 	= 1.0
+@export var compute_ahead_time:float 			= 20
 
 var accum_delta = 0
 
@@ -37,8 +37,9 @@ class FoundInteraction:
 	var body_b_id:int
 	var interaction:InteractionResource
 	
-var found_interactions:Array[FoundInteraction]
-var temp_step_interactions:Array[FoundInteraction]
+var total_interaction_count = 0
+var per_step_interaction_count:Array[int]
+var all_interactions:Array[FoundInteraction]
 
 var name_cache:Array[String]
 var current_state:Array[Vector2]
@@ -51,16 +52,12 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	found_interactions.resize(1024)
-	for i in range(found_interactions.size()):
-		found_interactions[i] = FoundInteraction.new()
-	temp_step_interactions.resize(1024)
-	for i in range(temp_step_interactions.size()):
-		temp_step_interactions[i] = FoundInteraction.new()
+	all_interactions.resize(16384)
+	for i in range(all_interactions.size()):
+		all_interactions[i] = FoundInteraction.new()
 
-func solve_step(prev_cache_start:int, current_cache_start:int, step_interactions:Array[FoundInteraction]):
-	var interaction_count = 0
-	
+func solve_step(prev_cache_start:int, current_cache_start:int):
+	var start_interaction_id = total_interaction_count
 	# Resolve the interactions for the frame
 	for possible_interaction in possible_interactions:
 		var source_body  := possible_interaction.sim_body
@@ -92,12 +89,10 @@ func solve_step(prev_cache_start:int, current_cache_start:int, step_interactions
 			
 			# Interaction found, compute the properties
 			#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
-			step_interactions[interaction_count].body_a_id 	 = source_body.id
-			step_interactions[interaction_count].body_b_id 	 = dest_body.id
-			step_interactions[interaction_count].interaction = possible_interaction
-			interaction_count += 1
-			
-			possible_interaction.on_interaction.emit()
+			all_interactions[total_interaction_count].body_a_id 	 = source_body.id
+			all_interactions[total_interaction_count].body_b_id 	 = dest_body.id
+			all_interactions[total_interaction_count].interaction	 = possible_interaction
+			total_interaction_count += 1
 			
 	for body in bodies:
 		var prev_sim_state :BodyState = cache_state[prev_cache_start + body.id]
@@ -116,17 +111,18 @@ func solve_step(prev_cache_start:int, current_cache_start:int, step_interactions
 	var substep_dt := cStep / cSubStepFrequency
 	for substep in range(cSubStepFrequency):
 		#print("Substep ", substep)
-				
+		
 		# Solve forces
-		for i in range(interaction_count):
-			var body_a_state :BodyState	= cache_state[current_cache_start + step_interactions[i].body_a_id]
-			var body_b_state :BodyState	= cache_state[current_cache_start + step_interactions[i].body_b_id]
+		for i in range(total_interaction_count - start_interaction_id):
+			var found_interaction:FoundInteraction = all_interactions[start_interaction_id + i]
+			var body_a_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
+			var body_b_state :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
 			
-			var new_state :BodyState	= cache_state[current_cache_start + step_interactions[i].body_a_id]
+			var new_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			
 			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
 			#var dist:float = body_a_state.position.distance_to(body_b_state.position)
-			new_state.acceleration += dir * ((cGravPull * step_interactions[i].interaction.strength))
+			new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
 			#print("Solve interaction body_a : ", body_a_state.acceleration, " != ", step_state[step_interactions[i].body_a_id].acceleration)
 
 		# Per body update
@@ -181,6 +177,8 @@ func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, proper
 		interaction.sim_body = sim_body
 		
 	possible_interactions.append_array(available_interactions)
+	
+	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 	
 func remove_body(body:CelestialBody):
 	bodies.erase(body)
@@ -242,9 +240,11 @@ func compute_future_state(start:float, delta:float):
 	# Computing no iteration is not supported
 	assert(delta > 0)
 		
-	# No new state to compute, ignore for nwo	
+	# No new state to compute, ignore for now
 	if state_change.size() == 0 && start < cStep && cache_state.size() > 0:
 		return
+
+	total_interaction_count = 0
 		
 	var iteration_count:int = ceil(delta / cStep)
 	var prev_size:int = cache_state.size();
@@ -287,13 +287,11 @@ func compute_future_state(start:float, delta:float):
 	state_change.clear()
 
 	for i in range(iteration_count):
-		var step_interactions:Array[FoundInteraction]
-		if i == 0:
-			step_interactions = found_interactions
-		else:
-			step_interactions = temp_step_interactions
-		solve_step(i * bodies.size(), (i+1) * bodies.size(), step_interactions)
-				
+		var start_interation_count:int = total_interaction_count
+		
+		solve_step(i * bodies.size(), (i+1) * bodies.size())
+		per_step_interaction_count[i] = total_interaction_count - start_interation_count
+			
 func _process(delta: float) -> void:
 	accum_delta += delta * dt_mult
 	
@@ -303,7 +301,15 @@ func _process(delta: float) -> void:
 	accum_delta = fmod(accum_delta, cStep)
 	
 	# Apply the state on each body
-	var frame_state:Array[Vector2] = get_future_state(accum_delta)
+	var frame_state:Array[Vector2] = get_future_state(delta)
+		
 	for i in range(bodies.size()):
 		#print("save position : ", bodies[i].body, ", pos : ",current_state[i])
 		bodies[i].body.global_position = frame_state[i]
+	
+	var tot = 0
+	for step in range(ceil(delta/cStep)):
+		for interaction in range(per_step_interaction_count[step]):
+			all_interactions[tot].interaction.on_interaction.emit()
+			tot+=1
+	
