@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="1_hieg8"]
 [ext_resource type="Texture2D" uid="uid://bokut0fvi03qr" path="res://assets/ui/pause_and_play_buttons/pause_neutral.png" id="1_hj3bw"]
 [ext_resource type="Texture2D" uid="uid://dinm7xiun7d7q" path="res://assets/ui/pause_and_play_buttons/pause_active.png" id="2_bh62k"]
-[ext_resource type="ButtonGroup" uid="uid://da0qy5idkqsre" path="res://source/ui/speed_button_group.tres" id="2_hieg8"]
+[ext_resource type="ButtonGroup" uid="uid://da0qy5idkqsre" path="res://source/ui/speed_control/speed_button_group.tres" id="2_hieg8"]
 [ext_resource type="Texture2D" uid="uid://pft5eampbpm0" path="res://assets/ui/pause_and_play_buttons/pause_hovered.png" id="3_hieg8"]
 [ext_resource type="Texture2D" uid="uid://bdhx6wwmvmtxa" path="res://assets/ui/pause_and_play_buttons/play_2_neutral.png" id="7_lm2ar"]
 [ext_resource type="Texture2D" uid="uid://b1qb82g23h17x" path="res://assets/ui/pause_and_play_buttons/play_2_active.png" id="8_7eqte"]

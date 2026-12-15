@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://bq52c15avvrl6" path="res://source/game_level/game_level.tscn" id="2_l81uv"]
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
-[ext_resource type="Script" uid="uid://bdtty6thcmcwv" path="res://source/ui/portrait_viewport.gd" id="6_qkuhj"]
+[ext_resource type="Script" uid="uid://bdtty6thcmcwv" path="res://source/ui/side_column/portrait_viewport.gd" id="6_qkuhj"]
 
 [node name="Game" type="Node2D" unique_id=1745432324]
 

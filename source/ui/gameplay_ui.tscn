@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxjvs6jj14byp"]
 
-[ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column.tscn" id="1_mcman"]
-[ext_resource type="PackedScene" uid="uid://b54ps1dwgv1rt" path="res://source/ui/speed_controls.tscn" id="2_mf8ie"]
+[ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column/side_column.tscn" id="1_mcman"]
+[ext_resource type="PackedScene" uid="uid://b54ps1dwgv1rt" path="res://source/ui/speed_control/speed_controls.tscn" id="2_mf8ie"]
 [ext_resource type="PackedScene" uid="uid://dbiige5sex6px" path="res://source/ui/failure.tscn" id="3_fsirk"]
 
 [node name="UI" type="Control" unique_id=1275971305]

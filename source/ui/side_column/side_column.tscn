@@ -2,10 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="1_ganyp"]
 [ext_resource type="Texture2D" uid="uid://dr71m8d6xs08f" path="res://assets/ui/frame_character_overview.png" id="1_reqyo"]
-[ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column.gd" id="1_sguob"]
-[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/preference_item.tscn" id="2_0juqn"]
+[ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column/side_column.gd" id="1_sguob"]
+[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/preference_item.tscn" id="2_0juqn"]
 [ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="3_cutebut"]
-[ext_resource type="ButtonGroup" uid="uid://dfjv0mm1niarj" path="res://source/ui/side_column_butt_group.tres" id="5_bxacf"]
+[ext_resource type="ButtonGroup" uid="uid://dfjv0mm1niarj" path="res://source/ui/side_column/side_column_butt_group.tres" id="5_bxacf"]
 [ext_resource type="Texture2D" uid="uid://dslarqhvkm2eu" path="res://assets/ui/lore_button_neutral.png" id="5_r7dam"]
 [ext_resource type="Texture2D" uid="uid://y8monibgvwjn" path="res://assets/ui/lore_button_active.png" id="6_bxacf"]
 [ext_resource type="Texture2D" uid="uid://tu3ro7gp53v1" path="res://assets/ui/lore_button_hovered.png" id="7_4cy3r"]
