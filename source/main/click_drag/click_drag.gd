@@ -26,15 +26,19 @@ func init_drag(planet: CelestialBody):
 	start_pos = planet.position
 	EventBus.hide_cursor_request.emit()
 
-func end_drag(_planet: CelestialBody):
+func end_drag(planet: CelestialBody):
 	visible = false
+	planet.is_dragged = false
 	EventBus.show_cursor_request.emit()
 
 func _process(_delta: float):
 	if not (is_node_ready() and visible and dots and Game.grabbed_body):
 		return
 	start_pos = Game.grabbed_body.position
-	end_pos = get_global_mouse_position()
+	if Game.use_relative_drag:
+		end_pos = start_pos + Game.grabbed_body.drag_offset_accumulate
+	else:
+		end_pos = get_global_mouse_position()
 	var vector: Vector2 = end_pos - start_pos
 	var angle: float = atan2(vector.y, vector.x)
 	var needed_dots = vector.length() / DOTS_DISTANCE

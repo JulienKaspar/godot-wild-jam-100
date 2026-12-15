@@ -22,11 +22,11 @@ gradient = SubResource("Gradient_henri")
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 scale = Vector2(0.362509, 0.362509)
 animation = &"gas_neutral"
-frame_progress = 0.6530984
+frame_progress = 0.5282004
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.6530984
+frame_progress = 0.5282004
 
 [node name="Emotes" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="2" unique_id=1009490546]
 visible = false

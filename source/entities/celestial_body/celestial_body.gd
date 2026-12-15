@@ -4,7 +4,7 @@ class_name CelestialBody
 
 enum BodyTypes {
 	SUN = 0,
-	LIFE = 2,
+	WATER = 2,
 	FIRE_BODY_ADULT = 3,
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
@@ -21,6 +21,15 @@ enum FaceTypes {
 	JOSEPHINE = 5,
 	LOUIS = 6,
 }
+enum RingTypes {
+	None = 0,
+	PINK_RING = 1,
+}
+enum Atmospheres {
+	NONE = 0,
+	ATMOSPHERE_ICE = 1,
+	ATMOSPHERE_RADIOACTIVE = 2,
+}
 
 # Configuration
 @export_group("Personality")
@@ -29,7 +38,7 @@ enum FaceTypes {
 		color_tint = value
 		if _body_parts:
 			_body_parts.init_body_tint(value)
-@export var body_type := BodyTypes.LIFE:
+@export var body_type := BodyTypes.WATER:
 	set(value):
 		body_type = value
 		if _body_parts:
@@ -39,6 +48,49 @@ enum FaceTypes {
 		face_type = value
 		if _body_parts:
 			_body_parts.init_face_type(value)
+@export var ring_type := RingTypes.None:
+	set(value):
+		ring_type = value
+		if _body_parts:
+			_body_parts.init_ring_type(value)
+@export var atmosphere_type := Atmospheres.NONE:
+	set(value):
+		atmosphere_type = value
+		if _body_parts:
+			_body_parts.init_atmpshere_type(value)
+@export_group("Element Transforms")
+@export_range(0.5, 1.5) var body_scale := 1.0:
+	set(value):
+		body_scale = value
+		_body_parts.body.scale = (Vector2.ONE * value) * 0.252
+@export var face_offset := Vector2.ZERO:
+	set(value):
+		face_offset = value
+		_body_parts.face.position = face_offset
+@export_range(-1.0, 1.0) var face_rotation := 0.0:
+	set(value):
+		face_rotation = value
+		_body_parts.face.rotation = value
+@export_range(0.5, 1.5) var face_scale := 1.0:
+	set(value):
+		face_scale = value
+		_body_parts.face.scale = (Vector2.ONE * value) * 0.252
+@export_range(0.5, 2.0) var atmosphere_scale := 1.0:
+	set(value):
+		atmosphere_scale = value
+		_body_parts.atmospheres.scale = (Vector2.ONE * value) * 0.252
+@export_range(-1.0, 1.0) var ring_rotation := 0.0:
+	set(value):
+		ring_rotation = value
+		_body_parts.rings.rotation = value
+@export_range(0.5, 1.5) var ring_scale := 1.0:
+	set(value):
+		ring_scale = value
+		_body_parts.rings.scale = (Vector2.ONE * value) * 0.252
+@export var ring_flip := false:
+	set(value):
+		ring_flip = value
+		_body_parts.rings.flip_h = value
 
 # Likes & Dislikes
 @export var interactions: Array[BodyInteraction]
@@ -58,7 +110,11 @@ enum FaceTypes {
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 0.5
+
+var is_dragged := false
 var drag_acceleration: float = 20.0
+var drag_start_pos: Vector2
+var drag_offset_accumulate: Vector2
 
 var selected := false
 var hovered := false
@@ -135,6 +191,10 @@ func _register_in_orbit_solver() -> void:
 func _input(event:InputEvent) -> void:
 	if !selected: return
 	
+
+	if is_dragged and event is InputEventMouseMotion:
+		drag_offset_accumulate += event.relative
+
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if !e.pressed:
@@ -150,9 +210,13 @@ func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
 	if selected and draggable:
-		var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
-		var drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object.normalized() * drag_length * drag_acceleration * delta)
+		var drag_length: float
+		if Game.use_relative_drag:
+			drag_length = drag_offset_accumulate.length()
+		else:
+			var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
+			drag_length = mouse_to_object.length() - collision_shape.shape.radius
+		game_level.orbit_solver.set_body_acceleration(self, drag_offset_accumulate.normalized() * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
 
@@ -173,6 +237,7 @@ func interaction_found(interaction: BodyInteraction) -> void:
 	if interaction.reaction:
 		state.receive_body_interaction(interaction)
 	if interaction.emote:
+		# TODO: This should be hooked up to the state so the correct emote plays with the same reaction.
 		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 		var emote_name :String = _body_parts.EmoteTypes.find_key(interaction.emote)
 		emote_name = emote_name.to_lower()
@@ -198,3 +263,4 @@ func _on_unhovered() -> void:
 	EventBus.body_unhovered.emit(self)
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
+		is_dragged = true

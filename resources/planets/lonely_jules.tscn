@@ -19,7 +19,7 @@ gradient = SubResource("Gradient_jules")
 frame_progress = 0.5539438
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-frame_progress = 0.905312
+frame_progress = 0.8711121
 
 [node name="Emotes" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="2" unique_id=1009490546]
 visible = false

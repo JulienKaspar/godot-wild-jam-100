@@ -25,6 +25,15 @@
 [ext_resource type="Texture2D" uid="uid://drd824d85k2fg" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0003.png" id="11_5sju2"]
 [ext_resource type="Texture2D" uid="uid://d15d28madkomo" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0004.png" id="12_1sal1"]
 [ext_resource type="Texture2D" uid="uid://kuyctpb5ygb" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0005.png" id="13_tiw4x"]
+[ext_resource type="Texture2D" uid="uid://b47buevdmqaaw" path="res://assets/celestial_bodies/animations/bodies/water_body_adult_neutral/water_body_adult_neutral_0000.png" id="23_d2tdw"]
+[ext_resource type="Texture2D" uid="uid://dbudmedkfp7oo" path="res://assets/celestial_bodies/animations/bodies/water_body_adult_neutral/water_body_adult_neutral_0005.png" id="24_ueabq"]
+[ext_resource type="Texture2D" uid="uid://q61gqghe8t08" path="res://assets/celestial_bodies/animations/bodies/water_body_adult_neutral/water_body_adult_neutral_0010.png" id="25_687ud"]
+[ext_resource type="Texture2D" uid="uid://dvcukxhj41q62" path="res://assets/celestial_bodies/animations/bodies/water_body_senior_neutral/water_body_senior_neutral_0000.png" id="26_j6fgn"]
+[ext_resource type="Texture2D" uid="uid://c510o5vfpcfgp" path="res://assets/celestial_bodies/animations/bodies/water_body_senior_neutral/water_body_senior_neutral_0005.png" id="27_apwma"]
+[ext_resource type="Texture2D" uid="uid://byic5mjq1wjru" path="res://assets/celestial_bodies/animations/bodies/water_body_senior_neutral/water_body_senior_neutral_0010.png" id="28_lmayp"]
+[ext_resource type="Texture2D" uid="uid://0fqexlyotlew" path="res://assets/celestial_bodies/animations/bodies/water_body_tiny_neutral/water_body_tiny_neutral_0000.png" id="29_sex84"]
+[ext_resource type="Texture2D" uid="uid://cpbdsarscqrt1" path="res://assets/celestial_bodies/animations/bodies/water_body_tiny_neutral/water_body_tiny_neutral_0005.png" id="30_71p21"]
+[ext_resource type="Texture2D" uid="uid://b16gqxsle1yrr" path="res://assets/celestial_bodies/animations/bodies/water_body_tiny_neutral/water_body_tiny_neutral_0010.png" id="31_epu8w"]
 
 [resource]
 animations = [{
@@ -138,6 +147,48 @@ animations = [{
 "loop": 1,
 "name": &"sun_neutral",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("23_d2tdw")
+}, {
+"duration": 5.0,
+"texture": ExtResource("24_ueabq")
+}, {
+"duration": 5.0,
+"texture": ExtResource("25_687ud")
+}],
+"loop": 1,
+"name": &"water_body_adult_neutral",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("26_j6fgn")
+}, {
+"duration": 5.0,
+"texture": ExtResource("27_apwma")
+}, {
+"duration": 5.0,
+"texture": ExtResource("28_lmayp")
+}],
+"loop": 1,
+"name": &"water_body_senior_neutral",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("29_sex84")
+}, {
+"duration": 5.0,
+"texture": ExtResource("30_71p21")
+}, {
+"duration": 5.0,
+"texture": ExtResource("31_epu8w")
+}],
+"loop": 1,
+"name": &"water_body_tiny_neutral",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 5.0,

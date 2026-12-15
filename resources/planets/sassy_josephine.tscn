@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="2_l8evl"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_qw3nb"]
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="3_qw3nb"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_hospitable.tres" id="4_cmbof"]
+[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_hospitable.tres" id="4_r8vsp"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -13,18 +13,18 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 [node name="SassyJosephine" unique_id=1609519883 instance=ExtResource("1_4tyyw")]
 body_type = 3
 face_type = 5
-interactions = Array[ExtResource("2_qw3nb")]([ExtResource("3_qw3nb"), ExtResource("4_cmbof")])
+interactions = Array[ExtResource("2_qw3nb")]([ExtResource("3_qw3nb"), ExtResource("4_r8vsp")])
 
 [node name="OrbitLine" parent="." index="1" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 animation = &"fire_body_adult_neutral"
-frame_progress = 0.07395775
+frame_progress = 0.14322332
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"josephine_neutral"
-frame_progress = 0.8964564
+frame_progress = 0.48724103
 
 [node name="Emotes" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="2" unique_id=1009490546]
 visible = false
