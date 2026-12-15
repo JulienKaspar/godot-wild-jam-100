@@ -2,34 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_qoioy"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_lhgr3"]
-[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_lhgr3"]
-
-[sub_resource type="Resource" id="Resource_qljfn"]
-resource_local_to_scene = true
-script = ExtResource("3_lhgr3")
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
-[sub_resource type="Resource" id="Resource_02iv1"]
-resource_local_to_scene = true
-script = ExtResource("2_lhgr3")
-trait_any = Array[ExtResource("3_lhgr3")]([SubResource("Resource_qljfn")])
-reaction = 2
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
+[ext_resource type="Resource" uid="uid://2gqdd5huohrn" path="res://resources/planets/BodyInteractions/jules_interaction.tres" id="3_lhgr3"]
 
 [sub_resource type="Gradient" id="Gradient_jules"]
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
 [node name="LonelyJules" unique_id=1609519883 instance=ExtResource("1_qoioy")]
-color_tint = Color(0.71000004, 1, 0.71966666, 1)
-interactions = Array[ExtResource("2_lhgr3")]([SubResource("Resource_02iv1")])
+interactions = Array[ExtResource("2_lhgr3")]([ExtResource("3_lhgr3")])
 
 [node name="OrbitLine" parent="." index="1" unique_id=686229439]
 gradient = SubResource("Gradient_jules")
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
-modulate = Color(0.71000004, 1, 0.71966666, 1)
 frame_progress = 0.5539438
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-frame_progress = 0.93064684
+frame_progress = 0.68250585

@@ -1,14 +1,13 @@
 extends Node2D
 class_name PlanetState
 
-signal got_happy
-signal got_sad
-signal got_neutral
+signal returned_to_happy
+signal returned_to_sad
+signal returned_to_neutral
 signal reacted(reaction: Reactions)
-#signal reacted(reaction: Reactions)
 
 const idle_mood_deterioration := 0.03
-const mood_change_speed := 0.2
+const mood_change_speed := 0.1
 
 enum Moods {
 	NEUTRAL = 0,
@@ -22,92 +21,81 @@ enum ProgressiveEffects {
 }
 enum Reactions {
 	NONE = 0,
-	ANGERED = 1,
-	DELIGHTED = 2,
-	STARTLED = 3,
-	BEMUSED = 4,
+	AGGRAVATED = 3,
+	JOLLIFIED = 4,
 	
 }
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 		: func no_reaction(): pass,
-	Reactions.ANGERED 	: trigger_progressive_bad,
-	Reactions.DELIGHTED : trigger_progressive_good,
-	Reactions.STARTLED 	: trigger_one_off_bad,
-	Reactions.BEMUSED 	: trigger_one_off_good
+	Reactions.AGGRAVATED 	: trigger_one_off_bad,
+	Reactions.JOLLIFIED 	: trigger_one_off_good
 }
 ## Received every game tick but processed only once per frame for performance reasons
-var received_interaction : Array[Reactions]
+var received_interaction : Array[BodyInteraction]
 
 var mood_meter := 0.0:
 	set(value):
 		mood_meter = clamp(value, -1.0, 1.0)
 var current_mood := Moods.NEUTRAL
-var current_progressive_effects := ProgressiveEffects.NONE
 
-@onready var reaction_timout := _create_timer(0.5, reset_reaction)
+@onready var reaction_timout := _create_timer(2.0, reset_reaction)
 
 
 func _process(delta: float) -> void:
 	# TODO: Make this a function to determine the priority. Get accumilation once Ben signals me the right amount
 	var accumilation := 1
-	if received_interaction.has(Reactions.STARTLED):
-		reaction_effects[Reactions.STARTLED].call()
-	elif received_interaction.has(Reactions.BEMUSED):
-		reaction_effects[Reactions.BEMUSED].call()
-	elif received_interaction.has(Reactions.ANGERED):
-		#accumilation = received_interaction.count(Reactions.ANGERED)
-		reaction_effects[Reactions.ANGERED].call()
-	elif received_interaction.has(Reactions.DELIGHTED):
-		#accumilation = received_interaction.count(Reactions.DELIGHTED)
-		reaction_effects[Reactions.DELIGHTED].call()
+	for interaction in received_interaction:
+		if not interaction.reaction:
+			continue
+		if interaction.reaction == Reactions.NONE:
+			continue
+		
+		var reaction_name : String = Reactions.find_key(interaction.reaction)
+		reaction_name = reaction_name.to_lower()
+		
+		if interaction.reaction == Reactions.AGGRAVATED:
+			reaction_effects[Reactions.AGGRAVATED].call()
+			reacted.emit(reaction_name)
+			break
+		elif interaction.reaction == Reactions.JOLLIFIED:
+			reaction_effects[Reactions.JOLLIFIED].call()
+			reacted.emit(reaction_name)
+			break
 	
 	# Gradual shift or resetting of the mood
-	match current_progressive_effects:
-		ProgressiveEffects.NONE:
-			if mood_meter > 0.0:
-				mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
-		ProgressiveEffects.NEGATIVE:
-			mood_meter -= mood_change_speed * accumilation * delta
-		ProgressiveEffects.POSITIVE:
-			mood_meter += mood_change_speed * accumilation * delta
+	if mood_meter > 0.0:
+		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
 	
 	# Reset received interaction until next process (ticks will set it again)
 	received_interaction.clear()
 
 
 ## Careful! Received every tick.
-func receive_body_interaction(reaction: Reactions) -> void:
-	received_interaction.append(reaction)
+func receive_body_interaction(interaction: BodyInteraction) -> void:
+	received_interaction.append(interaction)
 
 
 func reset_reaction() -> void:
-	current_progressive_effects = ProgressiveEffects.NONE
-	got_neutral.emit()
+	if mood_meter > 0.0:
+		returned_to_happy.emit()
+	elif mood_meter < 0.0:
+		returned_to_sad.emit()
+	else:
+		returned_to_neutral.emit()
 
 
 ## Instant one time hit to the mood.
 func trigger_one_off_bad() -> void:
-	if not reaction_timout.is_stopped():
+	if reaction_timout.is_stopped():
 		mood_meter -= 0.4
-	reaction_timout.start()
-	reacted.emit()
+		reaction_timout.start()
 
 
 ## Instant one time boost to the mood.
 func trigger_one_off_good() -> void:
-	if not reaction_timout.is_stopped():
+	if reaction_timout.is_stopped():
 		mood_meter += 0.4
-	reaction_timout.start()
-
-
-func trigger_progressive_bad() -> void:
-	current_progressive_effects = ProgressiveEffects.NEGATIVE
-	reaction_timout.start()
-
-
-func trigger_progressive_good() -> void:
-	current_progressive_effects = ProgressiveEffects.POSITIVE
-	reaction_timout.start()
+		reaction_timout.start()
 
 
 func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:

@@ -5,6 +5,8 @@
 [node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
 body_type = 0
 face_type = 0
+initial_velocity = Vector2(0, 0)
+sun_interaction = null
 draggable = false
 
 [node name="BodyParts" parent="." index="2" unique_id=607762987]
@@ -12,8 +14,8 @@ scale = Vector2(2.326416, 2.326416)
 
 [node name="Body" parent="BodyParts" index="0" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.0049054287
+frame_progress = 0.06124069
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.27373028
+frame_progress = 0.5721571

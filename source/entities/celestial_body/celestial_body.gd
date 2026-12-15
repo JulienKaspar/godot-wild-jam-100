@@ -81,9 +81,9 @@ func _ready() -> void:
 	clickable_area.input_event.connect(_on_clicked)
 	
 	# Connect animations playing when state changes
-	state.got_happy.connect(_body_parts.play_animation.bind("good"))
-	state.got_neutral.connect(_body_parts.play_animation.bind("neutral"))
-	state.got_sad.connect(_body_parts.play_animation.bind("bad"))
+	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
+	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
+	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
 	
 	if body_type != BodyTypes.SUN: 
@@ -152,8 +152,11 @@ func _update_orbit_and_position(delta: float) -> void:
 ## Triggered every frame where a body interaction is happening with this celestial body.
 ## Passes the relevent information on.
 func interaction_found(interaction: BodyInteraction) -> void:
-	if not interaction.reaction: return
-	state.receive_body_interaction(interaction.reaction)
+	if interaction.reaction:
+		state.receive_body_interaction(interaction)
+	if interaction.emote:
+		# TODO: Trigger emote
+		pass
 
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
