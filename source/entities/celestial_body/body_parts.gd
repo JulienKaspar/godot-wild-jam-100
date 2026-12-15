@@ -2,6 +2,17 @@
 extends Node2D
 class_name BodyParts
 
+enum EmoteTypes {
+	NONE = 0,
+	ARROW = 1,
+	DARKNESS = 2,
+	FIGHT = 3, 
+	FIRE = 4, 
+	HEART_UP = 5, 
+	HEART_DOWN = 6,
+	SNOWFLAKE = 7,
+}
+
 # Reference variables
 @onready var planet: CelestialBody = owner
 @onready var body: ImportableSprite2D = %Body

@@ -2,12 +2,14 @@ extends Resource
 
 class_name BodyInteraction
 
-@export var trait_all:Array[BodyTraits]	# The traits taht will trigger the interaction if all are present
-@export var trait_any:Array[BodyTraits]	# The traits that will trigger the interaction if any is present
-@export var planet_name:String		 	= ""		# The name of the other planet
-@export var strength:float				= 1.0   	# The strength of the interaction. Negative means push
-@export var distance:float				= 400.0 	# The distance to start the interaction
-@export var reaction: PlanetState.Reactions # The mood effect and animation this interaction causes
+@export var trait_all:Array[BodyTraits]	## The traits taht will trigger the interaction if all are present
+@export var trait_any:Array[BodyTraits]	## The traits that will trigger the interaction if any is present
+@export var planet_name:String		 	= ""		## The name of the other planet
+@export var strength:float				= 1.0   	## The strength of the interaction. Negative means push
+@export var distance:float				= 400.0 	## The distance to start the interaction
+@export var reaction: PlanetState.Reactions ## The mood effect and animation this interaction causes.
+@export var emote: BodyParts.EmoteTypes ## An emote icon that is spawned when the interaction triggers.
+@export var mood_effect := 0.3 ## One-time addition/subtraction from mood (Mood is in a -1.0 to 1.0 range.
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 	var res:int = 0
