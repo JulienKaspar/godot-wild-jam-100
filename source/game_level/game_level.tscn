@@ -7,53 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cyxlgpjcyhgju" path="res://resources/planets/old_henri.tscn" id="5_wjqkv"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="5_xma0w"]
 [ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/sassy_josephine.tscn" id="6_jb073"]
-[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="6_xma0w"]
-
-[sub_resource type="Resource" id="Resource_qbs4g"]
-resource_local_to_scene = true
-script = ExtResource("6_xma0w")
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
-[sub_resource type="Resource" id="Resource_mefaf"]
-resource_local_to_scene = true
-script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_xma0w")]([SubResource("Resource_qbs4g")])
-reaction = 2
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
-
-[sub_resource type="Resource" id="Resource_kjerm"]
-resource_local_to_scene = true
-script = ExtResource("6_xma0w")
-planet_type = 8
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
-[sub_resource type="Resource" id="Resource_lhgr3"]
-script = ExtResource("6_xma0w")
-planet_type = 6
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
-[sub_resource type="Resource" id="Resource_i281q"]
-resource_local_to_scene = true
-script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_xma0w")]([SubResource("Resource_kjerm"), SubResource("Resource_lhgr3")])
-strength = 0.0
-reaction = 1
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
-
-[sub_resource type="Resource" id="Resource_eao57"]
-resource_local_to_scene = true
-script = ExtResource("6_xma0w")
-planet_type = 8
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
-[sub_resource type="Resource" id="Resource_dqt1j"]
-resource_local_to_scene = true
-script = ExtResource("5_xma0w")
-trait_any = Array[ExtResource("6_xma0w")]([SubResource("Resource_eao57")])
-strength = 0.0
-distance = 800.0
-reaction = 2
-metadata/_custom_type_script = "uid://cr2klyvwguep0"
+[ext_resource type="Resource" uid="uid://2gqdd5huohrn" path="res://resources/planets/BodyInteractions/jules_interaction.tres" id="6_qbs4g"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/henri_interaction.tres" id="8_mefaf"]
+[ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/josephine_interaction.tres" id="10_kjerm"]
 
 [node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 3
@@ -66,22 +22,24 @@ unique_name_in_owner = true
 script = ExtResource("2_furgi")
 
 [node name="Sun" parent="." unique_id=1609519883 instance=ExtResource("2_gjcxt")]
+visibility_layer = 1
 position = Vector2(967, 521)
-initial_velocity = Vector2(0, 0)
-sun_interaction = null
 
 [node name="Planets" type="Node2D" parent="." unique_id=1731372547]
 unique_name_in_owner = true
 visibility_layer = 3
 
 [node name="LonelyJules" parent="Planets" unique_id=1970822201 instance=ExtResource("4_furgi")]
+visibility_layer = 1
 position = Vector2(599, 640)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_mefaf")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("6_qbs4g")])
 
 [node name="OldHenri" parent="Planets" unique_id=790858036 instance=ExtResource("5_wjqkv")]
+visibility_layer = 1
 position = Vector2(862, 882)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_i281q")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("8_mefaf")])
 
 [node name="SassyJosephine" parent="Planets" unique_id=1495987836 instance=ExtResource("6_jb073")]
+visibility_layer = 1
 position = Vector2(1451, 651)
-interactions = Array[ExtResource("5_xma0w")]([SubResource("Resource_dqt1j")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("10_kjerm")])
