@@ -14,7 +14,11 @@ enum BodyTypes {
 	FIRE_BODY_TINY = 300,
 	
 	GAS = 4,
-	ICE = 5,
+	
+	ICE_BODY_ADULT = 5,
+	ICE_BODY_SENIOR = 50,
+	ICE_BODY_TINY = 500,
+	
 	RADIOACTIVE = 6,
 }
 enum FaceTypes {
