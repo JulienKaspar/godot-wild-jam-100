@@ -3,12 +3,32 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_lsfj1"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_tlvye"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="2_ys3tk"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/henri_interaction.tres" id="3_tlvye"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_22hta"]
+
+[sub_resource type="Resource" id="Resource_tlvye"]
+resource_local_to_scene = true
+script = ExtResource("3_22hta")
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_22hta"]
+resource_local_to_scene = true
+script = ExtResource("2_tlvye")
+trait_any = Array[ExtResource("3_22hta")]([SubResource("Resource_tlvye")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
+
+[sub_resource type="Gradient" id="Gradient_henri"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.69411767, 0.6666667, 0.6313726, 1, 0.3071, 0.37, 0.36580667, 1, 0.3071, 0.37, 0.36580667, 0)
 
 [node name="OldHenri" unique_id=1609519883 instance=ExtResource("1_lsfj1")]
 body_type = 4
 face_type = 4
-interactions = Array[ExtResource("2_tlvye")]([ExtResource("3_tlvye")])
+interactions = Array[ExtResource("2_tlvye")]([SubResource("Resource_22hta")])
+
+[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+width = 8.0
+gradient = SubResource("Gradient_henri")
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 scale = Vector2(0.362509, 0.362509)

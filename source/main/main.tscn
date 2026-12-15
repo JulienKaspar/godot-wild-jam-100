@@ -12,6 +12,7 @@
 position = Vector2(967, 541)
 
 [node name="ClickDrag" parent="." unique_id=104409597 instance=ExtResource("2_2a4ee")]
+visible = false
 
 [node name="Background" parent="." unique_id=2091759681 instance=ExtResource("5_2a4ee")]
 

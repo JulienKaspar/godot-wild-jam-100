@@ -5,13 +5,17 @@
 [ext_resource type="Resource" uid="uid://c3o1fis0nxh53" path="res://resources/planets/BodyInteractions/sun_gravity.tres" id="2_isgb7"]
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/animations/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
+[ext_resource type="Texture2D" uid="uid://dfcm5hwu0nuhu" path="res://assets/ui/trail.png" id="4_wm8xj"]
 [ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
 [ext_resource type="SpriteFrames" uid="uid://bup7b3jw5djoc" path="res://resources/planets/animations/emote_sprite_frames.tres" id="9_fgwbo"]
 [ext_resource type="Script" uid="uid://dgwyiv7ffw44u" path="res://source/entities/celestial_body/temp_mood_bar.gd" id="10_wm8xj"]
 [ext_resource type="SpriteFrames" uid="uid://cjf741f4vn1n8" path="res://resources/planets/animations/face_sprite_frames.tres" id="12_5a4we"]
 
-[sub_resource type="Curve2D" id="Curve2D_cy22x"]
+[sub_resource type="Gradient" id="Gradient_wm8xj"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.62352943, 0.5411765, 0.14509805, 1, 0.16078432, 0.3372549, 0.30980393, 1, 0.16078432, 0.3372549, 0.30980393, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
 radius = 60.0
@@ -30,12 +34,15 @@ metadata/_custom_type_script = "uid://b8c3j8mx8lql"
 script = ExtResource("7_cy22x")
 metadata/_custom_type_script = "uid://ba5uh0crehvgx"
 
-[node name="OrbitPath" type="Path2D" parent="." unique_id=76740027]
+[node name="OrbitLine" type="Line2D" parent="." unique_id=686229439]
 unique_name_in_owner = true
-curve = SubResource("Curve2D_cy22x")
-
-[node name="OrbitLine" type="Line2D" parent="OrbitPath" unique_id=686229439]
-unique_name_in_owner = true
+texture_repeat = 2
+points = PackedVector2Array(30, -23, 209, -191)
+width = 4.0
+gradient = SubResource("Gradient_wm8xj")
+texture = ExtResource("4_wm8xj")
+texture_mode = 1
+begin_cap_mode = 1
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=607762987]
 unique_name_in_owner = true
@@ -47,7 +54,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.6501996
+frame_progress = 0.79831046
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -60,7 +67,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.91020924
+frame_progress = 0.94516003
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"

@@ -21,7 +21,7 @@ enum FaceTypes {
 }
 
 # Configuration
-@export_group("Customization")
+@export_group("Personality")
 @export var color_tint := Color.WHITE:
 	set(value):
 		color_tint = value
@@ -45,7 +45,6 @@ enum FaceTypes {
 @onready var game_level: GameLevel = owner
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
-@onready var path: Path2D = %OrbitPath
 @onready var line: Line2D = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
 @onready var collision_shape: CollisionShape2D = %Collision
@@ -59,6 +58,11 @@ var drag_acceleration: float = 20.0
 
 var selected := false
 
+# Position on previous frame. Used to accumulate total distance travelled.
+# (Which is used to keep the trail looking sexy.)
+var _prev_position := Vector2.ZERO
+var _total_travel := 0.0
+
 @onready var body_name: String = self.name
 
 
@@ -68,7 +72,7 @@ func _ready() -> void:
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
-	
+
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
@@ -132,9 +136,16 @@ func _update_orbit_and_position(delta: float) -> void:
 		game_level.orbit_solver.set_body_acceleration(self, mouse_to_object.normalized() * drag_length * drag_acceleration * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
+
 	line.clear_points()
-	for pos:Vector2 in future_pos:
-		line.add_point(to_local(pos))
+	_total_travel += future_pos[0].distance_to(_prev_position)
+	_prev_position = future_pos[0]
+
+	var dash_length := line.width * line.texture.get_width() / line.texture.get_height()
+	var backwards := (future_pos[0] - future_pos[1]).normalized()
+	line.add_point(line.to_local(future_pos[0] + backwards * fmod(_total_travel, dash_length)))
+	for pos: Vector2 in future_pos:
+		line.add_point(line.to_local(pos))
 
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
