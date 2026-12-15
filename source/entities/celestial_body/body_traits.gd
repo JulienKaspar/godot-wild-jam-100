@@ -38,7 +38,7 @@ func init_from_starting_configuration(planet: CelestialBody) -> void:
 	match planet.body_type:
 		CelestialBody.BodyTypes.SUN:
 			planet_type = PlanetTypes.SUN
-		CelestialBody.BodyTypes.LIFE:
+		CelestialBody.BodyTypes.WATER:
 			planet_type = PlanetTypes.HOSPITABLE
 		CelestialBody.BodyTypes.FIRE_BODY_ADULT:
 			planet_type = PlanetTypes.FIRE

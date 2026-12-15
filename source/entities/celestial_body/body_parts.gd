@@ -18,9 +18,13 @@ enum EmoteTypes {
 @onready var body: ImportableSprite2D = %Body
 @onready var face: ImportableSprite2D = %Face
 @onready var emotes: ImportableSprite2D = %Emotes
+@onready var rings: ImportableSprite2D = %Rings
+@onready var atmospheres: ImportableSprite2D = %Atmospheres
 
 @onready var body_prefix: String
 @onready var face_prefix: String
+@onready var ring_prefix: String
+@onready var atmosphere_prefix: String
 
 
 func _ready() -> void:
@@ -47,6 +51,30 @@ func init_face_type(type: CelestialBody.FaceTypes) -> void:
 	play_animation("neutral")
 
 
+## Set a default face animation based on the set type.
+## As long as the animation name matches the enum key name it all works automagically.
+func init_ring_type(type: CelestialBody.RingTypes) -> void:
+	var enum_name : String = CelestialBody.RingTypes.find_key(type)
+	ring_prefix = enum_name.to_lower()
+	if ring_prefix == "none":
+		rings.hide()
+	else:
+		rings.show()
+		play_animation("neutral")
+
+
+## Set a default face animation based on the set type.
+## As long as the animation name matches the enum key name it all works automagically.
+func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
+	var enum_name : String = CelestialBody.Atmospheres.find_key(type)
+	atmosphere_prefix = enum_name.to_lower()
+	if atmosphere_prefix == "none":
+		atmospheres.hide()
+	else:
+		atmospheres.show()
+		play_animation("neutral")
+
+
 func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
@@ -60,6 +88,10 @@ func play_animation(animation_name: String) -> void:
 		_play_if_exists(body, body_prefix + "_" + animation_name)
 	if face_prefix:
 		_play_if_exists(face, face_prefix + "_" + animation_name)
+	if ring_prefix:
+		_play_if_exists(rings, ring_prefix)
+	if atmosphere_prefix:
+		_play_if_exists(atmospheres, atmosphere_prefix)
 
 
 func play_emote(animation_name: String) -> void:

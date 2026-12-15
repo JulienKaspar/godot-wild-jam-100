@@ -4,7 +4,7 @@ class_name CelestialBody
 
 enum BodyTypes {
 	SUN = 0,
-	LIFE = 2,
+	WATER = 2,
 	FIRE_BODY_ADULT = 3,
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
@@ -21,6 +21,15 @@ enum FaceTypes {
 	JOSEPHINE = 5,
 	LOUIS = 6,
 }
+enum RingTypes {
+	None = 0,
+	PINK_RING = 1,
+}
+enum Atmospheres {
+	NONE = 0,
+	ATMOSPHERE_ICE = 1,
+	ATMOSPHERE_RADIOACTIVE = 2,
+}
 
 # Configuration
 @export_group("Personality")
@@ -29,7 +38,7 @@ enum FaceTypes {
 		color_tint = value
 		if _body_parts:
 			_body_parts.init_body_tint(value)
-@export var body_type := BodyTypes.LIFE:
+@export var body_type := BodyTypes.WATER:
 	set(value):
 		body_type = value
 		if _body_parts:
@@ -39,6 +48,16 @@ enum FaceTypes {
 		face_type = value
 		if _body_parts:
 			_body_parts.init_face_type(value)
+@export var ring_type := RingTypes.None:
+	set(value):
+		ring_type = value
+		if _body_parts:
+			_body_parts.init_ring_type(value)
+@export var atmosphere_type := Atmospheres.NONE:
+	set(value):
+		atmosphere_type = value
+		if _body_parts:
+			_body_parts.init_atmpshere_type(value)
 
 # Likes & Dislikes
 @export var interactions: Array[BodyInteraction]
