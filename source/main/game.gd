@@ -10,7 +10,7 @@ enum GameState {
 
 var game_state = GameState.MAIN_MENU
 var grabbed_body: CelestialBody = null
-var use_relative_drag := true
+var use_relative_drag := false
 
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)

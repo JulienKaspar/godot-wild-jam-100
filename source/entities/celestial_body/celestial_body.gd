@@ -109,7 +109,7 @@ enum Atmospheres {
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
-@export var interaction_arc_radius := 0.5
+@export var interaction_arc_radius := 400
 
 var is_dragged := false
 var drag_acceleration: float = 20.0
@@ -129,18 +129,22 @@ var _total_travel := 0.0
 
 func _draw():
 	if Engine.is_editor_hint(): return
-	if hovered or selected:
+	
+	if !OS.has_feature("editor"):
+		return
+		
+	if hovered:
 		for i in range(interactions.size()):
 			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = game_level.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
 			for body:OrbitSolver.SimulatedBody in reacting_bodies:
-				draw_line(global_position, body.body.global_position, body.body.color_tint)
+				draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
 				
 				var dir:Vector2 = global_position.direction_to(body.body.global_position)
 				var angle 	:= dir.angle()
 				var arc_half_radius 	:= interaction_arc_radius / 2
-				draw_arc(global_position, interactions[i].distance, 
-					angle - arc_half_radius, angle + arc_half_radius, 
-					10, body.body.color_tint)
+				draw_arc(Vector2.ZERO, interactions[i].distance, 
+					angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
+					10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
 	traits.init_from_starting_configuration(self)
@@ -185,8 +189,9 @@ func _register_in_orbit_solver() -> void:
 	var trait_mask = 0
 	if traits:
 		trait_mask = traits.trait_to_mask()
+		
 	game_level.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
-
+	solver_interactions.append_array(solver_iteractions)
 
 func _input(event:InputEvent) -> void:
 	if !selected: return
@@ -204,6 +209,9 @@ func _input(event:InputEvent) -> void:
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	_update_orbit_and_position(delta)
+	
+	if selected or hovered:
+		queue_redraw()
 
 
 func _update_orbit_and_position(delta: float) -> void:
@@ -264,3 +272,4 @@ func _on_unhovered() -> void:
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
+	queue_redraw()
