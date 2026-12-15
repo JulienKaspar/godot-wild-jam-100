@@ -28,6 +28,12 @@ extends HBoxContainer
 		preference_active = value
 		update()
 
+@export var title_color := Color("fe19b2"):
+	set(value):
+		title_color = value
+		if title_label:
+			title_label.modulate = value
+
 func _ready():
 	update()
 
