@@ -33,24 +33,24 @@ gradient = SubResource("Gradient_henri")
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=337055998]
 scale = Vector2(0.362509, 0.362509)
 animation = &"gas_neutral"
-frame_progress = 0.31733188
+frame_progress = 0.4173643
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.31733188
+frame_progress = 0.4173643
 
 [node name="Moon1" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("2_ys3tk")]
-size = 0.076
+size = 0.1
 distance = 90.0
 
 [node name="Moon2" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="1" unique_id=1501839065 instance=ExtResource("2_ys3tk")]
-size = 0.057
+size = 0.15
 speed_multiplier = 0.963
 distance = 110.0
 angle = 30.0
 
 [node name="Moon3" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="2" unique_id=2067922472 instance=ExtResource("2_ys3tk")]
-size = 0.035
+size = 0.08
 speed_multiplier = -0.457
 distance = 150.0
 angle = 30.0
