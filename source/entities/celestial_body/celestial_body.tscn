@@ -25,7 +25,6 @@ bg_color = Color(0.43257108, 0.68158674, 0.209434, 1)
 
 [node name="CelestialBody" type="Node2D" unique_id=1738850127]
 script = ExtResource("1_ao8w3")
-face_type = 0
 initial_velocity = Vector2(3, 0)
 sun_interaction = ExtResource("2_isgb7")
 metadata/_custom_type_script = "uid://b8c3j8mx8lql"
@@ -54,7 +53,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
-frame_progress = 0.45107868
+frame_progress = 0.40769395
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -67,7 +66,7 @@ unique_name_in_owner = true
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.94516003
+frame_progress = 0.3148036
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
