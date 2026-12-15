@@ -24,6 +24,7 @@ radius = 60.0
 bg_color = Color(0.43257108, 0.68158674, 0.209434, 1)
 
 [node name="CelestialBody" type="Node2D" unique_id=1738850127]
+visibility_layer = 3
 script = ExtResource("1_ao8w3")
 initial_velocity = Vector2(3, 0)
 sun_interaction = ExtResource("2_isgb7")
@@ -45,11 +46,13 @@ begin_cap_mode = 1
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=607762987]
 unique_name_in_owner = true
+visibility_layer = 3
 script = ExtResource("2_5glci")
 metadata/_custom_type_script = "uid://c2e7kkb8wry64"
 
 [node name="Body" type="AnimatedSprite2D" parent="BodyParts" unique_id=337055998]
 unique_name_in_owner = true
+visibility_layer = 3
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_neutral"
@@ -59,14 +62,16 @@ frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="FacePivot" type="Node2D" parent="BodyParts" unique_id=1121051676]
+visibility_layer = 3
 script = ExtResource("6_cy22x")
 
 [node name="Face" type="AnimatedSprite2D" parent="BodyParts/FacePivot" unique_id=1779542436]
 unique_name_in_owner = true
+visibility_layer = 3
 scale = Vector2(0.2524938, 0.2524938)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.3148036
+frame_progress = 0.99268585
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -83,6 +88,7 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
 unique_name_in_owner = true
+visibility_layer = 3
 
 [node name="ClickableArea" type="Area2D" parent="." unique_id=1942722888]
 unique_name_in_owner = true
