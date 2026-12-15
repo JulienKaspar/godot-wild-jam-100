@@ -65,8 +65,10 @@ func _process(delta: float) -> void:
 	### WASD
 	var move_x = Input.get_axis("move_cam_left", "move_cam_right")
 	var move_y = Input.get_axis("move_cam_up", "move_cam_down")
+	
 	var wasd_speed = WASD_SPEED
-	if Input.is_action_pressed("faster"):
+	var is_controller_input = fmod(move_x, 1.0) != 0.0
+	if Input.is_action_pressed("faster") or is_controller_input:
 		wasd_speed *= WASD_MULT
 	goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
 
