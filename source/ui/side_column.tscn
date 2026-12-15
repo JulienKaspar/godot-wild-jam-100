@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://c4m8pre4yim0" path="res://assets/ui/preferences_button_neutral.png" id="8_cdp5i"]
 [ext_resource type="Texture2D" uid="uid://cuji40sl56xdy" path="res://assets/ui/preferences_button_active.png" id="9_wo83f"]
 [ext_resource type="Texture2D" uid="uid://bs7g3ean7ottl" path="res://assets/ui/preferences_button_hovered.png" id="10_lixdi"]
+[ext_resource type="Texture2D" uid="uid://bop3e1v2eohjr" path="res://assets/ui/happiness_juice_frame.png" id="13_wo83f"]
+[ext_resource type="Texture2D" uid="uid://b2mxeebfukw7m" path="res://assets/ui/happiness_juice_bar.png" id="14_lixdi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7dam"]
 content_margin_left = 0.0
@@ -28,6 +30,7 @@ corner_detail = 5
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n4oiw"]
 
 [node name="SideColumn" type="TextureRect" unique_id=1869114870]
+z_index = 2000
 custom_minimum_size = Vector2(510, 974)
 offset_right = 510.0
 offset_bottom = 974.0
@@ -35,10 +38,8 @@ texture = ExtResource("1_reqyo")
 expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
-metadata/_edit_lock_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=92294586]
-z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,8 +50,10 @@ theme_override_constants/margin_left = 58
 theme_override_constants/margin_top = 33
 theme_override_constants/margin_right = 35
 theme_override_constants/margin_bottom = 30
+metadata/_edit_lock_ = true
 
 [node name="PanelCon_BG" type="PanelContainer" parent="MarginContainer" unique_id=1690292830]
+z_index = -10
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r7dam")
 
@@ -59,14 +62,28 @@ custom_minimum_size = Vector2(412, 905)
 layout_mode = 2
 theme_override_constants/separation = 0
 theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
-split_offsets = PackedInt32Array(404)
+split_offsets = PackedInt32Array(1, 406)
 dragging_enabled = false
-split_offset = 404
+split_offset = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1741408790]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 79
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/MarginContainer" unique_id=2086237779]
+modulate = Color(0.8, 0.6562667, 0.015999986, 1)
+custom_minimum_size = Vector2(0, 50.84)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 35
+text = "Sundra"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Margin_Portrait" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1476599515]
 layout_mode = 2
 theme_override_constants/margin_left = 8
-theme_override_constants/margin_right = 3
+theme_override_constants/margin_right = 82
 
 [node name="TexRect_Portrait" type="TextureRect" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait" unique_id=1623378961]
 layout_mode = 2
@@ -151,6 +168,7 @@ size_flags_horizontal = 3
 
 [node name="PreferencesButton" parent="MarginContainer2/HBoxContainer" unique_id=1429458999 instance=ExtResource("3_cutebut")]
 unique_name_in_owner = true
+z_index = 2
 custom_minimum_size = Vector2(177.475, 0)
 layout_mode = 2
 button_pressed = true
@@ -161,6 +179,29 @@ texture_hover = ExtResource("10_lixdi")
 stretch_mode = 0
 click_scale = Vector2(1, 1.2)
 hover_scale = Vector2(1, 1.1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=386812284]
+z_index = -1
+clip_contents = true
+layout_mode = 0
+offset_left = 372.0
+offset_top = 29.0
+offset_right = 476.0
+offset_bottom = 451.0
+texture = ExtResource("13_wo83f")
+expand_mode = 1
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect" unique_id=2140193218]
+z_index = -1
+layout_mode = 0
+offset_top = -4.0
+offset_right = 111.0
+offset_bottom = 420.0
+texture = ExtResource("14_lixdi")
+expand_mode = 1
+stretch_mode = 4
 
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/InfoButton" to="." method="set_column_mode" binds= [0]]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/PreferencesButton" to="." method="set_column_mode" binds= [1]]
