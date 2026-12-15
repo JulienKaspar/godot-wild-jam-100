@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7xwrl3lvuudy"
-path="res://.godot/imported/sun_pleased_0005.png-8bc3cb7a51dededbaec2e77d0cb94404.ctex"
+uid="uid://bhy3opjo510b"
+path="res://.godot/imported/sun_neutral_0000.png-2bf9ed4fcc4886e6797dc1b2e3ced42b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/faces/sun_pleased/sun_pleased_0005.png"
-dest_files=["res://.godot/imported/sun_pleased_0005.png-8bc3cb7a51dededbaec2e77d0cb94404.ctex"]
+source_file="res://assets/celestial_bodies/animations/faces/sun_neutral/sun_neutral_0000.png"
+dest_files=["res://.godot/imported/sun_neutral_0000.png-2bf9ed4fcc4886e6797dc1b2e3ced42b.ctex"]
 
 [params]
 
