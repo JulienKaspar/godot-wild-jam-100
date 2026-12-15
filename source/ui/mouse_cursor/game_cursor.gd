@@ -11,6 +11,8 @@ func _ready():
 	super()
 	set_anim("basic")
 
+	visible = not enable_hardware_mouse
+
 	EventBus.body_hovered.connect(on_planet_hover)
 	EventBus.body_unhovered.connect(on_planet_unhover)
 
@@ -42,6 +44,7 @@ func wiggle():
 	set_anim("basic")
 
 func _process(_delta: float):
+	super(_delta)
 	if Engine.is_editor_hint():
 		return
 	if animation == "basic" and (Time.get_ticks_msec() - last_switch) / 1000 > IDLE_TRIGGER_TIME:

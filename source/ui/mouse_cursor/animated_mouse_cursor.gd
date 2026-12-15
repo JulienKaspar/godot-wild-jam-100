@@ -4,13 +4,17 @@ extends ImportableSprite2D
 
 const CURSOR_SHAPES := [Input.CURSOR_ARROW, Input.CURSOR_POINTING_HAND]
 
+# Hardware cursor might be limited on web, so let's make sure it works without it.
+var enable_hardware_mouse := true
+
 var mouse_inside := true
 @export var pointing_texture: Texture2D
 
 func _ready():
-	hide()
 	if Engine.is_editor_hint():
+		hide()
 		return
+	show_cursor()
 	EventBus.hide_cursor_request.connect(hide_cursor)
 	EventBus.show_cursor_request.connect(show_cursor)
 	frame_changed.connect(update_cursor)
@@ -21,10 +25,16 @@ func _ready():
 	update_cursor()
 
 func hide_cursor():
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	if enable_hardware_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	else:
+		visible = false
 
 func show_cursor():
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if enable_hardware_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		visible = true
 
 func _on_mouse_entered():
 	mouse_inside = true
@@ -33,25 +43,32 @@ func _on_mouse_entered():
 func _on_mouse_exited():
 	# Stop touching the cursor while outside, so we don't fight the OS or other windows.
 	mouse_inside = false
-	for shape in CURSOR_SHAPES:
-		Input.set_custom_mouse_cursor(null, shape)
+	if enable_hardware_mouse:
+		for shape in CURSOR_SHAPES:
+			Input.set_custom_mouse_cursor(null, shape)
 
 func update_cursor():
 	if not mouse_inside:
 		return
 
-	var texture := sprite_frames.get_frame_texture(animation, frame)
-	set_transformed_cursor(texture, Input.CURSOR_ARROW)
-
-	if pointing_texture:
-		set_transformed_cursor(pointing_texture, Input.CURSOR_POINTING_HAND)
+	if enable_hardware_mouse:
+		var texture := sprite_frames.get_frame_texture(animation, frame)
+		set_transformed_cursor(texture, Input.CURSOR_ARROW)
+		if pointing_texture:
+			texture = pointing_texture
+		set_transformed_cursor(texture, Input.CURSOR_POINTING_HAND)
 
 func set_transformed_cursor(texture: Texture2D, shape: Input.CursorShape):
 	var image: Image = texture.get_image()
 
 	var window_scale: float = get_tree().root.get_final_transform().get_scale().x
 	var size: Vector2 = texture.get_size() * scale * window_scale
-	var position_offset: Vector2 = size / 2 - position * window_scale
+	var position_offset: Vector2 = size / 2 - offset * scale * window_scale
 
 	image.resize(roundi(size.x), roundi(size.y), Image.INTERPOLATE_LANCZOS)
 	Input.set_custom_mouse_cursor(image, shape, position_offset)
+
+func _process(_delta: float):
+	if Engine.is_editor_hint() or enable_hardware_mouse:
+		return
+	position = get_global_mouse_position()
