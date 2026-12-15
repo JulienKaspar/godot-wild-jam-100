@@ -57,9 +57,12 @@ enum FaceTypes {
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
+@export var interaction_arc_radius := 0.5
 var drag_acceleration: float = 20.0
 
 var selected := false
+var hovered := false
+var solver_interactions:Array[OrbitSolver.InteractionResource]
 
 # Position on previous frame. Used to accumulate total distance travelled.
 # (Which is used to keep the trail looking sexy.)
@@ -68,6 +71,20 @@ var _total_travel := 0.0
 
 @onready var body_name: String = self.name
 
+func _draw():
+	if Engine.is_editor_hint(): return
+	if hovered or selected:
+		for i in range(interactions.size()):
+			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = game_level.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+			for body:OrbitSolver.SimulatedBody in reacting_bodies:
+				draw_line(global_position, body.body.global_position, body.body.color_tint)
+				
+				var dir:Vector2 = global_position.direction_to(body.body.global_position)
+				var angle 	:= dir.angle()
+				var arc_half_radius 	:= interaction_arc_radius / 2
+				draw_arc(global_position, interactions[i].distance, 
+					angle - arc_half_radius, angle + arc_half_radius, 
+					10, body.body.color_tint)
 
 func _ready() -> void:
 	traits.init_from_starting_configuration(self)
@@ -172,10 +189,12 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 
 
 func _on_hovered() -> void:
+	hovered = true
 	EventBus.body_hovered.emit(self)
 
 
 func _on_unhovered() -> void:
+	hovered = false
 	EventBus.body_unhovered.emit(self)
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)

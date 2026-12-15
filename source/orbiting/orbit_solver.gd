@@ -55,6 +55,37 @@ func _ready() -> void:
 	all_interactions.resize(16384)
 	for i in range(all_interactions.size()):
 		all_interactions[i] = FoundInteraction.new()
+		
+	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
+
+func does_interaction_reacts_to_body(interaction:InteractionResource, body:SimulatedBody) -> bool:
+	# Make sure we don't interact with self
+	if interaction.sim_body == body:
+		return false
+	
+	# Ignore interactions we don't care about
+	# UID check
+	if 	(interaction.interaction_uid >= 0) && (interaction.interaction_uid != body.uid):
+		return false
+		
+	# Optional interaction mask check
+	if (interaction.interaction_mask_opt != 0) && ((interaction.interaction_mask_opt & body.property_mask) == 0):
+		return false
+		
+	# Required interaction mask check
+	if (interaction.interaction_mask_req != 0  && (interaction.interaction_mask_req & body.property_mask) == interaction.interaction_mask_req):
+		return false
+		
+	return true
+
+func get_all_reacting_bodies(interaction:InteractionResource) -> Array[SimulatedBody]:
+	# Resolve the interactions for the frame
+	var reacting_bodies:Array[SimulatedBody]
+	for i in range(bodies.size()):
+		if does_interaction_reacts_to_body(interaction, bodies[i]):
+			reacting_bodies.append(bodies[i])
+	return reacting_bodies
+	
 
 func solve_step(prev_cache_start:int, current_cache_start:int):
 	var start_interaction_id = total_interaction_count
@@ -65,23 +96,9 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		for i in range(bodies.size()):
 			var dest_body := bodies[i]
 			var dest_state := cache_state[prev_cache_start + dest_body.id]
-			
-			if dest_body == possible_interaction.sim_body:
-				continue
-			
-			# Ignore interactions we don't care about
-			# UID check
-			if 	(possible_interaction.interaction_uid >= 0) && (possible_interaction.interaction_uid != dest_body.uid):
+			if !does_interaction_reacts_to_body(possible_interaction, dest_body):
 				continue
 				
-			# Optional interaction mask check
-			if (possible_interaction.interaction_mask_opt != 0) && ((possible_interaction.interaction_mask_opt & dest_body.property_mask) == 0):
-				continue
-				
-			# Required interaction mask check
-			if (possible_interaction.interaction_mask_req != 0  && (possible_interaction.interaction_mask_req & dest_body.property_mask) == possible_interaction.interaction_mask_req):
-				continue
-			
 			# Now check the distance
 			var distance:float = source_state.position.distance_to(dest_state.position)
 			if distance > possible_interaction.distance:
@@ -177,8 +194,6 @@ func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, proper
 		interaction.sim_body = sim_body
 		
 	possible_interactions.append_array(available_interactions)
-	
-	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 	
 func remove_body(body:CelestialBody):
 	bodies.erase(body)
@@ -292,7 +307,7 @@ func compute_future_state(start:float, delta:float):
 		solve_step(i * bodies.size(), (i+1) * bodies.size())
 		per_step_interaction_count[i] = total_interaction_count - start_interation_count
 			
-func _process(delta: float) -> void:
+func _process(delta: float) -> void:	
 	accum_delta += delta * dt_mult
 	
 	# Fist compute the state of the sim for n frames
