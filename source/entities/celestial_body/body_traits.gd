@@ -37,20 +37,26 @@ enum Satelites {
 func init_from_starting_configuration(planet: CelestialBody) -> void:
 	
 	match planet.body_type:
-		CelestialBody.BodyTypes.TERRA:
-			planet_type = PlanetTypes.HOSPITABLE
+		CelestialBody.BodyTypes.SUN:
+			planet_type = PlanetTypes.SUN
 		CelestialBody.BodyTypes.WATER:
 			planet_type = PlanetTypes.WATER
-		CelestialBody.BodyTypes.FIRE:
+		CelestialBody.BodyTypes.FIRE_BODY_ADULT:
+			planet_type = PlanetTypes.FIRE
+		CelestialBody.BodyTypes.FIRE_BODY_SENIOR:
+			planet_type = PlanetTypes.FIRE
+		CelestialBody.BodyTypes.FIRE_BODY_TINY:
 			planet_type = PlanetTypes.FIRE
 		CelestialBody.BodyTypes.GAS:
 			planet_type = PlanetTypes.GAS
-		CelestialBody.BodyTypes.SUN:
-			planet_type = PlanetTypes.SUN
-		_:
-			planet_type = PlanetTypes.NEUTRAL
 	
-	# TODO: Size TBA
+	var enum_name : String = CelestialBody.BodyTypes.find_key(planet.body_type)
+	if enum_name.contains("tiny"):
+		size = Sizes.SMALL
+	elif enum_name.contains("senior"):
+		size = Sizes.BIG
+	else:
+		size = Sizes.AVERAGE
 	
 	var moon_amount := planet.moons.get_children().size()
 	if moon_amount > 1:
