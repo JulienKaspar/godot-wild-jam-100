@@ -58,6 +58,39 @@ enum Atmospheres {
 		atmosphere_type = value
 		if _body_parts:
 			_body_parts.init_atmpshere_type(value)
+@export_group("Element Transforms")
+@export_range(0.5, 1.5) var body_scale := 1.0:
+	set(value):
+		body_scale = value
+		_body_parts.body.scale = (Vector2.ONE * value) * 0.252
+@export var face_offset := Vector2.ZERO:
+	set(value):
+		face_offset = value
+		_body_parts.face.position = face_offset
+@export_range(-1.0, 1.0) var face_rotation := 0.0:
+	set(value):
+		face_rotation = value
+		_body_parts.face.rotation = value
+@export_range(0.5, 1.5) var face_scale := 1.0:
+	set(value):
+		face_scale = value
+		_body_parts.face.scale = (Vector2.ONE * value) * 0.252
+@export_range(0.5, 2.0) var atmosphere_scale := 1.0:
+	set(value):
+		atmosphere_scale = value
+		_body_parts.atmospheres.scale = (Vector2.ONE * value) * 0.252
+@export_range(-1.0, 1.0) var ring_rotation := 0.0:
+	set(value):
+		ring_rotation = value
+		_body_parts.rings.rotation = value
+@export_range(0.5, 1.5) var ring_scale := 1.0:
+	set(value):
+		ring_scale = value
+		_body_parts.rings.scale = (Vector2.ONE * value) * 0.252
+@export var ring_flip := false:
+	set(value):
+		ring_flip = value
+		_body_parts.rings.flip_h = value
 
 # Likes & Dislikes
 @export var interactions: Array[BodyInteraction]
