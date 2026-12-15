@@ -9,7 +9,6 @@ class_name BodyInteraction
 @export var distance:float				= 400.0 	## The distance to start the interaction
 @export var reaction: PlanetState.Reactions ## The mood effect and animation this interaction causes.
 @export var emote: BodyParts.EmoteTypes ## An emote icon that is spawned when the interaction triggers.
-@export var mood_effect := 0.3 ## One-time addition/subtraction from mood (Mood is in a -1.0 to 1.0 range.
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 	var res:int = 0
