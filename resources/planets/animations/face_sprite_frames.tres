@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://vcafjyrxlbww" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0008.png" id="21_d7ddr"]
 [ext_resource type="Texture2D" uid="uid://ccxmop4fqr1q4" path="res://assets/celestial_bodies/animations/faces/louis_neutral/louis_neutral_0000.png" id="21_otqr2"]
 [ext_resource type="Texture2D" uid="uid://cet25p81s5mnv" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0009.png" id="22_1jad1"]
+[ext_resource type="Texture2D" uid="uid://nw4hutxrs1i0" path="res://assets/celestial_bodies/animations/faces/marguerite_neutral/marguerite_neutral_0000.png" id="38_qjclq"]
 
 [resource]
 resource_local_to_scene = true
@@ -264,6 +265,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"louis_neutral",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("38_qjclq")
+}],
+"loop": 1,
+"name": &"marguerite_neutral",
 "speed": 30.0
 }, {
 "frames": [{

@@ -6,9 +6,12 @@ enum BodyTypes {
 	SUN = 0,
 	TERRA = 1,
 	WATER = 2,
-	FIRE = 3,
+	FIRE_BODY_ADULT = 3,
+	FIRE_BODY_SENIOR = 30,
+	FIRE_BODY_TINY = 300,
 	GAS = 4,
 	ICE = 5,
+	RADIOACTIVE = 6,
 }
 enum FaceTypes {
 	SUN = 0,
