@@ -167,6 +167,7 @@ func interaction_found(interaction: BodyInteraction) -> void:
 	if interaction.reaction:
 		state.receive_body_interaction(interaction)
 	if interaction.emote:
+		# TODO: This should be hooked up to the state so the correct emote plays with the same reaction.
 		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 		var emote_name :String = _body_parts.EmoteTypes.find_key(interaction.emote)
 		emote_name = emote_name.to_lower()
