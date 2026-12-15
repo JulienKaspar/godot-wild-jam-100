@@ -6,10 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://cx8le1w2th4nk" path="res://resources/planets/lonely_jules.tscn" id="4_furgi"]
 [ext_resource type="PackedScene" uid="uid://cyxlgpjcyhgju" path="res://resources/planets/old_henri.tscn" id="5_wjqkv"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="5_xma0w"]
+[ext_resource type="Resource" uid="uid://2gqdd5huohrn" path="res://resources/planets/BodyInteractions/likes_companionship.tres" id="6_eao57"]
 [ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/sassy_josephine.tscn" id="6_jb073"]
-[ext_resource type="Resource" uid="uid://2gqdd5huohrn" path="res://resources/planets/BodyInteractions/jules_interaction.tres" id="6_qbs4g"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/henri_interaction.tres" id="8_mefaf"]
-[ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/josephine_interaction.tres" id="10_kjerm"]
+[ext_resource type="Resource" uid="uid://drqpaj245vqda" path="res://resources/planets/BodyInteractions/hates_close_to_sun.tres" id="7_dqt1j"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_fire.tres" id="9_i3opu"]
+[ext_resource type="Resource" uid="uid://c7633bcp63aiu" path="res://resources/planets/BodyInteractions/likes_hospitable.tres" id="10_3c4y7"]
+[ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="12_vb4n8"]
+[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_hospitable.tres" id="13_mvuwo"]
 
 [node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 3
@@ -32,14 +35,14 @@ visibility_layer = 3
 [node name="LonelyJules" parent="Planets" unique_id=1970822201 instance=ExtResource("4_furgi")]
 visibility_layer = 1
 position = Vector2(599, 640)
-interactions = Array[ExtResource("5_xma0w")]([ExtResource("6_qbs4g")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("6_eao57"), ExtResource("7_dqt1j")])
 
 [node name="OldHenri" parent="Planets" unique_id=790858036 instance=ExtResource("5_wjqkv")]
 visibility_layer = 1
 position = Vector2(862, 882)
-interactions = Array[ExtResource("5_xma0w")]([ExtResource("8_mefaf")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("9_i3opu"), ExtResource("10_3c4y7")])
 
 [node name="SassyJosephine" parent="Planets" unique_id=1495987836 instance=ExtResource("6_jb073")]
 visibility_layer = 1
 position = Vector2(1451, 651)
-interactions = Array[ExtResource("5_xma0w")]([ExtResource("10_kjerm")])
+interactions = Array[ExtResource("5_xma0w")]([ExtResource("12_vb4n8"), ExtResource("13_mvuwo")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://k28fhas8pxjd"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_u2y2t"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_md6dk"]
+
+[sub_resource type="Resource" id="Resource_cmbof"]
+script = ExtResource("2_md6dk")
+planet_type = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_u2y2t")
+trait_any = Array[ExtResource("2_md6dk")]([SubResource("Resource_cmbof")])
+strength = -1.0
+distance = 100.0
+reaction = 3
+emote = 3
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

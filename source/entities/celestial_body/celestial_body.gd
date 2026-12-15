@@ -85,6 +85,7 @@ func _ready() -> void:
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
+	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
@@ -155,8 +156,10 @@ func interaction_found(interaction: BodyInteraction) -> void:
 	if interaction.reaction:
 		state.receive_body_interaction(interaction)
 	if interaction.emote:
-		# TODO: Trigger emote
-		pass
+		if interaction.emote == _body_parts.EmoteTypes.NONE: return
+		var emote_name :String = _body_parts.EmoteTypes.find_key(interaction.emote)
+		emote_name = emote_name.to_lower()
+		_body_parts.play_emote(emote_name) 
 
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

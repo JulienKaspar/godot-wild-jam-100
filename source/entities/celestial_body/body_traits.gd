@@ -7,7 +7,6 @@ enum PlanetTypes {
 	HOSPITABLE = 2,
 	RADIOACTIVE = 3,
 	GAS = 4,
-	WATER = 5,
 	FIRE = 6,
 	ICE = 7,
 	SUN = 8,

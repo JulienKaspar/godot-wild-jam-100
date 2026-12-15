@@ -5,6 +5,7 @@ signal returned_to_happy
 signal returned_to_sad
 signal returned_to_neutral
 signal reacted(reaction: Reactions)
+signal stopped_reacting
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.1
@@ -76,6 +77,7 @@ func receive_body_interaction(interaction: BodyInteraction) -> void:
 
 
 func reset_reaction() -> void:
+	stopped_reacting.emit()
 	if mood_meter > 0.0:
 		returned_to_happy.emit()
 	elif mood_meter < 0.0:
