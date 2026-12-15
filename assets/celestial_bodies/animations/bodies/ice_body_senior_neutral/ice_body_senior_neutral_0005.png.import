@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deb83ojqm6261"
-path="res://.godot/imported/sun_sleepy_0000.png-03fed274a00f121fd12afdd64597d610.ctex"
+uid="uid://dw1ydo3ubslbj"
+path="res://.godot/imported/ice_body_senior_neutral_0005.png-607e03549b9ca8820bfe378d58b201f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/faces/sun_sleepy/sun_sleepy_0000.png"
-dest_files=["res://.godot/imported/sun_sleepy_0000.png-03fed274a00f121fd12afdd64597d610.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/ice_body_senior_neutral/ice_body_senior_neutral_0005.png"
+dest_files=["res://.godot/imported/ice_body_senior_neutral_0005.png-607e03549b9ca8820bfe378d58b201f7.ctex"]
 
 [params]
 

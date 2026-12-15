@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diopovfjmoqey"
-path="res://.godot/imported/star_1_0002.png-2ebbc76f44b8c58a793ee2af2c477fb7.ctex"
+uid="uid://bc37e1dgby30i"
+path="res://.godot/imported/sun_aggravated_0000.png-7a1d645a899ea6fa3e7ab3a8107bab11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/stars_and_sparkles/star_1/star_1_0002.png"
-dest_files=["res://.godot/imported/star_1_0002.png-2ebbc76f44b8c58a793ee2af2c477fb7.ctex"]
+source_file="res://assets/celestial_bodies/animations/faces/sun_aggravated/sun_aggravated_0000.png"
+dest_files=["res://.godot/imported/sun_aggravated_0000.png-7a1d645a899ea6fa3e7ab3a8107bab11.ctex"]
 
 [params]
 

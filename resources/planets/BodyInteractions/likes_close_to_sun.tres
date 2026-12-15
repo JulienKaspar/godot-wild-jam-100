@@ -10,7 +10,6 @@ planet_type = 8
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
-resource_local_to_scene = true
 script = ExtResource("1_q6jph")
 trait_any = Array[ExtResource("2_1xcqg")]([SubResource("Resource_aq4dj")])
 strength = 0.0

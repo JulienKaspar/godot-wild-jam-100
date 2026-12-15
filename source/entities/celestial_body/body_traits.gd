@@ -34,22 +34,17 @@ enum Satelites {
 
 
 func init_from_starting_configuration(planet: CelestialBody) -> void:
+	var enum_name: String = CelestialBody.BodyTypes.find_key(planet.body_type).to_lower()
 	
-	match planet.body_type:
-		CelestialBody.BodyTypes.SUN:
-			planet_type = PlanetTypes.SUN
-		CelestialBody.BodyTypes.WATER:
-			planet_type = PlanetTypes.HOSPITABLE
-		CelestialBody.BodyTypes.FIRE_BODY_ADULT:
-			planet_type = PlanetTypes.FIRE
-		CelestialBody.BodyTypes.FIRE_BODY_SENIOR:
-			planet_type = PlanetTypes.FIRE
-		CelestialBody.BodyTypes.FIRE_BODY_TINY:
-			planet_type = PlanetTypes.FIRE
-		CelestialBody.BodyTypes.GAS:
-			planet_type = PlanetTypes.GAS
+	if enum_name.contains("sun"):
+		planet_type = PlanetTypes.SUN
+	elif enum_name.contains("water"):
+		planet_type = PlanetTypes.HOSPITABLE
+	elif enum_name.contains("fire"):
+		planet_type = PlanetTypes.FIRE
+	elif enum_name.contains("gas"):
+		planet_type = PlanetTypes.GAS
 	
-	var enum_name : String = CelestialBody.BodyTypes.find_key(planet.body_type)
 	if enum_name.contains("tiny"):
 		size = Sizes.SMALL
 	elif enum_name.contains("senior"):
@@ -62,7 +57,8 @@ func init_from_starting_configuration(planet: CelestialBody) -> void:
 		satelite = Satelites.MANY_MOONS
 	elif moon_amount > 0:
 		satelite = Satelites.MOON
-	# TODO: RINGS TBA
+	elif planet._body_parts.rings.visible:
+		satelite = Satelites.RING
 	else:
 		satelite = Satelites.NONE
 

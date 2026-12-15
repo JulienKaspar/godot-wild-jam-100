@@ -9,10 +9,10 @@ script = ExtResource("2_5egs7")
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
-resource_local_to_scene = true
 script = ExtResource("1_npt71")
 trait_any = Array[ExtResource("2_5egs7")]([SubResource("Resource_c3ydi")])
 strength = 1.5
+distance = 200.0
 reaction = 4
 emote = 5
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

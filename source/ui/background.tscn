@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jlqdvo4y8im2"]
 
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
+[ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
 [ext_resource type="Texture2D" uid="uid://dois8u8yunglq" path="res://assets/patterns/stars_anim/stars_anim_0000.png" id="8_3s0po"]
 [ext_resource type="Texture2D" uid="uid://dwjfrcuy8rro1" path="res://assets/patterns/stars_anim/stars_anim_0001.png" id="9_yqsqq"]
 [ext_resource type="Texture2D" uid="uid://c4jm2u5ma103e" path="res://assets/patterns/stars_anim/stars_anim_0002.png" id="10_deupb"]
@@ -10,65 +11,6 @@
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="14_n0vug"]
 [ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
 [ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_kr6ly"]
-animations = [{
-"frames": [],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 2.0,
-"texture": null
-}, {
-"duration": 2.0,
-"texture": null
-}, {
-"duration": 2.0,
-"texture": null
-}, {
-"duration": 2.0,
-"texture": null
-}, {
-"duration": 2.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": null
-}],
-"loop": 1,
-"name": &"fog_anim",
-"speed": 2.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"source",
-"speed": 30.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_3s0po")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_yqsqq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_deupb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_g5mol")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_3wpqe")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_60a7b")
-}],
-"loop": 1,
-"name": &"stars_anim",
-"speed": 2.0
-}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_usmct"]
 animations = [{
@@ -132,21 +74,21 @@ texture = ExtResource("1_kr6ly")
 centered = false
 
 [node name="StarsParallax" type="Parallax2D" parent="." unique_id=1625584715]
-scroll_scale = Vector2(0.75, 0.75)
-repeat_size = Vector2(372, 372)
-repeat_times = 17
+scroll_scale = Vector2(1.2, 1.2)
+repeat_size = Vector2(4000, 4000)
+repeat_times = 2
 
-[node name="Stars" type="AnimatedSprite2D" parent="StarsParallax" unique_id=2002638491]
-position = Vector2(960, 540)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_kr6ly")
-animation = &"stars_anim"
-frame = 1
-script = ExtResource("14_n0vug")
-frames_folder = "res://assets/patterns"
-metadata/_custom_type_script = "uid://xgf8acx1rhak"
+[node name="Stars" parent="StarsParallax" unique_id=1844182301 instance=ExtResource("2_wxy64")]
+
+[node name="StarsParallax2" type="Parallax2D" parent="." unique_id=268027807]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(4000, 4000)
+repeat_times = 3
+
+[node name="Stars2" parent="StarsParallax2" unique_id=1980611503 instance=ExtResource("2_wxy64")]
 
 [node name="FogParallax" type="Parallax2D" parent="." unique_id=96727384]
+visible = false
 scale = Vector2(5, 5)
 repeat_size = Vector2(256, 256)
 repeat_times = 5

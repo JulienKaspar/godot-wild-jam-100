@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y6eqt7kj6fp"
-path="res://.godot/imported/star_1_0001.png-4b78254a776b2383909455be05606fdb.ctex"
+uid="uid://dfkid0tdwwsm"
+path="res://.godot/imported/ice_body_senior_neutral_0000.png-6e9da4fa08725978704ea47f9e098431.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/stars_and_sparkles/star_1/star_1_0001.png"
-dest_files=["res://.godot/imported/star_1_0001.png-4b78254a776b2383909455be05606fdb.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/ice_body_senior_neutral/ice_body_senior_neutral_0000.png"
+dest_files=["res://.godot/imported/ice_body_senior_neutral_0000.png-6e9da4fa08725978704ea47f9e098431.ctex"]
 
 [params]
 

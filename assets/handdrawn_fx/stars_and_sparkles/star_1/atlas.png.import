@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbss0pscdavbn"
-path="res://.godot/imported/star_1_0000.png-29629a6f17d683bf02522ff259a1c6f2.ctex"
+uid="uid://eego2voludx7"
+path="res://.godot/imported/atlas.png-fe26b4760c1e0efd2772e4b86481a138.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/stars_and_sparkles/star_1/star_1_0000.png"
-dest_files=["res://.godot/imported/star_1_0000.png-29629a6f17d683bf02522ff259a1c6f2.ctex"]
+source_file="res://assets/handdrawn_fx/stars_and_sparkles/star_1/atlas.png"
+dest_files=["res://.godot/imported/atlas.png-fe26b4760c1e0efd2772e4b86481a138.ctex"]
 
 [params]
 

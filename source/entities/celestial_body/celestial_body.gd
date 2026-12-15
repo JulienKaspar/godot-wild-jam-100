@@ -4,12 +4,21 @@ class_name CelestialBody
 
 enum BodyTypes {
 	SUN = 0,
-	WATER = 2,
+	
+	WATER_BODY_ADULT = 2,
+	WATER_BODY_SENIOR = 20,
+	WATER_BODY_TINY = 200,
+	
 	FIRE_BODY_ADULT = 3,
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
+	
 	GAS = 4,
-	ICE = 5,
+	
+	ICE_BODY_ADULT = 5,
+	ICE_BODY_SENIOR = 50,
+	ICE_BODY_TINY = 500,
+	
 	RADIOACTIVE = 6,
 }
 enum FaceTypes {
@@ -20,6 +29,7 @@ enum FaceTypes {
 	HENRI = 4,
 	JOSEPHINE = 5,
 	LOUIS = 6,
+	MARGUERITE = 7,
 }
 enum RingTypes {
 	None = 0,
@@ -38,7 +48,7 @@ enum Atmospheres {
 		color_tint = value
 		if _body_parts:
 			_body_parts.init_body_tint(value)
-@export var body_type := BodyTypes.WATER:
+@export var body_type := BodyTypes.WATER_BODY_ADULT:
 	set(value):
 		body_type = value
 		if _body_parts:
@@ -58,6 +68,8 @@ enum Atmospheres {
 		atmosphere_type = value
 		if _body_parts:
 			_body_parts.init_atmpshere_type(value)
+@export var interactions: Array[BodyInteraction]
+
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
 	set(value):
@@ -91,9 +103,6 @@ enum Atmospheres {
 	set(value):
 		ring_flip = value
 		_body_parts.rings.flip_h = value
-
-# Likes & Dislikes
-@export var interactions: Array[BodyInteraction]
 
 # Local reference variables
 @onready var game_level: GameLevel = owner
@@ -164,10 +173,11 @@ func _ready() -> void:
 	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
-	if body_type != BodyTypes.SUN: 
-		interactions.append(sun_interaction)
-	
-	_register_in_orbit_solver()
+	if Engine.is_editor_hint():
+		if body_type != BodyTypes.SUN: 
+			interactions.append(sun_interaction)
+		
+		_register_in_orbit_solver()
 
 
 ## Add it to the orbit solver in the level so that the planets move.

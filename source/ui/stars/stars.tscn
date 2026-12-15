@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cws0uch7bb18q"]
+
+[ext_resource type="Texture2D" uid="uid://eego2voludx7" path="res://assets/handdrawn_fx/stars_and_sparkles/star_1/atlas.png" id="1_klje7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ap86c"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Curve" id="Curve_klje7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15311004, 0.7457627), 0.12502511, 0.12502511, 0, 0, Vector2(0.8548644, 0.74818397), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_jqftt"]
+curve = SubResource("Curve_klje7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_leorn"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(2000, 2000, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+alpha_curve = SubResource("CurveTexture_jqftt")
+anim_speed_min = 2.0
+anim_speed_max = 2.0
+anim_offset_max = 1.0
+
+[node name="Stars" type="GPUParticles2D" unique_id=1844182301]
+material = SubResource("CanvasItemMaterial_ap86c")
+amount = 500
+texture = ExtResource("1_klje7")
+lifetime = 3.0
+preprocess = 10.0
+randomness = 1.0
+visibility_rect = Rect2(-10000, -10000, 20000, 20000)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_leorn")

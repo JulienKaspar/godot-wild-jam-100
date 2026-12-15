@@ -43,13 +43,11 @@ var current_mood := Moods.NEUTRAL
 
 
 func _process(delta: float) -> void:
-	# TODO: Make this a function to determine the priority. Get accumilation once Ben signals me the right amount
-	var accumilation := 1
+	# First check for negative reactions
+	var found_negative_reaction := false
 	for interaction in received_interaction:
-		if not interaction.reaction:
-			continue
-		if interaction.reaction == Reactions.NONE:
-			continue
+		if not interaction.reaction: continue
+		if interaction.reaction == Reactions.NONE: continue
 		
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
@@ -57,11 +55,21 @@ func _process(delta: float) -> void:
 		if interaction.reaction == Reactions.AGGRAVATED:
 			reaction_effects[Reactions.AGGRAVATED].call()
 			reacted.emit(reaction_name)
+			found_negative_reaction = true
 			break
-		elif interaction.reaction == Reactions.JOLLIFIED:
-			reaction_effects[Reactions.JOLLIFIED].call()
-			reacted.emit(reaction_name)
-			break
+	
+	# Only check for positive reactions if no negative reactions
+	if not found_negative_reaction:
+		for interaction in received_interaction:
+			if not interaction.reaction: continue
+			if interaction.reaction == Reactions.NONE: continue
+			
+			var reaction_name : String = Reactions.find_key(interaction.reaction)
+			reaction_name = reaction_name.to_lower()
+			if interaction.reaction == Reactions.JOLLIFIED:
+				reaction_effects[Reactions.JOLLIFIED].call()
+				reacted.emit(reaction_name)
+				break
 	
 	# Gradual shift or resetting of the mood
 	if mood_meter > 0.0:
