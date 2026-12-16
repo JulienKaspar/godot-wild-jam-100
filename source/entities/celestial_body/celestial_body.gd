@@ -240,7 +240,7 @@ func _process(delta: float) -> void:
 func _update_orbit_and_position(delta: float) -> void:
 	if not game_level.orbit_solver: return
 	
-	if selected and draggable:
+	if selected and draggable and is_dragged:
 		var drag_length: float
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
