@@ -147,5 +147,4 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/fill = SubResource("StyleBoxFlat_wm8xj")
 min_value = -1.0
 max_value = 1.0
-show_percentage = false
 script = ExtResource("10_wm8xj")
