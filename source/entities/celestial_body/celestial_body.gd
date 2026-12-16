@@ -173,7 +173,7 @@ func _ready() -> void:
 	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
-	if Engine.is_editor_hint():
+	if !Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
 			interactions.append(sun_interaction)
 		
