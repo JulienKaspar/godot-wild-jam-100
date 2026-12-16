@@ -30,6 +30,7 @@ enum FaceTypes {
 	JOSEPHINE = 5,
 	LOUIS = 6,
 	MARGUERITE = 7,
+	HELOISE = 8,
 }
 enum RingTypes {
 	None = 0,
