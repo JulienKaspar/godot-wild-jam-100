@@ -24,7 +24,10 @@ func init_drag(planet: CelestialBody):
 			dots.append(dot_clone)
 	visible = true
 	start_pos = planet.position
-	EventBus.hide_cursor_request.emit()
+	var hide_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+	if Game.use_relative_drag:
+		hide_mode = Input.MOUSE_MODE_CAPTURED
+	EventBus.hide_cursor_request.emit(hide_mode)
 
 func end_drag(planet: CelestialBody):
 	visible = false
