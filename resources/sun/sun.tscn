@@ -12,12 +12,12 @@ initial_velocity = Vector2(0, 0)
 sun_interaction = null
 draggable = false
 light_radius = 30.0
-light_energy = 1.5
+light_energy = 1.31
 light_color = Color(0.8352941, 0.71506244, 0.5674113, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.8352941, 0.71506244, 0.5674113, 1)
-energy = 1.5
+energy = 1.31
 texture_scale = 30.0
 
 [node name="BodyParts" parent="." index="3" unique_id=607762987]
@@ -36,5 +36,4 @@ position = Vector2(18.053518, -55.879948)
 scale = Vector2(0.2320613, 0.2320613)
 
 [node name="SunSlap" parent="BodyParts" index="5" unique_id=1143011268]
-visible = false
 frame_progress = 0.0

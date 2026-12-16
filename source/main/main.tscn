@@ -24,8 +24,6 @@ visible = false
 light_mask = 2
 energy = 0.8
 blend_mode = 1
-range_layer_min = 1
-range_layer_max = 10
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
