@@ -534,6 +534,10 @@ grab={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_render/layer_2="Light"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

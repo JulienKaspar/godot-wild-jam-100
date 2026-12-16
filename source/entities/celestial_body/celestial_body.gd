@@ -121,6 +121,7 @@ enum Atmospheres {
 @onready var line: Line2D = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
 @onready var collision_shape: CollisionShape2D = %Collision
+@onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
 
@@ -130,6 +131,26 @@ enum Atmospheres {
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
+
+@export_group("Light Properties")
+@export var light_radius := 100.0:
+	set(value):
+		light_radius = value
+		if light:
+			light.texture_scale = value
+			
+@export var light_energy := 1.0:
+	set(value):
+		light_energy = value
+		if light:
+			light.energy = value
+			
+@export var light_color := Color.WHITE:
+	set(value):
+		light_color = value
+		if light:
+			light.color = value
+
 var is_physics_registered := false
 
 var is_dragged := false
@@ -194,7 +215,6 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
-
 	if not Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
 			interactions.append(sun_interaction)

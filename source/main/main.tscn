@@ -20,6 +20,13 @@ visible = false
 
 [node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("2_l81uv")]
 
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1131887923]
+light_mask = 2
+energy = 0.8
+blend_mode = 1
+range_layer_min = 1
+range_layer_max = 10
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
 [node name="UI" parent="CanvasLayer" unique_id=1275971305 instance=ExtResource("2_h5hv5")]
