@@ -172,6 +172,8 @@ func _ready() -> void:
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
+	_body_parts.init_atmpshere_type(atmosphere_type)
+	_body_parts.init_ring_type(ring_type)
 
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
