@@ -161,7 +161,7 @@ func _draw():
 				
 				var dir:Vector2 = global_position.direction_to(body.body.global_position)
 				var angle 	:= dir.angle()
-				var arc_half_radius 	:= interaction_arc_radius / 2
+				var arc_half_radius 	:= interaction_arc_radius / 2.0
 				draw_arc(Vector2.ZERO, interactions[i].distance, 
 					angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
 					10, Color.AQUAMARINE, 2, true)
