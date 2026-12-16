@@ -28,10 +28,9 @@ enum EMOTE_SOUNDS {
 enum UI_SOUNDS {
 	BUTTON_PRESSED = 0,
 	BUTTON_FOCUS,
-	MENU_MAIN_ENTER, 
-	MENU_PAUSE_ENTER,
-	MENU_MAIN_EXIT, 
-	MENU_PAUSE_EXIT
+	PLANET_PICKUP, 
+	PLANET_PUTDOWN,
+	PLANET_DRAG
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
@@ -72,9 +71,8 @@ func _ready() -> void:
 	ui_audio_player = ui.get_stream_playback()
 	start_music_player()
 	
-#	
-#func _process(delta: float) -> void:
-#	update_music()
+	EventBus.connect("body_grab_start", play_ui_planet_pickup)
+	EventBus.connect("body_grab_end", play_ui_planet_putdown)
 	
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS) -> void:
@@ -86,7 +84,14 @@ func play_ui_focus():
 	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED)
 	pass
 
-		
+func play_ui_planet_pickup():
+	play_ui_audio(UI_SOUNDS.PLANET_PICKUP)
+	pass
+	
+func play_ui_planet_putdown():
+	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN)
+	pass
+
 func setup_ui_audio(node: Node) -> void:
 	for n in node.find_children("*", "Button"):
 		n.connect("button_pressed", play_ui_audio.bind(UI_SOUNDS.BUTTON_FOCUS))
@@ -112,7 +117,6 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = sfx_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
-
 #endregion
 	
 #region Music Track Management
