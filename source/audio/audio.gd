@@ -71,8 +71,10 @@ func _ready() -> void:
 	ui_audio_player = ui.get_stream_playback()
 	start_music_player()
 	
-	EventBus.connect("body_grab_start", play_ui_planet_pickup)
-	EventBus.connect("body_grab_end", play_ui_planet_putdown)
+	EventBus.body_grab_start.connect(play_ui_planet_pickup)
+	EventBus.body_grab_end.connect(play_ui_planet_putdown)
+	
+	
 	
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS) -> void:
@@ -84,11 +86,11 @@ func play_ui_focus():
 	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED)
 	pass
 
-func play_ui_planet_pickup():
+func play_ui_planet_pickup(planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PICKUP)
 	pass
 	
-func play_ui_planet_putdown():
+func play_ui_planet_putdown(planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN)
 	pass
 
@@ -117,6 +119,9 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = sfx_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	
+func play_sfx_sun_slap(planet: CelestialBody) -> void:
+	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
 #endregion
 	
 #region Music Track Management
