@@ -242,12 +242,14 @@ func _update_orbit_and_position(delta: float) -> void:
 	
 	if selected and draggable:
 		var drag_length: float
+		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
 		else:
 			var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
+			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		game_level.orbit_solver.set_body_acceleration(self, drag_offset_accumulate.normalized() * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
+		game_level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
 	
 	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
 

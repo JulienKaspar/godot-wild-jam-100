@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1uwxcqc1oyyq"
-path="res://.godot/imported/emote_fire_0000.png-a9b3e977e8877cfacce5ed5f90e6d1d2.ctex"
+uid="uid://dxsxuwdsr81im"
+path="res://.godot/imported/fire_is_bad_0000.png-b064439df1e96660fc9c3c37e3658be6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/emotes/fire/emote_fire_0000.png"
-dest_files=["res://.godot/imported/emote_fire_0000.png-a9b3e977e8877cfacce5ed5f90e6d1d2.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/fire_is_bad/fire_is_bad_0000.png"
+dest_files=["res://.godot/imported/fire_is_bad_0000.png-b064439df1e96660fc9c3c37e3658be6.ctex"]
 
 [params]
 

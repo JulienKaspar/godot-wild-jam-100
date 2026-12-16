@@ -12,7 +12,7 @@ signal body_grab_end(CelestialBody)
 
 signal pressed_escape
 
-signal hide_cursor_request
+signal hide_cursor_request(MouseMode)
 signal show_cursor_request
 
 signal button_clicked(TextureButton)
