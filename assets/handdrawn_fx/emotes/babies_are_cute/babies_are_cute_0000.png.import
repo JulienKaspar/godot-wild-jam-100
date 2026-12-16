@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgo8gld5uiwng"
-path="res://.godot/imported/emote_snowflake_0000.png-a5e527751040e12e84e2902ac4b8111d.ctex"
+uid="uid://qxvhvj6mao5b"
+path="res://.godot/imported/babies_are_cute_0000.png-b96ab4edd358b9b53080e6a032eba4a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/emotes/snowflake/emote_snowflake_0000.png"
-dest_files=["res://.godot/imported/emote_snowflake_0000.png-a5e527751040e12e84e2902ac4b8111d.ctex"]
+source_file="res://assets/handdrawn_fx/emotes/babies_are_cute/babies_are_cute_0000.png"
+dest_files=["res://.godot/imported/babies_are_cute_0000.png-b96ab4edd358b9b53080e6a032eba4a3.ctex"]
 
 [params]
 
