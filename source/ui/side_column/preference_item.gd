@@ -37,7 +37,8 @@ extends HBoxContainer
 		emote = value
 		if emote_sprite:
 			BodyParts._play_if_exists(emote_sprite, BodyParts.get_emote_name(value))
-			print("Play emote: ", BodyParts.get_emote_name(value))
+		else:
+			print("Emote sprite doesn't exist??")
 
 func _ready():
 	update()

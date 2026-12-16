@@ -323,7 +323,7 @@ title = "Seniors are the devil"
 is_positive = true
 preference_text = "We can't afford rent!"
 preference_active = true
-emote = 20
+emote = 1
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=2017524883]
 layout_mode = 2
@@ -338,9 +338,9 @@ unique_name_in_owner = true
 position = Vector2(32, 32)
 scale = Vector2(0.22265626, 0.22265626)
 sprite_frames = SubResource("SpriteFrames_c7urx")
-animation = &"seniors_are_cool"
+animation = &"exclamation"
 autoplay = "darkness"
-frame_progress = 0.5476084
+frame_progress = 0.59752834
 script = ExtResource("39_slkq0")
 frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
