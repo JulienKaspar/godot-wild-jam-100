@@ -62,8 +62,7 @@ enum MUSIC_TRACKS {
 @onready var ui_audio_player: AudioStreamPlaybackPolyphonic
 @onready var music_player: AudioStreamPlaybackInteractive
 
-@onready var current_track: int = 0
-@onready var music_tweens: Array[Tween]
+@onready var current_track: MUSIC_TRACKS
 
 @onready var music_fade_duration: int
 
@@ -72,7 +71,7 @@ func _ready() -> void:
 	ui_audio_player = ui.get_stream_playback()
 	
 	start_music_player()
-
+	
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS) -> void:
 	if ui_audio_player:
@@ -112,9 +111,12 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 #endregion
 	
 #region Music Track Management
-func cue_music_track(track_index: MUSIC_TRACKS) -> void:
+func cue_music_track(track: MUSIC_TRACKS) -> void:
 	if music_player:
-		music_player.switch_to_clip(track_index)
+		if track != current_track:
+			music_player.switch_to_clip(track)
+			current_track = track
+			print("Switching music to track " + str(track))
 		
 func start_music_player() -> void:
 	music.play()
@@ -122,6 +124,33 @@ func start_music_player() -> void:
 	
 func stop_music_player() -> void:
 	music.stop()
+	
+func update_music() -> void:
+	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
+	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
+	var game_pause: bool  = (Game.game_state == Game.GameState.PAUSED) 
+	var game_win:bool  = (Game.game_state == Game.GameState.GAME_OVER) 
+	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
+	
+	var sun_happyness: float = Game.level.sun.state.mood_meter
+	var music_track: MUSIC_TRACKS = current_track
+	
+	if sun_happyness <= 0.25 && sun_happyness >= -0.25:
+		music_track = MUSIC_TRACKS.LOOP_NEUTRAL
+	if sun_happyness >= 0.25 && sun_happyness <= 0.5:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUS
+	if sun_happyness >= 0.5 && sun_happyness <= 0.75:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUS
+	if sun_happyness >= 0.75 && sun_happyness <= 1:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUSPLUS
+	if sun_happyness <= -0.25 && sun_happyness >= -0.5:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUS
+	if sun_happyness <= -0.5 && sun_happyness >= -0.75:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
+	if sun_happyness <= -0.75 && sun_happyness >= -1:
+		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
+	cue_music_track(music_track)
+
 #endregion
 
 #region Audio Bus Shenanigans

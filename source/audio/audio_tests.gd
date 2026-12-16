@@ -3,14 +3,14 @@ extends Node2D
 @onready var control: Control = $Control
 
 func _ready() -> void:
-	#Audio.start_music_player()
 	pass
+	
 
 func _on_button_pressed() -> void:
-	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_CALM_1)
+	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_MENU_MAIN)
 
 func _on_button_2_pressed() -> void:
-	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_CALM_2)
+	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_NEUTRAL)
 
 func _on_button_3_pressed() -> void:
 	Audio.pause_menu_dim(true)
