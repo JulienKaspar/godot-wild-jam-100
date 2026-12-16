@@ -14,5 +14,5 @@ trait_any = Array[ExtResource("2_6kaeb")]([SubResource("Resource_s7hgn")])
 strength = 0.0
 distance = 10000.0
 reaction = 3
-emote = 2
+emote = 22
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
