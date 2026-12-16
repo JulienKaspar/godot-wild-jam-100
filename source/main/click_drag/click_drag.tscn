@@ -9,12 +9,12 @@ script = ExtResource("1_5hytb")
 
 [node name="Dot" type="Sprite2D" parent="." unique_id=305653509]
 unique_name_in_owner = true
-z_index = 3000
+z_index = 1001
 scale = Vector2(0.140625, 0.14062501)
 texture = ExtResource("1_1rcjg")
 
 [node name="Arrow" type="Sprite2D" parent="." unique_id=686448194]
 unique_name_in_owner = true
-z_index = 3001
+z_index = 1001
 scale = Vector2(0.484375, 0.484375)
 texture = ExtResource("2_5hytb")
