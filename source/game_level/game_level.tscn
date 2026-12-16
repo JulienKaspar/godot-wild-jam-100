@@ -9,12 +9,16 @@
 [ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/corentin.tscn" id="6_jb073"]
 [ext_resource type="PackedScene" uid="uid://c4d13t4l31yhl" path="res://resources/planets/keplerette.tscn" id="7_jb073"]
 [ext_resource type="PackedScene" uid="uid://2qspcmj4min4" path="res://resources/planets/toitoi.tscn" id="9_mefaf"]
+[ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="10_mefaf"]
 
 [node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 3
 script = ExtResource("1_ilp1r")
 orbit_solver = NodePath("OrbitSolver")
 metadata/_custom_type_script = "uid://do3dew46ybfw5"
+
+[node name="PlanetSpawner" parent="." unique_id=1901585574 instance=ExtResource("10_mefaf")]
+position = Vector2(541, 540)
 
 [node name="OrbitSolver" type="Node2D" parent="." unique_id=2143317504]
 unique_name_in_owner = true
@@ -24,6 +28,7 @@ script = ExtResource("2_furgi")
 unique_name_in_owner = true
 visibility_layer = 1
 position = Vector2(967, 521)
+self_register_physics = true
 
 [node name="Planets" type="Node2D" parent="." unique_id=1731372547]
 unique_name_in_owner = true
@@ -32,23 +37,32 @@ visibility_layer = 3
 [node name="Chloe" parent="Planets" unique_id=1975289884 instance=ExtResource("4_qbs4g")]
 position = Vector2(-699, 671)
 initial_velocity = Vector2(20, -40)
+self_register_physics = true
 
 [node name="Corentin" parent="Planets" unique_id=541967046 instance=ExtResource("6_jb073")]
 position = Vector2(629, 48)
 initial_velocity = Vector2(50, -20)
+self_register_physics = true
 
 [node name="Gajus" parent="Planets" unique_id=1692020420 instance=ExtResource("4_furgi")]
 position = Vector2(1355, 48)
+body_type = 20
+atmosphere_type = 1
+atmosphere_scale = 2.0
 initial_velocity = Vector2(60, -20)
+self_register_physics = true
 
 [node name="Keplerette" parent="Planets" unique_id=1428328292 instance=ExtResource("7_jb073")]
 position = Vector2(417, 1017)
 initial_velocity = Vector2(-30, -80)
+self_register_physics = true
 
 [node name="Sir Chamaeleontis" parent="Planets" unique_id=1905504199 instance=ExtResource("5_wjqkv")]
 position = Vector2(1117, 1510)
 initial_velocity = Vector2(-80, 30)
+self_register_physics = true
 
 [node name="ToiToi" parent="Planets" unique_id=322107611 instance=ExtResource("9_mefaf")]
 position = Vector2(1215, 700)
 initial_velocity = Vector2(-40, 40)
+self_register_physics = true

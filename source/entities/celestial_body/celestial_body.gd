@@ -116,7 +116,6 @@ enum Atmospheres {
 			_body_parts.rings.flip_h = value
 
 # Local reference variables
-@onready var game_level: GameLevel = owner
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
 @onready var line: Line2D = %OrbitLine
@@ -130,6 +129,8 @@ enum Atmospheres {
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
+@export var self_register_physics := false
+var is_physics_registered := false
 
 var is_dragged := false
 var drag_acceleration: float = 10.0
@@ -153,9 +154,12 @@ func _draw():
 	if !OS.has_feature("editor"):
 		return
 		
-	if hovered:
+	if hovered and is_physics_registered:
 		for i in range(interactions.size()):
-			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = game_level.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+			if i >= solver_interactions.size():
+				push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
+				continue
+			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
 			for body:OrbitSolver.SimulatedBody in reacting_bodies:
 				draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
 				
@@ -190,19 +194,18 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
+
 	if not Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
 			interactions.append(sun_interaction)
-		
-		_register_in_orbit_solver()
 
+	if self_register_physics:
+		# NOTE: Make sure this happens after sun interaction has been added!!
+		_register_in_orbit_solver()
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
-	if not game_level:
-		printerr("No game level detected. Could not register planet to orbit solver!")
-		return
-	if not game_level.orbit_solver: 
+	if not Game.orbit_solver:
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
 	
@@ -216,9 +219,10 @@ func _register_in_orbit_solver() -> void:
 	var trait_mask = 0
 	if traits:
 		trait_mask = traits.trait_to_mask()
-		
-	game_level.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
+
+	Game.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
 	solver_interactions.append_array(solver_iteractions)
+	is_physics_registered = true
 
 func _input(event:InputEvent) -> void:
 	if !selected: return
@@ -235,14 +239,16 @@ func _input(event:InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
-	_update_orbit_and_position(delta)
+	if is_physics_registered:
+		_update_orbit_and_position(delta)
+		#print("Sun interaction: ", sun_interaction.strength, sun_interaction.distance, sun_interaction.planet_name)
 	
 	if selected or hovered:
 		queue_redraw()
 
 
 func _update_orbit_and_position(delta: float) -> void:
-	if not game_level.orbit_solver: return
+	if not Game.orbit_solver: return
 	
 	if selected and draggable and is_dragged:
 		var drag_length: float
@@ -253,9 +259,9 @@ func _update_orbit_and_position(delta: float) -> void:
 			var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		game_level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * game_level.orbit_solver.dt_mult * delta)
+		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * delta)
 	
-	var future_pos:Array[Vector2] = game_level.orbit_solver.get_body_future_state_range(self, 0, game_level.orbit_solver.compute_ahead_time)
+	var future_pos:Array[Vector2] = Game.orbit_solver.get_body_future_state_range(self, 0, Game.orbit_solver.compute_ahead_time)
 
 	line.clear_points()
 	_total_travel += future_pos[0].distance_to(_prev_position)

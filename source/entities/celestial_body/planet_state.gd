@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 	
 	# Gradual shift or resetting of the mood
 	if _is_sun():
-		var planets := planet.game_level.planets.get_children()
+		var planets := Game.level.planets.get_children()
 		var average_mood := 0.0
 		for child in planets:
 			if child is not CelestialBody: continue

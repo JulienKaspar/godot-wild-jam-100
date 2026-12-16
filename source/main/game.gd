@@ -11,6 +11,8 @@ enum GameState {
 var game_state = GameState.MAIN_MENU
 var grabbed_body: CelestialBody = null
 var use_relative_drag := false
+var orbit_solver: OrbitSolver
+var level: GameLevel
 
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)

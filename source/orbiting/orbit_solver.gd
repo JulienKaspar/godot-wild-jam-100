@@ -57,6 +57,7 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 func _ready() -> void:
 	all_interactions.resize(16384)
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
+	Game.orbit_solver = self
 
 func does_interaction_reacts_to_body(interaction:InteractionResource, body:SimulatedBody) -> bool:
 	# Make sure we don't interact with self

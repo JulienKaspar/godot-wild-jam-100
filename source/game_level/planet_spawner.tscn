@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dvfmsheo0vt53"]
+
+[ext_resource type="Texture2D" uid="uid://dnai12gdgou" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0000.png" id="1_dqufb"]
+[ext_resource type="Script" uid="uid://cntmexmlb3u73" path="res://source/game_level/planet_spawner.gd" id="1_xkc8w"]
+[ext_resource type="Texture2D" uid="uid://bdyty2oec7van" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0001.png" id="2_xkc8w"]
+[ext_resource type="Texture2D" uid="uid://dreto0kr1qpgd" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0002.png" id="3_m0jjn"]
+[ext_resource type="Texture2D" uid="uid://cioykw46m1s4p" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0003.png" id="4_vthdu"]
+[ext_resource type="Texture2D" uid="uid://plhm458pj4n7" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0004.png" id="5_0a5fh"]
+[ext_resource type="Texture2D" uid="uid://d20s1vfo088p0" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0005.png" id="6_3dpdf"]
+[ext_resource type="Texture2D" uid="uid://b6gcr6r04rygb" path="res://assets/handdrawn_fx/curtain_anim/curtain_anim_0006.png" id="7_mrhrt"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="8_urdm2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7frv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dqufb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xkc8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m0jjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vthdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0a5fh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3dpdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mrhrt")
+}],
+"loop": 1,
+"name": &"curtain_anim",
+"speed": 3.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"emotes",
+"speed": 30.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"stars_and_sparkles",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0jjn"]
+size = Vector2(204, 192)
+
+[node name="PlanetSpawner" type="Node2D" unique_id=1901585574]
+script = ExtResource("1_xkc8w")
+
+[node name="Curtains" type="AnimatedSprite2D" parent="." unique_id=350591752]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_h7frv")
+animation = &"curtain_anim"
+autoplay = "curtain_anim"
+frame_progress = 0.9135503
+script = ExtResource("8_urdm2")
+frames_folder = "res://assets/handdrawn_fx"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Clickable" type="Area2D" parent="." unique_id=561991816]
+unique_name_in_owner = true
+
+[node name="Shape" type="CollisionShape2D" parent="Clickable" unique_id=52521103]
+unique_name_in_owner = true
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_m0jjn")

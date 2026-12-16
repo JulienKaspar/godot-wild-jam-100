@@ -33,3 +33,4 @@ func speed_button_click(button: TextureButton):
 
 func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
+	Game.level = self
