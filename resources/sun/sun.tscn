@@ -24,10 +24,9 @@ animation = &"sun_neutral"
 frame_progress = 0.6054294
 
 [node name="Emotes" parent="BodyParts" index="4" unique_id=1009490546]
-visible = true
 position = Vector2(18.053518, -55.879948)
 scale = Vector2(0.2320613, 0.2320613)
 
 [node name="SunSlap" parent="BodyParts" index="5" unique_id=1143011268]
-frame = 8
-frame_progress = 1.0
+visible = false
+frame_progress = 0.0
