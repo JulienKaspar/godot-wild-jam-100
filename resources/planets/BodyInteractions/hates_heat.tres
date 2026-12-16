@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_8ro5a")
 trait_any = Array[ExtResource("2_w5odl")]([SubResource("Resource_8ro5a"), SubResource("Resource_w5odl")])
-strength = 0.0
+strength = -1.0
 reaction = 3
 emote = 8
 title = "Temperate"

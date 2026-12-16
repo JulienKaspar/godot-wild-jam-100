@@ -11,7 +11,6 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_72b48")
 trait_any = Array[ExtResource("2_akdgr")]([SubResource("Resource_3vpt3")])
-strength = 0.0
 reaction = 4
 emote = 14
 title = "Oppulence"

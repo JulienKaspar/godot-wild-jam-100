@@ -11,7 +11,7 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_ftiev")
 trait_any = Array[ExtResource("2_xk8vj")]([SubResource("Resource_mvw6r")])
-strength = 0.0
+strength = -1.0
 reaction = 3
 emote = 18
 title = "Such Weirdos!"
