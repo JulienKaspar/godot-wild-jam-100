@@ -13,4 +13,6 @@ trait_any = Array[ExtResource("2_7jg7m")]([SubResource("Resource_ked10")])
 strength = 0.0
 reaction = 4
 emote = 17
+title = "Lonely"
+description = "Generally likes being around everyone."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

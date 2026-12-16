@@ -15,4 +15,6 @@ strength = 0.0
 distance = 10000.0
 reaction = 4
 emote = 23
+title = "Drawn to Darkness"
+description = "Likes a distant orbit to the sun."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

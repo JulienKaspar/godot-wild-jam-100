@@ -15,4 +15,6 @@ strength = 0.0
 distance = 700.0
 reaction = 3
 emote = 25
+title = "Too Hot!"
+description = "Hates close orbit to the sun."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

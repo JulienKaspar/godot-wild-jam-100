@@ -15,4 +15,5 @@ trait_any = Array[ExtResource("2_t21ji")]([SubResource("Resource_68fve")])
 strength = 0.0
 reaction = 3
 emote = 8
+title = "Can't stand close distance to the sun."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

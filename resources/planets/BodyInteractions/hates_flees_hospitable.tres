@@ -15,4 +15,5 @@ strength = -1.5
 reaction = 3
 emote = 12
 title = "Germophobe"
+description = "Terrified of life."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

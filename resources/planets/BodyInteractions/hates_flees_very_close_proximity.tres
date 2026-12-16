@@ -14,4 +14,6 @@ strength = -3.0
 distance = 60.0
 reaction = 3
 emote = 3
+title = "Pushover"
+description = "Flees direct contact."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
