@@ -13,5 +13,5 @@ trait_any = Array[ExtResource("2_wn8mv")]([SubResource("Resource_katyi")])
 strength = -3.0
 distance = 60.0
 reaction = 3
-emote = 3
+emote = 1
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

@@ -13,5 +13,5 @@ script = ExtResource("1_ftiev")
 trait_any = Array[ExtResource("2_xk8vj")]([SubResource("Resource_mvw6r")])
 strength = 0.0
 reaction = 3
-emote = 6
+emote = 1
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
