@@ -7,7 +7,9 @@
 [node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
 body_type = 0
 face_type = 0
+atmosphere_type = 5
 interactions = Array[ExtResource("2_loqkw")]([ExtResource("3_05twe")])
+atmosphere_scale = 2.0
 initial_velocity = Vector2(0, 0)
 sun_interaction = null
 draggable = false
@@ -20,6 +22,11 @@ texture_scale = 50.0
 
 [node name="BodyParts" parent="." index="3" unique_id=607762987]
 scale = Vector2(2.326416, 2.326416)
+
+[node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.504, 0.504)
+frame_progress = 0.52568865
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 animation = &"sun_neutral"

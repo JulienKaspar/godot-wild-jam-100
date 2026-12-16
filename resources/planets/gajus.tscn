@@ -13,23 +13,23 @@ offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
 [node name="Gajus" unique_id=1609519883 instance=ExtResource("1_hagbi")]
+atmosphere_type = 1
 interactions = Array[ExtResource("2_mg65a")]([ExtResource("3_ixv80"), ExtResource("6_ixv80"), ExtResource("4_mg65a"), ExtResource("5_mvw6r")])
+atmosphere_scale = 0.9199999999999999
 ring_scale = 1.06
-light_radius = 7.0
-light_energy = 1.0
 light_color = Color(0.55609995, 0.69761497, 0.83, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.55609995, 0.69761497, 0.83, 1)
-energy = 1.0
-texture_scale = 7.0
 
 [node name="OrbitLine" parent="." index="2" unique_id=686229439]
 gradient = SubResource("Gradient_jules")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.23184001, 0.23184001)
 animation = &"atmosphere_ice"
-frame_progress = 0.04971854
+frame_progress = 0.05632023
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 frame_progress = 0.9209108

@@ -14,7 +14,9 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 [node name="ToiToi" unique_id=1609519883 instance=ExtResource("1_h20wu")]
 body_type = 300
 face_type = 2
+atmosphere_type = 4
 interactions = Array[ExtResource("2_ykr5r")]([ExtResource("3_o1scr"), ExtResource("4_ykr5r"), ExtResource("5_o1scr"), ExtResource("6_lrcrx")])
+atmosphere_scale = 0.755
 light_color = Color(0.83, 0.65072, 0.5312, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
@@ -24,7 +26,10 @@ color = Color(0.83, 0.65072, 0.5312, 1)
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-frame_progress = 0.2488516
+visible = true
+scale = Vector2(0.19026001, 0.19026001)
+animation = &"atmosphere_fire"
+frame_progress = 0.7103907
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_tiny_neutral"

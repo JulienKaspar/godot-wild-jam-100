@@ -1,10 +1,21 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://ois8uqawlji7"]
 
+[ext_resource type="Texture2D" uid="uid://f7tjjflldgde" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_fire/atmosphere_fire_0000.png" id="1_8rjv2"]
 [ext_resource type="Texture2D" uid="uid://ckphndsakl5hg" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_ice/atmosphere_ice_0000.png" id="1_la4de"]
 [ext_resource type="Texture2D" uid="uid://84n5hw1gwnww" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_radioactive/atmosphere_radioactive_0000.png" id="2_276qu"]
+[ext_resource type="Texture2D" uid="uid://diwyc10j8qh0l" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_radioactive_glow/atmosphere_radioactive_glow0000.png" id="4_rt4vs"]
+[ext_resource type="Texture2D" uid="uid://d05b04scju8jl" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_sun/atmosphere_sun_0000.png" id="5_faqqc"]
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("1_8rjv2")
+}],
+"loop": 1,
+"name": &"atmosphere_fire",
+"speed": 30.0
+}, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("1_la4de")
@@ -19,6 +30,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"atmosphere_radioactive",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("4_rt4vs")
+}],
+"loop": 1,
+"name": &"atmosphere_radioactive_glow",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_faqqc")
+}],
+"loop": 1,
+"name": &"atmosphere_sun",
 "speed": 30.0
 }, {
 "frames": [],
