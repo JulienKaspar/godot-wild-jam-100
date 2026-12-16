@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 	
 	# Update mood
 	if reaction_timout.is_stopped():
-		_start_reaction()
+		_reset_reaction()
 
 
 func _start_reaction() -> void:
@@ -84,6 +84,8 @@ func _start_reaction() -> void:
 		if interaction.reaction == Reactions.AGGRAVATED:
 			reaction_effects[Reactions.AGGRAVATED].call()
 			reacted.emit(reaction_name)
+			var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
+			planet._body_parts.play_emote(emote_name)
 			found_negative_reaction = true
 			break
 	
@@ -97,6 +99,8 @@ func _start_reaction() -> void:
 			reaction_name = reaction_name.to_lower()
 			if interaction.reaction == Reactions.JOLLIFIED:
 				reaction_effects[Reactions.JOLLIFIED].call()
+				var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
+				planet._body_parts.play_emote(emote_name)
 				reacted.emit(reaction_name)
 				break
 	
