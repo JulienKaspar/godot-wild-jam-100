@@ -24,18 +24,18 @@ gravity = Vector3(0, 0, 0)
 
 [node name="Background" type="Node2D" unique_id=2091759681]
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=13845963]
+[node name="FloorParallax" type="Parallax2D" parent="." unique_id=13845963]
 scroll_scale = Vector2(0.5, 0.5)
 
-[node name="FloorPivot" type="Node2D" parent="Parallax2D" unique_id=11282553]
+[node name="FloorPivot" type="Node2D" parent="FloorParallax" unique_id=11282553]
 script = ExtResource("3_6urwd")
 metadata/_edit_lock_ = true
 
-[node name="FloorParallax" type="Parallax2D" parent="Parallax2D/FloorPivot" unique_id=1498982356]
+[node name="FloorTiling" type="Parallax2D" parent="FloorParallax/FloorPivot" unique_id=1498982356]
 repeat_size = Vector2(186, 186)
 repeat_times = 50
 
-[node name="Floor" type="Sprite2D" parent="Parallax2D/FloorPivot/FloorParallax" unique_id=2028470139]
+[node name="Floor" type="Sprite2D" parent="FloorParallax/FloorPivot/FloorTiling" unique_id=2028470139]
 z_index = -4096
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("1_kr6ly")
