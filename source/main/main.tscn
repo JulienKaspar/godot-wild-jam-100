@@ -10,6 +10,7 @@
 [sub_resource type="Environment" id="Environment_qkuhj"]
 background_mode = 3
 tonemap_mode = 2
+tonemap_white = 3.0
 
 [node name="Game" type="Node2D" unique_id=1745432324]
 visibility_layer = 3
