@@ -11,7 +11,7 @@
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
-colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.06050001, 1, 0.55, 0.068658344, 0.06050001, 0)
+colors = PackedColorArray(0.15640002, 0.80546016, 0.92, 1, 0.06050001, 0.17471679, 0.55, 1, 0.55, 0.068658344, 0.06050001, 0)
 
 [node name="Keplerette" unique_id=1609519883 instance=ExtResource("1_c5odh")]
 body_type = 50
@@ -29,20 +29,17 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.388836, 0.388836)
 animation = &"atmosphere_ice"
-frame_progress = 0.18623997
+frame_progress = 0.8046674
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_senior_neutral"
-frame_progress = 0.14914645
+frame_progress = 0.6316032
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"marguerite_neutral"
-frame_progress = 0.18623997
+frame_progress = 0.8046674
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 animation = &"sparkly_ice_ring"
-frame_progress = 0.9097769
-
-[node name="Emotes" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="4" unique_id=1009490546]
-visible = false
+frame_progress = 0.7138593
