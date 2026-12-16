@@ -38,6 +38,7 @@ texture = ExtResource("1_reqyo")
 expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=92294586]
 layout_mode = 1
@@ -71,15 +72,6 @@ layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_right = 79
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/MarginContainer" unique_id=2086237779]
-modulate = Color(0.8, 0.6562667, 0.015999986, 1)
-custom_minimum_size = Vector2(0, 50.84)
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 35
-text = "Sundra"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Margin_Portrait" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1476599515]
 layout_mode = 2
 theme_override_constants/margin_left = 8
@@ -103,36 +95,57 @@ theme_override_constants/margin_bottom = 26
 custom_maximum_size = Vector2(-1, 500)
 layout_mode = 2
 
-[node name="Preferences" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=1792933797]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=1802359760]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer" unique_id=930284393]
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="Name" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=2086237779]
+unique_name_in_owner = true
+modulate = Color(0.8, 0.6562667, 0.015999986, 1)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 35
+text = "Sundra"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=603394344]
+unique_name_in_owner = true
+modulate = Color(0.60933006, 0.6093301, 0.60933006, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[i]Youthful look yet emotionally mature, no one's sure if she's 16 or 16 billion"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Preferences" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer" unique_id=1792933797]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PreferenceItem" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/Preferences" unique_id=1287929863 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 
-[node name="PreferenceItem2" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem2" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/Preferences" unique_id=1860485616 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem3" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem3" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/Preferences" unique_id=532645211 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 title = "Not triggered"
 preference_active = false
 
-[node name="PreferenceItem4" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
+[node name="PreferenceItem4" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer/Preferences" unique_id=330009876 instance=ExtResource("2_0juqn")]
 layout_mode = 2
 title = "Also not triggered"
 preference_active = false
-
-[node name="Lore" type="RichTextLabel" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=603394344]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Elias 2-24 b, the baby planet is still growing in its natal disk of whirling dust and gas surrounding its young host star"
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=192679547]
 layout_mode = 1

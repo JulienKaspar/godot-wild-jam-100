@@ -109,7 +109,7 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 		play_animation("neutral")
 
 
-func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
+static func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
 	#else:
@@ -132,6 +132,8 @@ func play_emote(animation_name: String) -> void:
 	emotes.show()
 	_play_if_exists(emotes, animation_name)
 
+static func get_emote_name(emote: EmoteTypes):
+	return EmoteTypes.find_key(emote).to_lower()
 
 func play_sun_slap() -> void:
 	sun_slap.show()
