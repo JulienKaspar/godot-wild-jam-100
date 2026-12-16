@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://brb7uqlrpp7kp"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_72b48"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_akdgr"]
+
+[sub_resource type="Resource" id="Resource_3vpt3"]
+script = ExtResource("2_akdgr")
+satelite = 4
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_72b48")
+trait_any = Array[ExtResource("2_akdgr")]([SubResource("Resource_3vpt3")])
+strength = 0.0
+reaction = 4
+emote = 5
+title = "Oppulence"
+description = "Likes fine decoration"
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

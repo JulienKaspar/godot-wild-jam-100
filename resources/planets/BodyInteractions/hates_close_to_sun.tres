@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_jnhf3")
 trait_any = Array[ExtResource("2_t21ji")]([SubResource("Resource_68fve")])
-distance = 200.0
+strength = 0.0
 reaction = 3
 emote = 4
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

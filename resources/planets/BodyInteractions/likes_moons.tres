@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://beene6hy8vdrd"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_6ab64"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_hiv42"]
+
+[sub_resource type="Resource" id="Resource_nddi7"]
+script = ExtResource("2_hiv42")
+satelite = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_webba"]
+script = ExtResource("2_hiv42")
+satelite = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_6ab64")
+trait_any = Array[ExtResource("2_hiv42")]([SubResource("Resource_nddi7"), SubResource("Resource_webba")])
+strength = 0.0
+reaction = 4
+emote = 5
+title = "Animal Lover"
+description = "Likes moons."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

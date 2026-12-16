@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cx8le1w2th4nk"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_hagbi"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_mvw6r"]
+[ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_ixv80"]
+[ext_resource type="Resource" uid="uid://q1u216n5p46b" path="res://resources/planets/BodyInteractions/hates_heat.tres" id="4_mg65a"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="5_mvw6r"]
+[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="6_ixv80"]
+[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="7_mg65a"]
+
+[sub_resource type="Gradient" id="Gradient_jules"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
+
+[node name="Gajus" unique_id=1609519883 instance=ExtResource("1_hagbi")]
+interactions = Array[ExtResource("2_mvw6r")]([ExtResource("3_ixv80"), ExtResource("6_ixv80"), ExtResource("4_mg65a"), ExtResource("5_mvw6r")])
+ring_scale = 1.06
+
+[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+gradient = SubResource("Gradient_jules")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+animation = &"atmosphere_ice"
+frame_progress = 0.04971854
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+frame_progress = 0.9209108
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+frame_progress = 0.32907686
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+scale = Vector2(0.26712, 0.26712)
+frame_progress = 0.020257153
+
+[node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("7_mg65a")]
+size = 0.18
+distance = 120.0

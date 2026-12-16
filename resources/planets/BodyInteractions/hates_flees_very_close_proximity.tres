@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://dpui4n7saeq6c"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_as8do"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_wn8mv"]
+
+[sub_resource type="Resource" id="Resource_katyi"]
+script = ExtResource("2_wn8mv")
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_as8do")
+trait_any = Array[ExtResource("2_wn8mv")]([SubResource("Resource_katyi")])
+strength = -3.0
+distance = 60.0
+reaction = 3
+emote = 3
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
