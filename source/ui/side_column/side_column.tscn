@@ -31,11 +31,9 @@ corner_detail = 5
 
 [node name="SideColumn" type="TextureRect" unique_id=1869114870]
 z_index = 2000
-custom_minimum_size = Vector2(510, 974)
-offset_right = 510.0
-offset_bottom = 974.0
+offset_right = 587.0
+offset_bottom = 1080.0
 texture = ExtResource("1_reqyo")
-expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
 metadata/_edit_lock_ = true
@@ -47,10 +45,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 58
-theme_override_constants/margin_top = 33
-theme_override_constants/margin_right = 35
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 111
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 metadata/_edit_lock_ = true
 
 [node name="PanelCon_BG" type="PanelContainer" parent="MarginContainer" unique_id=1690292830]
@@ -63,14 +61,9 @@ custom_minimum_size = Vector2(412, 905)
 layout_mode = 2
 theme_override_constants/separation = 0
 theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
-split_offsets = PackedInt32Array(1, 406)
+split_offsets = PackedInt32Array(404)
 dragging_enabled = false
-split_offset = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1741408790]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_right = 79
+split_offset = 404
 
 [node name="Margin_Portrait" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1476599515]
 layout_mode = 2
@@ -86,8 +79,8 @@ expand_mode = 1
 
 [node name="Margin_Info" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1442131557]
 layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 69
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 142
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 26
 
@@ -97,6 +90,8 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=1802359760]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 19
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer" unique_id=930284393]
@@ -154,10 +149,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 141
-theme_override_constants/margin_top = 416
+theme_override_constants/margin_left = 163
+theme_override_constants/margin_top = 465
 theme_override_constants/margin_right = 74
-theme_override_constants/margin_bottom = 475
+theme_override_constants/margin_bottom = 528
 metadata/_edit_lock_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=988771172]
@@ -165,7 +160,7 @@ layout_mode = 2
 
 [node name="InfoButton" parent="MarginContainer2/HBoxContainer" unique_id=308859023 instance=ExtResource("3_cutebut")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(160, 80)
 layout_mode = 2
 button_group = ExtResource("5_bxacf")
 texture_normal = ExtResource("5_r7dam")
@@ -197,10 +192,10 @@ hover_scale = Vector2(1, 1.1)
 z_index = -1
 clip_contents = true
 layout_mode = 0
-offset_left = 372.0
-offset_top = 29.0
-offset_right = 476.0
-offset_bottom = 451.0
+offset_left = 468.495
+offset_top = 84.39
+offset_right = 572.493
+offset_bottom = 506.39
 texture = ExtResource("13_wo83f")
 expand_mode = 1
 stretch_mode = 4

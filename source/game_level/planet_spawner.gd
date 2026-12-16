@@ -54,6 +54,10 @@ func spawn_the_planet(initial_vel: Vector2) -> void:
 	if not planet_to_spawn:
 		push_warning("No planet to spawn!")
 		return
+
+	curtains.animation = "curtain_opening_anim"
+	await curtains.animation_looped
+
 	planet_to_spawn.reparent(Game.level.planets)
 	# TODO: Maybe initial velocity should just be a float where positive means clockwise, its direction always tangential to the sun.
 	planet_to_spawn.initial_velocity = initial_vel
@@ -61,13 +65,6 @@ func spawn_the_planet(initial_vel: Vector2) -> void:
 	planet_to_spawn = null
 	last_spawn = Time.get_ticks_msec()
 	
-	# Curtain lift & fade out.
-	var orig_pos = curtains.position
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(curtains, "position:y", -300, 1.0)
-	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_delay(0.5)
-	await tween.finished
-	curtains.position = orig_pos
 	visible = false
 
 func _set_planet_by_name(planet_name: String) -> CelestialBody:
