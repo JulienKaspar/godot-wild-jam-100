@@ -58,19 +58,38 @@ func _process(delta: float) -> void:
 	if _is_sun():
 		var planets := Game.level.planets.get_children()
 		var average_mood := 0.0
+		#average_mood_meter()
+		var original_mood := mood_meter
+		var drain_speed := 0.02
+		var planets := planet.game_level.planets.get_children()
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
-			average_mood += body.state.mood_meter
-		average_mood /= planets.size()
-		mood_meter = average_mood
+			if body.state.mood_meter == -1.0:
+				mood_meter -= drain_speed * delta
+			if body.state.mood_meter == 1.0:
+				mood_meter += drain_speed * delta
+		
+		if mood_meter > original_mood:
+			planet._body_parts.play_emote("heart_up")
+		elif mood_meter < original_mood:
+			planet._body_parts.play_emote("heart_down")
+		else:
+			_reset_reaction()
 	
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
-	
-	# Update mood
-	if reaction_timout.is_stopped():
-		_reset_reaction()
+
+
+#func average_mood_meter() -> void:
+#	var planets := planet.game_level.planets.get_children()
+#	var average_mood := 0.0
+#	for child in planets:
+#		if child is not CelestialBody: continue
+#		var body: CelestialBody = child
+#		average_mood += body.state.mood_meter
+#	average_mood /= planets.size()
+#	mood_meter = average_mood
 
 
 # TODO: This is starting to get messy :D
