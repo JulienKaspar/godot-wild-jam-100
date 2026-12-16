@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsagser8dc0ia"
-path="res://.godot/imported/slap_2.png-29e3816113e0a2e010f7594b8be43822.ctex"
+uid="uid://b1o64tigvmo22"
+path="res://.godot/imported/slap_6.png-5e7e97b1f2116b7d12cd7be296153e64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/slap_anim/slap_2.png"
-dest_files=["res://.godot/imported/slap_2.png-29e3816113e0a2e010f7594b8be43822.ctex"]
+source_file="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_6.png"
+dest_files=["res://.godot/imported/slap_6.png-5e7e97b1f2116b7d12cd7be296153e64.ctex"]
 
 [params]
 
