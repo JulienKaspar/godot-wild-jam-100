@@ -109,7 +109,7 @@ func _start_reaction() -> void:
 			received_interaction.clear()
 			return
 	
-	# First check for negative reactions
+	# Second check for negative reactions
 	var found_negative_reaction := false
 	for interaction in received_interaction:
 		if not interaction.reaction: continue
