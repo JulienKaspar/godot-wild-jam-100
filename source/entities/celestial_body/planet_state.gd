@@ -56,12 +56,10 @@ func _process(delta: float) -> void:
 	
 	# Gradual shift or resetting of the mood
 	if _is_sun():
-		var planets := Game.level.planets.get_children()
-		var average_mood := 0.0
 		#average_mood_meter()
 		var original_mood := mood_meter
 		var drain_speed := 0.02
-		var planets := planet.game_level.planets.get_children()
+		var planets : Array[Node] = Game.level.planets.get_children()
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
