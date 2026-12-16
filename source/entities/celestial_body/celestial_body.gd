@@ -192,6 +192,8 @@ func _draw():
 					10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
+	
 	traits.init_from_starting_configuration(self)
 	
 	_body_parts.init_body_tint(color_tint)
@@ -215,9 +217,8 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
-	if not Engine.is_editor_hint():
-		if body_type != BodyTypes.SUN: 
-			interactions.append(sun_interaction)
+	if body_type != BodyTypes.SUN: 
+		interactions.append(sun_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!

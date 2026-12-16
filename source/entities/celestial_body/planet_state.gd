@@ -43,7 +43,7 @@ var mood_meter := 0.0:
 var current_mood := Moods.NEUTRAL
 
 @onready var planet: CelestialBody = owner
-@onready var reaction_timout := _create_timer(2.0, _reset_reaction)
+@onready var reaction_countdown := Countdown.new(2.0, _reset_reaction)
 
 
 ## Careful! Received every tick.
@@ -53,6 +53,7 @@ func receive_body_interaction(interaction: BodyInteraction) -> void:
 
 func _process(delta: float) -> void:
 	_start_reaction()
+	reaction_countdown.progress(delta * Game.level.game_speed)
 	
 	# Gradual shift or resetting of the mood
 	if _is_sun():
@@ -64,9 +65,9 @@ func _process(delta: float) -> void:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
 			if body.state.mood_meter == -1.0:
-				mood_meter -= drain_speed * delta
+				mood_meter -= drain_speed * delta * Game.level.game_speed
 			if body.state.mood_meter == 1.0:
-				mood_meter += drain_speed * delta
+				mood_meter += drain_speed * delta * Game.level.game_speed
 		
 		if mood_meter > original_mood:
 			planet._body_parts.play_emote("heart_up")
@@ -76,7 +77,7 @@ func _process(delta: float) -> void:
 			_reset_reaction()
 	
 	elif mood_meter > 0.0:
-		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
+		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
 
 
 #func average_mood_meter() -> void:
@@ -89,14 +90,13 @@ func _process(delta: float) -> void:
 #	average_mood /= planets.size()
 #	mood_meter = average_mood
 
-
 # TODO: This is starting to get messy :D
 func _start_reaction() -> void:
 	# First check for sun slap
 	for interaction in received_interaction:
 		if not interaction.reaction: continue
 		if interaction.reaction == Reactions.NONE: continue
-		if not reaction_timout.is_stopped(): continue
+		if not reaction_countdown.is_finished(): continue
 		
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
@@ -157,23 +157,23 @@ func _reset_reaction() -> void:
 
 ## Instant one time hit to the mood.
 func _trigger_one_off_bad() -> void:
-	if reaction_timout.is_stopped():
+	if reaction_countdown.is_finished():
 		mood_meter -= 0.4
-		reaction_timout.start()
+		reaction_countdown.reset(2.0)
 
 
 ## Instant one time boost to the mood.
 func _trigger_one_off_good() -> void:
-	if reaction_timout.is_stopped():
+	if reaction_countdown.is_finished():
 		mood_meter += 0.4
-		reaction_timout.start()
+		reaction_countdown.reset(2.0)
 
 
 
 func _trigger_sun_slap() -> void:
-	if reaction_timout.is_stopped():
+	if reaction_countdown.is_finished():
 		mood_meter += 0.1
-		reaction_timout.start(2.5)
+		reaction_countdown.reset(2.5)
 
 
 func _is_sun() -> bool:
@@ -189,3 +189,27 @@ func _create_timer(duration: float, callback: Callable, start := false, one_shot
 	add_child(timer)
 	
 	return timer
+
+
+class Countdown:
+	signal finished
+	
+	var current_value := 2.0
+	var starting_value := 2.0
+	
+	func _init(original_start_value: float, callback: Callable) -> void:
+		starting_value = original_start_value
+		current_value = starting_value
+		finished.connect(callback)
+	
+	func progress(delta: float) -> void:
+		current_value = clamp(current_value - delta, 0.0, starting_value)
+		if current_value == 0.0:
+			finished.emit()
+	
+	func reset(custom_starting_value := starting_value) -> void:
+		current_value = custom_starting_value
+		starting_value = custom_starting_value
+	
+	func is_finished() -> bool:
+		return current_value == 0.0

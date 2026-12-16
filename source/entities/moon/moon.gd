@@ -11,8 +11,7 @@ enum MoonType {
 	set(value):
 		moon_type = value
 		if moon_sprite:
-			var animation_name: String = MoonType.find_key(value).to_lower()
-			moon_sprite.play(animation_name)
+			_update_moon_type(value)
 @export var size := 0.1:
 	set(value):
 		size = value
@@ -36,8 +35,14 @@ enum MoonType {
 
 func _ready() -> void:
 	_update_moon_size(size)
+	_update_moon_type(moon_type)
 	moon_sprite.play()
 
 
 func _update_moon_size(new_size: float) -> void:
 	moon_sprite.scale = Vector2.ONE * new_size
+
+
+func _update_moon_type(type: MoonType) -> void:
+	var animation_name: String = MoonType.find_key(type).to_lower()
+	moon_sprite.play(animation_name)

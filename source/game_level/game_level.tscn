@@ -46,8 +46,6 @@ self_register_physics = true
 
 [node name="Gajus" parent="Planets" unique_id=1692020420 instance=ExtResource("4_furgi")]
 position = Vector2(1355, 48)
-body_type = 20
-atmosphere_type = 1
 atmosphere_scale = 2.0
 initial_velocity = Vector2(60, -20)
 self_register_physics = true
