@@ -53,8 +53,22 @@ func _process(delta: float) -> void:
 	_start_reaction()
 	
 	# Gradual shift or resetting of the mood
-	if mood_meter > 0.0:
+	if _is_sun():
+		var planets := planet.game_level.planets.get_children()
+		var average_mood := 0.0
+		for child in planets:
+			if child is not CelestialBody: continue
+			var body: CelestialBody = child
+			average_mood += body.state.mood_meter
+		average_mood /= planets.size()
+		mood_meter = average_mood
+	
+	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
+	
+	# Update mood
+	if reaction_timout.is_stopped():
+		_start_reaction()
 
 
 func _start_reaction() -> void:
@@ -92,9 +106,9 @@ func _start_reaction() -> void:
 
 func _reset_reaction() -> void:
 	stopped_reacting.emit()
-	if mood_meter > 0.0:
+	if mood_meter > 0.3:
 		returned_to_happy.emit()
-	elif mood_meter < 0.0:
+	elif mood_meter < -0.3:
 		returned_to_sad.emit()
 	else:
 		returned_to_neutral.emit()
