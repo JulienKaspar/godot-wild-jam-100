@@ -277,7 +277,7 @@ func _update_orbit_and_position(delta: float) -> void:
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
 		else:
-			var mouse_to_object: Vector2 = (get_viewport().get_mouse_position() - position)
+			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
 		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * delta)
