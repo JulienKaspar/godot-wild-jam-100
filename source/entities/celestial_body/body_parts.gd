@@ -2,6 +2,8 @@
 extends Node2D
 class_name BodyParts
 
+signal sun_slap_impacted
+
 enum EmoteTypes {
 	NONE = 0,
 	EXCLAMATION = 1,
@@ -29,6 +31,10 @@ enum EmoteTypes {
 	SUN_IS_GOOD = 23,
 	SUN_IS_GOOD_ALT = 24,
 	SUN_IS_THE_DEVIL = 25,
+	GAS_PLANTS_ARE_BAD = 26,
+	GAS_PLANETS_ARE_SEXY_AF = 27,
+	MOON_HATER = 28,
+	MOON_LOVER = 29,
 }
 
 # Reference variables
@@ -36,6 +42,7 @@ enum EmoteTypes {
 @onready var body: ImportableSprite2D = %Body
 @onready var face: ImportableSprite2D = %Face
 @onready var emotes: ImportableSprite2D = %Emotes
+@onready var sun_slap: ImportableSprite2D = %SunSlap
 @onready var rings: ImportableSprite2D = %Rings
 @onready var atmospheres: ImportableSprite2D = %Atmospheres
 
@@ -47,6 +54,15 @@ enum EmoteTypes {
 
 func _ready() -> void:
 	emotes.hide()
+	sun_slap.hide()
+	
+	sun_slap.frame_changed.connect(wait_for_slap_impact)
+
+
+func wait_for_slap_impact() -> void:
+	if not sun_slap.visible: return
+	if sun_slap.frame == 6:
+		sun_slap_impacted.emit()
 
 
 func init_body_tint(color: Color) -> void:
@@ -117,6 +133,13 @@ func play_emote(animation_name: String) -> void:
 	_play_if_exists(emotes, animation_name)
 
 
+func play_sun_slap() -> void:
+	sun_slap.show()
+	sun_slap.play("slap_anim")
+
+
 func stop_emotes() -> void:
 	emotes.stop()
 	emotes.hide()
+	sun_slap.hide()
+	

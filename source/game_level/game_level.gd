@@ -8,6 +8,7 @@ var day_time: float
 
 @export var orbit_solver: OrbitSolver
 @onready var planets: Node2D = %Planets
+@onready var sun: CelestialBody = %Sun
 @onready var solver: OrbitSolver = %OrbitSolver
 
 func set_physics_speed(speed: float):

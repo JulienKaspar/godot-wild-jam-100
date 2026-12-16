@@ -2,51 +2,63 @@
 
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
+[ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor.gd" id="3_6urwd"]
 [ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
 [ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
 
 [node name="Background" type="Node2D" unique_id=2091759681]
 
-[node name="FogParallaxCross" type="Parallax2D" parent="." unique_id=96727384]
-repeat_size = Vector2(256, 256)
-autoscroll = Vector2(20, -20)
-repeat_times = 20
+[node name="FloorPivot" type="Node2D" parent="." unique_id=11282553]
+position = Vector2(960, 540)
+script = ExtResource("3_6urwd")
+metadata/_edit_lock_ = true
 
-[node name="Fog" type="Sprite2D" parent="FogParallaxCross" unique_id=544781065]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("16_h14lq")
-
-[node name="FogParallaxCriss" type="Parallax2D" parent="." unique_id=1839788545]
-repeat_size = Vector2(256, 256)
-autoscroll = Vector2(20, 20)
-repeat_times = 20
-
-[node name="Fog" type="Sprite2D" parent="FogParallaxCriss" unique_id=2079541822]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("15_xfm72")
-
-[node name="FloorParallax" type="Parallax2D" parent="." unique_id=1498982356]
+[node name="FloorParallax" type="Parallax2D" parent="FloorPivot" unique_id=1498982356]
 scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(186, 186)
-repeat_times = 30
+repeat_times = 50
 
-[node name="Floor" type="Sprite2D" parent="FloorParallax" unique_id=2028470139]
+[node name="Floor" type="Sprite2D" parent="FloorPivot/FloorParallax" unique_id=2028470139]
 z_index = -4096
 position = Vector2(960, 540)
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("1_kr6ly")
 centered = false
+metadata/_edit_lock_ = true
 
-[node name="StarsParallax" type="Parallax2D" parent="." unique_id=1625584715]
+[node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
+position = Vector2(960, 540)
+
+[node name="StarsParallax" type="Parallax2D" parent="Pivot" unique_id=1625584715]
 scroll_scale = Vector2(1.2, 1.2)
 repeat_size = Vector2(4000, 4000)
 repeat_times = 2
 
-[node name="Stars" parent="StarsParallax" unique_id=1844182301 instance=ExtResource("2_wxy64")]
+[node name="Stars" parent="Pivot/StarsParallax" unique_id=1844182301 instance=ExtResource("2_wxy64")]
+position = Vector2(960, 540)
 
-[node name="StarsParallax2" type="Parallax2D" parent="." unique_id=268027807]
+[node name="StarsParallax2" type="Parallax2D" parent="Pivot" unique_id=268027807]
 scroll_scale = Vector2(0.8, 0.8)
 repeat_size = Vector2(4000, 4000)
 repeat_times = 3
 
-[node name="Stars2" parent="StarsParallax2" unique_id=1980611503 instance=ExtResource("2_wxy64")]
+[node name="Stars2" parent="Pivot/StarsParallax2" unique_id=1980611503 instance=ExtResource("2_wxy64")]
+position = Vector2(960, 540)
+
+[node name="FogParallaxCross" type="Parallax2D" parent="Pivot" unique_id=96727384]
+repeat_size = Vector2(256, 256)
+autoscroll = Vector2(20, -20)
+repeat_times = 20
+
+[node name="Fog" type="Sprite2D" parent="Pivot/FogParallaxCross" unique_id=544781065]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_h14lq")
+
+[node name="FogParallaxCriss" type="Parallax2D" parent="Pivot" unique_id=1839788545]
+repeat_size = Vector2(256, 256)
+autoscroll = Vector2(20, 20)
+repeat_times = 20
+
+[node name="Fog" type="Sprite2D" parent="Pivot/FogParallaxCriss" unique_id=2079541822]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_xfm72")

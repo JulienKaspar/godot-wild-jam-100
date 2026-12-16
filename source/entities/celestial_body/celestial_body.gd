@@ -132,7 +132,7 @@ enum Atmospheres {
 @export var interaction_arc_radius := 400
 
 var is_dragged := false
-var drag_acceleration: float = 20.0
+var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
 
@@ -185,6 +185,10 @@ func _ready() -> void:
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
+	state.sun_slapped.connect(_body_parts.play_sun_slap)
+	state.sun_slapped.connect((_body_parts.play_animation.bind("aggravated")))
+	
+	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
 	if not Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
@@ -262,6 +266,19 @@ func _update_orbit_and_position(delta: float) -> void:
 	line.add_point(line.to_local(future_pos[0] + backwards * fmod(_total_travel, dash_length)))
 	for pos: Vector2 in future_pos:
 		line.add_point(line.to_local(pos))
+
+
+func _kick_body_from_slap() -> void:
+	for child in game_level.planets.get_children():
+		var planet : CelestialBody = child
+		var vector_to_sun := planet.global_position - global_position
+		if vector_to_sun.length() < 100.0:
+			slap_planet_away(planet, vector_to_sun)
+
+
+func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
+	var impact_force := 10000.0
+	game_level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
 
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
