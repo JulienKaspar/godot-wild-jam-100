@@ -1,21 +1,9 @@
 extends Node2D
 
+const PLANET_DIR := "res://resources/planets/"
+static var planets: Dictionary[String, PackedScene] = _load_planets()
 
-const CHLOE := preload("res://resources/planets/chloe.tscn")
-const CORENTIN := preload("res://resources/planets/corentin.tscn")
-const GAJUS := preload("res://resources/planets/gajus.tscn")
-const KEPLERETTE := preload("res://resources/planets/keplerette.tscn")
-const HENRI := preload("res://resources/planets/sir_chamaeleontis.tscn")
-const TOITOI := preload("res://resources/planets/toitoi.tscn")
 
-static var planets: Dictionary[String, PackedScene] = {
-	"Chloe": CHLOE,
-	"Corentin": CORENTIN,
-	"Gajus": GAJUS,
-	"Keplerette": KEPLERETTE,
-	"Henri": HENRI,
-	"Toitoi": TOITOI
-}
 @onready var clickable_area: Area2D = %Clickable
 @onready var curtains: AnimatedSprite2D = %Curtains
 
@@ -93,3 +81,11 @@ func _set_planet_by_name(planet_name: String) -> CelestialBody:
 	add_child(planet_to_spawn)
 	curtains.modulate.a = 1.0
 	return planet_to_spawn
+
+
+static func _load_planets() -> Dictionary[String, PackedScene]:
+	var result: Dictionary[String, PackedScene] = {}
+	for file in ResourceLoader.list_directory(PLANET_DIR):
+		if file.ends_with(".tscn"):
+			result[file.get_basename().capitalize()] = load(PLANET_DIR + file)
+	return result
