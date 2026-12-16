@@ -2,5 +2,5 @@
     "fps": 9,
     "frame_start": 0,
     "frame_end": 9,
-    "looping" : true,
+    "looping" : false,
 }
