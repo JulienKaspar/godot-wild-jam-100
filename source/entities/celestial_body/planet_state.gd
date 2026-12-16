@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 			var body: CelestialBody = child
 			if body.state.mood_meter == -1.0:
 				mood_meter -= drain_speed * delta * Game.level.game_speed
-			if body.state.mood_meter == 1.0:
+			if body.state.mood_meter > 0.9:
 				mood_meter += drain_speed * delta * Game.level.game_speed
 		
 		if mood_meter > original_mood:
