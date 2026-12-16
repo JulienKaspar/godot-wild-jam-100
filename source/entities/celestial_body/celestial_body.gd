@@ -35,6 +35,7 @@ enum FaceTypes {
 enum RingTypes {
 	None = 0,
 	PINK_RING = 1,
+	SPARKLY_ICE_RING = 2,
 }
 enum Atmospheres {
 	NONE = 0,

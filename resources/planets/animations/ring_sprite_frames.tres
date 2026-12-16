@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://b46lkrka4den" path="res://assets/celestial_bodies/animations/rings/pink_ring/pink_ring_0000.png" id="1_00bp5"]
 [ext_resource type="Texture2D" uid="uid://dr47byndu7kqf" path="res://assets/celestial_bodies/animations/rings/pink_ring/pink_ring_0005.png" id="2_fdr0a"]
+[ext_resource type="Texture2D" uid="uid://b6qcd0jofvc4v" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0000.png" id="3_bn1pm"]
+[ext_resource type="Texture2D" uid="uid://dekoruupr1ogv" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0003.png" id="4_n8wod"]
+[ext_resource type="Texture2D" uid="uid://defrj22g7dmto" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0006.png" id="5_0wvkj"]
 
 [resource]
 animations = [{
@@ -19,5 +22,19 @@ animations = [{
 }],
 "loop": 1,
 "name": &"pink_ring",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("3_bn1pm")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_n8wod")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_0wvkj")
+}],
+"loop": 1,
+"name": &"sparkly_ice_ring",
 "speed": 10.0
 }]
