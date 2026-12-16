@@ -12,21 +12,31 @@
 [ext_resource type="Texture2D" uid="uid://331xhdfx7hao" path="res://assets/handdrawn_fx/emotes/heart_up/heart_up_0000.png" id="7_sbyb2"]
 [ext_resource type="Texture2D" uid="uid://dxsxuwdsr81im" path="res://assets/handdrawn_fx/emotes/fire_is_bad/fire_is_bad_0000.png" id="9_kj16d"]
 [ext_resource type="Texture2D" uid="uid://8tr85waio1ru" path="res://assets/handdrawn_fx/emotes/fire_is_good/fire_is_good_0000.png" id="10_4nufo"]
+[ext_resource type="Texture2D" uid="uid://bf4x5pe2afhlj" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0000.png" id="11_2u082"]
+[ext_resource type="Texture2D" uid="uid://bsmj3q6eg4ibx" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0002.png" id="12_fcl17"]
+[ext_resource type="Texture2D" uid="uid://den7udj0ssans" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0004.png" id="13_3bc8g"]
 [ext_resource type="Texture2D" uid="uid://bprgbkuuss30h" path="res://assets/handdrawn_fx/emotes/life_is_bad/life_is_bad_0000.png" id="13_ucxod"]
 [ext_resource type="Texture2D" uid="uid://bnevhtsptpu6k" path="res://assets/handdrawn_fx/emotes/life_is_good/life_is_good_0000.png" id="14_2u082"]
+[ext_resource type="Texture2D" uid="uid://dyggig1hke5c2" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0006.png" id="14_ry0xw"]
 [ext_resource type="Texture2D" uid="uid://gwlj2x4on8lh" path="res://assets/handdrawn_fx/emotes/radioactive_bad/radioactive_bad_0000.png" id="15_fcl17"]
+[ext_resource type="Texture2D" uid="uid://b5ue66s4qw87f" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0000.png" id="15_lcyqf"]
 [ext_resource type="Texture2D" uid="uid://bn2othf3je432" path="res://assets/handdrawn_fx/emotes/radioactive_good/radioactive_good_0000.png" id="16_3bc8g"]
+[ext_resource type="Texture2D" uid="uid://08rcyxdgl0oi" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0002.png" id="16_nvqsn"]
+[ext_resource type="Texture2D" uid="uid://d1ghtsb5ud3g" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0004.png" id="17_g5v71"]
 [ext_resource type="Texture2D" uid="uid://53uk74pqu836" path="res://assets/handdrawn_fx/emotes/rings_cool/rings_cool_0000.png" id="17_ry0xw"]
+[ext_resource type="Texture2D" uid="uid://d3v8rf2nj66ri" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0006.png" id="18_csnpa"]
 [ext_resource type="Texture2D" uid="uid://bc7pdotbai6v7" path="res://assets/handdrawn_fx/emotes/rings_not_cool/rings_not_cool_0000.png" id="18_lcyqf"]
 [ext_resource type="Texture2D" uid="uid://bkf081od7x4tr" path="res://assets/handdrawn_fx/emotes/seniors_are_cool/seniors_are_cool_0000.png" id="19_nvqsn"]
 [ext_resource type="Texture2D" uid="uid://s84lscqfdnvj" path="res://assets/handdrawn_fx/emotes/seniors_are_the_devil/seniors_are_the_devil_0000.png" id="20_csnpa"]
 [ext_resource type="Texture2D" uid="uid://bsfscmiaxfbti" path="res://assets/handdrawn_fx/emotes/seniors_are_the_devil/seniors_are_the_devil_0002.png" id="21_fpoav"]
 [ext_resource type="Texture2D" uid="uid://cascaine5sxkh" path="res://assets/handdrawn_fx/emotes/social_distance_is_bad/social_distance_is_bad_0000.png" id="22_fpoav"]
-[ext_resource type="Texture2D" uid="uid://diyg3na5rjra2" path="res://assets/handdrawn_fx/emotes/social_distance_is_good/social_distance_is_good_0000.png" id="23_v3di3"]
-[ext_resource type="Texture2D" uid="uid://c8ruwr0ljut75" path="res://assets/handdrawn_fx/emotes/sun_is_bad_alt/sun_is_bad_alt_0000.png" id="24_1xmig"]
+[ext_resource type="Texture2D" uid="uid://bjy0vtr15x8ag" path="res://assets/handdrawn_fx/emotes/moon_hater/moon_hater_0000.png" id="23_v3di3"]
+[ext_resource type="Texture2D" uid="uid://di4kn4b87o13n" path="res://assets/handdrawn_fx/emotes/moon_lover/moon_lover_0000.png" id="24_1xmig"]
 [ext_resource type="Texture2D" uid="uid://d3jftkkobjiou" path="res://assets/handdrawn_fx/emotes/sun_is_good/sun_is_good_0000.png" id="25_hlsrx"]
 [ext_resource type="Texture2D" uid="uid://yb04dkwrmchk" path="res://assets/handdrawn_fx/emotes/sun_is_good_alt/sun_is_good_alt_0000.png" id="26_t5l2q"]
 [ext_resource type="Texture2D" uid="uid://bqx1gomblm16b" path="res://assets/handdrawn_fx/emotes/sun_is_the_devil/sun_is_the_devil_0000.png" id="27_tpe7v"]
+[ext_resource type="Texture2D" uid="uid://diyg3na5rjra2" path="res://assets/handdrawn_fx/emotes/social_distance_is_good/social_distance_is_good_0000.png" id="33_f7uo8"]
+[ext_resource type="Texture2D" uid="uid://c8ruwr0ljut75" path="res://assets/handdrawn_fx/emotes/sun_is_bad_alt/sun_is_bad_alt_0000.png" id="34_k5yfx"]
 
 [resource]
 animations = [{
@@ -117,6 +127,40 @@ animations = [{
 }, {
 "frames": [{
 "duration": 2.0,
+"texture": ExtResource("11_2u082")
+}, {
+"duration": 2.0,
+"texture": ExtResource("12_fcl17")
+}, {
+"duration": 2.0,
+"texture": ExtResource("13_3bc8g")
+}, {
+"duration": 2.0,
+"texture": ExtResource("14_ry0xw")
+}],
+"loop": 1,
+"name": &"gas_planets_are_bad",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("15_lcyqf")
+}, {
+"duration": 2.0,
+"texture": ExtResource("16_nvqsn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("17_g5v71")
+}, {
+"duration": 2.0,
+"texture": ExtResource("18_csnpa")
+}],
+"loop": 1,
+"name": &"gas_planets_are_sexy_af",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
 "texture": ExtResource("6_7uf6e")
 }],
 "loop": 1,
@@ -145,6 +189,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"life_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("23_v3di3")
+}],
+"loop": 1,
+"name": &"moon_hater",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("24_1xmig")
+}],
+"loop": 1,
+"name": &"moon_lover",
 "speed": 30.0
 }, {
 "frames": [{
@@ -208,7 +268,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("23_v3di3")
+"texture": ExtResource("33_f7uo8")
 }],
 "loop": 1,
 "name": &"social_distance_is_good",
@@ -221,7 +281,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("24_1xmig")
+"texture": ExtResource("34_k5yfx")
 }],
 "loop": 1,
 "name": &"sun_is_bad_alt",

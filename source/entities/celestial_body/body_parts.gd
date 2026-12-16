@@ -31,6 +31,10 @@ enum EmoteTypes {
 	SUN_IS_GOOD = 23,
 	SUN_IS_GOOD_ALT = 24,
 	SUN_IS_THE_DEVIL = 25,
+	GAS_PLANTS_ARE_BAD = 26,
+	GAS_PLANETS_ARE_SEXY_AF = 27,
+	MOON_HATER = 28,
+	MOON_LOVER = 29,
 }
 
 # Reference variables
