@@ -71,6 +71,7 @@ enum Atmospheres {
 		if _body_parts:
 			_body_parts.init_atmpshere_type(value)
 @export var interactions: Array[BodyInteraction]
+@export var lore: String
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
