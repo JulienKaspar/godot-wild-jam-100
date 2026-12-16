@@ -13,6 +13,7 @@ var grabbed_body: CelestialBody = null
 var use_relative_drag := false
 var orbit_solver: OrbitSolver
 var level: GameLevel
+var ui: Control
 
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)
