@@ -1,0 +1,40 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dorlhjfyu576r"]
+
+[ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="1_r425m"]
+[ext_resource type="Texture2D" uid="uid://u3cnctegk1jm" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0005.png" id="2_ycorg"]
+[ext_resource type="Texture2D" uid="uid://bnmbu8heb7kq4" path="res://assets/celestial_bodies/animations/moons/puppy_moon_medium/puppy_moon_medium_0000.png" id="3_jicna"]
+[ext_resource type="Texture2D" uid="uid://ryx54bkjknfb" path="res://assets/celestial_bodies/animations/moons/puppy_moon_medium/puppy_moon_medium_0002.png" id="4_mimvs"]
+[ext_resource type="Texture2D" uid="uid://6jwk2tydwnaf" path="res://assets/celestial_bodies/animations/moons/puppy_moon_medium/puppy_moon_medium_0004.png" id="5_oqdim"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("1_r425m")
+}, {
+"duration": 6.0,
+"texture": ExtResource("2_ycorg")
+}],
+"loop": 1,
+"name": &"moon_grey_medium",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("3_jicna")
+}, {
+"duration": 2.0,
+"texture": ExtResource("4_mimvs")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_oqdim")
+}],
+"loop": 1,
+"name": &"puppy_moon_medium",
+"speed": 10.0
+}]

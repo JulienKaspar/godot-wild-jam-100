@@ -2,6 +2,17 @@
 extends Node2D
 class_name Moon
 
+enum MoonType {
+	MOON_GREY_MEDIUM = 0,
+	PUPPY_MOON_MEDIUM = 1,
+}
+
+@export var moon_type: MoonType = MoonType.MOON_GREY_MEDIUM:
+	set(value):
+		moon_type = value
+		if moon_sprite:
+			var animation_name: String = MoonType.find_key(value).to_lower()
+			moon_sprite.play(animation_name)
 @export var size := 0.1:
 	set(value):
 		size = value
@@ -20,11 +31,12 @@ class_name Moon
 			moon_pivot.update_rotation(value)
 
 @onready var moon_pivot: MoonPivot = $MoonPivot
-@onready var moon_sprite: Sprite2D = %MoonSprite
+@onready var moon_sprite: ImportableSprite2D = %MoonSprite
 
 
 func _ready() -> void:
 	_update_moon_size(size)
+	moon_sprite.play()
 
 
 func _update_moon_size(new_size: float) -> void:

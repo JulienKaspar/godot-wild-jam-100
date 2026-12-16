@@ -2,7 +2,7 @@
 extends Node2D
 class_name MoonPivot
 
-@onready var moon_sprite: Sprite2D = %MoonSprite
+@onready var moon_sprite: ImportableSprite2D = %MoonSprite
 @onready var moon_position: Node2D = %MoonPosition
 
 @onready var moon: Moon = owner
