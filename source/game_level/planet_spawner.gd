@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 		return
 	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
 	if seconds_since_spawn > 5:
-		
 		prepare_spawn(random_point_in_ring(200, 500, Game.level.sun.position), random_planet_name())
 
 func prepare_spawn(pos: Vector2, planet_name: String):
@@ -54,6 +53,7 @@ static func random_planet_name() -> String:
 func spawn_the_planet(initial_vel: Vector2) -> void:
 	if not planet_to_spawn:
 		push_warning("No planet to spawn!")
+		return
 	planet_to_spawn.reparent(Game.level.planets)
 	# TODO: Maybe initial velocity should just be a float where positive means clockwise, its direction always tangential to the sun.
 	planet_to_spawn.initial_velocity = initial_vel
