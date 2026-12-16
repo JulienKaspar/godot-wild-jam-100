@@ -24,12 +24,13 @@ enum Reactions {
 	NONE = 0,
 	AGGRAVATED = 3,
 	JOLLIFIED = 4,
+	SUN_SLAP = 22,
 	
 }
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 		: func no_reaction(): pass,
-	Reactions.AGGRAVATED 	: trigger_one_off_bad,
-	Reactions.JOLLIFIED 	: trigger_one_off_good
+	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
+	Reactions.JOLLIFIED 	: _trigger_one_off_good
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interaction : Array[BodyInteraction]
@@ -39,10 +40,24 @@ var mood_meter := 0.0:
 		mood_meter = clamp(value, -1.0, 1.0)
 var current_mood := Moods.NEUTRAL
 
-@onready var reaction_timout := _create_timer(2.0, reset_reaction)
+@onready var planet: CelestialBody = owner
+@onready var reaction_timout := _create_timer(2.0, _reset_reaction)
+
+
+## Careful! Received every tick.
+func receive_body_interaction(interaction: BodyInteraction) -> void:
+	received_interaction.append(interaction)
 
 
 func _process(delta: float) -> void:
+	_start_reaction()
+	
+	# Gradual shift or resetting of the mood
+	if mood_meter > 0.0:
+		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
+
+
+func _start_reaction() -> void:
 	# First check for negative reactions
 	var found_negative_reaction := false
 	for interaction in received_interaction:
@@ -71,20 +86,11 @@ func _process(delta: float) -> void:
 				reacted.emit(reaction_name)
 				break
 	
-	# Gradual shift or resetting of the mood
-	if mood_meter > 0.0:
-		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
-	
 	# Reset received interaction until next process (ticks will set it again)
 	received_interaction.clear()
 
 
-## Careful! Received every tick.
-func receive_body_interaction(interaction: BodyInteraction) -> void:
-	received_interaction.append(interaction)
-
-
-func reset_reaction() -> void:
+func _reset_reaction() -> void:
 	stopped_reacting.emit()
 	if mood_meter > 0.0:
 		returned_to_happy.emit()
@@ -95,17 +101,21 @@ func reset_reaction() -> void:
 
 
 ## Instant one time hit to the mood.
-func trigger_one_off_bad() -> void:
+func _trigger_one_off_bad() -> void:
 	if reaction_timout.is_stopped():
 		mood_meter -= 0.4
 		reaction_timout.start()
 
 
 ## Instant one time boost to the mood.
-func trigger_one_off_good() -> void:
+func _trigger_one_off_good() -> void:
 	if reaction_timout.is_stopped():
 		mood_meter += 0.4
 		reaction_timout.start()
+
+
+func _is_sun() -> bool:
+	return planet.body_type == CelestialBody.BodyTypes.SUN
 
 
 func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:
