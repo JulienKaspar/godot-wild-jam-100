@@ -48,8 +48,11 @@ func active_body_set(body: CelestialBody, _event: InputEventMouseButton):
 		child.queue_free()
 
 	for interaction: BodyInteraction in body.interactions:
+		if interaction.planet_name == "Sun":
+			continue
 		var pref_item_ui: UI_PreferenceItem = PREF_ITEM_UI.instantiate()
 		preferences_ui.add_child(pref_item_ui)
+		pref_item_ui.is_positive = interaction.resource_path.rsplit("/")[-1].begins_with("likes")
 		if interaction.title:
 			pref_item_ui.title = interaction.title
 		else:
@@ -58,4 +61,5 @@ func active_body_set(body: CelestialBody, _event: InputEventMouseButton):
 			pref_item_ui.preference_text = interaction.description
 		else:
 			pref_item_ui.preference_text = "i need a description :)"
+		
 		pref_item_ui.emote = interaction.emote
