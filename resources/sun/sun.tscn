@@ -17,11 +17,16 @@ scale = Vector2(2.326416, 2.326416)
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.893985
+frame_progress = 0.8832944
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.19127113
+frame_progress = 0.6054294
+
+[node name="Emotes" parent="BodyParts" index="4" unique_id=1009490546]
+visible = true
+position = Vector2(18.053518, -55.879948)
+scale = Vector2(0.2320613, 0.2320613)
 
 [node name="SunSlap" parent="BodyParts" index="5" unique_id=1143011268]
 frame = 8
