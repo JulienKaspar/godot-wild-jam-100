@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dwnkxt5i5pw00"]
+
+[ext_resource type="Texture2D" uid="uid://dvox8oolpjo4s" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_1.png" id="1_fh3vd"]
+[ext_resource type="Texture2D" uid="uid://dsagser8dc0ia" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_2.png" id="2_qjakg"]
+[ext_resource type="Texture2D" uid="uid://card37yh6xglh" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_3.png" id="3_0f74y"]
+[ext_resource type="Texture2D" uid="uid://dvrhsvdj18rab" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_4.png" id="4_cxibd"]
+[ext_resource type="Texture2D" uid="uid://cqs2sa7kj310g" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_5.png" id="5_ibmt1"]
+[ext_resource type="Texture2D" uid="uid://b1o64tigvmo22" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_6.png" id="6_75mgs"]
+[ext_resource type="Texture2D" uid="uid://cwsfk4som2dqr" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_7.png" id="7_b1dn0"]
+[ext_resource type="Texture2D" uid="uid://b2o6wvptjdn05" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_8.png" id="8_fn64k"]
+[ext_resource type="Texture2D" uid="uid://c4ib5ykafe5ma" path="res://assets/celestial_bodies/animations/sun_specials/slap_anim/slap_9.png" id="9_r5gkr"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fh3vd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qjakg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0f74y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cxibd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ibmt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_75mgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_b1dn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fn64k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r5gkr")
+}],
+"loop": 0,
+"name": &"slap_anim",
+"speed": 9.0
+}]

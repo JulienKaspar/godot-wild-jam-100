@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cviqoryl8i2oh"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_pdw0w"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_4m8g0"]
+
+[sub_resource type="Resource" id="Resource_nfqxl"]
+script = ExtResource("2_4m8g0")
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_pdw0w")
+trait_any = Array[ExtResource("2_4m8g0")]([SubResource("Resource_nfqxl")])
+strength = 0.0
+distance = 100.0
+reaction = 22
+title = "Can't Touch This!"
+description = "Get too close and you'll regret it."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

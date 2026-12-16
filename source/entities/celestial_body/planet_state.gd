@@ -6,6 +6,7 @@ signal returned_to_sad
 signal returned_to_neutral
 signal reacted(reaction: Reactions)
 signal stopped_reacting
+signal sun_slapped
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.1
@@ -28,9 +29,10 @@ enum Reactions {
 	
 }
 var reaction_effects : Dictionary[Reactions, Callable] = {
-	Reactions.NONE 		: func no_reaction(): pass,
+	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
-	Reactions.JOLLIFIED 	: _trigger_one_off_good
+	Reactions.JOLLIFIED 	: _trigger_one_off_good,
+	Reactions.SUN_SLAP		:_trigger_sun_slap,
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interaction : Array[BodyInteraction]
@@ -71,7 +73,25 @@ func _process(delta: float) -> void:
 		_reset_reaction()
 
 
+# TODO: This is starting to get messy :D
 func _start_reaction() -> void:
+	# First check for sun slap
+	for interaction in received_interaction:
+		if not interaction.reaction: continue
+		if interaction.reaction == Reactions.NONE: continue
+		if not reaction_timout.is_stopped(): continue
+		
+		var reaction_name : String = Reactions.find_key(interaction.reaction)
+		reaction_name = reaction_name.to_lower()
+		
+		if interaction.reaction == Reactions.SUN_SLAP:
+			reaction_effects[Reactions.SUN_SLAP].call()
+			sun_slapped.emit()
+			
+			# Early return
+			received_interaction.clear()
+			return
+	
 	# First check for negative reactions
 	var found_negative_reaction := false
 	for interaction in received_interaction:
@@ -130,6 +150,13 @@ func _trigger_one_off_good() -> void:
 	if reaction_timout.is_stopped():
 		mood_meter += 0.4
 		reaction_timout.start()
+
+
+
+func _trigger_sun_slap() -> void:
+	if reaction_timout.is_stopped():
+		mood_meter += 0.1
+		reaction_timout.start(3.0)
 
 
 func _is_sun() -> bool:

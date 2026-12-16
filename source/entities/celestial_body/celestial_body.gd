@@ -132,7 +132,7 @@ enum Atmospheres {
 @export var interaction_arc_radius := 400
 
 var is_dragged := false
-var drag_acceleration: float = 20.0
+var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
 
@@ -185,6 +185,7 @@ func _ready() -> void:
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
+	state.sun_slapped.connect(_body_parts.play_sun_slap)
 	
 	if not Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
