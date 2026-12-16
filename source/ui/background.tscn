@@ -48,6 +48,7 @@ amount = 300
 texture = ExtResource("3_mrs7f")
 lifetime = 500.0
 explosiveness = 1.0
+visibility_rect = Rect2(-1500, -1500, 3000, 3000)
 process_material = SubResource("ParticleProcessMaterial_sj3vb")
 
 [node name="StarsParallax" type="Parallax2D" parent="Pivot" unique_id=1625584715]
