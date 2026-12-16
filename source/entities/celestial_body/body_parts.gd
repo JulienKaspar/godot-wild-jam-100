@@ -4,13 +4,23 @@ class_name BodyParts
 
 enum EmoteTypes {
 	NONE = 0,
-	ARROW = 1,
+	EXCLAMATION = 1,
 	DARKNESS = 2,
 	FIGHT = 3, 
-	FIRE = 4, 
-	HEART_UP = 5, 
-	HEART_DOWN = 6,
-	SNOWFLAKE = 7,
+	BABIES_ARE_CUTE = 4,
+	BABIES_ARE_THE_DEVIL = 5,
+	COLD_IS_BAD = 6,
+	COLD_IS_GOOD = 7,
+	FIRE_IS_BAD = 8,
+	FIRE_IS_GOOD = 9,
+	HEART_DOWN = 10,
+	HEART_UP = 11,
+	LIFE_IS_BAD = 12,
+	LIFE_IS_GOOD = 13,
+	RINGS_COOL = 14,
+	RINGS_NOT_COOL = 15,
+	SOCIAL_DISTANCE_IS_BAD = 16,
+	SOCIAL_DISTANCE_IS_GOOD = 17,
 }
 
 # Reference variables
