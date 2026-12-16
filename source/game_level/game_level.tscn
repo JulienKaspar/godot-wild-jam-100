@@ -21,6 +21,7 @@ unique_name_in_owner = true
 script = ExtResource("2_furgi")
 
 [node name="Sun" parent="." unique_id=1609519883 instance=ExtResource("2_gjcxt")]
+unique_name_in_owner = true
 visibility_layer = 1
 position = Vector2(967, 521)
 

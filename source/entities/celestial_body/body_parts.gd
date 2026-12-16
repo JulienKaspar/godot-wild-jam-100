@@ -2,6 +2,8 @@
 extends Node2D
 class_name BodyParts
 
+signal sun_slap_impacted
+
 enum EmoteTypes {
 	NONE = 0,
 	EXCLAMATION = 1,
@@ -49,6 +51,14 @@ enum EmoteTypes {
 func _ready() -> void:
 	emotes.hide()
 	sun_slap.hide()
+	
+	sun_slap.frame_changed.connect(wait_for_slap_impact)
+
+
+func wait_for_slap_impact() -> void:
+	if not sun_slap.visible: return
+	if sun_slap.frame == 6:
+		sun_slap_impacted.emit()
 
 
 func init_body_tint(color: Color) -> void:
