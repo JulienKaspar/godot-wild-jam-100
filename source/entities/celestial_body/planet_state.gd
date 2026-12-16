@@ -40,6 +40,7 @@ var received_interaction : Array[BodyInteraction]
 var mood_meter := 0.0:
 	set(value):
 		mood_meter = clamp(value, -1.0, 1.0)
+		Audio.update_music()
 var current_mood := Moods.NEUTRAL
 
 @onready var planet: CelestialBody = owner
