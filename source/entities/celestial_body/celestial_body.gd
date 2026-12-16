@@ -275,7 +275,7 @@ func _update_orbit_and_position(delta: float) -> void:
 
 
 func _kick_body_from_slap() -> void:
-	for child in game_level.planets.get_children():
+	for child in Game.level.planets.get_children():
 		var planet : CelestialBody = child
 		var vector_to_sun := planet.global_position - global_position
 		if vector_to_sun.length() < 100.0:
@@ -284,7 +284,7 @@ func _kick_body_from_slap() -> void:
 
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
-	game_level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
+	Game.level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
 
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
