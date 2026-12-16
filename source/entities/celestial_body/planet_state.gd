@@ -80,16 +80,6 @@ func _process(delta: float) -> void:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
 
 
-#func average_mood_meter() -> void:
-#	var planets := planet.game_level.planets.get_children()
-#	var average_mood := 0.0
-#	for child in planets:
-#		if child is not CelestialBody: continue
-#		var body: CelestialBody = child
-#		average_mood += body.state.mood_meter
-#	average_mood /= planets.size()
-#	mood_meter = average_mood
-
 # TODO: This is starting to get messy :D
 func _start_reaction() -> void:
 	# First check for sun slap
@@ -178,17 +168,6 @@ func _trigger_sun_slap() -> void:
 
 func _is_sun() -> bool:
 	return planet.body_type == CelestialBody.BodyTypes.SUN
-
-
-func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:
-	var timer := Timer.new()
-	timer.wait_time = duration
-	timer.autostart = start
-	timer.one_shot = one_shot
-	timer.timeout.connect(callback)
-	add_child(timer)
-	
-	return timer
 
 
 class Countdown:
