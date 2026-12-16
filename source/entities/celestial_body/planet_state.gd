@@ -156,7 +156,7 @@ func _trigger_one_off_good() -> void:
 func _trigger_sun_slap() -> void:
 	if reaction_timout.is_stopped():
 		mood_meter += 0.1
-		reaction_timout.start(3.0)
+		reaction_timout.start(2.5)
 
 
 func _is_sun() -> bool:

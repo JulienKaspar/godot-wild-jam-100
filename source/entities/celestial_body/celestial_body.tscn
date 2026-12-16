@@ -116,6 +116,7 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="SunSlap" type="AnimatedSprite2D" parent="BodyParts" unique_id=1143011268]
 unique_name_in_owner = true
+z_index = 1
 scale = Vector2(0.246, 0.246)
 sprite_frames = ExtResource("13_psq5j")
 animation = &"slap_anim"
