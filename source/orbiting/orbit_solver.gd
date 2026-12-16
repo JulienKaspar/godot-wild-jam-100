@@ -8,6 +8,7 @@ static var cStep:float 							= 0.033
 @export_range(0.01, 200.0) var dt_mult:float 	= 1.0
 @export var compute_ahead_time:float 			= 20
 
+var account_radius:bool							= false
 var accum_delta = 0
 
 class BodyState:
@@ -132,10 +133,14 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 			var new_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			
 			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
-			#var dist:float = body_a_state.position.distance_to(body_b_state.position)
-			new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
-			#print("Solve interaction body_a : ", body_a_state.acceleration, " != ", step_state[step_interactions[i].body_a_id].acceleration)
 
+			if account_radius:
+				var strength_mult := 500 * 500
+				var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
+				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
+			else:
+				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
+				
 		# Per body update
 		for body in bodies:
 			var sim_state :BodyState = cache_state[current_cache_start + body.id]
