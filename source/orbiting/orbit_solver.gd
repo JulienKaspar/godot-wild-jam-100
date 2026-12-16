@@ -8,6 +8,11 @@ static var cStep:float 							= 0.033
 @export_range(0.01, 200.0) var dt_mult:float 	= 1.0
 @export var compute_ahead_time:float 			= 20
 
+@export var world_limit_radius:float			= 1300
+@onready var world_limit_radius_sq:float		= world_limit_radius * world_limit_radius
+@export var world_limits_transition_depth:float = 300
+@export var world_limits_strength:Vector2		= Vector2(10000, 100000)
+
 var account_radius:bool							= false
 var accum_delta = 0
 
@@ -119,7 +124,7 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 			sim_state.acceleration 	= prev_sim_state.acceleration
 		else:
 			sim_state.acceleration = Vector2.ZERO
-			
+		
 	# Simulate	
 	var substep_dt := cStep / cSubStepFrequency
 	for substep in range(cSubStepFrequency):
@@ -141,11 +146,16 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
 			else:
 				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
-				
+			
 		# Per body update
 		for body in bodies:
 			var sim_state :BodyState = cache_state[current_cache_start + body.id]
-			
+						
+			# Apply the world boundaries
+			if sim_state.position.length_squared() > world_limit_radius_sq:
+				var alpha := (sim_state.position.length_squared() - world_limit_radius_sq)
+				sim_state.acceleration -= sim_state.position.normalized() * lerp(world_limits_strength.x, world_limits_strength.y, clamp(0.0, 1.0, alpha)) * substep_dt
+				
 			# Integrate
 			sim_state.velocity += sim_state.acceleration * substep_dt
 			sim_state.position += sim_state.velocity * substep_dt

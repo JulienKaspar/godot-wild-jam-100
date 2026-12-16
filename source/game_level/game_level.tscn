@@ -26,7 +26,6 @@ script = ExtResource("2_furgi")
 
 [node name="Sun" parent="." unique_id=1609519883 instance=ExtResource("2_gjcxt")]
 unique_name_in_owner = true
-visibility_layer = 1
 self_register_physics = true
 
 [node name="Planets" type="Node2D" parent="." unique_id=1731372547]
@@ -34,7 +33,7 @@ unique_name_in_owner = true
 visibility_layer = 3
 
 [node name="Chloe" parent="Planets" unique_id=1975289884 instance=ExtResource("4_qbs4g")]
-position = Vector2(-1610, 22)
+position = Vector2(-858, 32)
 initial_velocity = Vector2(20, -40)
 self_register_physics = true
 

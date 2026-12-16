@@ -3,13 +3,28 @@
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
 [ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor.gd" id="3_6urwd"]
+[ext_resource type="Texture2D" uid="uid://cltgjxvs835b3" path="res://assets/asteroid_belt/m2.png" id="3_mrs7f"]
 [ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
 [ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sj3vb"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 25.91
+emission_ring_radius = 1300.0
+emission_ring_inner_radius = 1600.0
+emission_ring_cone_angle = 90.0
+angle_min = -31.79999
+angle_max = 1.0728835e-05
+direction = Vector3(0, 0, 0)
+orbit_velocity_min = 0.010000096
+orbit_velocity_max = 0.016000096
+gravity = Vector3(0, 0, 0)
 
 [node name="Background" type="Node2D" unique_id=2091759681]
 
 [node name="FloorPivot" type="Node2D" parent="." unique_id=11282553]
-position = Vector2(0, 0)
 script = ExtResource("3_6urwd")
 metadata/_edit_lock_ = true
 
@@ -20,14 +35,20 @@ repeat_times = 50
 
 [node name="Floor" type="Sprite2D" parent="FloorPivot/FloorParallax" unique_id=2028470139]
 z_index = -4096
-position = Vector2(0, 0)
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("1_kr6ly")
 centered = false
 metadata/_edit_lock_ = true
 
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
-position = Vector2(0, 0)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
+z_index = 1
+amount = 300
+texture = ExtResource("3_mrs7f")
+lifetime = 500.0
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sj3vb")
 
 [node name="StarsParallax" type="Parallax2D" parent="Pivot" unique_id=1625584715]
 scroll_scale = Vector2(1.2, 1.2)
@@ -35,7 +56,6 @@ repeat_size = Vector2(4000, 4000)
 repeat_times = 2
 
 [node name="Stars" parent="Pivot/StarsParallax" unique_id=1844182301 instance=ExtResource("2_wxy64")]
-position = Vector2(0, 0)
 
 [node name="StarsParallax2" type="Parallax2D" parent="Pivot" unique_id=268027807]
 scroll_scale = Vector2(0.8, 0.8)
@@ -43,7 +63,6 @@ repeat_size = Vector2(4000, 4000)
 repeat_times = 3
 
 [node name="Stars2" parent="Pivot/StarsParallax2" unique_id=1980611503 instance=ExtResource("2_wxy64")]
-position = Vector2(0, 0)
 
 [node name="FogParallaxCross" type="Parallax2D" parent="Pivot" unique_id=96727384]
 repeat_size = Vector2(256, 256)
