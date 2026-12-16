@@ -15,8 +15,12 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 body_type = 300
 face_type = 2
 interactions = Array[ExtResource("2_ykr5r")]([ExtResource("3_o1scr"), ExtResource("4_ykr5r"), ExtResource("5_o1scr"), ExtResource("6_lrcrx")])
+light_color = Color(0.83, 0.65072, 0.5312, 1)
 
-[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.83, 0.65072, 0.5312, 1)
+
+[node name="OrbitLine" parent="." index="2" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]

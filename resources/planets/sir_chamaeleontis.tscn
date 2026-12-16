@@ -16,8 +16,12 @@ body_type = 4
 face_type = 4
 interactions = Array[ExtResource("2_awiyc")]([ExtResource("3_w2ffm"), ExtResource("4_w2ffm"), ExtResource("5_ebvxi"), ExtResource("6_awiyc")])
 body_scale = 1.3239999999999998
+light_color = Color(0.83, 0.73538, 0.6806, 1)
 
-[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.83, 0.73538, 0.6806, 1)
+
+[node name="OrbitLine" parent="." index="2" unique_id=686229439]
 width = 8.0
 gradient = SubResource("Gradient_henri")
 

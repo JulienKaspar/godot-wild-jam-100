@@ -21,8 +21,12 @@ atmosphere_type = 1
 interactions = Array[ExtResource("2_awtrn")]([ExtResource("5_856j0"), ExtResource("8_v0mym"), ExtResource("3_856j0"), ExtResource("4_awtrn"), ExtResource("6_3vpt3"), ExtResource("7_6lray")])
 atmosphere_scale = 1.543
 initial_velocity = Vector2(10, 0)
+light_color = Color(0.33192214, 0.6935605, 0.8240915, 1)
 
-[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.33192214, 0.6935605, 0.8240915, 1)
+
+[node name="OrbitLine" parent="." index="2" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]

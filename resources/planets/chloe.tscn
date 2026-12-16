@@ -15,8 +15,12 @@ face_type = 8
 atmosphere_type = 2
 interactions = Array[ExtResource("2_q42d1")]([ExtResource("3_q42d1"), ExtResource("4_ked10")])
 lore = "A conflicted teenager."
+light_color = Color(0.74239665, 0.9033637, 0.46989626, 1)
 
-[node name="OrbitLine" parent="." index="1" unique_id=686229439]
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.74239665, 0.9033637, 0.46989626, 1)
+
+[node name="OrbitLine" parent="." index="2" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]

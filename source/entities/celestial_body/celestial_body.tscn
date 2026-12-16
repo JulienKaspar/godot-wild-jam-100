@@ -31,17 +31,15 @@ bg_color = Color(0.43257108, 0.68158674, 0.209434, 1)
 script = ExtResource("1_ao8w3")
 initial_velocity = Vector2(3, 0)
 sun_interaction = ExtResource("2_isgb7")
-light_radius = 10.0
-light_energy = 0.48
+light_radius = 7.0
 light_color = Color(0.834375, 0.834375, 0.834375, 1)
 metadata/_custom_type_script = "uid://b8c3j8mx8lql"
 
 [node name="CelestialLight" type="PointLight2D" parent="." unique_id=1315607134]
 unique_name_in_owner = true
 color = Color(0.834375, 0.834375, 0.834375, 1)
-energy = 0.48
 texture = ExtResource("3_eujp8")
-texture_scale = 10.0
+texture_scale = 7.0
 
 [node name="PlanetState" type="Node2D" parent="." unique_id=174818186]
 script = ExtResource("7_cy22x")
