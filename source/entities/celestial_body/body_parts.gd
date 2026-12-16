@@ -88,8 +88,8 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
-	else:
-		push_warning("%s has no animation '%s'" % [name, animation_name])
+	#else:
+	#	push_warning("%s has no animation '%s'" % [name, animation_name])
 
 
 ## Uses the configured body and face types to choose the matching animation.
