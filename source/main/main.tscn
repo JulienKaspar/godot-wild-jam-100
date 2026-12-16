@@ -7,8 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
 [ext_resource type="Script" uid="uid://bdtty6thcmcwv" path="res://source/ui/side_column/portrait_viewport.gd" id="6_qkuhj"]
 
+[sub_resource type="Environment" id="Environment_qkuhj"]
+background_mode = 3
+tonemap_mode = 2
+
 [node name="Game" type="Node2D" unique_id=1745432324]
 visibility_layer = 3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1021902749]
+environment = SubResource("Environment_qkuhj")
 
 [node name="ZoomyCam" parent="." unique_id=109402963 instance=ExtResource("1_qkuhj")]
 

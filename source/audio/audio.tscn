@@ -8,7 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="4_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="5_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://ddwojqg83icno" path="res://assets/audio/music/loop_main_menu.ogg" id="8_5e477"]
+[ext_resource type="AudioStream" uid="uid://dhpm3d61js0y8" path="res://assets/audio/ui/ui_planet_pickup.ogg" id="8_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://ddw4s8e6w0na" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
+[ext_resource type="AudioStream" uid="uid://8i8s72x3bfhy" path="res://assets/audio/ui/ui_planet_putdown.ogg" id="9_5g0nf"]
 [ext_resource type="AudioStream" uid="uid://7w0e7jtlg2a4" path="res://assets/audio/music/loop_+1.ogg" id="10_qxxm6"]
 [ext_resource type="AudioStream" uid="uid://bqsqxj018na4g" path="res://assets/audio/music/loop_++1.ogg" id="11_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://be5l0ki82c8fc" path="res://assets/audio/music/loop_+++1.ogg" id="12_5g0nf"]
@@ -26,7 +28,7 @@ stream_1/stream = ExtResource("4_yxn8h")
 stream_2/stream = ExtResource("5_bv7a7")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
-clip_count = 10
+clip_count = 11
 clip_0/name = &"Loop Main Menu"
 clip_0/stream = ExtResource("8_5e477")
 clip_0/auto_advance = 0
@@ -57,6 +59,9 @@ clip_8/auto_advance = 0
 clip_9/name = &"Event Win"
 clip_9/stream = ExtResource("17_fg5er")
 clip_9/auto_advance = 0
+clip_10/name = &"Event Credits"
+clip_10/stream = ExtResource("12_5g0nf")
+clip_10/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 0.3,
@@ -812,8 +817,8 @@ emote_sound_selector = Dictionary[int, AudioStream]({
 ui_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_1cp5b"),
 1: ExtResource("3_8gs74"),
-2: null,
-3: null,
+2: ExtResource("8_eo8fy"),
+3: ExtResource("9_5g0nf"),
 4: null,
 5: null
 })

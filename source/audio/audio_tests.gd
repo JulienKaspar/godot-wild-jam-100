@@ -5,6 +5,9 @@ extends Node2D
 func _ready() -> void:
 	pass
 	
+#func _process(delta: float) -> void:
+#	Audio.update_music()
+	
 
 func _on_button_pressed() -> void:
 	Audio.cue_music_track(Audio.MUSIC_TRACKS.LOOP_MENU_MAIN)

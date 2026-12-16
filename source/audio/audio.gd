@@ -28,10 +28,9 @@ enum EMOTE_SOUNDS {
 enum UI_SOUNDS {
 	BUTTON_PRESSED = 0,
 	BUTTON_FOCUS,
-	MENU_MAIN_ENTER, 
-	MENU_PAUSE_ENTER,
-	MENU_MAIN_EXIT, 
-	MENU_PAUSE_EXIT
+	PLANET_PICKUP, 
+	PLANET_PUTDOWN,
+	PLANET_DRAG
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
@@ -46,7 +45,8 @@ enum MUSIC_TRACKS {
 	LOOP_MOOD_MINUSMINUS,
 	LOOP_MOOD_MINUSMINUSMINUS,
 	EVENT_GAME_LOSE, 
-	EVENT_GAME_WIN
+	EVENT_GAME_WIN, 
+	EVENT_CREDITS,
 }
 
 @export var music_tracks: MUSIC_TRACKS
@@ -69,8 +69,12 @@ enum MUSIC_TRACKS {
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
-	
 	start_music_player()
+	
+	EventBus.body_grab_start.connect(play_ui_planet_pickup)
+	EventBus.body_grab_end.connect(play_ui_planet_putdown)
+	
+	
 	
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS) -> void:
@@ -82,7 +86,14 @@ func play_ui_focus():
 	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED)
 	pass
 
-		
+func play_ui_planet_pickup(planet: CelestialBody):
+	play_ui_audio(UI_SOUNDS.PLANET_PICKUP)
+	pass
+	
+func play_ui_planet_putdown(planet: CelestialBody):
+	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN)
+	pass
+
 func setup_ui_audio(node: Node) -> void:
 	for n in node.find_children("*", "Button"):
 		n.connect("button_pressed", play_ui_audio.bind(UI_SOUNDS.BUTTON_FOCUS))
@@ -108,6 +119,9 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = sfx_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	
+func play_sfx_sun_slap(planet: CelestialBody) -> void:
+	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
 #endregion
 	
 #region Music Track Management
@@ -116,7 +130,6 @@ func cue_music_track(track: MUSIC_TRACKS) -> void:
 		if track != current_track:
 			music_player.switch_to_clip(track)
 			current_track = track
-			print("Switching music to track " + str(track))
 		
 func start_music_player() -> void:
 	music.play()
@@ -127,29 +140,40 @@ func stop_music_player() -> void:
 	
 func update_music() -> void:
 	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
-	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
-	var game_pause: bool  = (Game.game_state == Game.GameState.PAUSED) 
-	var game_win:bool  = (Game.game_state == Game.GameState.GAME_OVER) 
-	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
+	#var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
+	var game_playing: bool = true
+	var game_win: bool  = false
+	var game_lose:bool  = false
+	var credits: bool = true
 	
 	var sun_happyness: float = Game.level.sun.state.mood_meter
-	var music_track: MUSIC_TRACKS = current_track
-	
-	if sun_happyness <= 0.25 && sun_happyness >= -0.25:
-		music_track = MUSIC_TRACKS.LOOP_NEUTRAL
-	if sun_happyness >= 0.25 && sun_happyness <= 0.5:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUS
-	if sun_happyness >= 0.5 && sun_happyness <= 0.75:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUS
-	if sun_happyness >= 0.75 && sun_happyness <= 1:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUSPLUS
-	if sun_happyness <= -0.25 && sun_happyness >= -0.5:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUS
-	if sun_happyness <= -0.5 && sun_happyness >= -0.75:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
-	if sun_happyness <= -0.75 && sun_happyness >= -1:
-		music_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
-	cue_music_track(music_track)
+	var cue_track: MUSIC_TRACKS = current_track
+
+	if game_playing:
+		if sun_happyness <= 0.25 && sun_happyness >= -0.25:
+			cue_track = MUSIC_TRACKS.LOOP_NEUTRAL
+		if sun_happyness >= 0.25 && sun_happyness <= 0.5:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUS
+		if sun_happyness >= 0.5 && sun_happyness <= 0.75:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUS
+		if sun_happyness >= 0.75 && sun_happyness <= 1:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUSPLUS
+		if sun_happyness <= -0.25 && sun_happyness >= -0.5:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUS
+		if sun_happyness <= -0.5 && sun_happyness >= -0.75:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
+		if sun_happyness <= -0.75 && sun_happyness >= -1:
+			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
+	elif main_menu:
+		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
+	elif game_lose:
+		cue_track = MUSIC_TRACKS.EVENT_GAME_LOSE
+	elif game_win:
+		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
+	elif credits:
+		cue_track = MUSIC_TRACKS.EVENT_CREDITS
+
+	cue_music_track(cue_track)
 
 #endregion
 

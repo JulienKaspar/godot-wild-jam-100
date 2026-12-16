@@ -40,6 +40,7 @@ var received_interaction : Array[BodyInteraction]
 var mood_meter := 0.0:
 	set(value):
 		mood_meter = clamp(value, -1.0, 1.0)
+		Audio.update_music()
 var current_mood := Moods.NEUTRAL
 
 @onready var planet: CelestialBody = owner
@@ -66,7 +67,7 @@ func _process(delta: float) -> void:
 			var body: CelestialBody = child
 			if body.state.mood_meter == -1.0:
 				mood_meter -= drain_speed * delta * Game.level.game_speed
-			if body.state.mood_meter == 1.0:
+			if body.state.mood_meter > 0.9:
 				mood_meter += drain_speed * delta * Game.level.game_speed
 		
 		if mood_meter > original_mood:
@@ -79,16 +80,6 @@ func _process(delta: float) -> void:
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
 
-
-#func average_mood_meter() -> void:
-#	var planets := planet.game_level.planets.get_children()
-#	var average_mood := 0.0
-#	for child in planets:
-#		if child is not CelestialBody: continue
-#		var body: CelestialBody = child
-#		average_mood += body.state.mood_meter
-#	average_mood /= planets.size()
-#	mood_meter = average_mood
 
 # TODO: This is starting to get messy :D
 func _start_reaction() -> void:
@@ -178,17 +169,6 @@ func _trigger_sun_slap() -> void:
 
 func _is_sun() -> bool:
 	return planet.body_type == CelestialBody.BodyTypes.SUN
-
-
-func _create_timer(duration: float, callback: Callable, start := false, one_shot := true) -> Timer:
-	var timer := Timer.new()
-	timer.wait_time = duration
-	timer.autostart = start
-	timer.one_shot = one_shot
-	timer.timeout.connect(callback)
-	add_child(timer)
-	
-	return timer
 
 
 class Countdown:
