@@ -186,6 +186,7 @@ func _ready() -> void:
 	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	state.sun_slapped.connect(_body_parts.play_sun_slap)
+	state.sun_slapped.connect((_body_parts.play_animation.bind("aggravated")))
 	
 	if not Engine.is_editor_hint():
 		if body_type != BodyTypes.SUN: 
