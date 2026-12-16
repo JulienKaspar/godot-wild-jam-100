@@ -40,12 +40,14 @@ class FoundInteraction:
 var total_interaction_count = 0
 var per_step_interaction_count:Array[int]
 var all_interactions:Array[FoundInteraction]
+var possible_interactions:Array[FoundInteraction]
+var possible_interaction_count = 0
 
 var name_cache:Array[String]
 var current_state:Array[Vector2]
 
 var cache_state:Array[BodyState]
-var possible_interactions:Array[InteractionResource]
+var interactions:Array[InteractionResource]
 
 var bodies:Array[SimulatedBody]
 var state_change:Dictionary[SimulatedBody,BodyState]
@@ -53,9 +55,6 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	all_interactions.resize(16384)
-	for i in range(all_interactions.size()):
-		all_interactions[i] = FoundInteraction.new()
-		
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 
 func does_interaction_reacts_to_body(interaction:InteractionResource, body:SimulatedBody) -> bool:
@@ -89,27 +88,22 @@ func get_all_reacting_bodies(interaction:InteractionResource) -> Array[Simulated
 
 func solve_step(prev_cache_start:int, current_cache_start:int):
 	var start_interaction_id = total_interaction_count
-	# Resolve the interactions for the frame
-	for possible_interaction in possible_interactions:
-		var source_body  := possible_interaction.sim_body
-		var source_state := cache_state[prev_cache_start + source_body.id]
-		for i in range(bodies.size()):
-			var dest_body := bodies[i]
-			var dest_state := cache_state[prev_cache_start + dest_body.id]
-			if !does_interaction_reacts_to_body(possible_interaction, dest_body):
-				continue
-				
-			# Now check the distance
-			var distance:float = source_state.position.distance_to(dest_state.position)
-			if distance > possible_interaction.distance:
-				continue
-			
-			# Interaction found, compute the properties
-			#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
-			all_interactions[total_interaction_count].body_a_id 	 = source_body.id
-			all_interactions[total_interaction_count].body_b_id 	 = dest_body.id
-			all_interactions[total_interaction_count].interaction	 = possible_interaction
-			total_interaction_count += 1
+
+	# Go through all interactions we found possible for that simulation
+	for i in range(possible_interaction_count):
+		var possible_interaction:FoundInteraction = possible_interactions[i]
+		var source_state := cache_state[prev_cache_start + possible_interaction.body_a_id]
+		var dest_state := cache_state[prev_cache_start + possible_interaction.body_b_id]
+		
+		# Now check the distance
+		var distance:float = source_state.position.distance_to(dest_state.position)
+		if distance > possible_interaction.interaction.distance:
+			continue
+		
+		# Interaction active, compute the properties
+		#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
+		all_interactions[total_interaction_count] = possible_interaction
+		total_interaction_count += 1
 			
 	for body in bodies:
 		var prev_sim_state :BodyState = cache_state[prev_cache_start + body.id]
@@ -193,17 +187,23 @@ func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, proper
 	for interaction in available_interactions:
 		interaction.sim_body = sim_body
 		
-	possible_interactions.append_array(available_interactions)
+	interactions.append_array(available_interactions)
+	
+	var og_size := possible_interactions.size()
+	var new_size := bodies.size() * interactions.size()
+	possible_interactions.resize(new_size)
+	for i in range(og_size, new_size):
+		possible_interactions[i] = FoundInteraction.new()
 	
 func remove_body(body:CelestialBody):
 	bodies.erase(body)
 	
 	var interactions_to_remove:Array[int]
-	for i in range(possible_interactions.size()):
-		if possible_interactions[i].sim_body.body == body:
+	for i in range(interactions.size()):
+		if interactions[i].sim_body.body == body:
 			interactions_to_remove.append(i)
 	for i in interactions_to_remove:
-		possible_interactions.remove_at(i)
+		interactions.remove_at(i)
 	
 func get_cache_value(body_id:int, iteration:int) -> BodyState:
 	var total_iterations = ceil(compute_ahead_time / cStep)
@@ -300,6 +300,20 @@ func compute_future_state(start:float, delta:float):
 			cache_state[object.cache_id].acceleration 	= new_state.acceleration
 			
 	state_change.clear()
+	possible_interaction_count = 0
+	
+	# Resolve the interactions for the whole computation
+	for possible_interaction:InteractionResource in interactions:
+		var source_body  := possible_interaction.sim_body
+		for i in range(bodies.size()):
+			var dest_body := bodies[i]
+			if !does_interaction_reacts_to_body(possible_interaction, dest_body):
+				continue
+		
+			possible_interactions[possible_interaction_count].body_a_id 	 = source_body.id
+			possible_interactions[possible_interaction_count].body_b_id 	 = dest_body.id
+			possible_interactions[possible_interaction_count].interaction	 = possible_interaction
+			possible_interaction_count+=1
 
 	for i in range(iteration_count):
 		var start_interation_count:int = total_interaction_count
