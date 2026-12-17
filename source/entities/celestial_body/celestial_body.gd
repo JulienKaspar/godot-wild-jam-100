@@ -229,6 +229,10 @@ func _ready() -> void:
 		# NOTE: Make sure this happens after sun interaction has been added!!
 		_register_in_orbit_solver()
 
+func _exit_tree():
+	if is_physics_registered:
+		Game.orbit_solver.remove_child(self)
+
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
 	if not Game.orbit_solver:

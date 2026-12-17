@@ -212,8 +212,8 @@ func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, proper
 		possible_interactions[i] = FoundInteraction.new()
 	
 func remove_body(body:CelestialBody):
+	assert(bodies.has(body), "Celestial body removed but was never added!")
 	bodies.erase(body)
-	
 	var interactions_to_remove:Array[int]
 	for i in range(interactions.size()):
 		if interactions[i].sim_body.body == body:
