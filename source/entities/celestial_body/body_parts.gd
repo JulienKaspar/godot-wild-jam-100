@@ -45,18 +45,25 @@ enum EmoteTypes {
 @onready var sun_slap: ImportableSprite2D = %SunSlap
 @onready var rings: ImportableSprite2D = %Rings
 @onready var atmospheres: ImportableSprite2D = %Atmospheres
+@onready var clickable_area: Area2D = %ClickableArea
 
 @onready var body_prefix: String
 @onready var face_prefix: String
 @onready var ring_prefix: String
 @onready var atmosphere_prefix: String
 
+@onready var original_scale := self.scale
+
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
+	
 	emotes.hide()
 	sun_slap.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
+	clickable_area.mouse_entered.connect(_hover_over_start)
+	clickable_area.mouse_exited.connect(_hover_over_end)
 
 
 func wait_for_slap_impact() -> void:
@@ -144,4 +151,23 @@ func stop_emotes() -> void:
 	emotes.stop()
 	emotes.hide()
 	sun_slap.hide()
+
+
+func _hover_over_start() -> void:
+	if planet.state._is_sun(): return
 	
+	var tween: Tween
+	tween = get_tree().create_tween()
+	tween.tween_property(self, "scale", original_scale * 1.2, 0.1)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BOUNCE)
+
+
+func _hover_over_end() -> void:
+	if planet.state._is_sun(): return
+	
+	var tween: Tween
+	tween = get_tree().create_tween()
+	tween.tween_property(self, "scale", original_scale, 0.1)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BOUNCE)
