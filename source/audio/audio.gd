@@ -70,7 +70,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
-		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 800, -0.8, 1.2)
+		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 2000, 0.8, 1.2)
 		ui.volume_linear = remap(Game.grabbed_body.drag_length, 0, 200, 0, 0.5)
 	
 #region UI Audio
