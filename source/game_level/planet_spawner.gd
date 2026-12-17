@@ -12,6 +12,7 @@ var planet_to_spawn: CelestialBody
 
 # Spawns are based on real life time, not physics time, likely a temp solution.
 var last_spawn := 0.0
+const SPAWNER_COOLDOWN := 15.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,7 +30,7 @@ func _process(_delta: float) -> void:
 	if planet_to_spawn:
 		return
 	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
-	if seconds_since_spawn > 5:
+	if seconds_since_spawn > SPAWNER_COOLDOWN:
 		prepare_spawn(random_point_in_ring(200, 500, Game.level.sun.position), random_planet_name())
 
 func prepare_spawn(pos: Vector2, planet_name: String):
