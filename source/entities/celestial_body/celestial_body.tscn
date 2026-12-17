@@ -45,6 +45,7 @@ texture_scale = 7.0
 
 [node name="DragHighlight" type="Sprite2D" parent="." unique_id=909347490]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.4392157)
 scale = Vector2(0.665, 0.665)
 texture = ExtResource("4_h7pn5")
 
