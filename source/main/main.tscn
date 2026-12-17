@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam/zoomy_cam.tscn" id="1_qkuhj"]
 [ext_resource type="PackedScene" uid="uid://bvmh5u5yda4bv" path="res://source/main/click_drag/click_drag.tscn" id="2_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
-[ext_resource type="PackedScene" uid="uid://bq52c15avvrl6" path="res://source/game_level/game_level.tscn" id="2_l81uv"]
+[ext_resource type="PackedScene" uid="uid://dk2th2yjnfc1n" path="res://source/game_level/game_level_test_1_tut.tscn" id="4_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
 
 [sub_resource type="Environment" id="Environment_qkuhj"]
@@ -24,7 +24,7 @@ visible = false
 
 [node name="Background" parent="." unique_id=2091759681 instance=ExtResource("5_2a4ee")]
 
-[node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("2_l81uv")]
+[node name="GameLevel_tut_test" parent="." unique_id=615979922 instance=ExtResource("4_2a4ee")]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1131887923]
 light_mask = 2
