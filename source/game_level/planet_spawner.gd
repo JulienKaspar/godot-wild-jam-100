@@ -53,7 +53,7 @@ static func random_planet_name() -> String:
 
 func spawn_planet(planet:CelestialBody, initial_vel: Vector2) -> void:
 	if not planet:
-		push_warning("No planet to spawn!")
+		push_warning("No planet to spawn!")                       
 		return
 
 	curtains.animation = "curtain_opening_anim"
