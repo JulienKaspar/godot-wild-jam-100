@@ -53,6 +53,7 @@ var name_cache:Array[String]
 var current_state:Array[Vector2]
 
 var cache_state:Array[BodyState]
+var cache_body_size:int = 0
 var interactions:Array[InteractionResource]
 
 var bodies:Array[SimulatedBody]
@@ -223,7 +224,7 @@ func remove_body(body:CelestialBody):
 	
 func get_cache_value(body_id:int, iteration:int) -> BodyState:
 	var total_iterations = ceil(compute_ahead_time / cStep)
-	return cache_state[body_id + clamp(iteration, 0, total_iterations) * bodies.size()]
+	return cache_state[body_id + clamp(iteration, 0, total_iterations) * cache_body_size]
 			
 func get_cache_value_interp(body_id:int, value:float) -> BodyState:
 	var float_iteration_count = value / cStep
@@ -258,13 +259,21 @@ func get_body_future_state_range(body:CelestialBody, start:float, end: float) ->
 	return res
 			
 func get_body_future_state(body:CelestialBody, delta: float) -> Vector2:
+	if body.cache_id < 0:
+		assert(false, "Not implemented, not sure what to return")
+		return Vector2.ZERO
+		
 	var body_id:int = find_body_id(body)
 	return get_cache_value_interp(bodies[body_id].cache_id, delta).position
 	
 func get_future_state(delta: float) -> Array[Vector2]:
 	var res:Array[Vector2]
 	for body in bodies:
-		res.append(get_cache_value_interp(body.cache_id, delta).position)
+		if body.cache_id < 0:
+			assert(false, "Not implemented, not sure what to return")
+			res.append(Vector2.ZERO)
+		else:
+			res.append(get_cache_value_interp(body.cache_id, delta).position)
 	return res
 	
 func compute_future_state(start:float, delta:float):
@@ -298,6 +307,9 @@ func compute_future_state(start:float, delta:float):
 		cache_state.resize((iteration_count+1) * bodies.size())
 		for i in range(prev_size, new_size):
 			cache_state[i] = BodyState.new()
+			
+	# Update the count of bodies we have in our cache
+	cache_body_size = bodies.size()
 	
 	# Update the body index of all bodies to have a quick packed lookup
 	for i in range(bodies.size()):
