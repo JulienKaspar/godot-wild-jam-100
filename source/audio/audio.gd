@@ -2,14 +2,10 @@ extends Node
 
 @export_group("SFX")
 enum SFX_SOUNDS {
-	PLANET_ENTER = 0,
-	BONK,
-	SWISH, 
-	SLAP,
-	NOTI_GOOD,
-	NOTI_BAD, 
-	GAME_FAIL, 
-	GAME_WIN
+	SPAWNER_APPEAR = 0,
+	SPAWNER_SPAWN = 1,
+	SWISH = 2, 
+	SLAP = 3,
 }
 @export var sfx_sound_selector: Dictionary[SFX_SOUNDS, AudioStream]
 
@@ -74,7 +70,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
-		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 800, -0.8, 1.5)
+		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 800, -0.8, 1.2)
 		ui.volume_linear = remap(Game.grabbed_body.drag_length, 0, 200, 0, 0.5)
 	
 #region UI Audio
@@ -93,12 +89,9 @@ func init_planet_drag(planet: CelestialBody):
 	if ui_audio_player:
 		drag_stream = ui_audio_player.play_stream(ui_sound_selector[UI_SOUNDS.PLANET_DRAG])
 
-	
 func end_planet_drag(planet: CelestialBody):
 	ui_audio_player.stop_stream(drag_stream)
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
-	
-
 #endregion
 
 #region Emotes
