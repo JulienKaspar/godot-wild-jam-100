@@ -21,7 +21,7 @@ const UI_WIDTH := 480.0
 const WASD_SPEED = 1000
 const WASD_MULT = 3
 
-const DRAG_MOUSE = MouseButton.MOUSE_BUTTON_RIGHT
+const DRAG_MICE = [MouseButton.MOUSE_BUTTON_RIGHT, MouseButton.MOUSE_BUTTON_MIDDLE]
 var prev_mouse_pos: Vector2
 
 # We smoothly zoom towards this in _process
@@ -40,7 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		last_zoom_position = get_mouse_as_ratio()
 
 	# Start of a mouse drag.
-	if event is InputEventMouseButton and event.button_index == DRAG_MOUSE and event.is_pressed():
+	if event is InputEventMouseButton and event.button_index in DRAG_MICE and event.is_pressed():
 		prev_mouse_pos = event.position
 
 func _process(delta: float) -> void:
@@ -78,7 +78,12 @@ func _process(delta: float) -> void:
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
 	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
-	if Input.is_mouse_button_pressed(DRAG_MOUSE):
+	var any_mouse_drag = false
+	for mouse in DRAG_MICE:
+		if Input.is_mouse_button_pressed(mouse):
+			any_mouse_drag = true
+
+	if any_mouse_drag:
 		### MOUSE DRAG
 		goal_offset -= get_mouse_delta()
 		prev_mouse_pos = get_viewport().get_mouse_position()
