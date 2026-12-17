@@ -29,6 +29,7 @@ class InteractionResource:
 	var interaction_mask_req:int 	= 0			# The mask of the interaction
 	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
 	var strength:float				= 1.0   	# The strength of the interaction. Negative means push
+	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
 	var distance:float				= 400.0 	# The distance to start the interaction
 
 class SimulatedBody:
@@ -63,7 +64,7 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	all_interactions.resize(16384)
+	all_interactions.resize(32768)
 	actual_interactions.resize(1024)
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 	Game.orbit_solver = self
@@ -107,8 +108,12 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		
 		# Now check the distance
 		var distance:float = source_state.position.distance_to(dest_state.position)
-		if distance > possible_interaction.interaction.distance:
-			continue
+		if possible_interaction.interaction.outside_trigger == false:
+			if distance > possible_interaction.interaction.distance:
+				continue
+		else:
+			if distance <= possible_interaction.interaction.distance:
+				continue
 		
 		# Interaction active, compute the properties
 		#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
