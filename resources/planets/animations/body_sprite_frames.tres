@@ -1,35 +1,31 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://c1ju1bcknwm06"]
 
 [ext_resource type="Texture2D" uid="uid://did2bqivxkm6h" path="res://assets/celestial_bodies/animations/bodies/fire_body_adult_neutral/fire_body_adult_neutral_0000.png" id="1_6tjun"]
-[ext_resource type="Texture2D" uid="uid://c53q4mfp4err6" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0000.png" id="1_ij76w"]
 [ext_resource type="Texture2D" uid="uid://cfc3x1wyqyrb7" path="res://assets/celestial_bodies/animations/bodies/fire_body_adult_neutral/fire_body_adult_neutral_0004.png" id="2_iw1sv"]
-[ext_resource type="Texture2D" uid="uid://dq5n1shcpijwh" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0004.png" id="2_w1oqj"]
-[ext_resource type="Texture2D" uid="uid://dq6gby0dt7k4x" path="res://assets/celestial_bodies/animations/bodies/fire_neutral/fire_body_0008.png" id="3_qbdqn"]
 [ext_resource type="Texture2D" uid="uid://5qswyfyuoibe" path="res://assets/celestial_bodies/animations/bodies/fire_body_adult_neutral/fire_body_adult_neutral_0008.png" id="3_uq8mw"]
 [ext_resource type="Texture2D" uid="uid://btdnl54sfaayn" path="res://assets/celestial_bodies/animations/bodies/fire_body_senior_neutral/fire_body_senior_neutral_0000.png" id="4_e822k"]
-[ext_resource type="Texture2D" uid="uid://bur5hr8iu05g8" path="res://assets/celestial_bodies/animations/bodies/gas_neutral/gas_body_neutral_0000.png" id="4_w1oqj"]
-[ext_resource type="Texture2D" uid="uid://b4dkpar3aaiiy" path="res://assets/celestial_bodies/animations/bodies/ice_neutral/ice_neutral_0000.png" id="5_e822k"]
 [ext_resource type="Texture2D" uid="uid://bgrstwgfhcy71" path="res://assets/celestial_bodies/animations/bodies/fire_body_senior_neutral/fire_body_senior_neutral_0004.png" id="5_k4a0p"]
-[ext_resource type="Texture2D" uid="uid://cth4kyri6qipj" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0000.png" id="6_igkx8"]
-[ext_resource type="Texture2D" uid="uid://d3d7ml25lllnu" path="res://assets/celestial_bodies/animations/bodies/ice_neutral/ice_neutral_0005.png" id="6_k4a0p"]
 [ext_resource type="Texture2D" uid="uid://cu8ej1et3wsyo" path="res://assets/celestial_bodies/animations/bodies/fire_body_senior_neutral/fire_body_senior_neutral_0008.png" id="6_pu2uj"]
-[ext_resource type="Texture2D" uid="uid://fhhtmdymlyvi" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0005.png" id="7_4k3tl"]
-[ext_resource type="Texture2D" uid="uid://8rtu5r6h4ewj" path="res://assets/celestial_bodies/animations/bodies/radioactive_neutral/radioactive_neutral_0000.png" id="7_k4a0p"]
 [ext_resource type="Texture2D" uid="uid://cl0yvp1smmf0e" path="res://assets/celestial_bodies/animations/bodies/fire_body_tiny_neutral/fire_body_tiny_neutral_0000.png" id="7_p3ubo"]
 [ext_resource type="Texture2D" uid="uid://4nou038n0mep" path="res://assets/celestial_bodies/animations/bodies/fire_body_tiny_neutral/fire_body_tiny_neutral_0004.png" id="8_8tt84"]
-[ext_resource type="Texture2D" uid="uid://dti1glus06tne" path="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0010.png" id="8_csgmt"]
 [ext_resource type="Texture2D" uid="uid://p305nxbafxg3" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0000.png" id="8_kxlty"]
 [ext_resource type="Texture2D" uid="uid://be5wbe5l6qe4f" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0001.png" id="9_2i345"]
 [ext_resource type="Texture2D" uid="uid://dgs7k4kybjp75" path="res://assets/celestial_bodies/animations/bodies/fire_body_tiny_neutral/fire_body_tiny_neutral_0008.png" id="9_2msjw"]
+[ext_resource type="Texture2D" uid="uid://c4ukawyqi4kmp" path="res://assets/celestial_bodies/animations/bodies/gas_body_adult_neutral/gas_body_adult_neutral_0000.png" id="10_8tt84"]
 [ext_resource type="Texture2D" uid="uid://bkjaxxqh4vf25" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0002.png" id="10_p2fni"]
+[ext_resource type="Texture2D" uid="uid://b7tw8q4u83mna" path="res://assets/celestial_bodies/animations/bodies/gas_body_senior_neutral/gas_body_senior_neutral_0000.png" id="11_2msjw"]
 [ext_resource type="Texture2D" uid="uid://drd824d85k2fg" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0003.png" id="11_5sju2"]
 [ext_resource type="Texture2D" uid="uid://d15d28madkomo" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0004.png" id="12_1sal1"]
+[ext_resource type="Texture2D" uid="uid://dxelnq003fjaf" path="res://assets/celestial_bodies/animations/bodies/gas_body_tiny_neutral/gas_body_tiny_neutral_0000.png" id="12_18fpb"]
 [ext_resource type="Texture2D" uid="uid://kuyctpb5ygb" path="res://assets/celestial_bodies/animations/bodies/sun_neutral/sun_neutral_0005.png" id="13_tiw4x"]
 [ext_resource type="Texture2D" uid="uid://b8j6ec4m0gq0u" path="res://assets/celestial_bodies/animations/bodies/ice_body_adult_neutral/ice_body_adult_neutral_0000.png" id="14_5sju2"]
 [ext_resource type="Texture2D" uid="uid://2g6kalm60eum" path="res://assets/celestial_bodies/animations/bodies/ice_body_adult_neutral/ice_body_adult_neutral_0005.png" id="15_1sal1"]
 [ext_resource type="Texture2D" uid="uid://dfkid0tdwwsm" path="res://assets/celestial_bodies/animations/bodies/ice_body_senior_neutral/ice_body_senior_neutral_0000.png" id="17_ru8ml"]
 [ext_resource type="Texture2D" uid="uid://dw1ydo3ubslbj" path="res://assets/celestial_bodies/animations/bodies/ice_body_senior_neutral/ice_body_senior_neutral_0005.png" id="18_r7e7f"]
+[ext_resource type="Texture2D" uid="uid://co6moaf1jv2no" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_adult_neutral/radioactive_body_adult_neutral_0000.png" id="19_ru8ml"]
 [ext_resource type="Texture2D" uid="uid://by3k48y6j6kao" path="res://assets/celestial_bodies/animations/bodies/ice_body_tiny_neutral/ice_body_tiny_neutral_0000.png" id="20_m2cq8"]
+[ext_resource type="Texture2D" uid="uid://ltek3ed12gs8" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_senior_neutral/radioactive_body_senior_neutral_0000.png" id="20_r7e7f"]
+[ext_resource type="Texture2D" uid="uid://dpd733fd6lnte" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_tiny_neutral/radioactive_body_tiny_neutral_0000.png" id="21_5mc5x"]
 [ext_resource type="Texture2D" uid="uid://d3o2123m1m7nf" path="res://assets/celestial_bodies/animations/bodies/ice_body_tiny_neutral/ice_body_tiny_neutral_0005.png" id="21_nraf8"]
 [ext_resource type="Texture2D" uid="uid://b47buevdmqaaw" path="res://assets/celestial_bodies/animations/bodies/water_body_adult_neutral/water_body_adult_neutral_0000.png" id="23_d2tdw"]
 [ext_resource type="Texture2D" uid="uid://dbudmedkfp7oo" path="res://assets/celestial_bodies/animations/bodies/water_body_adult_neutral/water_body_adult_neutral_0005.png" id="24_ueabq"]
@@ -91,25 +87,27 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 4.0,
-"texture": ExtResource("1_ij76w")
-}, {
-"duration": 4.0,
-"texture": ExtResource("2_w1oqj")
-}, {
-"duration": 4.0,
-"texture": ExtResource("3_qbdqn")
+"duration": 2.0,
+"texture": ExtResource("10_8tt84")
 }],
 "loop": 1,
-"name": &"fire_neutral",
-"speed": 10.0
+"name": &"gas_body_adult_neutral",
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("4_w1oqj")
+"texture": ExtResource("11_2msjw")
 }],
 "loop": 1,
-"name": &"gas_neutral",
+"name": &"gas_body_senior_neutral",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("12_18fpb")
+}],
+"loop": 1,
+"name": &"gas_body_tiny_neutral",
 "speed": 30.0
 }, {
 "frames": [{
@@ -146,22 +144,27 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 5.0,
-"texture": ExtResource("5_e822k")
-}, {
-"duration": 5.0,
-"texture": ExtResource("6_k4a0p")
+"duration": 2.0,
+"texture": ExtResource("19_ru8ml")
 }],
 "loop": 1,
-"name": &"ice_neutral",
-"speed": 10.0
+"name": &"radioactive_body_adult_neutral",
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("7_k4a0p")
+"texture": ExtResource("20_r7e7f")
 }],
 "loop": 1,
-"name": &"radioactive_neutral",
+"name": &"radioactive_body_senior_neutral",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("21_5mc5x")
+}],
+"loop": 1,
+"name": &"radioactive_body_tiny_neutral",
 "speed": 30.0
 }, {
 "frames": [{
@@ -227,19 +230,5 @@ animations = [{
 }],
 "loop": 1,
 "name": &"water_body_tiny_neutral",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 5.0,
-"texture": ExtResource("6_igkx8")
-}, {
-"duration": 5.0,
-"texture": ExtResource("7_4k3tl")
-}, {
-"duration": 5.0,
-"texture": ExtResource("8_csgmt")
-}],
-"loop": 1,
-"name": &"water_neutral",
 "speed": 10.0
 }]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4dkpar3aaiiy"
-path="res://.godot/imported/ice_neutral_0000.png-95037dd7cdef90cb2520d5ad4e32a841.ctex"
+uid="uid://dxelnq003fjaf"
+path="res://.godot/imported/gas_body_tiny_neutral_0000.png-7144a7aac7b604c060b9958d4eaa0fd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/bodies/ice_neutral/ice_neutral_0000.png"
-dest_files=["res://.godot/imported/ice_neutral_0000.png-95037dd7cdef90cb2520d5ad4e32a841.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/gas_body_tiny_neutral/gas_body_tiny_neutral_0000.png"
+dest_files=["res://.godot/imported/gas_body_tiny_neutral_0000.png-7144a7aac7b604c060b9958d4eaa0fd4.ctex"]
 
 [params]
 

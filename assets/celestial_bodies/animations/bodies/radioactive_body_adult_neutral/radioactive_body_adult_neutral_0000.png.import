@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dti1glus06tne"
-path="res://.godot/imported/water_body_0010.png-caf63370eacd619c4a0d1b8cab42f66b.ctex"
+uid="uid://co6moaf1jv2no"
+path="res://.godot/imported/radioactive_body_adult_neutral_0000.png-884c9fb869949679a874181445843bcf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/bodies/water_neutral/water_body_0010.png"
-dest_files=["res://.godot/imported/water_body_0010.png-caf63370eacd619c4a0d1b8cab42f66b.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/radioactive_body_adult_neutral/radioactive_body_adult_neutral_0000.png"
+dest_files=["res://.godot/imported/radioactive_body_adult_neutral_0000.png-884c9fb869949679a874181445843bcf.ctex"]
 
 [params]
 
