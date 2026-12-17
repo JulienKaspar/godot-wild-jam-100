@@ -17,7 +17,8 @@ const SPAWNER_COOLDOWN := 15.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
-	_set_planet_by_name("Chloe")
+	hide()
+
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
