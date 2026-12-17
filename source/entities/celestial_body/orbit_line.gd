@@ -4,7 +4,7 @@ class_name OrbitLine
 
 @export var prediction_sprite:AnimatedSprite2D	# Sprite of the animation
 @export var repeat_timer:float = 0.01			# Time we take before repeating the animation
-@export var velocity:float = 10					# Number of pixels we move per seconds
+@export var velocity:float = 2					# Number of pixels we move per seconds
 
 var point_id:int = 0
 var next_animation_time:float = repeat_timer
@@ -36,11 +36,14 @@ func _process(delta: float) -> void:
 		# Set the initial position and return
 		prediction_sprite.position = points[0]
 		
-	compute_step_index_based()
+	compute_step_index_based(scaled_delta)
 	#compute_step_distance_based(scaled_delta)
 	
-func compute_step_index_based():
-	var new_id = min(point_id + velocity, points.size()-1)
+func compute_step_index_based(delta:float):
+	var distance := velocity * delta
+	var point_count = (distance + distance_from_point) / Game.orbit_solver.cStep
+	distance_from_point = fmod(distance, Game.orbit_solver.cStep)
+	var new_id = min(point_id + point_count, points.size()-1)
 	
 	# We're finished with this animation, remove the sprite and stop now
 	if new_id == points.size() - 1:
