@@ -121,7 +121,7 @@ enum Atmospheres {
 # Local reference variables
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
-@onready var line: Line2D = %OrbitLine
+@onready var line: OrbitLine = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
 @onready var collision_shape: CollisionShape2D = %Collision
 @onready var light: PointLight2D = $CelestialLight
@@ -229,7 +229,11 @@ func _ready() -> void:
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
 		_register_in_orbit_solver()
-
+		
+	line.prediction_sprite.sprite_frames 	= _body_parts.body.sprite_frames
+	line.prediction_sprite.animation 		= _body_parts.body.animation
+	
+		
 func _exit_tree():
 	if is_physics_registered:
 		Game.orbit_solver.remove_child(self)

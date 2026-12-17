@@ -10,6 +10,7 @@
 [ext_resource type="SpriteFrames" uid="uid://ois8uqawlji7" path="res://resources/planets/animations/atmospheres_sprite_frames.tres" id="6_5a4we"]
 [ext_resource type="Script" uid="uid://cvhpqfalytfwu" path="res://source/entities/celestial_body/face_pivot.gd" id="6_cy22x"]
 [ext_resource type="Script" uid="uid://ba5uh0crehvgx" path="res://source/entities/celestial_body/planet_state.gd" id="7_cy22x"]
+[ext_resource type="Script" uid="uid://c35tvhst7nsmo" path="res://source/entities/celestial_body/orbit_line.gd" id="7_h7pn5"]
 [ext_resource type="SpriteFrames" uid="uid://bup7b3jw5djoc" path="res://resources/planets/animations/emote_sprite_frames.tres" id="9_fgwbo"]
 [ext_resource type="SpriteFrames" uid="uid://c684462y2lu6c" path="res://resources/planets/animations/ring_sprite_frames.tres" id="10_h2mcj"]
 [ext_resource type="Script" uid="uid://dgwyiv7ffw44u" path="res://source/entities/celestial_body/temp_mood_bar.gd" id="10_wm8xj"]
@@ -46,7 +47,13 @@ texture_scale = 7.0
 script = ExtResource("7_cy22x")
 metadata/_custom_type_script = "uid://ba5uh0crehvgx"
 
-[node name="OrbitLine" type="Line2D" parent="." unique_id=686229439]
+[node name="PredictionSprite" type="AnimatedSprite2D" parent="." unique_id=414054330]
+visible = false
+scale = Vector2(0.10546875, 0.10546875)
+sprite_frames = ExtResource("3_boabu")
+animation = &"sun_neutral"
+
+[node name="OrbitLine" type="Line2D" parent="." unique_id=686229439 node_paths=PackedStringArray("prediction_sprite")]
 unique_name_in_owner = true
 texture_repeat = 2
 points = PackedVector2Array(30, -23, 209, -191)
@@ -55,6 +62,8 @@ gradient = SubResource("Gradient_wm8xj")
 texture = ExtResource("4_wm8xj")
 texture_mode = 1
 begin_cap_mode = 1
+script = ExtResource("7_h7pn5")
+prediction_sprite = NodePath("../PredictionSprite")
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=607762987]
 unique_name_in_owner = true
