@@ -67,6 +67,8 @@ func _ready() -> void:
 	
 	EventBus.body_grab_start.connect(init_planet_drag)
 	EventBus.body_grab_end.connect(end_planet_drag)
+	EventBus.planet_spawner_appears.connect(play_sfx_spawner_appear)
+	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
@@ -117,6 +119,12 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	
 func play_sfx_sun_slap(planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
+
+func play_sfx_spawner_appear(node: Node) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, node.global_position)
+	
+func play_sfx_spawner_activate(node: Node) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, node.global_position)
 #endregion
 	
 #region Music Track Management
