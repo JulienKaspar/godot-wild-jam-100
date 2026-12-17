@@ -14,5 +14,6 @@ trait_any = Array[ExtResource("2_44154")]([SubResource("Resource_bwh7l")])
 strength = -1.0
 reaction = 3
 emote = 6
+title = "Freezing!"
 description = "Doesn't like ice planets."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

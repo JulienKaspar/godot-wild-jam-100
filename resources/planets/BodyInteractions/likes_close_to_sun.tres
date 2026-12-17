@@ -15,6 +15,6 @@ trait_any = Array[ExtResource("2_1xcqg")]([SubResource("Resource_aq4dj")])
 strength = 0.0
 reaction = 4
 emote = 24
-title = "Mommy!"
+title = "Hearth"
 description = "Likes being close to the sun."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
