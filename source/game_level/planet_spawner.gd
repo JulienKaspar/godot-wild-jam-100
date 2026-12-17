@@ -64,7 +64,9 @@ func spawn_the_planet(initial_vel: Vector2) -> void:
 	planet_to_spawn._register_in_orbit_solver()
 	planet_to_spawn = null
 	last_spawn = Time.get_ticks_msec()
-	
+
+	curtains.animation = "curtain_anim"
+
 	visible = false
 
 func _set_planet_by_name(planet_name: String) -> CelestialBody:
