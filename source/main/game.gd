@@ -17,9 +17,23 @@ var ui: GameplayUI
 
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)
+	EventBus.body_grab_end.connect(fade_in_orbit_lines)
 
 func grab_body(planet: CelestialBody):
 	grabbed_body = planet
+
+	# Fade the prediction line of other planets.
+	var tween = create_tween().set_parallel(true)
+	for body: CelestialBody in level.planets.get_children():
+		if body != grabbed_body:
+			tween.tween_property(body.line, "modulate:a", 0.3, 0.4)
+
+func fade_in_orbit_lines(_planet: CelestialBody):
+	# Fade the prediction line of other planets.
+	var tween = create_tween().set_parallel(true)
+	for body: CelestialBody in level.planets.get_children():
+		tween.tween_property(body.line, "modulate:a", 1.0, 0.4)
+
 
 func quit():
 	get_tree().quit(0)
@@ -34,4 +48,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		if grabbed_body:
 			grabbed_body.drag_length = 0.0
 			EventBus.body_grab_end.emit(grabbed_body)
+			grabbed_body.drag_highlight.visible = false
 			grabbed_body = null

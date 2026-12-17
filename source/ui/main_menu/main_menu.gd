@@ -7,10 +7,72 @@ const GAME_SCENE := preload("res://source/main/main.tscn")
 @onready var but_credits = %Button_Credits
 @onready var but_quit = %Button_Quit
 
+@onready var curtain_left = %Curtain_Left
+@onready var curtain_right = %Curtain_Right
+var is_curtain_open := false
+
 func _ready():
 	but_quit.pressed.connect(Game.quit)
 	but_start.pressed.connect(start_game)
+	but_settings.pressed.connect(toggle_curtain_open)
 
 func start_game():
 	get_tree().change_scene_to_packed(GAME_SCENE)
 	Game.game_state = Game.GameState.PLAYING
+
+func toggle_curtain_open():
+	if is_curtain_open:
+		curtains_close()
+	else:
+		open_curtain_a_bit()
+
+func open_curtain_a_bit():
+	if is_curtain_open:
+		return
+	is_curtain_open = true
+
+	var tween = create_tween()
+	tween.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("offset_x", value)
+		,0.0, 0.8, 0.6
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+	var tween_wobble = create_tween()
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", value)
+		,0.0, -0.1, 0.3
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", value)
+		,-0.1, 0.03, 0.25
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", value)
+		,0.03, 0.0, 0.2
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+
+
+func curtains_close():
+	if not is_curtain_open:
+		return
+	is_curtain_open = false
+
+	var tween = create_tween()
+	tween.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("offset_x", value)
+		,0.8, 0.0, 0.6
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+	var tween_wobble = create_tween()
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", -value)
+		,0.0, -0.1, 0.3
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", -value)
+		,-0.1, 0.03, 0.2
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble.tween_method(func(value):
+		curtain_left.material.set_shader_parameter("wobble_x", -value)
+		,0.03, 0.0, 0.3
+	).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)

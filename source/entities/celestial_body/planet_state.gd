@@ -81,7 +81,8 @@ func _process(delta: float) -> void:
 		elif mood_meter < original_mood:
 			planet._body_parts.play_emote("heart_down")
 		else:
-			_reset_reaction()
+			if reaction_countdown.is_finished():
+				_reset_reaction()
 	
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)

@@ -7,6 +7,7 @@ class_name BodyInteraction
 @export var planet_name:String		 	= ""		## The name of the other planet
 @export var strength:float				= 1.0   	## The strength of the interaction. Negative means push
 @export var distance:float				= 400.0 	## The distance to start the interaction
+@export var outside_trigger := false  					## Trigger only when outside the radius 
 @export var reaction: PlanetState.Reactions ## The mood effect and animation this interaction causes.
 @export var emote: BodyParts.EmoteTypes ## An emote icon that is spawned when the interaction triggers.
 @export var title: String
@@ -28,4 +29,5 @@ func to_solver_resource(body:CelestialBody) -> OrbitSolver.InteractionResource:
 		solver_iteraction.interaction_uid = planet_name.hash()
 	solver_iteraction.distance 			= distance
 	solver_iteraction.strength			= strength
+	solver_iteraction.outside_trigger 	= outside_trigger
 	return solver_iteraction

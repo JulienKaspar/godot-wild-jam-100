@@ -12,8 +12,10 @@ static var cStep:float 							= 0.033
 @onready var world_limit_radius_sq:float		= world_limit_radius * world_limit_radius
 @export var world_limits_transition_depth:float = 300
 @export var world_limits_strength:Vector2		= Vector2(10000, 100000)
-@export var max_velocity:float					= 200
-@onready var max_velocity_square:float			= max_velocity * max_velocity
+@export var asteroid_bouce_velocity:float			= 50
+@onready var asteroid_bouce_velocity_square:float	= asteroid_bouce_velocity * asteroid_bouce_velocity
+@export var maximum_velocity: float = 150
+@onready var maximum_velocity_square := maximum_velocity * maximum_velocity
 
 var account_radius:bool							= false
 var accum_delta = 0
@@ -172,10 +174,11 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 				sim_state.acceleration -= dir * lerp(world_limits_strength.x, world_limits_strength.y, clamp(0.0, 1.0, alpha)) * substep_dt
 				
 				# Apply a velocity damp to avoid things going crazy fast
-				sim_state.velocity = sim_state.velocity.normalized() * min(sim_state.velocity.length(), max_velocity)
+				sim_state.velocity = sim_state.velocity.normalized() * min(sim_state.velocity.length(), asteroid_bouce_velocity)
 				
 			# Integrate
 			sim_state.velocity += sim_state.acceleration * substep_dt
+			sim_state.velocity = sim_state.velocity.normalized() * min(sim_state.velocity.length(), maximum_velocity)
 			sim_state.position += sim_state.velocity * substep_dt
 			
 			sim_state.acceleration = Vector2.ZERO

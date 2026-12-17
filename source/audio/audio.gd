@@ -26,7 +26,11 @@ enum UI_SOUNDS {
 	BUTTON_FOCUS,
 	PLANET_PICKUP, 
 	PLANET_PUTDOWN,
-	PLANET_DRAG
+	PLANET_DRAG,
+	BUTTON_FASTER,
+	BUTTON_FASTEST, 
+	BUTTON_SLOWER, 
+	BUTTON_SLOWEST
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
@@ -69,6 +73,8 @@ func _ready() -> void:
 	EventBus.body_grab_end.connect(end_planet_drag)
 	EventBus.planet_spawner_appears.connect(play_sfx_spawner_appear)
 	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
+	EventBus.button_clicked.connect(ui_sounds_button_click)
+	
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
@@ -94,6 +100,9 @@ func init_planet_drag(planet: CelestialBody):
 func end_planet_drag(planet: CelestialBody):
 	ui_audio_player.stop_stream(drag_stream)
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
+	
+func ui_sounds_button_click(button: TextureButton):
+	pass
 #endregion
 
 #region Emotes
@@ -120,11 +129,12 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 func play_sfx_sun_slap(planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
 
-func play_sfx_spawner_appear(node: Node) -> void:
-	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, node.global_position)
+func play_sfx_spawner_appear(spawner: PlanetSpawner) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, spawner.global_position)
 	
-func play_sfx_spawner_activate(node: Node) -> void:
-	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, node.global_position)
+func play_sfx_spawner_activate(spawner: PlanetSpawner, _spawned_planet: CelestialBody) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, spawner.global_position)
+
 #endregion
 	
 #region Music Track Management

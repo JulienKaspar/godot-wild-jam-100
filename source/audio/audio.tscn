@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dg427th03uea4"]
 
 [ext_resource type="Script" uid="uid://b8kc2288kpy58" path="res://source/audio/audio.gd" id="1_f7g1b"]
-[ext_resource type="AudioStream" uid="uid://pvua1ub2xtek" path="res://assets/audio/ui/ui_select.ogg" id="2_1cp5b"]
 [ext_resource type="AudioStream" uid="uid://bi03w1nl5lv3m" path="res://assets/audio/sfx/sfx_spawner_appear.ogg" id="2_anc4k"]
 [ext_resource type="AudioStream" uid="uid://d21jhd5xi6xhj" path="res://assets/audio/sfx/sfx_slap.ogg" id="2_r88ro"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
@@ -17,9 +16,13 @@
 [ext_resource type="AudioStream" uid="uid://7w0e7jtlg2a4" path="res://assets/audio/music/loop_+1.ogg" id="10_qxxm6"]
 [ext_resource type="AudioStream" uid="uid://bqsqxj018na4g" path="res://assets/audio/music/loop_++1.ogg" id="11_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://be5l0ki82c8fc" path="res://assets/audio/music/loop_+++1.ogg" id="12_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://bjxvofsu34wq8" path="res://assets/audio/sfx/sfx_speed_normal_to_faster.ogg" id="12_fg5er"]
 [ext_resource type="AudioStream" uid="uid://dx5dcdn6t4gk5" path="res://assets/audio/music/loop_-1.ogg" id="13_e1mn1"]
+[ext_resource type="AudioStream" uid="uid://rsxahwhsvku2" path="res://assets/audio/sfx/sfx_speed_normal_to_fastest.ogg" id="13_f2mpq"]
 [ext_resource type="AudioStream" uid="uid://bkoqetslkrn6f" path="res://assets/audio/music/loop_--1.ogg" id="14_anc4k"]
+[ext_resource type="AudioStream" uid="uid://c8g406t3s2247" path="res://assets/audio/sfx/sfx_speed_fast_to_normal.ogg" id="14_wv236"]
 [ext_resource type="AudioStream" uid="uid://cm50e32ym0mcb" path="res://assets/audio/music/loop_---1.ogg" id="15_38r0y"]
+[ext_resource type="AudioStream" uid="uid://dkployi8eo8dj" path="res://assets/audio/sfx/sfx_speed_faster_to_normal.ogg" id="15_ehar2"]
 [ext_resource type="AudioStream" uid="uid://fig3q46ffvw5" path="res://assets/audio/music/event_lose.ogg" id="16_m2y4c"]
 [ext_resource type="AudioStream" uid="uid://devqs3s4b3jan" path="res://assets/audio/music/event_win.ogg" id="17_fg5er"]
 
@@ -818,12 +821,15 @@ emote_sound_selector = Dictionary[int, AudioStream]({
 5: null
 })
 ui_sound_selector = Dictionary[int, AudioStream]({
-0: ExtResource("2_1cp5b"),
+0: null,
 1: ExtResource("3_8gs74"),
 2: ExtResource("8_eo8fy"),
 3: ExtResource("9_5g0nf"),
 4: ExtResource("10_5g0nf"),
-5: null
+5: ExtResource("12_fg5er"),
+6: ExtResource("13_f2mpq"),
+7: ExtResource("14_wv236"),
+8: ExtResource("15_ehar2")
 })
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1653701577]

@@ -13,13 +13,17 @@ enum BodyTypes {
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
 	
-	GAS = 4,
+	GAS_BODY_ADULT = 4,
+	GAS_BODY_SENIOR = 40,
+	GAS_BODY_TINY = 400,
 	
 	ICE_BODY_ADULT = 5,
 	ICE_BODY_SENIOR = 50,
 	ICE_BODY_TINY = 500,
 	
-	RADIOACTIVE = 6,
+	RADIOACTIVE_BODY_ADULT = 6,
+	RADIOACTIVE_BODY_SENIOR = 60,
+	RADIOACTIVE_BODY_TINY = 600,
 }
 enum FaceTypes {
 	SUN = 0,
@@ -127,6 +131,7 @@ enum Atmospheres {
 @onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
+@onready var drag_highlight: Sprite2D = %DragHighlight
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
@@ -200,6 +205,7 @@ func _draw():
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
+	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)
 	
 	_body_parts.init_body_tint(color_tint)
@@ -339,4 +345,5 @@ func _on_unhovered() -> void:
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
+		drag_highlight.visible = true
 	queue_redraw()

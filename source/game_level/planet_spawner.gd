@@ -12,11 +12,13 @@ var planet_to_spawn: CelestialBody
 
 # Spawns are based on real life time, not physics time, likely a temp solution.
 var last_spawn := 0.0
+const SPAWNER_COOLDOWN := 15.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
-	_set_planet_by_name("Chloe")
+	hide()
+
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
@@ -24,13 +26,15 @@ func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
 			spawn_planet(Vector2(50, 50))
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if planet_to_spawn:
-		return
+
+func ready_to_spawn() -> bool:
 	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
-	if seconds_since_spawn > 5:
-		prepare_spawn(random_point_in_ring(200, 500, Game.level.sun.position), random_planet_name())
+	
+	if seconds_since_spawn > SPAWNER_COOLDOWN:
+		last_spawn = Time.get_ticks_msec()
+		return true
+	return false 
+
 
 func prepare_spawn(pos: Vector2, planet_name: String):
 	position = pos
