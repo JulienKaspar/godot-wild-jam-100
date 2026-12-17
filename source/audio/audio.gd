@@ -129,11 +129,12 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 func play_sfx_sun_slap(planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
 
-func play_sfx_spawner_appear(node: Node) -> void:
-	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, node.global_position)
+func play_sfx_spawner_appear(spawner: PlanetSpawner) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, spawner.global_position)
 	
-func play_sfx_spawner_activate(node: Node) -> void:
-	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, node.global_position)
+func play_sfx_spawner_activate(spawner: PlanetSpawner, _spawned_planet: CelestialBody) -> void:
+	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, spawner.global_position)
+
 #endregion
 	
 #region Music Track Management
