@@ -1,3 +1,4 @@
+class_name PlanetSpawner
 extends Node2D
 
 const PLANET_DIR := "res://resources/planets/"
@@ -37,6 +38,7 @@ func prepare_spawn(pos: Vector2, planet_name: String):
 	_set_planet_by_name(planet_name)
 
 	# Fade in.
+	EventBus.planet_spawner_appears.emit(self)
 	self.modulate.a = 0.0
 	visible = true
 	var tween = create_tween()
@@ -56,6 +58,7 @@ func spawn_planet(planet:CelestialBody, initial_vel: Vector2) -> void:
 		push_warning("No planet to spawn!")                       
 		return
 
+	EventBus.planet_spawner_activates.emit(self, planet)
 	curtains.animation = "curtain_opening_anim"
 	await curtains.animation_looped
 	planet.reparent(Game.level.planets)

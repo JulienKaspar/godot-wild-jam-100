@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://byg13b542rpnj"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_4w4kh"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_74ch8"]
+
+[sub_resource type="Resource" id="Resource_jo3a0"]
+script = ExtResource("2_74ch8")
+planet_type = 7
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_4w4kh")
+trait_any = Array[ExtResource("2_74ch8")]([SubResource("Resource_jo3a0")])
+reaction = 4
+emote = 7
+title = "Ice Good"
+description = "Likes and seeks ice."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
