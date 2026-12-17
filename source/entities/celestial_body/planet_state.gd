@@ -62,19 +62,21 @@ func _process(delta: float) -> void:
 		var original_mood := mood_meter
 		var drain_speed := 0.02
 		var planets : Array[Node] = Game.level.planets.get_children()
+		var sad_planet := false
 		var mood_weight := 0
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
 			if body.state.mood_meter < -0.9:
 				mood_weight -= 1
+				sad_planet = true
 			if body.state.mood_meter > 0.9:
 				mood_weight += 1
 			
-		if mood_weight > 0:
-			mood_meter += drain_speed * delta * Game.level.game_speed
-		elif mood_weight < 0:
+		if sad_planet:
 			mood_meter -= drain_speed * delta * Game.level.game_speed
+		elif mood_weight > 0:
+			mood_meter += drain_speed * delta * Game.level.game_speed
 		
 		if mood_meter > original_mood:
 			planet._body_parts.play_emote("heart_up")
