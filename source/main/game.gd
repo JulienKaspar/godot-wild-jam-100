@@ -32,5 +32,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		EventBus.pressed_escape.emit()
 	if event.is_action_released("grab"):
 		if grabbed_body:
+			grabbed_body.drag_length = 0.0
 			EventBus.body_grab_end.emit(grabbed_body)
 			grabbed_body = null
