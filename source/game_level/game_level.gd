@@ -49,6 +49,6 @@ func _process(delta: float) -> void:
 	
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
 		planet_spawner.prepare_spawn(
-			PlanetSpawner.random_point_in_ring(600, 1500, Game.level.sun.position), 
+			PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
 			PlanetSpawner.random_planet_name()
 		)
