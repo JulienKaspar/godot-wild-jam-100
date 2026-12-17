@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dhpm3d61js0y8" path="res://assets/audio/ui/ui_planet_pickup.ogg" id="8_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://ddw4s8e6w0na" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://8i8s72x3bfhy" path="res://assets/audio/ui/ui_planet_putdown.ogg" id="9_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://cu2bdvku0blqk" path="res://assets/audio/ui/ui_planet_drag.ogg" id="10_5g0nf"]
 [ext_resource type="AudioStream" uid="uid://7w0e7jtlg2a4" path="res://assets/audio/music/loop_+1.ogg" id="10_qxxm6"]
 [ext_resource type="AudioStream" uid="uid://bqsqxj018na4g" path="res://assets/audio/music/loop_++1.ogg" id="11_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://be5l0ki82c8fc" path="res://assets/audio/music/loop_+++1.ogg" id="12_5g0nf"]
@@ -819,7 +820,7 @@ ui_sound_selector = Dictionary[int, AudioStream]({
 1: ExtResource("3_8gs74"),
 2: ExtResource("8_eo8fy"),
 3: ExtResource("9_5g0nf"),
-4: null,
+4: ExtResource("10_5g0nf"),
 5: null
 })
 
