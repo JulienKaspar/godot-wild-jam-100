@@ -34,4 +34,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		if grabbed_body:
 			grabbed_body.drag_length = 0.0
 			EventBus.body_grab_end.emit(grabbed_body)
+			grabbed_body.drag_highlight.visible = false
 			grabbed_body = null

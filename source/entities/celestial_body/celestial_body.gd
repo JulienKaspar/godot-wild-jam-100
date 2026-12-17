@@ -127,6 +127,7 @@ enum Atmospheres {
 @onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
+@onready var drag_highlight: Sprite2D = %DragHighlight
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
@@ -200,6 +201,7 @@ func _draw():
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
+	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)
 	
 	_body_parts.init_body_tint(color_tint)
@@ -335,4 +337,5 @@ func _on_unhovered() -> void:
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
+		drag_highlight.visible = true
 	queue_redraw()
