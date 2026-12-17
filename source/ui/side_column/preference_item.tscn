@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://48wdmgnbf5sw" path="res://assets/handdrawn_fx/emotes/babies_are_the_devil/babies_are_the_devil_0000.png" id="6_uie30"]
 [ext_resource type="Texture2D" uid="uid://b8t3wr6i5k6rq" path="res://assets/handdrawn_fx/emotes/cold_is_bad/cold_is_bad_0000.png" id="7_1c2ow"]
 [ext_resource type="Texture2D" uid="uid://cc6aop6ch2eyw" path="res://assets/handdrawn_fx/emotes/cold_is_good/cold_is_good_0000.png" id="8_17wiu"]
+[ext_resource type="Texture2D" uid="uid://de68hsmjtjn87" path="res://assets/handdrawn_fx/emotes/dislike_unknown/dislike_unknown.png" id="8_uie30"]
 [ext_resource type="Texture2D" uid="uid://c1d00t0ua43pl" path="res://assets/handdrawn_fx/emotes/darkness/emote_darkness_0000.png" id="9_ecx4i"]
 [ext_resource type="Texture2D" uid="uid://edlhhlcusfpn" path="res://assets/handdrawn_fx/emotes/exclamation/emote_exclamation_0000.png" id="10_rd40b"]
 [ext_resource type="Texture2D" uid="uid://d2hpn7fen68mm" path="res://assets/handdrawn_fx/emotes/fight/emote_fight_0000.png" id="11_5jgae"]
@@ -24,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bprgbkuuss30h" path="res://assets/handdrawn_fx/emotes/life_is_bad/life_is_bad_0000.png" id="22_vff0m"]
 [ext_resource type="Texture2D" uid="uid://bnevhtsptpu6k" path="res://assets/handdrawn_fx/emotes/life_is_good/life_is_good_0000.png" id="23_vssa3"]
 [ext_resource type="Texture2D" uid="uid://bjy0vtr15x8ag" path="res://assets/handdrawn_fx/emotes/moon_hater/moon_hater_0000.png" id="24_1h1bq"]
+[ext_resource type="Texture2D" uid="uid://lntpgj2vnj2r" path="res://assets/handdrawn_fx/emotes/like_unknown/like_unknown.png" id="25_1c2ow"]
 [ext_resource type="Texture2D" uid="uid://di4kn4b87o13n" path="res://assets/handdrawn_fx/emotes/moon_lover/moon_lover_0000.png" id="25_gx5tp"]
 [ext_resource type="Texture2D" uid="uid://gwlj2x4on8lh" path="res://assets/handdrawn_fx/emotes/radioactive_bad/radioactive_bad_0000.png" id="26_k08j5"]
 [ext_resource type="Texture2D" uid="uid://bn2othf3je432" path="res://assets/handdrawn_fx/emotes/radioactive_good/radioactive_good_0000.png" id="27_dswxr"]
@@ -94,6 +96,14 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("8_uie30")
+}],
+"loop": 1,
+"name": &"dislike_unknown",
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 2.0,
@@ -191,6 +201,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"life_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("25_1c2ow")
+}],
+"loop": 1,
+"name": &"like_unknown",
 "speed": 30.0
 }, {
 "frames": [{
@@ -338,9 +356,8 @@ unique_name_in_owner = true
 position = Vector2(32, 32)
 scale = Vector2(0.22265626, 0.22265626)
 sprite_frames = SubResource("SpriteFrames_c7urx")
-animation = &"exclamation"
+animation = &"like_unknown"
 autoplay = "darkness"
-frame_progress = 0.59752834
 script = ExtResource("39_slkq0")
 frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"

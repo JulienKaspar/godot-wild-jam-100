@@ -229,6 +229,8 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
+	state.interaction_discovered.connect(on_interaction_discovered)
+
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
 
@@ -240,6 +242,11 @@ func _ready() -> void:
 	line.prediction_sprite.animation 		= _body_parts.body.animation
 	
 		
+
+func on_interaction_discovered(interaction: BodyInteraction):
+	interaction.has_triggered = true
+	Game.ui.side_column.show_planet_in_ui(self)
+
 func _exit_tree():
 	if is_physics_registered:
 		Game.orbit_solver.remove_child(self)

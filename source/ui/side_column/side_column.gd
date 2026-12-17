@@ -66,6 +66,16 @@ func _update_info_display(planet: CelestialBody):
 		var pref_item_ui: UI_PreferenceItem = PREF_ITEM_UI.instantiate()
 		preferences_ui.add_child(pref_item_ui)
 		pref_item_ui.is_positive = interaction.resource_path.rsplit("/")[-1].begins_with("likes")
+		if not interaction.has_triggered:
+			pref_item_ui.title = "Undiscovered"
+			if pref_item_ui.is_positive:
+				pref_item_ui.emote = BodyParts.EmoteTypes.LIKE_UNKNOWN
+			else:
+				pref_item_ui.emote = BodyParts.EmoteTypes.DISLIKE_UNKNOWN
+			pref_item_ui.preference_label.visible = false
+			continue
+
+		pref_item_ui.preference_label.visible = true
 		if interaction.title:
 			pref_item_ui.title = interaction.title
 		else:
