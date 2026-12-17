@@ -35,6 +35,8 @@ enum EmoteTypes {
 	GAS_PLANETS_ARE_SEXY_AF = 27,
 	MOON_HATER = 28,
 	MOON_LOVER = 29,
+	LIKE_UNKNOWN = 30,
+	DISLIKE_UNKNOWN = 31,
 }
 
 # Reference variables

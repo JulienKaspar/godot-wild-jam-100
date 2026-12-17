@@ -7,6 +7,7 @@ signal returned_to_neutral
 signal reacted(reaction: Reactions)
 signal stopped_reacting
 signal sun_slapped
+signal interaction_discovered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.1
@@ -115,9 +116,12 @@ func _start_reaction() -> void:
 		if not interaction.reaction: continue
 		if interaction.reaction == Reactions.NONE: continue
 		
+		if not interaction.has_triggered:
+			interaction_discovered.emit(interaction)
+
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
-		
+
 		if interaction.reaction == Reactions.AGGRAVATED:
 			reaction_effects[Reactions.AGGRAVATED].call()
 			reacted.emit(reaction_name)
@@ -131,7 +135,10 @@ func _start_reaction() -> void:
 		for interaction in received_interaction:
 			if not interaction.reaction: continue
 			if interaction.reaction == Reactions.NONE: continue
-			
+
+			if not interaction.has_triggered:
+				interaction_discovered.emit(interaction)
+
 			var reaction_name : String = Reactions.find_key(interaction.reaction)
 			reaction_name = reaction_name.to_lower()
 			if interaction.reaction == Reactions.JOLLIFIED:
