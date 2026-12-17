@@ -32,7 +32,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
 	Reactions.JOLLIFIED 	: _trigger_one_off_good,
-	Reactions.SUN_SLAP		:_trigger_sun_slap,
+	Reactions.SUN_SLAP		: _trigger_sun_slap,
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interaction : Array[BodyInteraction]

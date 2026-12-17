@@ -44,6 +44,10 @@ func init_from_starting_configuration(planet: CelestialBody) -> void:
 		planet_type = PlanetTypes.FIRE
 	elif enum_name.contains("gas"):
 		planet_type = PlanetTypes.GAS
+	elif enum_name.contains("ice"):
+		planet_type = PlanetTypes.ICE
+	elif enum_name.contains("radioactive"):
+		planet_type = PlanetTypes.RADIOACTIVE
 	
 	if enum_name.contains("tiny"):
 		size = Sizes.SMALL
