@@ -142,8 +142,7 @@ func stop_music_player() -> void:
 	
 func update_music() -> void:
 	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
-	#var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
-	var game_playing: bool = true
+	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
 	var game_win: bool  = false
 	var game_lose:bool  = false
 	var credits: bool = true
