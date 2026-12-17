@@ -16,3 +16,6 @@ signal hide_cursor_request(MouseMode)
 signal show_cursor_request
 
 signal button_clicked(TextureButton)
+
+signal planet_spawner_appears(PlanetSpawner)
+signal planet_spawner_activates(PlanetSpawner, CelestialBody)
