@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bpdy1pgb3rxrg" path="res://source/ui/mouse_cursor/game_cursor.gd" id="1_akrnw"]
 [ext_resource type="Texture2D" uid="uid://bopg24yr12ojp" path="res://assets/cursor_anims/above_button/above_button_0000.png" id="1_ff6jv"]
 [ext_resource type="Texture2D" uid="uid://cdjgxioodixr" path="res://assets/cursor_anims/basic/basic_0000.png" id="3_buwb6"]
+[ext_resource type="Texture2D" uid="uid://b7rkqotn0bwg4" path="res://assets/cursor_anims/holding_planet/holding_planet_0001.png" id="3_us38f"]
+[ext_resource type="Texture2D" uid="uid://bkmqyq4w2xhi" path="res://assets/cursor_anims/holding_planet/holding_planet_0002.png" id="4_buwb6"]
 [ext_resource type="Texture2D" uid="uid://dn573ifvi63d3" path="res://assets/cursor_anims/basic/basic_0001.png" id="4_u6nhk"]
 [ext_resource type="Texture2D" uid="uid://bmm6sj4gfa38m" path="res://assets/cursor_anims/basic_idle/basic_idle_0000.png" id="5_aphof"]
 [ext_resource type="Texture2D" uid="uid://ccrgvffpuofyl" path="res://assets/cursor_anims/basic_idle/basic_idle_0001.png" id="6_nn0wx"]
@@ -25,8 +27,14 @@ animations = [{
 "speed": 30.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 5.0,
 "texture": ExtResource("13_cdu8a")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_us38f")
+}, {
+"duration": 5.0,
+"texture": ExtResource("4_buwb6")
 }],
 "loop": 1,
 "name": &"above_planet",
@@ -98,6 +106,7 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_ff6jv")
 animation = &"above_planet"
 autoplay = "basic"
+frame_progress = 0.3022581
 offset = Vector2(20, 20)
 script = ExtResource("1_akrnw")
 pointing_texture = ExtResource("1_ff6jv")
