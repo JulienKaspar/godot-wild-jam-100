@@ -161,7 +161,9 @@ var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
 
-var selected := false
+var selected :bool:
+	get:
+		return Game.ui.side_column.selected_body == self
 var hovered := false
 var solver_interactions:Array[OrbitSolver.InteractionResource]
 
@@ -249,17 +251,8 @@ func _register_in_orbit_solver() -> void:
 	is_physics_registered = true
 
 func _input(event:InputEvent) -> void:
-	if !selected: return
-	
-
 	if is_dragged and event is InputEventMouseMotion:
 		drag_offset_accumulate += event.relative
-
-	if event is InputEventMouseButton:
-		var e = event as InputEventMouseButton
-		if !e.pressed:
-			selected = false
-
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -270,11 +263,10 @@ func _process(delta: float) -> void:
 	if selected or hovered:
 		queue_redraw()
 
-
 func _update_orbit_and_position(delta: float) -> void:
 	if not Game.orbit_solver: return
-	
-	if selected and draggable and is_dragged:
+
+	if draggable and is_dragged:
 		var drag_length: float
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
@@ -284,13 +276,16 @@ func _update_orbit_and_position(delta: float) -> void:
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
 		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * delta)
-	
+
 	var future_pos:Array[Vector2] = Game.orbit_solver.get_body_future_state_range(self, 0, Game.orbit_solver.compute_ahead_time)
 
+	### Set up the orbit prediction line
 	line.clear_points()
 	_total_travel += future_pos[0].distance_to(_prev_position)
 	_prev_position = future_pos[0]
 
+	# Offset it backwards by modulo of all distance ever travelled / dash_length 
+	# to prevent the dashed line from sliding.
 	var dash_length := line.width * line.texture.get_width() / line.texture.get_height()
 	var backwards := (future_pos[0] - future_pos[1]).normalized()
 	line.add_point(line.to_local(future_pos[0] + backwards * fmod(_total_travel, dash_length)))
@@ -319,14 +314,11 @@ func interaction_found(interaction: BodyInteraction) -> void:
 	if interaction.emote:
 		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
-
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is not InputEventMouseButton: return
-	
-	var e = event as InputEventMouseButton
-	selected = e.pressed == true
-	
-	EventBus.body_clicked.emit(self, event)
+	if event is not InputEventMouseButton:
+		return
+
+	EventBus.body_clicked.emit(self, event as InputEventMouseButton)
 
 
 func _on_hovered() -> void:

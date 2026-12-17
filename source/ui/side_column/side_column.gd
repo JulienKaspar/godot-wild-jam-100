@@ -1,4 +1,5 @@
 @tool
+class_name UISideColumn
 extends TextureRect
 
 enum ColumnMode {
@@ -13,11 +14,19 @@ const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preferenc
 @onready var name_ui = %Name
 @onready var but_info = %InfoButton
 @onready var but_prefs = %PreferencesButton
+@onready var portrait_cam = %PortraitCamera
 
 @export var column_mode: ColumnMode:
 	set = set_column_mode
 
-var active_body: CelestialBody
+var selected_body: CelestialBody = null
+
+func _ready():
+	EventBus.body_clicked.connect(on_planet_click)
+
+func on_planet_click(planet: CelestialBody, event: InputEventMouseButton):
+	if event and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		show_planet_in_ui(planet)
 
 func set_column_mode(mode: ColumnMode):
 	column_mode = mode
@@ -31,14 +40,18 @@ func set_column_mode(mode: ColumnMode):
 			preferences_ui.visible = true
 			description_ui.visible = false
 
-func _ready():
-	EventBus.body_clicked.connect(active_body_set)
-	
-func active_body_set(body: CelestialBody, _event: InputEventMouseButton):
-	active_body = body
-	name_ui.text = body.name
-	if body.lore:
-		description_ui.text = "[i]"+body.lore
+func show_planet_in_ui(planet: CelestialBody):
+	if is_instance_valid(selected_body):
+		portrait_cam.set_planet_in_portrait(selected_body, false)
+
+	selected_body = planet
+	portrait_cam.set_planet_in_portrait(selected_body, true)
+	_update_info_display(selected_body)
+
+func _update_info_display(planet: CelestialBody):
+	name_ui.text = planet.name
+	if planet.lore:
+		description_ui.text = "[i]"+planet.lore
 	else:
 		description_ui.text = "I NEED A DESCRIPTION"
 
@@ -47,7 +60,7 @@ func active_body_set(body: CelestialBody, _event: InputEventMouseButton):
 		preferences_ui.remove_child(child)
 		child.queue_free()
 
-	for interaction: BodyInteraction in body.interactions:
+	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":
 			continue
 		var pref_item_ui: UI_PreferenceItem = PREF_ITEM_UI.instantiate()
