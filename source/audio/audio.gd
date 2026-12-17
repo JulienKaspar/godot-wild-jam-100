@@ -73,6 +73,8 @@ func _ready() -> void:
 	EventBus.body_grab_end.connect(end_planet_drag)
 	EventBus.planet_spawner_appears.connect(play_sfx_spawner_appear)
 	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
+	EventBus.button_clicked.connect(ui_sounds_button_click)
+	
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
@@ -98,6 +100,9 @@ func init_planet_drag(planet: CelestialBody):
 func end_planet_drag(planet: CelestialBody):
 	ui_audio_player.stop_stream(drag_stream)
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
+	
+func ui_sounds_button_click(button: TextureButton):
+	pass
 #endregion
 
 #region Emotes
