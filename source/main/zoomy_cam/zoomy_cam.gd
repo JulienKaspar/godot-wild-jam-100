@@ -15,6 +15,9 @@ const EDGE_SPEED_MIN := 50
 const EDGE_SPEED_MAX := 1000
 var edge_scroll_enabled = false
 
+# Width of the right side of the screen that is covered by the SideColumn UI.
+const UI_WIDTH := 480.0
+
 const WASD_SPEED = 1000
 const WASD_MULT = 3
 
@@ -41,7 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		prev_mouse_pos = event.position
 
 func _process(delta: float) -> void:
-	var screen_size: Vector2 = get_viewport().get_visible_rect().size
+	var screen_size: Vector2 = get_free_screen_size()
 	var mouse_ratio := get_mouse_as_ratio()
 
 	### ZOOMIES
@@ -103,6 +106,13 @@ func _process(delta: float) -> void:
 
 	offset += offset_delta.normalized() * offset_hurry * delta	
 
+	# Center the view in the part of the screen that isn't covered by the SideColumn.
+	position.x = UI_WIDTH / 2.0 / zoom.x
+
+func get_free_screen_size() -> Vector2:
+	# Size of the part of the screen that isn't covered by the SideColumn.
+	return get_viewport().get_visible_rect().size - Vector2(UI_WIDTH, 0)
+
 func get_mouse_as_ratio() -> Vector2:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	return to_screenspace_relative(mouse_pos)
@@ -115,5 +125,5 @@ func get_mouse_delta() -> Vector2:
 
 func to_screenspace_relative(vec: Vector2) -> Vector2:
 	# Return a screenspace absolute coordinate as -1 to +1 range.
-	var screen_size: Vector2 = get_viewport().get_visible_rect().size
+	var screen_size: Vector2 = get_free_screen_size()
 	return vec / screen_size * 2.0 - Vector2.ONE
