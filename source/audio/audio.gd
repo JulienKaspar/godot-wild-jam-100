@@ -2,14 +2,10 @@ extends Node
 
 @export_group("SFX")
 enum SFX_SOUNDS {
-	PLANET_ENTER = 0,
-	BONK,
-	SWISH, 
-	SLAP,
-	NOTI_GOOD,
-	NOTI_BAD, 
-	GAME_FAIL, 
-	GAME_WIN
+	SPAWNER_APPEAR = 0,
+	SPAWNER_SPAWN = 1,
+	SWISH = 2, 
+	SLAP = 3,
 }
 @export var sfx_sound_selector: Dictionary[SFX_SOUNDS, AudioStream]
 
@@ -64,39 +60,38 @@ enum MUSIC_TRACKS {
 
 @onready var current_track: MUSIC_TRACKS
 
-@onready var music_fade_duration: int
-
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
 	start_music_player()
 	
-	EventBus.body_grab_start.connect(play_ui_planet_pickup)
-	EventBus.body_grab_end.connect(play_ui_planet_putdown)
+	EventBus.body_grab_start.connect(init_planet_drag)
+	EventBus.body_grab_end.connect(end_planet_drag)
 	
-	
+func _process(delta: float) -> void:
+	if Game.grabbed_body:
+		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 2000, 0.8, 1.2)
+		ui.volume_linear = remap(Game.grabbed_body.drag_length, 0, 200, 0, 0.5)
 	
 #region UI Audio
-func play_ui_audio(index: UI_SOUNDS) -> void:
+func play_ui_audio(index: UI_SOUNDS, pitch: float) -> void:
 	if ui_audio_player:
-		ui.pitch_scale = randf_range(0.8, 1.6)
+		ui.pitch_scale = pitch
 		ui_audio_player.play_stream(ui_sound_selector[index])
 
 func play_ui_focus():
-	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED)
-	pass
-
-func play_ui_planet_pickup(planet: CelestialBody):
-	play_ui_audio(UI_SOUNDS.PLANET_PICKUP)
-	pass
+	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED, randf_range(0.8, 1.6))
 	
-func play_ui_planet_putdown(planet: CelestialBody):
-	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN)
-	pass
+var drag_stream = 0
 
-func setup_ui_audio(node: Node) -> void:
-	for n in node.find_children("*", "Button"):
-		n.connect("button_pressed", play_ui_audio.bind(UI_SOUNDS.BUTTON_FOCUS))
+func init_planet_drag(planet: CelestialBody):
+	play_ui_audio(UI_SOUNDS.PLANET_PICKUP, 1.0)
+	if ui_audio_player:
+		drag_stream = ui_audio_player.play_stream(ui_sound_selector[UI_SOUNDS.PLANET_DRAG])
+
+func end_planet_drag(planet: CelestialBody):
+	ui_audio_player.stop_stream(drag_stream)
+	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
 #endregion
 
 #region Emotes
@@ -140,8 +135,7 @@ func stop_music_player() -> void:
 	
 func update_music() -> void:
 	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
-	#var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
-	var game_playing: bool = true
+	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
 	var game_win: bool  = false
 	var game_lose:bool  = false
 	var credits: bool = true

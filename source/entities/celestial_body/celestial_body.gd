@@ -160,6 +160,7 @@ var is_dragged := false
 var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
+var drag_length := 0.0
 
 var selected :bool:
 	get:
@@ -262,8 +263,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if is_physics_registered:
 		_update_orbit_and_position(delta)
-		#print("Sun interaction: ", sun_interaction.strength, sun_interaction.distance, sun_interaction.planet_name)
-	
+
 	if selected or hovered:
 		queue_redraw()
 
@@ -271,7 +271,6 @@ func _update_orbit_and_position(delta: float) -> void:
 	if not Game.orbit_solver: return
 
 	if draggable and is_dragged:
-		var drag_length: float
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
