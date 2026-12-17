@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bv7ogyfdncsoa" path="res://assets/ui/main_menu_art/curtain_left.png" id="1_wor5h"]
 [ext_resource type="Script" uid="uid://iuqao4f6of1w" path="res://source/ui/main_menu/main_menu.gd" id="1_wv2uj"]
+[ext_resource type="Shader" uid="uid://dixl51stvhnau" path="res://source/ui/main_menu/main_menu_curtains.gdshader" id="2_skqte"]
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
 [ext_resource type="Texture2D" uid="uid://2eux1y1ugle8" path="res://assets/ui/main_menu_art/main_menu_buttons/start_neutral.png" id="4_bh56w"]
@@ -16,6 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://coedx37bmc6nw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_neutral.png" id="13_w1jib"]
 [ext_resource type="Texture2D" uid="uid://ddwd7guk4cuiw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_activated.png" id="14_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://b752bejydcl3r" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_hovered.png" id="15_kbapc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
+shader = ExtResource("2_skqte")
+shader_parameter/speed = 3.0000001425
+shader_parameter/frequency = 5.0000002375
+shader_parameter/amplitude = 0.002000000095
+shader_parameter/offset_x = 0.0
+shader_parameter/wobble_x = 0.0
 
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
@@ -36,14 +45,18 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Curtain_Left" type="TextureRect" parent="." unique_id=824296926]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_icbpb")
 layout_mode = 0
-offset_left = -30.0
-offset_top = -134.0
-offset_right = 1524.0
-offset_bottom = 1090.0
+offset_left = -38.0
+offset_top = -120.0
+offset_right = 1516.0
+offset_bottom = 1104.0
+offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
 [node name="SunRay" type="TextureRect" parent="." unique_id=284896454]
+visible = false
 layout_mode = 0
 offset_left = 838.0
 offset_top = -185.0
@@ -52,24 +65,24 @@ offset_bottom = 967.0
 texture = ExtResource("2_w5x38")
 
 [node name="Curtain_Right" type="TextureRect" parent="." unique_id=396550939]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1452.0
-offset_top = -134.0
-offset_right = 1959.0
-offset_bottom = 1090.0
+offset_left = 1441.0
+offset_top = -120.0
+offset_right = 1948.0
+offset_bottom = 1104.0
 texture = ExtResource("3_k7kgj")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1966107992]
 layout_mode = 0
 offset_left = 1548.0
 offset_top = 214.0
-offset_right = 2092.0
+offset_right = 2006.0
 offset_bottom = 706.0
-alignment = 1
 
 [node name="Button_Start" type="TextureButton" parent="HBoxContainer" unique_id=660878742]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 120)
+custom_maximum_size = Vector2(300, 120)
 layout_mode = 2
 texture_normal = ExtResource("4_bh56w")
 texture_pressed = ExtResource("5_kqss7")
@@ -78,7 +91,7 @@ stretch_mode = 4
 
 [node name="Button_Settings" type="TextureButton" parent="HBoxContainer" unique_id=297442496]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 120)
+custom_maximum_size = Vector2(300, 120)
 layout_mode = 2
 texture_normal = ExtResource("7_yayqk")
 texture_pressed = ExtResource("8_wv2uj")
@@ -87,7 +100,7 @@ stretch_mode = 4
 
 [node name="Button_Credits" type="TextureButton" parent="HBoxContainer" unique_id=1737043942]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 120)
+custom_maximum_size = Vector2(300, 120)
 layout_mode = 2
 texture_normal = ExtResource("10_1hbnq")
 texture_pressed = ExtResource("11_ucn6k")
@@ -96,7 +109,7 @@ stretch_mode = 4
 
 [node name="Button_Quit" type="TextureButton" parent="HBoxContainer" unique_id=690423380]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 120)
+custom_maximum_size = Vector2(300, 120)
 layout_mode = 2
 texture_normal = ExtResource("13_w1jib")
 texture_pressed = ExtResource("14_e5g6p")
