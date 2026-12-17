@@ -25,10 +25,10 @@ func speed_button_click(button: TextureButton):
 			game_speed = 0.0
 		"Speed1Button":
 			set_physics_speed(1.0)
-			game_speed = 1.0
+			game_speed = 0.4
 		"Speed2Button":
 			set_physics_speed(3.0)
-			game_speed = 3.0
+			game_speed = 1.5
 		"Speed3Button":
 			set_physics_speed(8.0)
 			game_speed = 8.0
