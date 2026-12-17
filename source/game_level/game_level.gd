@@ -14,6 +14,9 @@ var game_speed := 1.0
 @onready var solver: OrbitSolver = %OrbitSolver
 @onready var planet_spawner: PlanetSpawner = %PlanetSpawner
 
+
+
+
 func set_physics_speed(speed: float):
 	solver.dt_mult = speed
 
@@ -46,6 +49,6 @@ func _process(delta: float) -> void:
 	
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
 		planet_spawner.prepare_spawn(
-			PlanetSpawner.random_point_in_ring(200, 500, Game.level.sun.position), 
+			PlanetSpawner.random_point_in_ring(600, 1500, Game.level.sun.position), 
 			PlanetSpawner.random_planet_name()
 		)
