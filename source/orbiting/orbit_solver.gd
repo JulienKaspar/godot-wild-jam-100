@@ -47,6 +47,8 @@ var total_interaction_count = 0
 var per_step_interaction_count:Array[int]
 var all_interactions:Array[FoundInteraction]
 var possible_interactions:Array[FoundInteraction]
+var actual_interactions:Array[FoundInteraction]
+var actual_interaction_count = 0
 var possible_interaction_count = 0
 
 var name_cache:Array[String]
@@ -62,6 +64,7 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	all_interactions.resize(16384)
+	actual_interactions.resize(1024)
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 	Game.orbit_solver = self
 
@@ -95,8 +98,7 @@ func get_all_reacting_bodies(interaction:InteractionResource) -> Array[Simulated
 	
 
 func solve_step(prev_cache_start:int, current_cache_start:int):
-	var start_interaction_id = total_interaction_count
-
+	actual_interaction_count = 0
 	# Go through all interactions we found possible for that simulation
 	for i in range(possible_interaction_count):
 		var possible_interaction:FoundInteraction = possible_interactions[i]
@@ -112,6 +114,10 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
 		all_interactions[total_interaction_count] = possible_interaction
 		total_interaction_count += 1
+		
+		if possible_interaction.interaction.strength > 0.0:
+			actual_interactions[actual_interaction_count] = possible_interaction
+			actual_interaction_count += 1
 			
 	for body in bodies:
 		var prev_sim_state :BodyState = cache_state[prev_cache_start + body.id]
@@ -132,8 +138,8 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		#print("Substep ", substep)
 		
 		# Solve forces
-		for i in range(total_interaction_count - start_interaction_id):
-			var found_interaction:FoundInteraction = all_interactions[start_interaction_id + i]
+		for i in range(actual_interaction_count):
+			var found_interaction:FoundInteraction = actual_interactions[i]
 			var body_a_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			var body_b_state :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
 			
@@ -289,7 +295,7 @@ func compute_future_state(start:float, delta:float):
 	var iteration_count:int = ceil(delta / cStep)
 	var prev_size:int = cache_state.size();
 	var new_size:int = (iteration_count+1) * bodies.size()
-	
+
 	# Start exactly on the new delta
 	for body in bodies:
 		# If we don't have a cache yet, ignore, it will be set when we apply the state changes
