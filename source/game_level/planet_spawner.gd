@@ -21,7 +21,8 @@ func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
-			spawn_the_planet(Vector2(50, 50))
+			spawn_planet(planet_to_spawn, Vector2(50, 50))
+			planet_to_spawn = null
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -50,19 +51,17 @@ static func random_planet_name() -> String:
 	return planets.keys().pick_random()
 
 
-func spawn_the_planet(initial_vel: Vector2) -> void:
-	if not planet_to_spawn:
+func spawn_planet(planet:CelestialBody, initial_vel: Vector2) -> void:
+	if not planet:
 		push_warning("No planet to spawn!")
 		return
 
 	curtains.animation = "curtain_opening_anim"
 	await curtains.animation_looped
-
-	planet_to_spawn.reparent(Game.level.planets)
+	planet.reparent(Game.level.planets)
 	# TODO: Maybe initial velocity should just be a float where positive means clockwise, its direction always tangential to the sun.
-	planet_to_spawn.initial_velocity = initial_vel
-	planet_to_spawn._register_in_orbit_solver()
-	planet_to_spawn = null
+	planet.initial_velocity = initial_vel
+	planet._register_in_orbit_solver()
 	last_spawn = Time.get_ticks_msec()
 
 	curtains.animation = "curtain_anim"
