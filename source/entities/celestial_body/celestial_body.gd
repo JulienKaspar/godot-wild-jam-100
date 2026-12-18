@@ -239,6 +239,12 @@ func _ready() -> void:
 		_register_in_orbit_solver()
 		
 	line.body = self
+	
+	EventBus.zoom_changed.connect(on_zoom_change)
+
+func on_zoom_change(new_zoom: float):
+	if new_zoom < 1.0:
+		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
 func on_interaction_discovered(interaction: BodyInteraction):
 	interaction.has_triggered = true

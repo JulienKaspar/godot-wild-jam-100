@@ -62,6 +62,7 @@ func _process(delta: float) -> void:
 		var new_zoom: float = clamp(zoom.x + zoom_speed, ZOOM_MIN, ZOOM_MAX)
 		var prev_zoom = zoom.x
 		zoom = Vector2(new_zoom, new_zoom)
+		EventBus.zoom_changed.emit(new_zoom)
 
 		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 

@@ -19,3 +19,5 @@ signal button_clicked(TextureButton)
 
 signal planet_spawner_appears(PlanetSpawner)
 signal planet_spawner_activates(PlanetSpawner, CelestialBody)
+
+signal zoom_changed(float)
