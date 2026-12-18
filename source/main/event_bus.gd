@@ -5,7 +5,7 @@ extends Node
 signal body_hovered(CelestialBody)
 signal body_unhovered(CelestialBody)
 
-signal body_clicked(CelestialBody, InputEventMouseButton)
+signal planet_selected(CelestialBody)
 
 signal body_grab_start(CelestialBody)
 signal body_grab_end(CelestialBody)

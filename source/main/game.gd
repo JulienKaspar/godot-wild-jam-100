@@ -12,6 +12,7 @@ enum GameState {
 
 var game_state = GameState.MAIN_MENU
 var grabbed_body: CelestialBody = null
+var selected_body: CelestialBody = null
 var use_relative_drag := false
 var orbit_solver: OrbitSolver
 var level: GameLevel
@@ -25,6 +26,8 @@ var 	pulse:float = pulse_timer
 signal 	on_pulse
 
 func _ready():
+	EventBus.planet_selected.connect(func(planet): selected_body=planet)
+
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(fade_in_orbit_lines)
 

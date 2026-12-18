@@ -22,11 +22,7 @@ const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preferenc
 var selected_body: CelestialBody = null
 
 func _ready():
-	EventBus.body_clicked.connect(on_planet_click)
-
-func on_planet_click(planet: CelestialBody, event: InputEventMouseButton):
-	if event and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		show_planet_in_ui(planet)
+	EventBus.planet_selected.connect(show_planet_in_ui)
 
 func set_column_mode(mode: ColumnMode):
 	column_mode = mode
@@ -41,12 +37,11 @@ func set_column_mode(mode: ColumnMode):
 			description_ui.visible = false
 
 func show_planet_in_ui(planet: CelestialBody):
-	if is_instance_valid(selected_body):
-		portrait_cam.set_planet_in_portrait(selected_body, false)
+	if is_instance_valid(planet):
+		portrait_cam.set_planet_in_portrait(planet, false)
 
-	selected_body = planet
-	portrait_cam.set_planet_in_portrait(selected_body, true)
-	_update_info_display(selected_body)
+	portrait_cam.set_planet_in_portrait(planet, true)
+	_update_info_display(planet)
 
 func _update_info_display(planet: CelestialBody):
 	name_ui.text = planet.name

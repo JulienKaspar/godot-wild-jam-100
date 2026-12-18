@@ -170,7 +170,7 @@ var drag_length := 0.0
 
 var selected :bool:
 	get:
-		return Game.ui.side_column.selected_body == self
+		return Game.selected_body == self
 var hovered := false
 var solver_interactions:Array[OrbitSolver.InteractionResource]
 
@@ -348,7 +348,8 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
 		return
 
-	EventBus.body_clicked.emit(self, event as InputEventMouseButton)
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		EventBus.planet_selected.emit(self)
 
 
 func _on_hovered() -> void:
