@@ -127,6 +127,7 @@ enum Atmospheres {
 @onready var moons: Node2D = %Moons
 @onready var line: OrbitLine = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var clickable_area_debug: ReferenceRect = %ClickableAreaDebug
 @onready var collision_shape: CollisionShape2D = %Collision
 @onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
@@ -182,25 +183,27 @@ var _total_travel := 0.0
 
 func _draw():
 	if Engine.is_editor_hint(): return
-	
+
 	if !OS.has_feature("editor"):
 		return
-		
-	if hovered and is_physics_registered:
-		for i in range(interactions.size()):
-			if i >= solver_interactions.size():
-				push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
-				continue
-			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
-			for body:OrbitSolver.SimulatedBody in reacting_bodies:
-				draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
-				
-				var dir:Vector2 = global_position.direction_to(body.body.global_position)
-				var angle 	:= dir.angle()
-				var arc_half_radius 	:= interaction_arc_radius / 2.0
-				draw_arc(Vector2.ZERO, interactions[i].distance, 
-					angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
-					10, Color.AQUAMARINE, 2, true)
+
+	if not (Game.debug_show_interaction_lines and hovered and is_physics_registered):
+		return
+
+	for i in range(interactions.size()):
+		if i >= solver_interactions.size():
+			push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
+			continue
+		var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+		for body:OrbitSolver.SimulatedBody in reacting_bodies:
+			draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
+			
+			var dir:Vector2 = global_position.direction_to(body.body.global_position)
+			var angle 	:= dir.angle()
+			var arc_half_radius 	:= interaction_arc_radius / 2.0
+			draw_arc(Vector2.ZERO, interactions[i].distance, 
+				angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
+				10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
@@ -241,6 +244,10 @@ func _ready() -> void:
 	line.body = self
 	
 	EventBus.zoom_changed.connect(on_zoom_change)
+	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
+
+func on_toggle_debug_clickable_areas(enable: bool):
+	clickable_area_debug.visible = enable
 
 func on_zoom_change(new_zoom: float):
 	if new_zoom < 1.0:

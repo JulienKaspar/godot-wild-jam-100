@@ -18,6 +18,7 @@ const SPAWNER_COOLDOWN := 15.0
 func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
 	hide()
+	EventBus.debug_spawn_planet.connect(prepare_random_spawn)
 
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
@@ -25,7 +26,6 @@ func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 		var e = event as InputEventMouseButton
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
 			spawn_planet(Vector2(50, 50))
-
 
 func ready_to_spawn() -> bool:
 	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
@@ -35,6 +35,11 @@ func ready_to_spawn() -> bool:
 		return true
 	return false 
 
+func prepare_random_spawn():
+	prepare_spawn(
+		PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
+		PlanetSpawner.random_planet_name()
+	)
 
 func prepare_spawn(pos: Vector2, planet_name: String):
 	position = pos

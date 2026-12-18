@@ -17,12 +17,18 @@ var orbit_solver: OrbitSolver
 var level: GameLevel
 var ui: GameplayUI
 
+var debug: bool
+var debug_show_clickable_areas := false
+var debug_show_interaction_lines := false
+
 var 	pulse:float = pulse_timer
 signal 	on_pulse
 
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(fade_in_orbit_lines)
+
+	debug = OS.has_feature("editor")
 
 func _process(delta:float):
 	var scaled_delta:float = delta / Engine.time_scale
@@ -64,3 +70,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			EventBus.body_grab_end.emit(grabbed_body)
 			grabbed_body.drag_highlight.visible = false
 			grabbed_body = null
+
+	if is_debug_keypress(event, Key.KEY_O):
+		debug_show_clickable_areas = not debug_show_clickable_areas
+		EventBus.debug_toggle_clickable_areas.emit(debug_show_clickable_areas)
+	
+	if is_debug_keypress(event, Key.KEY_P):
+		EventBus.debug_spawn_planet.emit()
+	
+	if is_debug_keypress(event, Key.KEY_I):
+		debug_show_interaction_lines = not debug_show_interaction_lines
+
+func is_debug_keypress(event: InputEvent, keycode: Key):
+	return (
+		debug and 
+		event is InputEventKey and
+		event.is_pressed() and
+		not event.is_echo() and
+		event.keycode == keycode
+	)

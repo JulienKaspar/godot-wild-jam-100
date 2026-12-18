@@ -156,7 +156,8 @@ unique_name_in_owner = true
 shape = SubResource("CircleShape2D_cy22x")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="ReferenceRect" type="ReferenceRect" parent="ClickableArea" unique_id=1021360252]
+[node name="ClickableAreaDebug" type="ReferenceRect" parent="ClickableArea" unique_id=1021360252]
+unique_name_in_owner = true
 visible = false
 offset_left = -60.0
 offset_top = -59.0
