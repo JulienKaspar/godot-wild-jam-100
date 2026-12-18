@@ -2,11 +2,12 @@ class_name PlanetSpawner
 extends Node2D
 
 const PLANET_DIR := "res://resources/planets/"
-static var planets: Dictionary[String, PackedScene] = _load_planets()
+static var planets: Array[LoadedPlanet] = _load_planets()
 
 
 @onready var clickable_area: Area2D = %Clickable
 @onready var curtains: AnimatedSprite2D = %Curtains
+@onready var game_level: GameLevel = owner
 
 var planet_to_spawn: CelestialBody
 
@@ -35,7 +36,12 @@ func ready_to_spawn() -> bool:
 		return true
 	return false 
 
-func prepare_random_spawn():
+
+func prepare_next_planet_spawn_or_random() -> void:
+	var current_planets := game_level.planets.get_children()
+
+
+func prepare_random_spawn() -> void:
 	prepare_spawn(
 		PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
 		PlanetSpawner.random_planet_name()
@@ -58,7 +64,7 @@ static func random_point_in_ring(min_radius: float, max_radius: float, center=Ve
 	return center + Vector2.from_angle(randf() * TAU) * length
 
 static func random_planet_name() -> String:
-	return planets.keys().pick_random()
+	return planets.pick_random().name
 
 
 func spawn_planet(initial_vel: Vector2) -> void:
@@ -83,7 +89,10 @@ func spawn_planet(initial_vel: Vector2) -> void:
 	planet_to_spawn = null
 
 func _set_planet_by_name(planet_name: String) -> CelestialBody:
-	var planet_scene: PackedScene = planets.get(planet_name)
+	var planet_scene: PackedScene
+	for loaded_planet in planets:
+		if loaded_planet.name == planet_name:
+			planet_scene = loaded_planet.scene
 	if not planet_scene:
 		push_warning("No planet named ", planet_name)
 		return planet_to_spawn
@@ -95,9 +104,40 @@ func _set_planet_by_name(planet_name: String) -> CelestialBody:
 	return planet_to_spawn
 
 
-static func _load_planets() -> Dictionary[String, PackedScene]:
-	var result: Dictionary[String, PackedScene] = {}
+static func _load_planets() -> Array[LoadedPlanet]:
+	var result: Array[LoadedPlanet] = []
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
-			result[file.get_basename().capitalize()] = load(PLANET_DIR + file)
+			var planet_name := file.get_basename().capitalize()
+			var scene := load(PLANET_DIR + file)
+			
+			var tutorial_sequence: String
+			var tutorial_step: int
+			var first_word := file.get_basename().split("_")[0]
+			if first_word.length() == 2:
+				tutorial_sequence = first_word[0]
+				tutorial_step = int(first_word[1])
+				
+			result.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence,tutorial_step, file.get_basename()))
 	return result
+
+
+class LoadedPlanet:
+	var name: String
+	var scene: PackedScene
+	var tutorial_sequence: String
+	var tutorial_step: int
+	var file_name: String
+	
+	func _init(
+			_name: String,
+			_scene: PackedScene,
+			_tutorial_sequence: String,
+			_tutorial_step: int,
+			_file_name: String
+	) -> void:
+		name = _name
+		scene = _scene
+		tutorial_sequence = _tutorial_sequence
+		tutorial_step = _tutorial_step
+		file_name = _file_name
