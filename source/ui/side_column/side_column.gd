@@ -15,6 +15,7 @@ const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preferenc
 @onready var but_info = %InfoButton
 @onready var but_prefs = %PreferencesButton
 @onready var portrait_cam = %PortraitCamera
+@onready var bark_label = %BarkLabel
 
 @export var column_mode: ColumnMode:
 	set = set_column_mode
@@ -23,6 +24,7 @@ var selected_body: CelestialBody = null
 
 func _ready():
 	EventBus.planet_selected.connect(show_planet_in_ui)
+	update_bark_label(null)
 
 func set_column_mode(mode: ColumnMode):
 	column_mode = mode
@@ -42,6 +44,13 @@ func show_planet_in_ui(planet: CelestialBody):
 
 	portrait_cam.set_planet_in_portrait(planet, true)
 	_update_info_display(planet)
+
+func update_bark_label(interaction: BodyInteraction):
+	# TODO: implement barks on interactions!
+	#bark_label.text = interaction.barks.pick_random()
+	var tween = create_tween()
+	bark_label.visible_ratio = 0
+	tween.tween_property(bark_label, "visible_ratio", 1.0, 1.2)
 
 func _update_info_display(planet: CelestialBody):
 	name_ui.text = planet.name
