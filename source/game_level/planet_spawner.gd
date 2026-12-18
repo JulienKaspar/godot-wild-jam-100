@@ -21,7 +21,7 @@ func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
 	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
 	prepare_next_spawn.call_deferred()
-
+	
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
@@ -50,14 +50,16 @@ func prepare_next_spawn() -> void:
 		print("Ran out of planets to spawn!")
 		return
 	
-	if next_planet_idx == 0:
+	var target_planet := planets[next_planet_idx]
+	var orbit_distance := target_planet.spawn_distance
+	if orbit_distance != 0.0:
 		prepare_spawn(
-		PlanetSpawner.random_point_in_ring(800, 800, Game.level.sun.position), 
-		planets[next_planet_idx].name
-	)
+			PlanetSpawner.random_point_in_ring(orbit_distance, orbit_distance, Game.level.sun.position), 
+			planets[next_planet_idx].name
+		)
 	else:
 		prepare_spawn(
-			PlanetSpawner.random_point_in_ring(800, 1200, Game.level.sun.position), 
+			PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
 			planets[next_planet_idx].name
 		)
 	
@@ -130,7 +132,8 @@ static func _load_planets() -> Array[LoadedPlanet]:
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
 			var planet_name := file.get_basename().capitalize()
-			var scene := load(PLANET_DIR + file)
+			var scene: PackedScene = load(PLANET_DIR + file)
+			var spawn_distance: float = scene.instantiate().spawning_distance
 			
 			var tutorial_sequence: String
 			var tutorial_step: int
@@ -141,7 +144,7 @@ static func _load_planets() -> Array[LoadedPlanet]:
 					tutorial_sequences_spotted.append(tutorial_sequence)
 				tutorial_step = int(first_word[1])
 				
-			unsorted_list.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence,tutorial_step, file.get_basename()))
+			unsorted_list.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence, tutorial_step, spawn_distance, file.get_basename()))
 	
 	# Pick a random tutorial sequence
 	var chosen_sequence: String = tutorial_sequences_spotted.pick_random()
@@ -174,6 +177,7 @@ class LoadedPlanet:
 	var scene: PackedScene
 	var tutorial_sequence: String
 	var tutorial_step: int
+	var spawn_distance : float
 	var file_name: String
 	
 	func _init(
@@ -181,10 +185,12 @@ class LoadedPlanet:
 			_scene: PackedScene,
 			_tutorial_sequence: String,
 			_tutorial_step: int,
+			_spawn_distance: float,
 			_file_name: String
 	) -> void:
 		name = _name
 		scene = _scene
 		tutorial_sequence = _tutorial_sequence
 		tutorial_step = _tutorial_step
+		spawn_distance = _spawn_distance
 		file_name = _file_name

@@ -18,12 +18,13 @@ face_type = 2
 atmosphere_type = 4
 interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("6_wadjv")])
 atmosphere_scale = 0.755
+spawning_distance = 800.0
 light_color = Color(0.83, 0.65072, 0.5312, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.83, 0.65072, 0.5312, 1)
 
-[node name="OrbitLine" parent="." index="2" unique_id=686229439]
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]

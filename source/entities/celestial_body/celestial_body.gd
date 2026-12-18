@@ -136,6 +136,7 @@ enum Atmospheres {
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
+@export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400

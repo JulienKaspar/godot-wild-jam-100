@@ -19,12 +19,13 @@ ring_type = 1
 interactions = Array[ExtResource("2_18nus")]([ExtResource("3_b1xi2"), ExtResource("4_fay5e"), ExtResource("5_ejylt")])
 ring_rotation = -1.03
 ring_flip = true
+spawning_distance = 600.0
 light_color = Color(0.83, 0.73538, 0.6806, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.83, 0.73538, 0.6806, 1)
 
-[node name="OrbitLine" parent="." index="2" unique_id=686229439]
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
 width = 8.0
 gradient = SubResource("Gradient_henri")
 
