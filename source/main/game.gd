@@ -21,6 +21,7 @@ var ui: GameplayUI
 var debug: bool
 var debug_show_clickable_areas := false
 var debug_show_interaction_lines := false
+var debug_enable_follow_cam := false
 
 var 	pulse:float = pulse_timer
 signal 	on_pulse
@@ -32,6 +33,7 @@ func _ready():
 	EventBus.body_grab_end.connect(fade_in_orbit_lines)
 
 	debug = OS.has_feature("editor")
+
 
 func _process(delta:float):
 	var scaled_delta:float = delta / Engine.time_scale
@@ -83,6 +85,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if is_debug_keypress(event, Key.KEY_I):
 		debug_show_interaction_lines = not debug_show_interaction_lines
+
+	if is_debug_keypress(event, Key.KEY_K):
+		debug_enable_follow_cam = not debug_enable_follow_cam
+
 
 func is_debug_keypress(event: InputEvent, keycode: Key):
 	return (

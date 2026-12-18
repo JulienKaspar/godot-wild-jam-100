@@ -167,6 +167,8 @@ var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
 var drag_length := 0.0
+var _last_frame_position: Vector2
+var motion_frame_delta: Vector2
 
 var selected :bool:
 	get:
@@ -288,8 +290,12 @@ func _input(event:InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
+
 	if is_physics_registered:
 		_update_orbit_and_position(delta)
+
+	motion_frame_delta = global_position - _last_frame_position
+	_last_frame_position = global_position
 
 	if selected or hovered:
 		queue_redraw()
