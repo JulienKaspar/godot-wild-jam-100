@@ -52,3 +52,4 @@ func _process(delta: float) -> void:
 			PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
 			PlanetSpawner.random_planet_name()
 		)
+		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
