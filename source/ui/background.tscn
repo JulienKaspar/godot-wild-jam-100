@@ -47,7 +47,6 @@ metadata/_edit_lock_ = true
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
-z_index = 1
 amount = 300
 texture = ExtResource("3_mrs7f")
 lifetime = 500.0
@@ -70,8 +69,7 @@ scroll_scale = Vector2(1.2, 1.2)
 texture_repeat = 1
 
 [node name="FogParallaxCross" type="Parallax2D" parent="Pivot" unique_id=96727384]
-z_index = 20
-scroll_scale = Vector2(1.1, 1.1)
+scroll_scale = Vector2(0.7, 0.7)
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(20, -20)
 repeat_times = 20
@@ -81,8 +79,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("16_h14lq")
 
 [node name="FogParallaxCriss" type="Parallax2D" parent="Pivot" unique_id=1839788545]
-z_index = 40
-scroll_scale = Vector2(1.3, 1.3)
+scroll_scale = Vector2(0.9, 0.9)
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(20, 20)
 repeat_times = 20
