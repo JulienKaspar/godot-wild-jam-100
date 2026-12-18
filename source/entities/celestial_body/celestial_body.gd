@@ -238,10 +238,7 @@ func _ready() -> void:
 		# NOTE: Make sure this happens after sun interaction has been added!!
 		_register_in_orbit_solver()
 		
-	line.prediction_sprite.sprite_frames 	= _body_parts.body.sprite_frames
-	line.prediction_sprite.animation 		= _body_parts.body.animation
-	
-		
+	line.body = self
 
 func on_interaction_discovered(interaction: BodyInteraction):
 	interaction.has_triggered = true

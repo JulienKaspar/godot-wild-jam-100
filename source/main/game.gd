@@ -8,6 +8,8 @@ enum GameState {
 	GAME_OVER = 3
 }
 
+@export var pulse_timer:float = 8.0
+
 var game_state = GameState.MAIN_MENU
 var grabbed_body: CelestialBody = null
 var use_relative_drag := false
@@ -15,10 +17,22 @@ var orbit_solver: OrbitSolver
 var level: GameLevel
 var ui: GameplayUI
 
+var 	pulse:float = pulse_timer
+signal 	on_pulse
+
 func _ready():
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(fade_in_orbit_lines)
 
+func _process(delta:float):
+	var scaled_delta:float = delta / Engine.time_scale
+	# Decrease timer for next animation
+	if pulse > 0:
+		pulse -= scaled_delta
+		if pulse < 0:
+			on_pulse.emit()
+			pulse = pulse_timer
+		
 func grab_body(planet: CelestialBody):
 	grabbed_body = planet
 
