@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="2_07a11"]
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="3_q5tsh"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="4_pburx"]
-[ext_resource type="PackedScene" uid="uid://2qspcmj4min4" path="res://resources/planets/A1_tess.tscn" id="5_4cej1"]
 
 [node name="GameLevel3" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 5
@@ -28,8 +27,3 @@ self_register_physics = true
 unique_name_in_owner = true
 visibility_layer = 5
 z_index = 25
-
-[node name="Tess" parent="Planets" unique_id=1413717835 instance=ExtResource("5_4cej1")]
-position = Vector2(924, 255)
-initial_velocity = Vector2(-15.68, 80)
-self_register_physics = true

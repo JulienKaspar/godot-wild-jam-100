@@ -10,6 +10,7 @@ static var planets: Array[LoadedPlanet] = _load_planets()
 @onready var game_level: GameLevel = owner
 
 var planet_to_spawn: CelestialBody
+var next_planet_idx := 0
 
 # Spawns are based on real life time, not physics time, likely a temp solution.
 var last_spawn := 0.0
@@ -18,8 +19,8 @@ const SPAWNER_COOLDOWN := 15.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
-	hide()
-	EventBus.debug_spawn_planet.connect(prepare_random_spawn)
+	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
+	prepare_next_spawn.call_deferred()
 
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
@@ -37,15 +38,31 @@ func ready_to_spawn() -> bool:
 	return false 
 
 
-func prepare_next_planet_spawn_or_random() -> void:
-	var current_planets := game_level.planets.get_children()
-
-
 func prepare_random_spawn() -> void:
 	prepare_spawn(
 		PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
 		PlanetSpawner.random_planet_name()
 	)
+
+
+func prepare_next_spawn() -> void:
+	if next_planet_idx > planets.size(): 
+		print("Ran out of planets to spawn!")
+		return
+	
+	if next_planet_idx == 0:
+		prepare_spawn(
+		PlanetSpawner.random_point_in_ring(800, 800, Game.level.sun.position), 
+		planets[next_planet_idx].name
+	)
+	else:
+		prepare_spawn(
+			PlanetSpawner.random_point_in_ring(800, 1200, Game.level.sun.position), 
+			planets[next_planet_idx].name
+		)
+	
+	next_planet_idx += 1
+
 
 func prepare_spawn(pos: Vector2, planet_name: String):
 	position = pos
@@ -105,7 +122,11 @@ func _set_planet_by_name(planet_name: String) -> CelestialBody:
 
 
 static func _load_planets() -> Array[LoadedPlanet]:
-	var result: Array[LoadedPlanet] = []
+	var unsorted_list: Array[LoadedPlanet] = []
+	var sorted_list: Array[LoadedPlanet] = []
+	var tutorial_sequences_spotted : Array[String]
+	
+	# Find all planets and load them
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
 			var planet_name := file.get_basename().capitalize()
@@ -116,10 +137,36 @@ static func _load_planets() -> Array[LoadedPlanet]:
 			var first_word := file.get_basename().split("_")[0]
 			if first_word.length() == 2:
 				tutorial_sequence = first_word[0]
+				if not tutorial_sequences_spotted.has(tutorial_sequence):
+					tutorial_sequences_spotted.append(tutorial_sequence)
 				tutorial_step = int(first_word[1])
 				
-			result.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence,tutorial_step, file.get_basename()))
-	return result
+			unsorted_list.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence,tutorial_step, file.get_basename()))
+	
+	# Pick a random tutorial sequence
+	var chosen_sequence: String = tutorial_sequences_spotted.pick_random()
+	
+	# Sort planet sequence. Starting with the tutorial sequence
+	var found_tutorial_steps := true
+	var current_step := 1
+	while found_tutorial_steps:
+		var found_one := false
+		for planet in unsorted_list:
+			if planet.file_name[0] == chosen_sequence and planet.file_name[1] == str(current_step):
+				sorted_list.append(planet)
+				unsorted_list.remove_at(unsorted_list.find(planet))
+				current_step += 1
+				found_one = true
+				break
+		if not found_one:
+			found_tutorial_steps = false
+	
+	for planet in unsorted_list:
+		var random_planet: LoadedPlanet = unsorted_list.pick_random()
+		sorted_list.append(random_planet)
+		unsorted_list.remove_at(unsorted_list.find(random_planet))
+	
+	return sorted_list
 
 
 class LoadedPlanet:

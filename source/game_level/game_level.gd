@@ -49,4 +49,4 @@ func _process(_delta: float) -> void:
 	
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
 		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
-		planet_spawner.prepare_random_spawn()
+		planet_spawner.prepare_next_spawn()
