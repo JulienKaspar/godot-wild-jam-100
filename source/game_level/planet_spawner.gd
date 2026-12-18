@@ -46,7 +46,7 @@ func prepare_random_spawn() -> void:
 
 
 func prepare_next_spawn() -> void:
-	if next_planet_idx > planets.size(): 
+	if next_planet_idx == planets.size(): 
 		print("Ran out of planets to spawn!")
 		return
 	
