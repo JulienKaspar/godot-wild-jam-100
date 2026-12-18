@@ -3,7 +3,8 @@ extends Line2D
 class_name OrbitLine
 
 @export var velocity:float = 2					# Number of pixels we move per seconds
-@export var sprite_scale:float = 0.11			# Scale of the animated sprite
+@export var sprite_scale:float = 0.08			# Scale of the animated sprite
+@export var sprite_opacity := 0.5
 
 var body:CelestialBody
 
@@ -23,4 +24,5 @@ func _on_pulse():
 	follow_line.sprite_frames 	= body._body_parts.body.sprite_frames
 	follow_line.animation 		= body._body_parts.body.animation
 	follow_line.position 		= Vector2.ZERO
+	follow_line.modulate.a		= 0.3
 	add_child(follow_line)
