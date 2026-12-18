@@ -164,10 +164,10 @@ static func _load_planets() -> Array[LoadedPlanet]:
 		if not found_one:
 			found_tutorial_steps = false
 	
+	# Shuffle remaining planets
+	unsorted_list.shuffle()
 	for planet in unsorted_list:
-		var random_planet: LoadedPlanet = unsorted_list.pick_random()
-		sorted_list.append(random_planet)
-		unsorted_list.remove_at(unsorted_list.find(random_planet))
+		sorted_list.append(planet)
 	
 	return sorted_list
 
