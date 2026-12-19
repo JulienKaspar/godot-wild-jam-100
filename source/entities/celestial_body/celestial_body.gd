@@ -209,16 +209,17 @@ func _draw():
 				10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
-	
-	drag_highlight.visible = false
-	traits.init_from_starting_configuration(self)
-	
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	_body_parts.init_atmpshere_type(atmosphere_type)
 	_body_parts.init_ring_type(ring_type)
+	
+	if Engine.is_editor_hint(): return
+	
+	drag_highlight.visible = false
+	traits.init_from_starting_configuration(self)
+	
 
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
