@@ -17,7 +17,7 @@ face_type = 3
 atmosphere_type = 4
 interactions = Array[ExtResource("2_okbdl")]([ExtResource("3_s3c4f"), ExtResource("7_kt0n8"), ExtResource("6_etbct"), ExtResource("8_okbdl")])
 lore = "Just gotta be close to the star of the event."
-atmosphere_scale = 1.11
+atmosphere_scale = 1.3159999999999998
 spawning_distance = 500.0
 light_color = Color(1, 0.31, 0.31, 1)
 
@@ -31,15 +31,14 @@ visible = false
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
-scale = Vector2(0.27972, 0.27972)
+scale = Vector2(0.331632, 0.331632)
 animation = &"atmosphere_fire"
-frame_progress = 0.13372232
+frame_progress = 0.9695142
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_adult_neutral"
-frame_progress = 0.60569274
+frame_progress = 0.44148475
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"hugo_neutral"
-frame_progress = 0.13372232
+frame_progress = 0.14851701

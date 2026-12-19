@@ -19,7 +19,7 @@ face_type = 2
 atmosphere_type = 4
 interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("7_owyaj")])
 lore = "Needs warmth (or anything that can be set ablaze)"
-atmosphere_scale = 0.755
+atmosphere_scale = 0.989
 spawning_distance = 800.0
 light_color = Color(0.83, 0.65072, 0.5312, 1)
 
@@ -33,16 +33,15 @@ visible = false
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
-scale = Vector2(0.19026001, 0.19026001)
+scale = Vector2(0.24922802, 0.24922802)
 animation = &"atmosphere_fire"
-frame_progress = 0.26593003
+frame_progress = 0.5540536
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.66999996, 1, 0.8955, 1)
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.26429567
+frame_progress = 0.5524194
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.26593003
+frame_progress = 0.6695335

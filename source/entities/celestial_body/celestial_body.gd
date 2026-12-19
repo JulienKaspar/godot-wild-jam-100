@@ -52,6 +52,7 @@ enum Atmospheres {
 	ATMOSPHERE_RADIOACTIVE_GLOW = 3,
 	ATMOSPHERE_FIRE = 4,
 	ATMOSPHERE_SUN = 5,
+	ATMOSPHERE_WATER = 6,
 }
 
 # Configuration
