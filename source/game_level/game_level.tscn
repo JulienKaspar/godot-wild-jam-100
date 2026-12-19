@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://do3dew46ybfw5" path="res://source/game_level/game_level.gd" id="1_ilp1r"]
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="2_furgi"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="2_gjcxt"]
-[ext_resource type="PackedScene" uid="uid://cjk8a33pb7yv8" path="res://resources/planets/radioactive_tiny.tscn" id="5_jke7b"]
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="10_mefaf"]
 
 [node name="GameLevel3" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
@@ -28,6 +27,3 @@ self_register_physics = true
 unique_name_in_owner = true
 visibility_layer = 5
 z_index = 25
-
-[node name="Rosette" parent="Planets" unique_id=954248281 instance=ExtResource("5_jke7b")]
-self_register_physics = true

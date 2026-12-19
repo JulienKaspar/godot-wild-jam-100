@@ -45,6 +45,7 @@ enum EmoteTypes {
 @onready var face: ImportableSprite2D = %Face
 @onready var emotes: ImportableSprite2D = %Emotes
 @onready var sun_slap: ImportableSprite2D = %SunSlap
+@onready var kerfuffle: ImportableSprite2D = %Kerfuffle
 @onready var rings: ImportableSprite2D = %Rings
 @onready var atmospheres: ImportableSprite2D = %Atmospheres
 @onready var clickable_area: Area2D = %ClickableArea
@@ -62,6 +63,7 @@ func _ready() -> void:
 	
 	emotes.hide()
 	sun_slap.hide()
+	kerfuffle.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
 	clickable_area.mouse_entered.connect(_hover_over_start)
@@ -137,6 +139,18 @@ func play_animation(animation_name: String) -> void:
 		_play_if_exists(atmospheres, atmosphere_prefix)
 
 
+func player_kerfuffle_smoke(animation_name: String) -> void:
+	if animation_name != "kerfuffle": return
+	
+	var kerfuffle_animations := ["kerfuffle_fx_1", "kerfuffle_fx_1"]
+	
+	# TODO: This gets triggered every frame :(((
+	kerfuffle.show()
+	kerfuffle.play(kerfuffle_animations.pick_random())
+	kerfuffle.rotation = randf_range(-PI, PI)
+	kerfuffle.flip_h = bool(randi_range(0, 1))
+
+
 func play_emote(animation_name: String) -> void:
 	emotes.show()
 	_play_if_exists(emotes, animation_name)
@@ -153,6 +167,7 @@ func stop_emotes() -> void:
 	emotes.stop()
 	emotes.hide()
 	sun_slap.hide()
+	kerfuffle.hide()
 
 
 func _hover_over_start() -> void:

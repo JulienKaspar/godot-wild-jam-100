@@ -26,12 +26,16 @@ enum Reactions {
 	NONE = 0,
 	AGGRAVATED = 3,
 	JOLLIFIED = 4,
+	KERFUFFLING = 5,
+	KERFUFFLED = 6,
 	SUN_SLAP = 22,
 	
 }
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
+	Reactions.KERFUFFLING	: _trigger_one_off_good,
+	Reactions.KERFUFFLED	: _trigger_one_off_bad,
 	Reactions.JOLLIFIED 	: _trigger_one_off_good,
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
 }
@@ -122,8 +126,8 @@ func _start_reaction() -> void:
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
 
-		if interaction.reaction == Reactions.AGGRAVATED:
-			reaction_effects[Reactions.AGGRAVATED].call()
+		if interaction.reaction in [Reactions.AGGRAVATED, Reactions.KERFUFFLED]:
+			reaction_effects[interaction.reaction].call()
 			reacted.emit(reaction_name)
 			var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
 			planet._body_parts.play_emote(emote_name)
@@ -141,8 +145,8 @@ func _start_reaction() -> void:
 
 			var reaction_name : String = Reactions.find_key(interaction.reaction)
 			reaction_name = reaction_name.to_lower()
-			if interaction.reaction == Reactions.JOLLIFIED:
-				reaction_effects[Reactions.JOLLIFIED].call()
+			if interaction.reaction in [Reactions.JOLLIFIED, Reactions.KERFUFFLING]:
+				reaction_effects[interaction.reaction].call()
 				var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
 				planet._body_parts.play_emote(emote_name)
 				reacted.emit(reaction_name)
@@ -174,7 +178,6 @@ func _trigger_one_off_good() -> void:
 	if reaction_countdown.is_finished():
 		mood_meter += 0.4
 		reaction_countdown.reset(2.0)
-
 
 
 func _trigger_sun_slap() -> void:

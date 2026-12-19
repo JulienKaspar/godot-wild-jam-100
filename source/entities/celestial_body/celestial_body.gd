@@ -152,13 +152,11 @@ enum Atmospheres {
 		light_radius = value
 		if light:
 			light.texture_scale = value
-			
 @export var light_energy := 1.0:
 	set(value):
 		light_energy = value
 		if light:
 			light.energy = value
-			
 @export var light_color := Color.WHITE:
 	set(value):
 		light_color = value
@@ -224,7 +222,6 @@ func _ready() -> void:
 	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)
 	
-
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
@@ -234,6 +231,7 @@ func _ready() -> void:
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
+	state.reacted.connect(_body_parts.player_kerfuffle_smoke)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	state.sun_slapped.connect(_body_parts.play_sun_slap)
 	state.sun_slapped.connect((_body_parts.play_animation.bind("aggravated")))
