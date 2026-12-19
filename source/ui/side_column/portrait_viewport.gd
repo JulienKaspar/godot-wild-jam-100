@@ -32,6 +32,9 @@ func set_planet_visible_to_viewport(planet:CelestialBody, visible:bool) -> void:
 	planet.set_visibility_layer_bit(PORTRAIT_LAYER_BIT, visible)
 	set_visibility_layer_bit_recursive(planet._body_parts, PORTRAIT_LAYER_BIT, visible)
 	set_visibility_layer_bit_recursive(planet.moons, PORTRAIT_LAYER_BIT, visible)
+
+	# We don't want the emote in the portrait.
+	set_visibility_layer_bit_recursive(planet._body_parts.emotes, PORTRAIT_LAYER_BIT, false)
 	
 func set_planet_in_portrait(planet: CelestialBody) -> void:
 	
