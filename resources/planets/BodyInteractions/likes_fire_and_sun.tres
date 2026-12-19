@@ -8,11 +8,17 @@ script = ExtResource("2_vvjx6")
 planet_type = 6
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
+[sub_resource type="Resource" id="Resource_uevm2"]
+script = ExtResource("2_vvjx6")
+planet_type = 8
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
 [resource]
 script = ExtResource("1_mqheo")
-trait_any = Array[ExtResource("2_vvjx6")]([SubResource("Resource_s1g6y")])
+trait_any = Array[ExtResource("2_vvjx6")]([SubResource("Resource_s1g6y"), SubResource("Resource_uevm2")])
+strength = 0.0
 reaction = 4
 emote = 9
 title = "Heart Warming"
-description = "Seeks fire planets."
+description = "Seeks the sun and other fire planets."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

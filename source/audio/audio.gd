@@ -75,7 +75,6 @@ func _ready() -> void:
 	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
 	EventBus.button_clicked.connect(ui_button_sounds)
 	
-	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
 		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 2000, 0.8, 1.2)
@@ -212,6 +211,7 @@ func play_sfx_spawner_activate(spawner: PlanetSpawner, _spawned_planet: Celestia
 func cue_music_track(track: MUSIC_TRACKS) -> void:
 	if music_player:
 		if track != current_track:
+			#print("Cue Track: " + str(track))
 			music_player.switch_to_clip(track)
 			current_track = track
 		
@@ -255,7 +255,6 @@ func update_music() -> void:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
 	elif credits:
 		cue_track = MUSIC_TRACKS.EVENT_CREDITS
-
 	cue_music_track(cue_track)
 
 #endregion

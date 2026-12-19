@@ -159,6 +159,7 @@ static func get_emote_name(emote: EmoteTypes):
 	return EmoteTypes.find_key(emote).to_lower()
 
 func play_sun_slap() -> void:
+	Audio.play_sfx_sun_slap(get_parent())
 	sun_slap.show()
 	sun_slap.play("slap_anim")
 

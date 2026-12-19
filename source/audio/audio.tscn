@@ -26,6 +26,11 @@
 [ext_resource type="AudioStream" uid="uid://fig3q46ffvw5" path="res://assets/audio/music/event_lose.ogg" id="16_m2y4c"]
 [ext_resource type="AudioStream" uid="uid://devqs3s4b3jan" path="res://assets/audio/music/event_win.ogg" id="17_fg5er"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_go4tc"]
+random_pitch = 1.0651697
+streams_count = 1
+stream_0/stream = ExtResource("2_r88ro")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r88ro"]
 random_pitch = 1.0408412
 streams_count = 3
@@ -806,7 +811,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_anc4k"),
 1: ExtResource("3_38r0y"),
 2: null,
-3: ExtResource("2_r88ro"),
+3: SubResource("AudioStreamRandomizer_go4tc"),
 4: null,
 5: null,
 6: null,
