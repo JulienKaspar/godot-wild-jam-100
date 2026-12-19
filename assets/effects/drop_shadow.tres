@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b1qs74r8tsunb"]
+
+[ext_resource type="Shader" uid="uid://bj3vvi42cmec4" path="res://assets/effects/drop_shadow.gdshader" id="1_f3nnu"]
+
+[resource]
+shader = ExtResource("1_f3nnu")
+shader_parameter/strength = 1.85
+shader_parameter/scale = 1.01
+shader_parameter/offset = Vector2(-0.005, -0.005)
