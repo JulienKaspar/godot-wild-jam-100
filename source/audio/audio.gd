@@ -319,17 +319,17 @@ func update_music() -> void:
 	if game_playing:
 		if sun_happyness <= 0.25 && sun_happyness >= -0.25:
 			cue_track = MUSIC_TRACKS.LOOP_NEUTRAL
-		if sun_happyness >= 0.25 && sun_happyness <= 0.5:
+		if sun_happyness >= 0.25 && sun_happyness <= 0.4:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUS
-		if sun_happyness >= 0.5 && sun_happyness <= 0.75:
+		if sun_happyness >= 0.4 && sun_happyness <= 0.6:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUS
-		if sun_happyness >= 0.75 && sun_happyness <= 1:
+		if sun_happyness >= 0.6 && sun_happyness <= 1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUSPLUS
-		if sun_happyness <= -0.25 && sun_happyness >= -0.5:
+		if sun_happyness <= -0.25 && sun_happyness >= -0.4:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUS
-		if sun_happyness <= -0.5 && sun_happyness >= -0.75:
+		if sun_happyness <= -0.4 && sun_happyness >= -0.6:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
-		if sun_happyness <= -0.75 && sun_happyness >= -1:
+		if sun_happyness <= -0.6 && sun_happyness >= -1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
 	elif main_menu:
 		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
