@@ -83,6 +83,7 @@ enum Atmospheres {
 			_body_parts.init_atmpshere_type(value)
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
+@export_enum("Male", "Female") var gender := "Male"
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
