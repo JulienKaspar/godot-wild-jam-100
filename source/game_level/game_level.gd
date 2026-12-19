@@ -32,9 +32,9 @@ func speed_button_click(button: TextureButton):
 		"PauseButton":
 			game_speed = 0.0
 		"Speed1Button":
-			game_speed = 0.4
+			game_speed = 1.0
 		"Speed2Button":
-			game_speed = 1.5
+			game_speed = 2.0
 		"Speed3Button":
 			game_speed = 8.0
 

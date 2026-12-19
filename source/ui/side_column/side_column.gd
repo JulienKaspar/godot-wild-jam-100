@@ -16,6 +16,10 @@ const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preferenc
 @onready var but_prefs = %PreferencesButton
 @onready var portrait_cam = %PortraitCamera
 @onready var bark_label = %BarkLabel
+@onready var mood_bar = %MoodBar
+
+const COLOR_MOOD_BAD = Color(0.931, 0.258, 0.774, 1.0)
+const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
 
 @export var column_mode: ColumnMode:
 	set = set_column_mode
@@ -25,6 +29,15 @@ var selected_body: CelestialBody = null
 func _ready():
 	EventBus.planet_selected.connect(show_planet_in_ui)
 	update_bark_label(null)
+
+func _process(_delta: float):
+	update_mood_bar()
+
+func update_mood_bar():
+	if not Game.selected_body:
+		return
+	mood_bar.position.x = lerp(-420.0, 0.0, Game.selected_body.state.mood_meter)
+	mood_bar.modulate = COLOR_MOOD_BAD.lerp(COLOR_MOOD_GOOD, Game.selected_body.state.mood_meter)
 
 func set_column_mode(mode: ColumnMode):
 	column_mode = mode
