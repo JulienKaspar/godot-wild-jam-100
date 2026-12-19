@@ -29,8 +29,8 @@ enum Reactions {
 	KERFUFFLING = 5,
 	KERFUFFLED = 6,
 	SUN_SLAP = 22,
-	
 }
+const reaction_priority = [Reactions.SUN_SLAP, Reactions.AGGRAVATED, Reactions.JOLLIFIED]
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
@@ -40,7 +40,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
 }
 ## Received every game tick but processed only once per frame for performance reasons
-var received_interaction : Array[BodyInteraction]
+var received_interactions : Array[BodyInteraction]
 
 var mood_meter := 0.0:
 	set(value):
@@ -54,13 +54,17 @@ var current_mood := Moods.NEUTRAL
 
 ## Careful! Received every tick.
 func receive_body_interaction(interaction: BodyInteraction) -> void:
-	received_interaction.append(interaction)
+	received_interactions.append(interaction)
 
 
 func _process(delta: float) -> void:
-	_start_reaction()
 	reaction_countdown.progress(delta * Game.level.game_speed)
-	
+	if reaction_countdown.is_finished():
+		_start_reaction()
+	else:
+		# Don't receive interactions while on cooldown!
+		received_interactions.clear()
+
 	# Gradual shift or resetting of the mood
 	if _is_sun():
 		#average_mood_meter()
@@ -87,73 +91,41 @@ func _process(delta: float) -> void:
 			planet._body_parts.play_emote("heart_up")
 		elif mood_meter < original_mood:
 			planet._body_parts.play_emote("heart_down")
-		else:
-			if reaction_countdown.is_finished():
-				_reset_reaction()
 	
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
 
 # TODO: This is starting to get messy :D
 func _start_reaction() -> void:
-	# First check for sun slap
-	for interaction in received_interaction:
-		if not interaction.reaction: continue
-		if interaction.reaction == Reactions.NONE: continue
-		if not reaction_countdown.is_finished(): continue
-		
-		var reaction_name : String = Reactions.find_key(interaction.reaction)
-		reaction_name = reaction_name.to_lower()
-		
-		if interaction.reaction == Reactions.SUN_SLAP:
-			reaction_effects[Reactions.SUN_SLAP].call()
-			sun_slapped.emit()
-			
-			# Early return
-			received_interaction.clear()
-			return
-	
-	# Second check for negative reactions
-	var found_negative_reaction := false
-	for interaction in received_interaction:
-		if not interaction.reaction: continue
-		if interaction.reaction == Reactions.NONE: continue
-		
-		if not interaction.has_triggered:
-			interaction_triggered.emit(interaction)
+	for reaction_type in reaction_priority:
+		# We iterate over reactions by type (NOTE: Would be faster if we sorted them instead)
+		# Only the first reaction actually triggers because we always return after resolving one,
+		# that's where priority matters.
+		for interaction in filter_interactions_by_reaction(received_interactions, reaction_type):
+			match reaction_type:
+				Reactions.SUN_SLAP:
+					reaction_effects[Reactions.SUN_SLAP].call()
+					sun_slapped.emit()
+					return
+				Reactions.JOLLIFIED, Reactions.AGGRAVATED:
+					interaction_triggered.emit(interaction)
+					reaction_effects[reaction_type].call()
+					var reaction_name : String = Reactions.find_key(interaction.reaction)
+					reaction_name = reaction_name.to_lower()
+					reacted.emit(reaction_name)
+					var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
+					planet._body_parts.play_emote(emote_name)
+					return
 
-		var reaction_name : String = Reactions.find_key(interaction.reaction)
-		reaction_name = reaction_name.to_lower()
 
-		if interaction.reaction in [Reactions.AGGRAVATED, Reactions.KERFUFFLED]:
-			reaction_effects[interaction.reaction].call()
-			reacted.emit(reaction_name)
-			var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
-			planet._body_parts.play_emote(emote_name)
-			found_negative_reaction = true
-			break
-	
-	# Only check for positive reactions if no negative reactions
-	if not found_negative_reaction:
-		for interaction in received_interaction:
-			if not interaction.reaction: continue
-			if interaction.reaction == Reactions.NONE: continue
-
-			if not interaction.has_triggered:
-				interaction_triggered.emit(interaction)
-
-			var reaction_name : String = Reactions.find_key(interaction.reaction)
-			reaction_name = reaction_name.to_lower()
-			if interaction.reaction in [Reactions.JOLLIFIED, Reactions.KERFUFFLING]:
-				reaction_effects[interaction.reaction].call()
-				var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
-				planet._body_parts.play_emote(emote_name)
-				reacted.emit(reaction_name)
-				break
-	
-	# Reset received interaction until next process (ticks will set it again)
-	received_interaction.clear()
-
+func filter_interactions_by_reaction(interactions: Array[BodyInteraction], reaction_type: Reactions) -> Array[BodyInteraction]:
+	var ret: Array[BodyInteraction] = []
+	for interaction in interactions:
+		if not interaction.reaction:
+			continue
+		if interaction.reaction == reaction_type:
+			ret.append(interaction)
+	return ret
 
 func _reset_reaction() -> void:
 	stopped_reacting.emit()
@@ -201,10 +173,11 @@ class Countdown:
 		finished.connect(callback)
 	
 	func progress(delta: float) -> void:
+		var previous_value = current_value
 		current_value = clamp(current_value - delta, 0.0, starting_value)
-		if current_value == 0.0:
+		if current_value == 0.0 and previous_value != current_value:
 			finished.emit()
-	
+
 	func reset(custom_starting_value := starting_value) -> void:
 		current_value = custom_starting_value
 		starting_value = custom_starting_value

@@ -44,6 +44,7 @@ enum EmoteTypes {
 @onready var body: ImportableSprite2D = %Body
 @onready var face: ImportableSprite2D = %Face
 @onready var emotes: ImportableSprite2D = %Emotes
+@onready var emotes_pivot: Node2D = %EmotesPivot
 @onready var sun_slap: ImportableSprite2D = %SunSlap
 @onready var kerfuffle: ImportableSprite2D = %Kerfuffle
 @onready var rings: ImportableSprite2D = %Rings
@@ -138,6 +139,7 @@ func play_animation(animation_name: String) -> void:
 	if atmosphere_prefix:
 		_play_if_exists(atmospheres, atmosphere_prefix)
 
+var _emote_tween: Tween
 
 func player_kerfuffle_smoke(animation_name: String) -> void:
 	if animation_name != "kerfuffle": return
@@ -150,9 +152,16 @@ func player_kerfuffle_smoke(animation_name: String) -> void:
 	kerfuffle.rotation = randf_range(-PI, PI)
 	kerfuffle.flip_h = bool(randi_range(0, 1))
 
-
 func play_emote(animation_name: String) -> void:
+	if _emote_tween:
+		_emote_tween.kill()
+	_emote_tween = create_tween()
 	emotes.show()
+	emotes_pivot.scale = Vector2.ZERO
+	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.2, 1.2), 0.1)\
+		.set_ease(Tween.EASE_IN)
+	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
+		.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name)
 
 static func get_emote_name(emote: EmoteTypes):
@@ -165,10 +174,20 @@ func play_sun_slap() -> void:
 
 
 func stop_emotes() -> void:
-	emotes.stop()
-	emotes.hide()
-	sun_slap.hide()
-	kerfuffle.hide()
+	if _emote_tween:
+		_emote_tween.kill()
+	_emote_tween = create_tween()
+	_emote_tween.tween_property(emotes_pivot, "scale", Vector2.ZERO, 0.1)\
+		.set_ease(Tween.EASE_IN)\
+		.set_trans(Tween.TRANS_BOUNCE)
+	# A callback on the tween instead of `await`: if a new emote starts in the meantime,
+	# killing this tween also cancels the hide.
+	_emote_tween.tween_callback(func():
+		emotes.stop()
+		emotes.hide()
+		sun_slap.hide()
+		kerfuffle.hide()
+	)
 
 
 func _hover_over_start() -> void:

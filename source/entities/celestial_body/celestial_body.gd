@@ -155,11 +155,13 @@ enum Atmospheres {
 		light_radius = value
 		if light:
 			light.texture_scale = value
+
 @export var light_energy := 1.0:
 	set(value):
 		light_energy = value
 		if light:
 			light.energy = value
+
 @export var light_color := Color.WHITE:
 	set(value):
 		light_color = value
