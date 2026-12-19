@@ -29,7 +29,7 @@ enum Reactions {
 	KERFUFFLED = 6,
 	SUN_SLAP = 22,
 }
-const reaction_priority = [Reactions.SUN_SLAP, Reactions.AGGRAVATED, Reactions.JOLLIFIED]
+const reaction_priority = [Reactions.SUN_SLAP, Reactions.KERFUFFLING, Reactions.KERFUFFLED, Reactions.AGGRAVATED, Reactions.JOLLIFIED]
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
@@ -58,11 +58,11 @@ var sun_mood_countdown := 2.0
 
 
 ## Careful! Received every tick.
-func receive_body_interaction(interaction: BodyInteraction) -> void:
+func receive_body_interaction(interaction: BodyInteraction):
 	received_interactions.append(interaction)
 
 
-func _process(delta: float) -> void:
+func _process(delta: float):
 	var physics_delta = delta * Game.level.game_speed
 	_handle_reactions_by_priority()
 	if active_interaction:
@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
 
 # TODO: This is starting to get messy :D
-func _handle_reactions_by_priority() -> void:
+func _handle_reactions_by_priority():
 	# How this shall work:
 	# Every reaction candidate for this frame has been collected in received_interactions.
 	# We keep track of the currently running reaction, if any.
@@ -121,7 +121,7 @@ func _handle_reactions_by_priority() -> void:
 		# Only the first reaction actually triggers because we always return after resolving one,
 		# that's where priority matters.
 
-		if active_interaction != null and reaction_priority.find(reaction_type) <= reaction_priority.find(active_interaction.reaction):
+		if active_interaction != null and reaction_priority.find(reaction_type) >= reaction_priority.find(active_interaction.reaction):
 			# Ignore any reactions whose priority is lower or the same as the currently
 			# active reaction.
 			continue
@@ -151,7 +151,7 @@ func filter_interactions_by_reaction(interactions: Array[BodyInteraction], react
 			ret.append(interaction)
 	return ret
 
-func _reset_reaction() -> void:
+func _reset_reaction():
 	stopped_reacting.emit()
 	if mood_meter > 0.3:
 		returned_to_happy.emit()
@@ -161,18 +161,15 @@ func _reset_reaction() -> void:
 		returned_to_neutral.emit()
 	active_interaction = null
 
-
-## Instant one time hit to the mood.
-func _trigger_one_off_bad(interaction: BodyInteraction) -> void:
+func _trigger_one_off_bad(interaction: BodyInteraction):
 	mood_meter -= 0.4
 	_reaction_with_emote(interaction)
 
-## Instant one time boost to the mood.
-func _trigger_one_off_good(interaction: BodyInteraction) -> void:
+func _trigger_one_off_good(interaction: BodyInteraction):
 	mood_meter += 0.4
 	_reaction_with_emote(interaction)
 
-func _trigger_sun_slap(interaction: BodyInteraction) -> void:
+func _trigger_sun_slap(interaction: BodyInteraction):
 	mood_meter -= 0.1
 
 	# Decide who gets slapped at the moment the slap starts.

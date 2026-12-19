@@ -236,7 +236,6 @@ func _ready() -> void:
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
 	state.reacted.connect(_body_parts.play_animation)
-	state.reacted.connect(_body_parts.player_kerfuffle_smoke)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
@@ -341,9 +340,12 @@ func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
 ## Passes the relevent information on.
-func interaction_found(_body_a:CelestialBody, _body_b:CelestialBody, interaction: BodyInteraction) -> void:
+func interaction_found(body_a:CelestialBody, body_b:CelestialBody, interaction: BodyInteraction) -> void:
 	if interaction.reaction:
 		state.receive_body_interaction(interaction)
+	if interaction.reaction == PlanetState.Reactions.KERFUFFLING:
+		body_a._body_parts.kerfuffle_contact()
+		body_b._body_parts.kerfuffle_contact()
 	if interaction.emote:
 		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
