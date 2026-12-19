@@ -31,7 +31,7 @@ enum EmoteTypes {
 	SUN_IS_GOOD = 23,
 	SUN_IS_GOOD_ALT = 24,
 	SUN_IS_THE_DEVIL = 25,
-	GAS_PLANETS_ARE_BAD = 26,
+	GAS_PLANTS_ARE_BAD = 26,
 	GAS_PLANETS_ARE_SEXY_AF = 27,
 	MOON_HATER = 28,
 	MOON_LOVER = 29,
@@ -122,9 +122,11 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 		play_animation("neutral")
 
 
-func _play_anim_on_sprite(sprite: AnimatedSprite2D, animation_name: String) -> void:
-	assert(sprite.sprite_frames.has_animation(animation_name), "Animation missing: " + animation_name)
-	if sprite.sprite_frames:
+func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String, must_exist=false) -> void:
+	var exists = sprite.sprite_frames.has_animation(animation_name)
+	if must_exist and not exists:
+		assert(false, "Animation missing: " + animation_name)
+	if sprite.sprite_frames and exists:
 		sprite.play(animation_name)
 		if sprite.sprite_frames.get_animation_loop_mode(animation_name) == sprite.sprite_frames.LoopMode.LOOP_NONE:
 			await sprite.animation_finished
@@ -145,13 +147,13 @@ func play_animation(animation_name: String, _animation_priority = 0) -> void:
 	current_animation_priority = _animation_priority
 	
 	if body_prefix:
-		await _play_anim_on_sprite(body, body_prefix + "_" + animation_name)
+		await _play_if_exists(body, body_prefix + "_" + animation_name)
 	if face_prefix:
-		await _play_anim_on_sprite(face, face_prefix + "_" + animation_name)
+		await _play_if_exists(face, face_prefix + "_" + animation_name)
 	if ring_prefix:
-		await _play_anim_on_sprite(rings, ring_prefix)
+		await _play_if_exists(rings, ring_prefix)
 	if atmosphere_prefix:
-		await _play_anim_on_sprite(atmospheres, atmosphere_prefix)
+		await _play_if_exists(atmospheres, atmosphere_prefix)
 
 var _emote_tween: Tween
 
@@ -189,7 +191,7 @@ func play_emote(animation_name: String) -> void:
 		.set_ease(Tween.EASE_IN)
 	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
 		.set_ease(Tween.EASE_OUT)
-	_play_anim_on_sprite(emotes, animation_name)
+	_play_if_exists(emotes, animation_name, true)
 
 static func get_emote_name(emote: EmoteTypes) -> String:
 	return EmoteTypes.find_key(emote).to_lower()
