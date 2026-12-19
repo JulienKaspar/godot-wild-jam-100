@@ -34,7 +34,7 @@ func _process(_delta: float):
 	update_mood_bar()
 
 func update_mood_bar():
-	if not Game.selected_body:
+	if Engine.is_editor_hint() or not Game.selected_body:
 		return
 	mood_bar.position.x = lerp(-420.0, 0.0, Game.selected_body.state.mood_meter)
 	mood_bar.modulate = COLOR_MOOD_BAD.lerp(COLOR_MOOD_GOOD, Game.selected_body.state.mood_meter)

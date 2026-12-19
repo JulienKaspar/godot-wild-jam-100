@@ -122,8 +122,9 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 		play_animation("neutral")
 
 
-func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
-	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
+func _play_anim_on_sprite(sprite: AnimatedSprite2D, animation_name: String) -> void:
+	assert(sprite.sprite_frames.has_animation(animation_name), "Animation missing: " + animation_name)
+	if sprite.sprite_frames:
 		sprite.play(animation_name)
 		if sprite.sprite_frames.get_animation_loop_mode(animation_name) == sprite.sprite_frames.LoopMode.LOOP_NONE:
 			await sprite.animation_finished
@@ -144,13 +145,13 @@ func play_animation(animation_name: String, _animation_priority = 0) -> void:
 	current_animation_priority = _animation_priority
 	
 	if body_prefix:
-		await _play_if_exists(body, body_prefix + "_" + animation_name)
+		await _play_anim_on_sprite(body, body_prefix + "_" + animation_name)
 	if face_prefix:
-		await _play_if_exists(face, face_prefix + "_" + animation_name)
+		await _play_anim_on_sprite(face, face_prefix + "_" + animation_name)
 	if ring_prefix:
-		await _play_if_exists(rings, ring_prefix)
+		await _play_anim_on_sprite(rings, ring_prefix)
 	if atmosphere_prefix:
-		await _play_if_exists(atmospheres, atmosphere_prefix)
+		await _play_anim_on_sprite(atmospheres, atmosphere_prefix)
 
 var _emote_tween: Tween
 
@@ -188,7 +189,7 @@ func play_emote(animation_name: String) -> void:
 		.set_ease(Tween.EASE_IN)
 	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
 		.set_ease(Tween.EASE_OUT)
-	_play_if_exists(emotes, animation_name)
+	_play_anim_on_sprite(emotes, animation_name)
 
 static func get_emote_name(emote: EmoteTypes) -> String:
 	return EmoteTypes.find_key(emote).to_lower()
