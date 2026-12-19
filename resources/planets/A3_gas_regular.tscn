@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_tbjlu"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_18nus"]
 [ext_resource type="Resource" uid="uid://byg13b542rpnj" path="res://resources/planets/BodyInteractions/likes_seeks_ice_planets.tres" id="3_b1xi2"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="4_fay5e"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="4_fay5e"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="5_ejylt"]
 
 [sub_resource type="Gradient" id="Gradient_henri"]

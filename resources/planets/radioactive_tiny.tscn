@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="4_e2b4n"]
 [ext_resource type="Resource" uid="uid://cglm0vrelw72k" path="res://resources/planets/BodyInteractions/likes_all_others.tres" id="4_p88ue"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="5_5tub8"]
-[ext_resource type="Resource" uid="uid://bd2weq6tukngd" path="res://resources/planets/BodyInteractions/hates_bounces_close_proximity_all_others.tres" id="5_e2b4n"]
+[ext_resource type="Resource" uid="uid://bd2weq6tukngd" path="res://resources/planets/BodyInteractions/likes_fighting_others.tres" id="5_e2b4n"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -36,20 +36,23 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.38329202, 0.38329202)
 animation = &"atmosphere_radioactive_glow"
-frame_progress = 0.98808795
+frame_progress = 0.67330563
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.85, 1, 0.96999997, 1)
 animation = &"radioactive_body_tiny_neutral"
-frame_progress = 0.98808795
+frame_progress = 0.67330563
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.98808795
+frame_progress = 0.67330563
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"
 frame_progress = 0.24028204
+
+[node name="Kerfuffle" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="6" unique_id=438518534]
+z_index = 1
 
 [node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("5_5tub8")]
 tint = Color(0.75249994, 1, 0.73, 1)

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_7nmbd"]
 [ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_6p0eu"]
 [ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_ablxh"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="5_invdw"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="5_invdw"]
 [ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="6_j1cii"]
 [ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="7_0rkev"]
 

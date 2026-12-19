@@ -34,13 +34,13 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.19026001, 0.19026001)
 animation = &"atmosphere_fire"
-frame_progress = 0.17456485
+frame_progress = 0.62755424
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.66999996, 1, 0.8955, 1)
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.2116525
+frame_progress = 0.9912469
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.6161607
+frame_progress = 0.62755424
