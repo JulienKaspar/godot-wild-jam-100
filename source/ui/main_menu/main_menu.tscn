@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://coedx37bmc6nw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_neutral.png" id="13_w1jib"]
 [ext_resource type="Texture2D" uid="uid://ddwd7guk4cuiw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_activated.png" id="14_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://b752bejydcl3r" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_hovered.png" id="15_kbapc"]
+[ext_resource type="Texture2D" uid="uid://f2i56m1h66p2" path="res://assets/ui/main_menu_art/moon_guy_low_res.png" id="18_1hbnq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 shader = ExtResource("2_skqte")
@@ -64,7 +65,6 @@ offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
 [node name="SunRay" type="TextureRect" parent="." unique_id=284896454]
-visible = false
 layout_mode = 0
 offset_left = 838.0
 offset_top = -185.0
@@ -124,3 +124,7 @@ texture_normal = ExtResource("13_w1jib")
 texture_pressed = ExtResource("14_e5g6p")
 texture_hover = ExtResource("15_kbapc")
 stretch_mode = 4
+
+[node name="MoonGuyLowRes" type="Sprite2D" parent="." unique_id=1803912630]
+position = Vector2(56, 998)
+texture = ExtResource("18_1hbnq")
