@@ -58,6 +58,8 @@ enum EmoteTypes {
 
 @onready var original_scale := self.scale
 
+var current_animation_priority = 0
+
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
@@ -120,23 +122,35 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 		play_animation("neutral")
 
 
-static func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
+func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
+		if sprite.sprite_frames.get_animation_loop_mode(animation_name) == sprite.sprite_frames.LoopMode.LOOP_NONE:
+			await sprite.animation_finished
+			current_animation_priority = 0
+			
 	#else:
 	#	push_warning("%s has no animation '%s'" % [name, animation_name])
 
+## Uses to set the animation prio to something else. Usefull for looping animations
+func set_current_animation_priority(_animation_priority:int) -> void:
+	current_animation_priority = _animation_priority
 
 ## Uses the configured body and face types to choose the matching animation.
-func play_animation(animation_name: String) -> void:
+func play_animation(animation_name: String, _animation_priority = 0) -> void:
+	# We have a more important animation running, ignore this one
+	if  _animation_priority < current_animation_priority:
+		return
+	current_animation_priority = _animation_priority
+	
 	if body_prefix:
-		_play_if_exists(body, body_prefix + "_" + animation_name)
+		await _play_if_exists(body, body_prefix + "_" + animation_name)
 	if face_prefix:
-		_play_if_exists(face, face_prefix + "_" + animation_name)
+		await _play_if_exists(face, face_prefix + "_" + animation_name)
 	if ring_prefix:
-		_play_if_exists(rings, ring_prefix)
+		await _play_if_exists(rings, ring_prefix)
 	if atmosphere_prefix:
-		_play_if_exists(atmospheres, atmosphere_prefix)
+		await _play_if_exists(atmospheres, atmosphere_prefix)
 
 var _emote_tween: Tween
 
@@ -176,7 +190,7 @@ func play_emote(animation_name: String) -> void:
 		.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name)
 
-static func get_emote_name(emote: EmoteTypes):
+static func get_emote_name(emote: EmoteTypes) -> String:
 	return EmoteTypes.find_key(emote).to_lower()
 
 func play_sun_slap() -> void:
