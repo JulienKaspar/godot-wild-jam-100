@@ -3,8 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_8ot5m"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_b6vur"]
 [ext_resource type="Resource" uid="uid://5aooim1ud67x" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="3_8ot5m"]
-[ext_resource type="Resource" uid="uid://cu5hc10kxsgrk" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive_planets.tres" id="4_31q88"]
-[ext_resource type="Resource" uid="uid://dl0caowb56gk4" path="res://resources/planets/BodyInteractions/hates_ice_planets.tres" id="5_4766i"]
+[ext_resource type="Resource" uid="uid://byg13b542rpnj" path="res://resources/planets/BodyInteractions/likes_seeks_ice_planets.tres" id="4_x8qe3"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="6_mxawp"]
 [ext_resource type="Resource" uid="uid://dpui4n7saeq6c" path="res://resources/planets/BodyInteractions/hates_flees_very_close_proximity.tres" id="7_n0wr3"]
 
@@ -19,7 +18,7 @@ body_type = 400
 face_type = 2
 ring_type = 1
 atmosphere_type = 0
-interactions = Array[ExtResource("2_b6vur")]([ExtResource("3_8ot5m"), ExtResource("4_31q88"), ExtResource("5_4766i"), ExtResource("6_mxawp"), ExtResource("7_n0wr3")])
+interactions = Array[ExtResource("2_b6vur")]([ExtResource("3_8ot5m"), ExtResource("4_x8qe3"), ExtResource("6_mxawp"), ExtResource("7_n0wr3")])
 lore = "Scared of contact, especially warm ones."
 face_offset = Vector2(0, 5.96)
 face_rotation = 0.07499999999999996
@@ -42,17 +41,17 @@ frame_progress = 0.49005988
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(1, 0.84000003, 0.8426666, 1)
 animation = &"gas_body_tiny_neutral"
-frame_progress = 0.9398336
+frame_progress = 0.9953965
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, 5.96)
 rotation = 0.075
 animation = &"bubu_neutral"
-frame_progress = 0.17122574
+frame_progress = 0.647418
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = -0.02
 scale = Vector2(0.177156, 0.177156)
-frame_progress = 0.206981
+frame_progress = 0.8999363
 flip_h = true

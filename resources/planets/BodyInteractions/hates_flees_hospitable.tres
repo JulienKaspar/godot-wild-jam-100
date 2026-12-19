@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://k28fhas8pxjd"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_l8ind"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_u2y2t"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_md6dk"]
 
@@ -15,5 +16,5 @@ strength = -1.5
 reaction = 3
 emote = 12
 title = "Germophobe"
-description = "Terrified of life."
+description = "Disgusted of life."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
