@@ -26,9 +26,6 @@ light_color = Color(0.55609995, 0.69761497, 0.83, 1)
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.55609995, 0.69761497, 0.83, 1)
 
-[node name="DragHighlight" parent="." index="1" unique_id=909347490]
-visible = false
-
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_jules")
 
