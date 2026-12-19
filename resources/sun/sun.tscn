@@ -9,6 +9,8 @@ body_type = 0
 face_type = 0
 atmosphere_type = 5
 interactions = Array[ExtResource("2_loqkw")]([ExtResource("3_05twe")])
+lore = "The star and center of the event."
+gender = "Female"
 atmosphere_scale = 2.0
 initial_velocity = Vector2(0, 0)
 sun_interaction = null
@@ -20,21 +22,21 @@ light_color = Color(0.89, 0.86226165, 0.79209995, 1)
 color = Color(0.89, 0.86226165, 0.79209995, 1)
 texture_scale = 50.0
 
-[node name="BodyParts" parent="." index="3" unique_id=607762987]
+[node name="BodyParts" parent="." index="4" unique_id=607762987]
 scale = Vector2(2.326416, 2.326416)
 
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
-visible = true
 scale = Vector2(0.504, 0.504)
-frame_progress = 0.52568865
+animation = &"atmosphere_sun"
+frame_progress = 0.069414176
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.8832944
+frame_progress = 0.2351407
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.6054294
+frame_progress = 0.28804356
 
 [node name="Emotes" parent="BodyParts" index="4" unique_id=1009490546]
 position = Vector2(18.053518, -55.879948)
