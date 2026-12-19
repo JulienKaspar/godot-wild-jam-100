@@ -141,6 +141,7 @@ enum Atmospheres {
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
 @onready var drag_highlight: Sprite2D = %DragHighlight
+@onready var progress_bar: ProgressBar = %ProgressBar
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
@@ -224,6 +225,11 @@ func _ready() -> void:
 	_body_parts.init_ring_type(ring_type)
 	
 	if Engine.is_editor_hint(): return
+	
+	if state._is_sun():
+		progress_bar.show()
+	else:
+		progress_bar.hide()
 	
 	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)
