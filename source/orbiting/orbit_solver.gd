@@ -38,6 +38,7 @@ class InteractionResource:
 	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
 	
 	var collision:bool				= false   	# Should we collide on impact
+	var distance_percent:float		= 0.8 		# The percentage at which the collision triggers
 	var friction:float				= 0.8   	# TODO Friction applied on collision (speed reduction in the collision tangent)
 	var bounce_percent:float		= 0.2   	# How much should the bodies bounce from interaction
 
@@ -169,9 +170,12 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 				else:
 					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
 			else:
-				var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
-				new_state_a.velocity		+= dir * dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
-				new_state_b.velocity 		-= dir * dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
+				var distance_sq:float = body_b_state.position.distance_squared_to(body_a_state.position)
+				var collision_distance = found_interaction.interaction.distance * found_interaction.interaction.distance_percent
+				if distance_sq < collision_distance * collision_distance:
+					var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
+					new_state_a.velocity		+= dir * dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
+					new_state_b.velocity 		-= dir * dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
 			
 		# Per body update
 		for body in bodies:
