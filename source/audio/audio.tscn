@@ -9,34 +9,250 @@
 [ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="4_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="5_bv7a7"]
 [ext_resource type="AudioStream" uid="uid://ddwojqg83icno" path="res://assets/audio/music/loop_main_menu.ogg" id="8_5e477"]
+[ext_resource type="AudioStream" uid="uid://bktlpgootk44v" path="res://assets/audio/emote/emote_fem_teen_positive1.ogg" id="8_ehar2"]
 [ext_resource type="AudioStream" uid="uid://dhpm3d61js0y8" path="res://assets/audio/ui/ui_planet_pickup.ogg" id="8_eo8fy"]
 [ext_resource type="AudioStream" uid="uid://ddw4s8e6w0na" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://8i8s72x3bfhy" path="res://assets/audio/ui/ui_planet_putdown.ogg" id="9_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://dfo1pcxh8riji" path="res://assets/audio/emote/emote_fem_teen_positive2.ogg" id="9_q20p0"]
 [ext_resource type="AudioStream" uid="uid://cu2bdvku0blqk" path="res://assets/audio/ui/ui_planet_drag.ogg" id="10_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://baq8t2qqocu6y" path="res://assets/audio/emote/emote_fem_teen_positive3.ogg" id="10_oh4ss"]
 [ext_resource type="AudioStream" uid="uid://7w0e7jtlg2a4" path="res://assets/audio/music/loop_+1.ogg" id="10_qxxm6"]
 [ext_resource type="AudioStream" uid="uid://bqsqxj018na4g" path="res://assets/audio/music/loop_++1.ogg" id="11_eo8fy"]
+[ext_resource type="AudioStream" uid="uid://bre5o0o85wohh" path="res://assets/audio/emote/emote_fem_teen_negative1.ogg" id="11_k3i8v"]
 [ext_resource type="AudioStream" uid="uid://be5l0ki82c8fc" path="res://assets/audio/music/loop_+++1.ogg" id="12_5g0nf"]
+[ext_resource type="AudioStream" uid="uid://bivccfx2pvghm" path="res://assets/audio/emote/emote_fem_teen_negative2.ogg" id="12_e54yi"]
 [ext_resource type="AudioStream" uid="uid://cjs3xxbkx4uwe" path="res://assets/audio/ui/ui_speed_increase.ogg" id="12_fg5er"]
 [ext_resource type="AudioStream" uid="uid://dx5dcdn6t4gk5" path="res://assets/audio/music/loop_-1.ogg" id="13_e1mn1"]
 [ext_resource type="AudioStream" uid="uid://b6e0l6dv3itoq" path="res://assets/audio/ui/ui_speed_decrease.ogg" id="13_f2mpq"]
+[ext_resource type="AudioStream" uid="uid://b15wh6fbiflif" path="res://assets/audio/emote/emote_fem_teen_negative3.ogg" id="13_khjjj"]
+[ext_resource type="AudioStream" uid="uid://r34i0n6gfo6b" path="res://assets/audio/emote/emote_fem_teen_negative4.ogg" id="14_7b667"]
 [ext_resource type="AudioStream" uid="uid://bkoqetslkrn6f" path="res://assets/audio/music/loop_--1.ogg" id="14_anc4k"]
 [ext_resource type="AudioStream" uid="uid://cr5k8jugsj0cv" path="res://assets/audio/ui/ui_speed_pause.ogg" id="14_wv236"]
 [ext_resource type="AudioStream" uid="uid://cm50e32ym0mcb" path="res://assets/audio/music/loop_---1.ogg" id="15_38r0y"]
+[ext_resource type="AudioStream" uid="uid://cit5npp10gh72" path="res://assets/audio/emote/emote_fem_teen_negative5.ogg" id="15_bsrar"]
 [ext_resource type="AudioStream" uid="uid://c2tnr7kf5uayk" path="res://assets/audio/ui/ui_speed_unpause.ogg" id="15_ehar2"]
+[ext_resource type="AudioStream" uid="uid://ckxjsaj52mu0s" path="res://assets/audio/emote/emote_fem_teen_kerfuffle1.ogg" id="16_e5lqm"]
 [ext_resource type="AudioStream" uid="uid://fig3q46ffvw5" path="res://assets/audio/music/event_lose.ogg" id="16_m2y4c"]
+[ext_resource type="AudioStream" uid="uid://dc8jh1wj7drnc" path="res://assets/audio/emote/emote_fem_teen_kerfuffle2.ogg" id="17_b767l"]
 [ext_resource type="AudioStream" uid="uid://devqs3s4b3jan" path="res://assets/audio/music/event_win.ogg" id="17_fg5er"]
+[ext_resource type="AudioStream" uid="uid://b0cv2i6njkehv" path="res://assets/audio/emote/emote_fem_teen_kerfuffle3.ogg" id="18_qnnbv"]
+[ext_resource type="AudioStream" uid="uid://bggefm0ba2abg" path="res://assets/audio/emote/emote_fem_adult_positive1.ogg" id="19_7b667"]
+[ext_resource type="AudioStream" uid="uid://vydwxa6vx4sp" path="res://assets/audio/emote/emote_fem_adult_positive2.ogg" id="20_bsrar"]
+[ext_resource type="AudioStream" uid="uid://bkq0glsftrsam" path="res://assets/audio/emote/emote_fem_adult_positive3.ogg" id="21_e5lqm"]
+[ext_resource type="AudioStream" uid="uid://w7nx8psf70c6" path="res://assets/audio/emote/emote_fem_adult_negative1.ogg" id="22_b767l"]
+[ext_resource type="AudioStream" uid="uid://s0bptvqa5txu" path="res://assets/audio/emote/emote_fem_adult_negative2.ogg" id="23_qnnbv"]
+[ext_resource type="AudioStream" uid="uid://chd5s7wayds6x" path="res://assets/audio/emote/emote_fem_adult_negative3.ogg" id="24_po703"]
+[ext_resource type="AudioStream" uid="uid://cyhe72e0wq8ye" path="res://assets/audio/emote/emote_fem_adult_kerfuffle1.ogg" id="25_qyy6p"]
+[ext_resource type="AudioStream" uid="uid://bubur0vxhue72" path="res://assets/audio/emote/emote_fem_adult_kerfuffle2.ogg" id="26_dtkv8"]
+[ext_resource type="AudioStream" uid="uid://cnva2hiu3v63o" path="res://assets/audio/emote/emote_fem_adult_kerfuffle3.ogg" id="27_in7ae"]
+[ext_resource type="AudioStream" uid="uid://cqkkunwey4l8j" path="res://assets/audio/emote/emote_fem_adult_kerfuffle4.ogg" id="28_bft6l"]
+[ext_resource type="AudioStream" uid="uid://bsx4ghpxkv8kn" path="res://assets/audio/emote/emote_fem_senior_positive1.ogg" id="29_bft6l"]
+[ext_resource type="AudioStream" uid="uid://cuoamgcas6img" path="res://assets/audio/emote/emote_fem_senior_positive2.ogg" id="30_2ocfs"]
+[ext_resource type="AudioStream" uid="uid://gwq6qflw0smo" path="res://assets/audio/emote/emote_fem_senior_positive3.ogg" id="31_1mlc8"]
+[ext_resource type="AudioStream" uid="uid://dobcu3icvi5x5" path="res://assets/audio/emote/emote_fem_senior_negative1.ogg" id="32_7pahh"]
+[ext_resource type="AudioStream" uid="uid://bfhpf0tqfnm1i" path="res://assets/audio/emote/emote_fem_senior_negative2.ogg" id="33_pcxin"]
+[ext_resource type="AudioStream" uid="uid://c0l4g6ony7xau" path="res://assets/audio/emote/emote_fem_senior_negative3.ogg" id="34_wig48"]
+[ext_resource type="AudioStream" uid="uid://dvb6ryaih4tah" path="res://assets/audio/emote/emote_fem_senior_kerfuffle1.ogg" id="35_wqiri"]
+[ext_resource type="AudioStream" uid="uid://bx23rkj6eu8h6" path="res://assets/audio/emote/emote_fem_senior_kerfuffle2.ogg" id="36_0wdbn"]
+[ext_resource type="AudioStream" uid="uid://c413j0i0doxrh" path="res://assets/audio/emote/emote_fem_senior_kerfuffle3.ogg" id="37_pxsye"]
+[ext_resource type="AudioStream" uid="uid://bofpuw1rhqrxy" path="res://assets/audio/emote/emote_fem_senior_kerfuffle4.ogg" id="38_66jkp"]
+[ext_resource type="AudioStream" uid="uid://dd6scxprbmp8k" path="res://assets/audio/emote/emote_mal_teen_positive1.ogg" id="39_f4u8s"]
+[ext_resource type="AudioStream" uid="uid://o3jmqfypy853" path="res://assets/audio/emote/emote_mal_teen_positive2.ogg" id="40_6at6q"]
+[ext_resource type="AudioStream" uid="uid://pt8wbdyjee3y" path="res://assets/audio/emote/emote_mal_teen_positive3.ogg" id="41_nrfbv"]
+[ext_resource type="AudioStream" uid="uid://bl8rwtkbbp81m" path="res://assets/audio/emote/emote_mal_teen_positive4.ogg" id="42_k7i80"]
+[ext_resource type="AudioStream" uid="uid://gfw1xyr064ry" path="res://assets/audio/emote/emote_mal_teen_positive5.ogg" id="43_p1dhe"]
+[ext_resource type="AudioStream" uid="uid://ckw8h6t0d11bk" path="res://assets/audio/emote/emote_mal_teen_negative1.ogg" id="44_p1dhe"]
+[ext_resource type="AudioStream" uid="uid://bsuc444nmmbib" path="res://assets/audio/emote/emote_mal_teen_negative2.ogg" id="45_crus2"]
+[ext_resource type="AudioStream" uid="uid://c2j58aco3m7s" path="res://assets/audio/emote/emote_mal_teen_negative3.ogg" id="46_77qno"]
+[ext_resource type="AudioStream" uid="uid://55m2doj1k57v" path="res://assets/audio/emote/emote_mal_teen_negative4.ogg" id="47_qxgge"]
+[ext_resource type="AudioStream" uid="uid://ds7nom6813k78" path="res://assets/audio/emote/emote_mal_teen_kerfuffle1.ogg" id="48_drm04"]
+[ext_resource type="AudioStream" uid="uid://bdbpq7dl3qxhf" path="res://assets/audio/emote/emote_mal_teen_kerfuffle2.ogg" id="49_1iwpq"]
+[ext_resource type="AudioStream" uid="uid://cqtknsy2x4ifc" path="res://assets/audio/emote/emote_mal_teen_kerfuffle3.ogg" id="50_ogql4"]
+[ext_resource type="AudioStream" uid="uid://df4sxkd45c4h8" path="res://assets/audio/emote/emote_mal_teen_kerfuffle4.ogg" id="51_pucmf"]
+[ext_resource type="AudioStream" uid="uid://yf7krlw3i3sp" path="res://assets/audio/emote/emote_mal_teen_kerfuffle5.ogg" id="52_slqnf"]
+[ext_resource type="AudioStream" uid="uid://du0cbqsmdbdnu" path="res://assets/audio/emote/emote_male_adult_positive1.ogg" id="53_pucmf"]
+[ext_resource type="AudioStream" uid="uid://b2j11syldfnlj" path="res://assets/audio/emote/emote_male_adult_positive2.ogg" id="54_slqnf"]
+[ext_resource type="AudioStream" uid="uid://c8rbojg4bd54o" path="res://assets/audio/emote/emote_male_adult_positive3.ogg" id="55_p7lrj"]
+[ext_resource type="AudioStream" uid="uid://ysk5q8xr6lyp" path="res://assets/audio/emote/emote_male_adult_negative1.ogg" id="56_t6kaa"]
+[ext_resource type="AudioStream" uid="uid://cq2vj2cm1ocmb" path="res://assets/audio/emote/emote_male_adult_negative2.ogg" id="57_45snx"]
+[ext_resource type="AudioStream" uid="uid://h6d77egk2g7e" path="res://assets/audio/emote/emote_male_adult_negative3.ogg" id="58_rgpi6"]
+[ext_resource type="AudioStream" uid="uid://bin10y1rbtwno" path="res://assets/audio/emote/emote_male_adult_negative4.ogg" id="59_ytkg1"]
+[ext_resource type="AudioStream" uid="uid://do2vsbye8igos" path="res://assets/audio/emote/emote_male_adult_kerfuffle1.ogg" id="60_ytkg1"]
+[ext_resource type="AudioStream" uid="uid://docglxlmtl2qt" path="res://assets/audio/emote/emote_male_adult_kerfuffle2.ogg" id="61_k1k08"]
+[ext_resource type="AudioStream" uid="uid://dugn623agmrs2" path="res://assets/audio/emote/emote_male_adult_kerfuffle3.ogg" id="62_r3qp7"]
+[ext_resource type="AudioStream" uid="uid://4uu47bdfe5is" path="res://assets/audio/emote/emote_mal_senior_positive1.ogg" id="63_tq46q"]
+[ext_resource type="AudioStream" uid="uid://dbdu1wiv3iskk" path="res://assets/audio/emote/emote_mal_senior_positive2.ogg" id="64_pvs85"]
+[ext_resource type="AudioStream" uid="uid://blvt8lm6wslfi" path="res://assets/audio/emote/emote_mal_senior_positive3.ogg" id="65_wkdnh"]
+[ext_resource type="AudioStream" uid="uid://bfuj3ct6gyhbf" path="res://assets/audio/emote/emote_mal_senior_positive4.ogg" id="66_c5aj3"]
+[ext_resource type="AudioStream" uid="uid://8ih1dn0rt5e6" path="res://assets/audio/emote/emote_mal_senior_negative1.ogg" id="67_3g7cl"]
+[ext_resource type="AudioStream" uid="uid://c66vmx6q1khpa" path="res://assets/audio/emote/emote_mal_senior_negative2.ogg" id="68_wk7u1"]
+[ext_resource type="AudioStream" uid="uid://bombh27ony7yq" path="res://assets/audio/emote/emote_mal_senior_negative3.ogg" id="69_lq1yb"]
+[ext_resource type="AudioStream" uid="uid://cq0xmoasgepqh" path="res://assets/audio/emote/emote_mal_senior_negative4.ogg" id="70_xwoaw"]
+[ext_resource type="AudioStream" uid="uid://tn6d75es78ut" path="res://assets/audio/emote/emote_mal_senior_kerfuffle1.ogg" id="71_p1t4g"]
+[ext_resource type="AudioStream" uid="uid://xhth2mcovi5a" path="res://assets/audio/emote/emote_mal_senior_kerfuffle2.ogg" id="72_gneuy"]
+[ext_resource type="AudioStream" uid="uid://byg2s8dbbsy5k" path="res://assets/audio/emote/emote_mal_senior_kerfuffle3.ogg" id="73_3y7ts"]
+[ext_resource type="AudioStream" uid="uid://cndkxlq3ytd5e" path="res://assets/audio/emote/emote_mal_senior_kerfuffle4.ogg" id="74_covn0"]
+[ext_resource type="AudioStream" uid="uid://cvln21obv4hwc" path="res://assets/audio/emote/emote_baby_positive1.ogg" id="75_vkyel"]
+[ext_resource type="AudioStream" uid="uid://bujegcpmwnrhq" path="res://assets/audio/emote/emote_baby_positive2.ogg" id="76_6c3k6"]
+[ext_resource type="AudioStream" uid="uid://csprd8jfmni07" path="res://assets/audio/emote/emote_baby_positive3.ogg" id="77_ssjtk"]
+[ext_resource type="AudioStream" uid="uid://c2si1wlvci2uu" path="res://assets/audio/emote/emote_baby_positive4.ogg" id="78_evvv2"]
+[ext_resource type="AudioStream" uid="uid://dcewlt0d81mgb" path="res://assets/audio/emote/emote_baby_positive5.ogg" id="79_hon74"]
+[ext_resource type="AudioStream" uid="uid://dbmvowvh6jh57" path="res://assets/audio/emote/emote_baby_negative1.ogg" id="80_ssjtk"]
+[ext_resource type="AudioStream" uid="uid://cybyrjoroipgw" path="res://assets/audio/emote/emote_baby_negative2.ogg" id="81_evvv2"]
+[ext_resource type="AudioStream" uid="uid://dndtndmjj770f" path="res://assets/audio/emote/emote_baby_kerfuffle1.ogg" id="82_pmoqs"]
+[ext_resource type="AudioStream" uid="uid://b14qfpsg0xr6p" path="res://assets/audio/emote/emote_baby_kerfuffle2.ogg" id="83_htlhy"]
+[ext_resource type="AudioStream" uid="uid://2tmp2rng27w8" path="res://assets/audio/emote/emote_baby_kerfuffle3.ogg" id="84_e4m1i"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_go4tc"]
 random_pitch = 1.0651697
 streams_count = 1
 stream_0/stream = ExtResource("2_r88ro")
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r88ro"]
-random_pitch = 1.0408412
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_38r0y"]
 streams_count = 3
 stream_0/stream = ExtResource("3_8lbfo")
 stream_1/stream = ExtResource("4_yxn8h")
 stream_2/stream = ExtResource("5_bv7a7")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fg5er"]
+streams_count = 3
+stream_0/stream = ExtResource("8_ehar2")
+stream_1/stream = ExtResource("9_q20p0")
+stream_2/stream = ExtResource("10_oh4ss")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f2mpq"]
+streams_count = 5
+stream_0/stream = ExtResource("11_k3i8v")
+stream_1/stream = ExtResource("12_e54yi")
+stream_2/stream = ExtResource("13_khjjj")
+stream_3/stream = ExtResource("14_7b667")
+stream_4/stream = ExtResource("15_bsrar")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ygw4l"]
+streams_count = 3
+stream_0/stream = ExtResource("16_e5lqm")
+stream_1/stream = ExtResource("17_b767l")
+stream_2/stream = ExtResource("18_qnnbv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_po703"]
+streams_count = 3
+stream_0/stream = ExtResource("19_7b667")
+stream_1/stream = ExtResource("20_bsrar")
+stream_2/stream = ExtResource("21_e5lqm")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b767l"]
+streams_count = 3
+stream_0/stream = ExtResource("22_b767l")
+stream_1/stream = ExtResource("23_qnnbv")
+stream_2/stream = ExtResource("24_po703")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vgelo"]
+streams_count = 4
+stream_0/stream = ExtResource("25_qyy6p")
+stream_1/stream = ExtResource("26_dtkv8")
+stream_2/stream = ExtResource("27_in7ae")
+stream_3/stream = ExtResource("28_bft6l")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2ocfs"]
+streams_count = 3
+stream_0/stream = ExtResource("29_bft6l")
+stream_1/stream = ExtResource("30_2ocfs")
+stream_2/stream = ExtResource("31_1mlc8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7pahh"]
+streams_count = 3
+stream_0/stream = ExtResource("32_7pahh")
+stream_1/stream = ExtResource("33_pcxin")
+stream_2/stream = ExtResource("34_wig48")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_saify"]
+streams_count = 4
+stream_0/stream = ExtResource("35_wqiri")
+stream_1/stream = ExtResource("36_0wdbn")
+stream_2/stream = ExtResource("37_pxsye")
+stream_3/stream = ExtResource("38_66jkp")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_w3fqj"]
+streams_count = 5
+stream_0/stream = ExtResource("39_f4u8s")
+stream_1/stream = ExtResource("40_6at6q")
+stream_2/stream = ExtResource("41_nrfbv")
+stream_3/stream = ExtResource("42_k7i80")
+stream_4/stream = ExtResource("43_p1dhe")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f4u8s"]
+streams_count = 4
+stream_0/stream = ExtResource("44_p1dhe")
+stream_1/stream = ExtResource("45_crus2")
+stream_2/stream = ExtResource("46_77qno")
+stream_3/stream = ExtResource("47_qxgge")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_665wg"]
+streams_count = 5
+stream_0/stream = ExtResource("48_drm04")
+stream_1/stream = ExtResource("49_1iwpq")
+stream_2/stream = ExtResource("50_ogql4")
+stream_3/stream = ExtResource("51_pucmf")
+stream_4/stream = ExtResource("52_slqnf")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p7lrj"]
+streams_count = 3
+stream_0/stream = ExtResource("53_pucmf")
+stream_1/stream = ExtResource("54_slqnf")
+stream_2/stream = ExtResource("55_p7lrj")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_35qts"]
+streams_count = 4
+stream_0/stream = ExtResource("56_t6kaa")
+stream_1/stream = ExtResource("57_45snx")
+stream_2/stream = ExtResource("58_rgpi6")
+stream_3/stream = ExtResource("59_ytkg1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_k1k08"]
+streams_count = 3
+stream_0/stream = ExtResource("60_ytkg1")
+stream_1/stream = ExtResource("61_k1k08")
+stream_2/stream = ExtResource("62_r3qp7")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7q33m"]
+streams_count = 4
+stream_0/stream = ExtResource("63_tq46q")
+stream_1/stream = ExtResource("64_pvs85")
+stream_2/stream = ExtResource("65_wkdnh")
+stream_3/stream = ExtResource("66_c5aj3")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3g7cl"]
+streams_count = 4
+stream_0/stream = ExtResource("67_3g7cl")
+stream_1/stream = ExtResource("68_wk7u1")
+stream_2/stream = ExtResource("69_lq1yb")
+stream_3/stream = ExtResource("70_xwoaw")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p1t4g"]
+streams_count = 4
+stream_0/stream = ExtResource("71_p1t4g")
+stream_1/stream = ExtResource("72_gneuy")
+stream_2/stream = ExtResource("73_3y7ts")
+stream_3/stream = ExtResource("74_covn0")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u8oc0"]
+streams_count = 5
+stream_0/stream = ExtResource("75_vkyel")
+stream_1/stream = ExtResource("76_6c3k6")
+stream_2/stream = ExtResource("77_ssjtk")
+stream_3/stream = ExtResource("78_evvv2")
+stream_4/stream = ExtResource("79_hon74")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pmoqs"]
+streams_count = 2
+stream_0/stream = ExtResource("80_ssjtk")
+stream_1/stream = ExtResource("81_evvv2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hon74"]
+streams_count = 3
+stream_0/stream = ExtResource("82_pmoqs")
+stream_1/stream = ExtResource("83_htlhy")
+stream_2/stream = ExtResource("84_e4m1i")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_qxxm6"]
 clip_count = 11
@@ -818,12 +1034,28 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 7: null
 })
 emote_sound_selector = Dictionary[int, AudioStream]({
-0: null,
-1: null,
-2: SubResource("AudioStreamRandomizer_r88ro"),
-3: null,
-4: null,
-5: null
+0: SubResource("AudioStreamRandomizer_38r0y"),
+1: SubResource("AudioStreamRandomizer_fg5er"),
+2: SubResource("AudioStreamRandomizer_f2mpq"),
+3: SubResource("AudioStreamRandomizer_ygw4l"),
+4: SubResource("AudioStreamRandomizer_po703"),
+5: SubResource("AudioStreamRandomizer_b767l"),
+6: SubResource("AudioStreamRandomizer_vgelo"),
+7: SubResource("AudioStreamRandomizer_2ocfs"),
+8: SubResource("AudioStreamRandomizer_7pahh"),
+9: SubResource("AudioStreamRandomizer_saify"),
+10: SubResource("AudioStreamRandomizer_w3fqj"),
+11: SubResource("AudioStreamRandomizer_f4u8s"),
+12: SubResource("AudioStreamRandomizer_665wg"),
+13: SubResource("AudioStreamRandomizer_p7lrj"),
+14: SubResource("AudioStreamRandomizer_35qts"),
+15: SubResource("AudioStreamRandomizer_k1k08"),
+16: SubResource("AudioStreamRandomizer_7q33m"),
+17: SubResource("AudioStreamRandomizer_3g7cl"),
+18: SubResource("AudioStreamRandomizer_p1t4g"),
+19: SubResource("AudioStreamRandomizer_u8oc0"),
+20: SubResource("AudioStreamRandomizer_pmoqs"),
+21: SubResource("AudioStreamRandomizer_hon74")
 })
 ui_sound_selector = Dictionary[int, AudioStream]({
 0: null,
