@@ -26,6 +26,14 @@ shader_parameter/amplitude = 0.002000000095
 shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sac2w"]
+shader = ExtResource("2_skqte")
+shader_parameter/speed = 3.0000001425
+shader_parameter/frequency = 5.0000002375
+shader_parameter/amplitude = 0.002000000095
+shader_parameter/offset_x = 0.0
+shader_parameter/wobble_x = 0.0
+
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
 anchors_preset = 15
@@ -66,6 +74,7 @@ texture = ExtResource("2_w5x38")
 
 [node name="Curtain_Right" type="TextureRect" parent="." unique_id=396550939]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_sac2w")
 layout_mode = 0
 offset_left = 1441.0
 offset_top = -120.0
