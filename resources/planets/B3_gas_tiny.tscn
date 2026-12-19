@@ -41,17 +41,17 @@ frame_progress = 0.49005988
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(1, 0.84000003, 0.8426666, 1)
 animation = &"gas_body_tiny_neutral"
-frame_progress = 0.4122358
+frame_progress = 0.37922692
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, 5.96)
 rotation = 0.075
 animation = &"bubu_neutral"
-frame_progress = 0.7916789
+frame_progress = 0.76361275
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = -0.02
 scale = Vector2(0.177156, 0.177156)
-frame_progress = 0.43734974
+frame_progress = 0.7536984
 flip_h = true
