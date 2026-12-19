@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://cmsv6gvmmn5js"]
 
 [ext_resource type="PackedScene" uid="uid://b2youjyqt3rwy" path="res://source/main/zoomy_cam/zoomy_cam.tscn" id="1_qkuhj"]
+[ext_resource type="Script" uid="uid://do3dew46ybfw5" path="res://source/game_level/game_level.gd" id="1_uyvue"]
 [ext_resource type="PackedScene" uid="uid://bvmh5u5yda4bv" path="res://source/main/click_drag/click_drag.tscn" id="2_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
-[ext_resource type="PackedScene" uid="uid://dk2th2yjnfc1n" path="res://source/game_level/game_level.tscn" id="4_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
+[ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="5_5yu6p"]
+[ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="7_falkx"]
+[ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="8_b4csw"]
 
 [sub_resource type="Environment" id="Environment_qkuhj"]
 background_mode = 3
@@ -13,6 +16,7 @@ tonemap_white = 3.0
 
 [node name="Game" type="Node2D" unique_id=1745432324]
 visibility_layer = 5
+script = ExtResource("1_uyvue")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1021902749]
 environment = SubResource("Environment_qkuhj")
@@ -24,12 +28,14 @@ visible = false
 
 [node name="Background" parent="." unique_id=2091759681 instance=ExtResource("5_2a4ee")]
 
-[node name="GameLevel" parent="." unique_id=615979922 instance=ExtResource("4_2a4ee")]
-
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1131887923]
 light_mask = 2
 energy = 0.8
 blend_mode = 1
+
+[node name="OrbitSolver" type="Node2D" parent="." unique_id=514480438]
+unique_name_in_owner = true
+script = ExtResource("5_5yu6p")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
@@ -39,3 +45,20 @@ offset_left = -960.0
 offset_top = -540.0
 offset_right = -960.0
 offset_bottom = -540.0
+
+[node name="Level" type="Node2D" parent="." unique_id=1414627997]
+
+[node name="PlanetSpawner" parent="Level" unique_id=1901585574 instance=ExtResource("7_falkx")]
+unique_name_in_owner = true
+position = Vector2(-762, -737)
+
+[node name="Sun" parent="Level" unique_id=1609519883 instance=ExtResource("8_b4csw")]
+unique_name_in_owner = true
+lore = ""
+gender = ""
+self_register_physics = true
+
+[node name="Planets" type="Node2D" parent="Level" unique_id=1044923420]
+unique_name_in_owner = true
+visibility_layer = 5
+z_index = 25

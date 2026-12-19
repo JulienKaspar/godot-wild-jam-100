@@ -39,10 +39,7 @@ func set_column_mode(mode: ColumnMode):
 			description_ui.visible = false
 
 func show_planet_in_ui(planet: CelestialBody):
-	if is_instance_valid(planet):
-		portrait_cam.set_planet_in_portrait(planet, false)
-
-	portrait_cam.set_planet_in_portrait(planet, true)
+	portrait_cam.set_planet_in_portrait(planet)
 	_update_info_display(planet)
 
 func update_bark_label(interaction: BodyInteraction):

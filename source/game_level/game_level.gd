@@ -8,14 +8,10 @@ var day_time: float
 
 var game_speed := 1.0
 
-@export var orbit_solver: OrbitSolver
 @onready var planets: Node2D = %Planets
 @onready var sun: CelestialBody = %Sun
 @onready var solver: OrbitSolver = %OrbitSolver
 @onready var planet_spawner: PlanetSpawner = %PlanetSpawner
-
-
-
 
 func set_physics_speed(speed: float):
 	solver.dt_mult = speed

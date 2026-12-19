@@ -27,12 +27,31 @@ func _process(_delta: float) -> void:
 	if target:
 		global_position = target.global_position
 
-func set_planet_in_portrait(planet: CelestialBody, visible_in_view: bool) -> void:
+func set_planet_visible_to_viewport(planet:CelestialBody, visible:bool) -> void:
 	# Set the visibility layers such that this planet shows up in the portrait viewport.
+	planet.set_visibility_layer_bit(PORTRAIT_LAYER_BIT, visible)
+	set_visibility_layer_bit_recursive(planet._body_parts, PORTRAIT_LAYER_BIT, visible)
+	set_visibility_layer_bit_recursive(planet.moons, PORTRAIT_LAYER_BIT, visible)
+	
+func set_planet_in_portrait(planet: CelestialBody) -> void:
+	
+	# Already in portrait, nothign to do
+	if target == planet:
+		return
+	
+	# If we have something in view already, hide it
+	if is_instance_valid(target):
+		set_planet_visible_to_viewport(target, false)
+		
+	# Apply the new status to the passed planet
+	set_planet_visible_to_viewport(planet, true)
+	
+	# Move to the planet
+	if planet:
+		global_position = planet.global_position
+		
 	target = planet
-	planet.set_visibility_layer_bit(PORTRAIT_LAYER_BIT, visible_in_view)
-	set_visibility_layer_bit_recursive(planet._body_parts, PORTRAIT_LAYER_BIT, visible_in_view)
-	set_visibility_layer_bit_recursive(planet.moons, PORTRAIT_LAYER_BIT, visible_in_view)
+
 	
 static func set_visibility_layer_bit_recursive(node: Node, bit: int, visible_in_view: bool) -> void:
 	# Toggle a visibility layer on a node and everything below it.
