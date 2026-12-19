@@ -7,8 +7,8 @@ var dots: Array[Sprite2D]
 
 @onready var dot: Sprite2D = %Dot
 @onready var arrow: Sprite2D = %Arrow
-const MAX_DOTS = 10
-const DOTS_DISTANCE = 50.0
+const MAX_DOTS = 17
+const DOTS_DISTANCE = 40.0
 
 func _ready():
 	hide()
