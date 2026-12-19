@@ -87,6 +87,9 @@ enum MUSIC_TRACKS {
 
 @onready var current_track: MUSIC_TRACKS
 
+@onready var emote_cooldown: Timer = $EmoteCooldown
+
+
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
@@ -94,9 +97,12 @@ func _ready() -> void:
 	
 	EventBus.body_grab_start.connect(init_planet_drag)
 	EventBus.body_grab_end.connect(end_planet_drag)
+	EventBus.planet_selected.connect(play_planet_emote)
 	EventBus.planet_spawner_appears.connect(play_sfx_spawner_appear)
 	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
 	EventBus.button_clicked.connect(ui_button_sounds)
+	
+	emote_cooldown.start()
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
@@ -207,10 +213,59 @@ func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = emote_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+
+
+func play_planet_emote(planet: CelestialBody) -> void:
+	var body_type = planet.BodyTypes.find_key(planet.body_type)
+	var senior: bool = ('SENIOR' in body_type)
+	var adult: bool = ('ADULT' in body_type)
+	var baby: bool = ('TINY' in body_type)
 	
-func play_planet_emote() -> void:
-	#play_emote(EMOTE_SOUNDS.REACT_FEM_TEEN_POSITIVE)
-	pass
+	var mood: float = planet.state.mood_meter
+	var emote_to_play: EMOTE_SOUNDS
+
+	if !emote_cooldown.is_stopped():
+		return
+
+	if 'SUN' in body_type:
+		return
+	
+	if planet.gender == 'Male':
+		# Negative Mood
+		if mood < 0.0:
+			if adult:
+				emote_to_play = EMOTE_SOUNDS.REACT_MAL_ADULT_NEGATIVE
+			elif senior:
+				emote_to_play = EMOTE_SOUNDS.REACT_MAL_SENIOR_NEGATIVE
+			elif baby:
+				emote_to_play = EMOTE_SOUNDS.REACT_BABY_NEGATIVE
+		# Positive Mood
+		if mood >= 0.0:
+			if adult:
+				emote_to_play = EMOTE_SOUNDS.REACT_MAL_ADULT_POSITIVE
+			elif senior:
+				emote_to_play = EMOTE_SOUNDS.REACT_MAL_SENIOR_POSITIVE
+			elif baby:
+				emote_to_play = EMOTE_SOUNDS.REACT_BABY_POSITIVE
+	if planet.gender == 'Female':
+		# Negative Mood
+		if mood < 0.0:
+			if adult:
+				emote_to_play = EMOTE_SOUNDS.REACT_FEM_ADULT_NEGATIVE
+			elif senior:
+				emote_to_play = EMOTE_SOUNDS.REACT_FEM_SENIOR_NEGATIVE
+			elif baby:
+				emote_to_play = EMOTE_SOUNDS.REACT_BABY_NEGATIVE
+		# Positive Mood
+		if mood >= 0.0:
+			if adult:
+				emote_to_play = EMOTE_SOUNDS.REACT_FEM_ADULT_POSITIVE
+			elif senior:
+				emote_to_play = EMOTE_SOUNDS.REACT_FEM_SENIOR_POSITIVE
+			elif baby:
+				emote_to_play = EMOTE_SOUNDS.REACT_BABY_POSITIVE
+	play_emote(emote_to_play, planet.global_position)
+	emote_cooldown.start()
 #endregion
 
 #region SFX Stuff
@@ -225,6 +280,7 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	
 func play_sfx_sun_slap(planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
+	play_emote(EMOTE_SOUNDS.REACT_CROWD_GASP, planet.global_position)
 
 func play_sfx_spawner_appear(spawner: PlanetSpawner) -> void:
 	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, spawner.global_position)
