@@ -148,7 +148,7 @@ func ui_button_sounds(button: TextureButton):
 	if game_speed < fastest && game_speed >= faster:
 		if is_pause_button:
 			#print("Pause Sound")
-			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 0.75)
 		elif is_play_button:
 			#print("Decrease Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, 1.0)
@@ -157,13 +157,13 @@ func ui_button_sounds(button: TextureButton):
 			pass
 		elif is_fastest_button:
 			#print("Increase Sound")
-			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
 
 	#Fastest State
 	if game_speed >= fastest:
 		if is_pause_button:
 			#print("Pause Sound")
-			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 1.0)
+			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 0.75)
 		elif is_play_button:
 			#print("Decrease Pitched Down Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, .75)
