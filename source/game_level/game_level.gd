@@ -40,7 +40,7 @@ func speed_button_click(button: TextureButton):
 func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
 	Game.level = self
-
+	Game.game_state = Game.GameState.PLAYING
 
 func _process(_delta: float) -> void:
 	if not planet_spawner: return
@@ -50,3 +50,6 @@ func _process(_delta: float) -> void:
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
 		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
 		planet_spawner.prepare_next_spawn()
+		
+	if is_equal_approx(sun_happiness, -1.0) and Game.game_state == Game.GameState.PLAYING:
+		Game.game_over()

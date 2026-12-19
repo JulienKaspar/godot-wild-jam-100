@@ -44,6 +44,11 @@ func _process(delta:float):
 			on_pulse.emit()
 			pulse = pulse_timer
 		
+
+func game_over():
+	Game.game_state = Game.GameState.GAME_OVER
+	ui.failure_menu.toggle()
+
 func grab_body(planet: CelestialBody):
 	grabbed_body = planet
 

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bguxr4ooj4tix"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_0st04"]
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_8hmso"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_8hmso"]
 
 [sub_resource type="Resource" id="Resource_0st04"]
@@ -14,5 +15,5 @@ trait_any = Array[ExtResource("2_8hmso")]([SubResource("Resource_0st04")])
 reaction = 4
 emote = 13
 title = "ALIENS!?"
-description = "Seeks other life."
+description = "Fascinated with life."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://b6qcd0jofvc4v" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0000.png" id="3_bn1pm"]
 [ext_resource type="Texture2D" uid="uid://dekoruupr1ogv" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0003.png" id="4_n8wod"]
 [ext_resource type="Texture2D" uid="uid://defrj22g7dmto" path="res://assets/celestial_bodies/animations/rings/sparkly_ice_ring/sparkly_ice_ring_0006.png" id="5_0wvkj"]
+[ext_resource type="Texture2D" uid="uid://doc5pexgo82v4" path="res://assets/celestial_bodies/animations/rings/sparkly_military_space_potato_ring/sparkly_military_space_potato_ring_0000.png" id="6_wub66"]
+[ext_resource type="Texture2D" uid="uid://dmpfkr343oijh" path="res://assets/celestial_bodies/animations/rings/sparkly_military_space_potato_ring/sparkly_military_space_potato_ring_0001.png" id="7_36jrh"]
+[ext_resource type="Texture2D" uid="uid://nqhkf4fx5e8f" path="res://assets/celestial_bodies/animations/rings/sparkly_military_space_potato_ring/sparkly_military_space_potato_ring_0002.png" id="8_vxw0p"]
+[ext_resource type="Texture2D" uid="uid://d2x808uvmx36c" path="res://assets/celestial_bodies/animations/rings/sparkly_military_space_potato_ring/sparkly_military_space_potato_ring_0003.png" id="9_acmov"]
 
 [resource]
 animations = [{
@@ -37,4 +41,21 @@ animations = [{
 "loop": 1,
 "name": &"sparkly_ice_ring",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_wub66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_36jrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vxw0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_acmov")
+}],
+"loop": 1,
+"name": &"sparkly_military_space_potato_ring",
+"speed": 4.0
 }]

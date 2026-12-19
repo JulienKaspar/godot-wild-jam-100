@@ -45,6 +45,7 @@ grow_horizontal = 1
 grow_vertical = 1
 
 [node name="Failure" parent="." unique_id=1894269855 instance=ExtResource("3_fsirk")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 metadata/_edit_lock_ = true

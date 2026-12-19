@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_idtn5"]
 [ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_2fnj3"]
 [ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_idtn5"]
-[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="4_jk6js"]
+[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_old_planets.tres" id="4_jk6js"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="5_fd80m"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="6_v5l7f"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="7_5yp8m"]
@@ -13,11 +13,10 @@
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
-[node name="Gliecey" unique_id=1609519883 instance=ExtResource("1_7hjra")]
-color_tint = Color(0.9935, 1, 0.61, 1)
+[node name="Madam Gliece" unique_id=1609519883 instance=ExtResource("1_7hjra")]
+color_tint = Color(0.9941667, 1, 0.65, 1)
 body_type = 20
-face_type = 5
-atmosphere_type = 1
+face_type = 7
 interactions = Array[ExtResource("2_idtn5")]([ExtResource("3_2fnj3"), ExtResource("4_idtn5"), ExtResource("4_jk6js"), ExtResource("5_fd80m"), ExtResource("6_v5l7f")])
 atmosphere_scale = 1.171
 ring_scale = 1.06
@@ -31,19 +30,18 @@ width = 8.0
 gradient = SubResource("Gradient_jules")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
+position = Vector2(-1, -3)
 scale = Vector2(0.29509202, 0.29509202)
-animation = &"atmosphere_ice"
-frame_progress = 0.8633458
+frame_progress = 0.16594316
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
-modulate = Color(0.9935, 1, 0.61, 1)
+modulate = Color(0.9941667, 1, 0.65, 1)
 animation = &"water_body_senior_neutral"
-frame_progress = 0.79121107
+frame_progress = 0.8977019
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-animation = &"josephine_neutral"
-frame_progress = 0.8633458
+animation = &"marguerite_neutral"
+frame_progress = 0.98951966
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

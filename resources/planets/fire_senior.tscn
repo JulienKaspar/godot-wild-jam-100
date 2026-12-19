@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b1h62c7ark7n7"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_uevm2"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_b0jds"]
+[ext_resource type="Resource" uid="uid://chtuuawugrinl" path="res://resources/planets/BodyInteractions/likes_fire_and_sun.tres" id="3_b0jds"]
+[ext_resource type="Resource" uid="uid://dpcpyiivhg7xv" path="res://resources/planets/BodyInteractions/likes_seeks_gas_planets.tres" id="3_rvxvf"]
+[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_old_planets.tres" id="3_uevm2"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="5_b33pc"]
+[ext_resource type="Resource" uid="uid://det2vvwl8jrln" path="res://resources/planets/BodyInteractions/hates_babies.tres" id="7_b0jds"]
+
+[sub_resource type="Gradient" id="Gradient_josephine"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.06050001, 1, 0.55, 0.068658344, 0.06050001, 0)
+
+[node name="General Pierick" unique_id=1609519883 instance=ExtResource("1_uevm2")]
+color_tint = Color(0.65, 1, 0.83666664, 1)
+body_type = 30
+face_type = 4
+ring_type = 3
+atmosphere_type = 4
+interactions = Array[ExtResource("2_b0jds")]([ExtResource("3_b0jds"), ExtResource("3_uevm2"), ExtResource("3_rvxvf"), ExtResource("7_b0jds"), ExtResource("5_b33pc")])
+lore = "Old general who hates the youth."
+face_offset = Vector2(0, -6.295)
+face_scale = 0.958
+atmosphere_scale = 1.505
+ring_rotation = 0.175
+ring_scale = 0.95
+ring_flip = true
+spawning_distance = 500.0
+light_color = Color(1, 0.31, 0.31, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(1, 0.31, 0.31, 1)
+
+[node name="DragHighlight" parent="." index="1" unique_id=909347490]
+visible = false
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_josephine")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+scale = Vector2(0.37926, 0.37926)
+animation = &"atmosphere_fire"
+frame_progress = 0.9493155
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+modulate = Color(0.65, 1, 0.83666664, 1)
+animation = &"fire_body_senior_neutral"
+frame_progress = 0.0375919
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+position = Vector2(0, -6.295)
+scale = Vector2(0.241416, 0.241416)
+animation = &"henri_neutral"
+frame_progress = 0.18870135
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+visible = true
+rotation = 0.175
+scale = Vector2(0.2394, 0.2394)
+animation = &"sparkly_military_space_potato_ring"
+frame_progress = 0.6424774
+flip_h = true

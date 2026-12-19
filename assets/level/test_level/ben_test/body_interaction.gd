@@ -17,6 +17,7 @@ class_name BodyInteraction
 @export var emote: BodyParts.EmoteTypes 					## An emote icon that is spawned when the interaction triggers.
 @export var title: String
 @export var description: String
+@export var barks: Array[Bark]
 var has_triggered = false
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:

@@ -253,7 +253,7 @@ func update_music() -> void:
 	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
 	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
 	var game_win: bool  = false
-	var game_lose:bool  = false
+	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
 	var credits: bool = true
 	
 	var sun_happyness: float = Game.level.sun.state.mood_meter

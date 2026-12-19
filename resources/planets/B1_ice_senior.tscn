@@ -13,7 +13,7 @@
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.15640002, 0.80546016, 0.92, 1, 0.06050001, 0.17471679, 0.55, 1, 0.55, 0.068658344, 0.06050001, 0)
 
-[node name="Keplerette" unique_id=1609519883 instance=ExtResource("1_65x3b")]
+[node name="Baroness Keplerette" unique_id=1609519883 instance=ExtResource("1_65x3b")]
 body_type = 50
 face_type = 7
 ring_type = 2
@@ -33,20 +33,19 @@ width = 8.0
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
 scale = Vector2(0.388836, 0.388836)
 animation = &"atmosphere_ice"
-frame_progress = 0.5763378
+frame_progress = 0.27999315
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_senior_neutral"
-frame_progress = 0.26083824
+frame_progress = 0.5052113
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"marguerite_neutral"
-frame_progress = 0.5763378
+frame_progress = 0.90904504
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 animation = &"sparkly_ice_ring"
-frame_progress = 0.095787875
+frame_progress = 0.5030086

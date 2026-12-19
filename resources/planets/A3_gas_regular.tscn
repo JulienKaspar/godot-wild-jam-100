@@ -16,6 +16,7 @@ color_tint = Color(0.97733337, 0.83, 1, 1)
 body_type = 4
 face_type = 6
 ring_type = 1
+atmosphere_type = 0
 interactions = Array[ExtResource("2_18nus")]([ExtResource("3_b1xi2"), ExtResource("4_fay5e"), ExtResource("5_ejylt")])
 lore = "In search for cool folk."
 ring_rotation = -1.03
@@ -31,20 +32,20 @@ width = 8.0
 gradient = SubResource("Gradient_henri")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-animation = &"atmosphere_ice"
-frame_progress = 0.51172554
+visible = false
+frame_progress = 0.5353717
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.97733337, 0.83, 1, 1)
 animation = &"gas_body_adult_neutral"
-frame_progress = 0.24409342
+frame_progress = 0.10623274
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"louis_neutral"
-frame_progress = 0.49016887
+frame_progress = 0.30849928
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = -1.03
-frame_progress = 0.16589399
+frame_progress = 0.34316614
 flip_h = true
