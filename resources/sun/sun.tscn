@@ -47,4 +47,5 @@ scale = Vector2(0.2320613, 0.2320613)
 frame_progress = 0.0
 
 [node name="ProgressBar" parent="." index="7" unique_id=593559541]
+unique_name_in_owner = true
 visible = true
