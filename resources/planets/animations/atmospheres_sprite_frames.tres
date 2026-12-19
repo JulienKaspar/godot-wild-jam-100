@@ -24,12 +24,12 @@ animations = [{
 "duration": 3.0,
 "texture": ExtResource("1_la4de")
 }, {
-"duration": 0.01,
+"duration": 3.0,
 "texture": ExtResource("3_276qu")
 }],
 "loop": 1,
 "name": &"atmosphere_ice",
-"speed": 30.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
