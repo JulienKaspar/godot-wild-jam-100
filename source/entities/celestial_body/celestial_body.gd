@@ -227,9 +227,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
 	if state._is_sun():
-		progress_bar.show()
+		if progress_bar: progress_bar.show()
 	else:
-		progress_bar.hide()
+		if progress_bar: progress_bar.hide()
 	
 	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)
