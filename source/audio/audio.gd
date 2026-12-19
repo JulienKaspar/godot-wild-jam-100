@@ -27,10 +27,10 @@ enum UI_SOUNDS {
 	PLANET_PICKUP, 
 	PLANET_PUTDOWN,
 	PLANET_DRAG,
-	BUTTON_FASTER,
-	BUTTON_FASTEST, 
-	BUTTON_SLOWER, 
-	BUTTON_SLOWEST
+	SPEED_INCREASE,
+	SPEED_DECREASE, 
+	SPEED_PAUSE, 
+	SPEED_UNPAUSE
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
@@ -73,7 +73,7 @@ func _ready() -> void:
 	EventBus.body_grab_end.connect(end_planet_drag)
 	EventBus.planet_spawner_appears.connect(play_sfx_spawner_appear)
 	EventBus.planet_spawner_activates.connect(play_sfx_spawner_activate)
-	EventBus.button_clicked.connect(ui_sounds_button_click)
+	EventBus.button_clicked.connect(ui_button_sounds)
 	
 	
 func _process(delta: float) -> void:
@@ -90,7 +90,8 @@ func play_ui_audio(index: UI_SOUNDS, pitch: float) -> void:
 func play_ui_focus():
 	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED, randf_range(0.8, 1.6))
 	
-var drag_stream = 0
+var drag_stream: float = 0
+var last_game_speed: float = 1.0
 
 func init_planet_drag(planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PICKUP, 1.0)
@@ -101,8 +102,78 @@ func end_planet_drag(planet: CelestialBody):
 	ui_audio_player.stop_stream(drag_stream)
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
 	
-func ui_sounds_button_click(button: TextureButton):
-	pass
+func ui_button_sounds(button: TextureButton):
+	var is_pause_button: bool = (button.name == 'Pause')
+	var is_play_button: bool = (button.name == 'Speed1')
+	var is_faster_button: bool = (button.name == 'Speed2')
+	var is_fastest_button: bool = (button.name == 'Speed3')
+
+	var game_speed = Game.level.game_speed
+	var paused: float = 0.0
+	var normal: float = 0.4
+	var faster: float = 1.5
+	var fastest: float = 8.0
+
+	# Pause State
+	if game_speed <= paused:
+		if is_pause_button:
+			#print("No sound")
+			pass
+		elif is_play_button:
+			#print("Unpause Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_UNPAUSE, 1.0)
+		elif is_faster_button:
+			#print("Increase Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+		elif is_fastest_button:
+			#print("Increase Pitched Up Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
+		
+	# Normal State
+	if game_speed < faster && game_speed >= normal:
+		if is_pause_button:
+			#print("Pause Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 1.0)
+		elif is_play_button:
+			#print("No Sound")
+			pass
+		elif is_faster_button:
+			#print("Increase Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+		elif is_fastest_button:
+			#print("Increase Pitched Up Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
+			
+	# Faster State
+	if game_speed < fastest && game_speed >= faster:
+		if is_pause_button:
+			#print("Pause Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+		elif is_play_button:
+			#print("Decrease Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, 1.0)
+		elif is_faster_button:
+			#print("No Sound")
+			pass
+		elif is_fastest_button:
+			#print("Increase Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
+
+	#Fastest State
+	if game_speed >= fastest:
+		if is_pause_button:
+			#print("Pause Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 1.0)
+		elif is_play_button:
+			#print("Decrease Pitched Down Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, .75)
+		elif is_faster_button:
+			#print("Decrease Sound")
+			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, 1.0)
+		elif is_fastest_button:
+			#print("No Sound")
+			pass
+
 #endregion
 
 #region Emotes
