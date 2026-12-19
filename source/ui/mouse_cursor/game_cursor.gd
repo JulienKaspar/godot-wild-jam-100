@@ -33,7 +33,8 @@ func on_planet_release(_planet: CelestialBody):
 	set_anim("basic")
 
 func on_planet_hover(_planet: CelestialBody):
-	set_anim("above_planet")
+	if Game.level.game_speed > 0.0:
+		set_anim("above_planet")
 
 func on_planet_unhover(_planet: CelestialBody):
 	set_anim("basic")
