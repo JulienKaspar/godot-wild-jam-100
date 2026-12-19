@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="3_la5km"]
 [ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="4_xy7ku"]
 [ext_resource type="Resource" uid="uid://dpcpyiivhg7xv" path="res://resources/planets/BodyInteractions/likes_seeks_gas_planets.tres" id="5_csmyn"]
-[ext_resource type="Resource" uid="uid://dl0caowb56gk4" path="res://resources/planets/BodyInteractions/hates_ice_planets.tres" id="6_wadjv"]
 [ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="7_owyaj"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
@@ -18,7 +17,7 @@ color_tint = Color(0.66999996, 1, 0.8955, 1)
 body_type = 300
 face_type = 2
 atmosphere_type = 4
-interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("6_wadjv"), ExtResource("7_owyaj")])
+interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("7_owyaj")])
 lore = "Needs warmth (or anything that can be set ablaze)"
 atmosphere_scale = 0.755
 spawning_distance = 800.0
@@ -27,6 +26,9 @@ light_color = Color(0.83, 0.65072, 0.5312, 1)
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.83, 0.65072, 0.5312, 1)
 
+[node name="DragHighlight" parent="." index="1" unique_id=909347490]
+visible = false
+
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
@@ -34,13 +36,13 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.19026001, 0.19026001)
 animation = &"atmosphere_fire"
-frame_progress = 0.62755424
+frame_progress = 0.26593003
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.66999996, 1, 0.8955, 1)
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.9912469
+frame_progress = 0.26429567
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.62755424
+frame_progress = 0.26593003

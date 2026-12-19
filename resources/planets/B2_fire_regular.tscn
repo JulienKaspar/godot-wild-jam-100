@@ -34,12 +34,12 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.27972, 0.27972)
 animation = &"atmosphere_fire"
-frame_progress = 0.4365711
+frame_progress = 0.13372232
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_adult_neutral"
-frame_progress = 0.83998096
+frame_progress = 0.60569274
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"hugo_neutral"
-frame_progress = 0.4365711
+frame_progress = 0.13372232
