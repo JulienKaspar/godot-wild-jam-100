@@ -15,8 +15,12 @@ const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preferenc
 @onready var but_info = %InfoButton
 @onready var but_prefs = %PreferencesButton
 @onready var portrait_cam = %PortraitCamera
-@onready var bark_label = %BarkLabel
 @onready var mood_bar = %MoodBar
+
+@onready var bark_bubble = %BarkBubble
+@onready var bark_label = %BarkLabel
+@onready var bark_area = %BarkBubbleArea
+var bark_alpha_tween: Tween
 
 const COLOR_MOOD_BAD = Color(0.931, 0.258, 0.774, 1.0)
 const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
@@ -28,7 +32,9 @@ var selected_body: CelestialBody = null
 
 func _ready():
 	EventBus.planet_selected.connect(show_planet_in_ui)
-	update_bark_label(null)
+	update_bark_label()
+	bark_area.mouse_entered.connect(bark_fade.bind(0.2))
+	bark_area.mouse_exited.connect(bark_fade.bind(0.8))
 
 func _process(_delta: float):
 	update_mood_bar()
@@ -55,12 +61,30 @@ func show_planet_in_ui(planet: CelestialBody):
 	portrait_cam.set_planet_in_portrait(planet)
 	_update_info_display(planet)
 
-func update_bark_label(interaction: BodyInteraction):
+func update_bark_label():
 	# TODO: implement barks on interactions!
-	#bark_label.text = interaction.barks.pick_random()
+	if not Game.selected_body:
+		bark_label.visible = false
+		return
+	bark_label.visible = true
+	bark_label.text = Game.selected_body.bark
 	var tween = create_tween()
 	bark_label.visible_ratio = 0
-	tween.tween_property(bark_label, "visible_ratio", 1.0, 1.2)
+	tween.tween_property(bark_label, "visible_ratio", 1.0, 0.5)
+
+	tween = create_tween()
+	tween.tween_property(bark_bubble, "scale", Vector2(0.6, 0.6), 0.1)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_IN)
+	tween.tween_property(bark_bubble, "scale", Vector2(0.5, 0.5), 0.1)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
+
+func bark_fade(alpha: float):
+	if bark_alpha_tween:
+		bark_alpha_tween.kill()
+	bark_alpha_tween = create_tween()
+	bark_alpha_tween.tween_property(bark_bubble, "modulate:a", alpha, 0.2)
 
 func _update_info_display(planet: CelestialBody):
 	name_ui.text = planet.name
@@ -73,6 +97,8 @@ func _update_info_display(planet: CelestialBody):
 	for child in preferences_ui.get_children():
 		preferences_ui.remove_child(child)
 		child.queue_free()
+
+	update_bark_label()
 
 	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":

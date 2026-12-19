@@ -11,6 +11,7 @@ atmosphere_type = 5
 interactions = Array[ExtResource("2_loqkw")]([ExtResource("3_05twe")])
 lore = "The star and center of the event."
 gender = "Female"
+bark = "I can't wait for the first guest to arrive!"
 atmosphere_scale = 2.0
 initial_velocity = Vector2(0, 0)
 sun_interaction = null
@@ -28,15 +29,15 @@ scale = Vector2(2.326416, 2.326416)
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
 scale = Vector2(0.504, 0.504)
 animation = &"atmosphere_sun"
-frame_progress = 0.3566351
+frame_progress = 0.47864574
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.17840698
+frame_progress = 0.08199526
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.094003476
+frame_progress = 0.23849398
 
 [node name="Emotes" parent="BodyParts/EmotesPivot" parent_id_path=PackedInt32Array(91464269) index="0" unique_id=1009490546]
 visible = true
@@ -48,4 +49,3 @@ frame_progress = 0.0
 
 [node name="ProgressBar" parent="." index="7" unique_id=593559541]
 unique_name_in_owner = true
-visible = true

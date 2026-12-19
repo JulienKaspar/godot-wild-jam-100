@@ -86,6 +86,7 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
+@export var bark := "What a lovely day and night cycle!"
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
@@ -140,7 +141,6 @@ enum Atmospheres {
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
 @onready var drag_highlight: Sprite2D = %DragHighlight
-@onready var progress_bar: ProgressBar = %ProgressBar
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
@@ -224,12 +224,6 @@ func _ready() -> void:
 	_body_parts.init_ring_type(ring_type)
 	
 	if Engine.is_editor_hint(): return
-	
-	
-	if state._is_sun():
-		if progress_bar: progress_bar.show()
-	else:
-		if progress_bar: progress_bar.hide()
 	
 	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)

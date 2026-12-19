@@ -18,6 +18,9 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sac2w"]
+size = Vector2(72.56589, 46.944935)
+
 [node name="UI" type="TextureRect" unique_id=978458773]
 anchors_preset = 15
 anchor_right = 1.0
@@ -204,19 +207,21 @@ is_positive = false
 preference_text = "It's fucking COLD!"
 
 [node name="BarkBubble" type="Sprite2D" parent="SideColumn" unique_id=258964406]
-visible = false
-position = Vector2(-147, 311)
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(45, 193)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("18_3ldab")
+offset = Vector2(-380, 240)
 
 [node name="BarkLabel" type="RichTextLabel" parent="SideColumn/BarkBubble" unique_id=674212103]
 unique_name_in_owner = true
-offset_left = -322.0
-offset_top = -184.0
-offset_right = 244.0
-offset_bottom = 164.0
+offset_left = -696.0
+offset_top = 48.0
+offset_right = -130.0
+offset_bottom = 396.0
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("6_g8w03")
-theme_override_font_sizes/normal_font_size = 16
 text = "Sandra was saying between 40 and 80 but I didn't check."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -224,3 +229,11 @@ resize_font_to_fit = true
 maximum_font_size = 77
 visible_characters_behavior = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="BarkBubbleArea" type="Area2D" parent="SideColumn/BarkBubble" unique_id=312486957]
+unique_name_in_owner = true
+
+[node name="BarkBubbleCollision" type="CollisionShape2D" parent="SideColumn/BarkBubble/BarkBubbleArea" unique_id=1747306330]
+position = Vector2(-424, 242.33746)
+scale = Vector2(8.535, 8.535)
+shape = SubResource("RectangleShape2D_sac2w")

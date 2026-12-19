@@ -4,7 +4,6 @@ extends Node2D
 const PLANET_DIR := "res://resources/planets/"
 static var planets: Array[LoadedPlanet] = _load_planets()
 
-
 @onready var clickable_area: Area2D = %Clickable
 @onready var curtains: AnimatedSprite2D = %Curtains
 @onready var game_level: GameLevel = owner
@@ -21,7 +20,6 @@ func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
 	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
 	prepare_next_spawn.call_deferred()
-	
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
