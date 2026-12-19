@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bd2weq6tukngd"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_k7qex"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aa5r3"]
+
+[sub_resource type="Resource" id="Resource_k7qex"]
+script = ExtResource("2_aa5r3")
+planet_type = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_aa5r3"]
+script = ExtResource("2_aa5r3")
+planet_type = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_knyw2"]
+script = ExtResource("2_aa5r3")
+planet_type = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_nbfx4"]
+script = ExtResource("2_aa5r3")
+planet_type = 4
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_tksvx"]
+script = ExtResource("2_aa5r3")
+planet_type = 6
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_0ofum"]
+script = ExtResource("2_aa5r3")
+planet_type = 7
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_k7qex")
+trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_k7qex"), SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_tksvx"), SubResource("Resource_0ofum")])
+strength = 8.0
+distance = 80.0
+collision = true
+reaction = 3
+emote = 3
+title = "I'm Walking Here!"
+description = "Get in his way and he'll fight."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
