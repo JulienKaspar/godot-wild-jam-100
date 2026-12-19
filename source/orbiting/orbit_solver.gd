@@ -2,20 +2,20 @@ extends Node2D
 
 class_name OrbitSolver
 
-static var cGravPull:float 						= 10
-static var cStep:float 							= 0.033
-@export var cSubStepFrequency:float 			= 2
-@export_range(0.01, 200.0) var dt_mult:float 	= 1.0
-@export var compute_ahead_time:float 			= 20
+static var cGravPull:float 							= 10
+static var cStep:float 								= 0.033
+@export var cSubStepFrequency:float 				= 2
+@export_range(0.01, 200.0) var dt_mult:float 		= 1.0
+@export var compute_ahead_time:float 				= 20
 
-@export var world_limit_radius:float			= 1300
-@onready var world_limit_radius_sq:float		= world_limit_radius * world_limit_radius
-@export var world_limits_transition_depth:float = 300
-@export var world_limits_strength:Vector2		= Vector2(10000, 100000)
+@export var world_limit_radius:float				= 1300
+@onready var world_limit_radius_sq:float			= world_limit_radius * world_limit_radius
+@export var world_limits_transition_depth:float 	= 300
+@export var world_limits_strength:Vector2			= Vector2(10000, 100000)
 @export var asteroid_bouce_velocity:float			= 50
 @onready var asteroid_bouce_velocity_square:float	= asteroid_bouce_velocity * asteroid_bouce_velocity
-@export var maximum_velocity: float = 150
-@onready var maximum_velocity_square := maximum_velocity * maximum_velocity
+@export var maximum_velocity: float 				= 150
+@onready var maximum_velocity_square 				:= maximum_velocity * maximum_velocity
 
 var account_radius:bool							= false
 var accum_delta = 0
@@ -35,12 +35,11 @@ class InteractionResource:
 	var strength:float				= 1.0   	# The strength of the interaction. Negative means push
 	var distance:float				= 400.0 	# The distance to start the interaction
 	
-	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
+	var outside_trigger:bool				= false   	# Trigger only when outside the radius 
 	
-	var collision:bool				= false   	# Should we collide on impact
-	var distance_percent:float		= 0.8 		# The percentage at which the collision triggers
-	var friction:float				= 0.8   	# TODO Friction applied on collision (speed reduction in the collision tangent)
-	var bounce_percent:float		= 0.2   	# How much should the bodies bounce from interaction
+	var collision:bool						= false   	# Should we collide on impact
+	var collision_distance_percent:float 	= 0.5 		# The percentage at which the collision triggers
+	var bounce_percent:float				= 2.0   	# How much should the bodies bounce from interaction
 
 class SimulatedBody:
 	var id:int 					= 0	# The id of that body resource. Can change when we add or remove bodies
@@ -162,20 +161,27 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 			
 			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
 
-			if !found_interaction.interaction.collision:
-				if account_radius:
-					var strength_mult := 500 * 500
-					var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
-					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
-				else:
-					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
+			if account_radius:
+				var strength_mult := 500 * 500
+				var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
+				new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
 			else:
+				new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
+			
+			if found_interaction.interaction.collision:
 				var distance_sq:float = body_b_state.position.distance_squared_to(body_a_state.position)
-				var collision_distance = found_interaction.interaction.distance * found_interaction.interaction.distance_percent
-				if distance_sq < collision_distance * collision_distance:
-					var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
-					new_state_a.velocity		+= dir * dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
-					new_state_b.velocity 		-= dir * dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
+				var collision_distance = found_interaction.interaction.distance * found_interaction.interaction.collision_distance_percent
+				var penetration_sq = collision_distance * collision_distance - distance_sq
+				if penetration_sq > 0 :
+					var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]					
+					var velocity_a = dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
+					var velocity_b = dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
+					new_state_a.velocity	+= dir * velocity_a
+					new_state_b.velocity 	-= dir * velocity_b
+					
+					#resolve_penetration
+					new_state_a.position -= dir * sqrt(penetration_sq) / 2
+					new_state_b.position += dir * sqrt(penetration_sq) / 2
 			
 		# Per body update
 		for body in bodies:
