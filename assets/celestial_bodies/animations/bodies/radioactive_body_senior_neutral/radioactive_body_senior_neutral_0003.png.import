@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca0drlescre27"
-path="res://.godot/imported/radioactive_body_adult_neutral_0003.png-a05b202917c2a2fb968ea8474241c8d4.ctex"
+uid="uid://drvbff86ejj5d"
+path="res://.godot/imported/radioactive_body_senior_neutral_0003.png-de1447052e7da0c0d0b4dbd7df2b0ca6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/bodies/radioactive_body_senior_neutral/radioactive_body_adult_neutral_0003.png"
-dest_files=["res://.godot/imported/radioactive_body_adult_neutral_0003.png-a05b202917c2a2fb968ea8474241c8d4.ctex"]
+source_file="res://assets/celestial_bodies/animations/bodies/radioactive_body_senior_neutral/radioactive_body_senior_neutral_0003.png"
+dest_files=["res://.godot/imported/radioactive_body_senior_neutral_0003.png-de1447052e7da0c0d0b4dbd7df2b0ca6.ctex"]
 
 [params]
 
