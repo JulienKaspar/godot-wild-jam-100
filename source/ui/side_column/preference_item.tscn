@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://yb04dkwrmchk" path="res://assets/handdrawn_fx/emotes/sun_is_good_alt/sun_is_good_alt_0000.png" id="37_h700c"]
 [ext_resource type="Texture2D" uid="uid://bqx1gomblm16b" path="res://assets/handdrawn_fx/emotes/sun_is_the_devil/sun_is_the_devil_0000.png" id="38_5ui2b"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="39_slkq0"]
+[ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="42_1c2ow"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_c7urx"]
 animations = [{
@@ -376,7 +377,8 @@ unique_name_in_owner = true
 modulate = Color(0.0627451, 0.6392157, 0.09803922, 1)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 21
+theme_override_fonts/normal_font = ExtResource("42_1c2ow")
+theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
 text = "Seniors are the devil"
 vertical_alignment = 1
@@ -386,5 +388,7 @@ unique_name_in_owner = true
 modulate = Color(0.6283151, 0.62831503, 0.62831503, 1)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("42_1c2ow")
+theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
 text = "We can't afford rent!"

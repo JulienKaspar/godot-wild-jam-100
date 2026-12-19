@@ -42,13 +42,11 @@ func _ready():
 	Game.level = self
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not planet_spawner: return
 	
 	var sun_happiness := sun.state.mood_meter
 	
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
-		planet_spawner.prepare_spawn(
-			PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
-			PlanetSpawner.random_planet_name()
-		)
+		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
+		planet_spawner.prepare_next_spawn()

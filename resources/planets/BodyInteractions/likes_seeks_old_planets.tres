@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://baveslegad8fc"]
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bv5xn032bjfk5"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_tdkgv"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_d6jfc"]
 
-[sub_resource type="Resource" id="Resource_s1g6y"]
+[sub_resource type="Resource" id="Resource_22hta"]
 script = ExtResource("2_d6jfc")
 size = 3
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_tdkgv")
-trait_any = Array[ExtResource("2_d6jfc")]([SubResource("Resource_s1g6y")])
+trait_any = Array[ExtResource("2_d6jfc")]([SubResource("Resource_22hta")])
 reaction = 4
 emote = 20
 title = "Role Models"
-description = "Seeks big old planets."
+description = "Seeks old planets."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

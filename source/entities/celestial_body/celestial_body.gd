@@ -127,6 +127,7 @@ enum Atmospheres {
 @onready var moons: Node2D = %Moons
 @onready var line: OrbitLine = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var clickable_area_debug: ReferenceRect = %ClickableAreaDebug
 @onready var collision_shape: CollisionShape2D = %Collision
 @onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
@@ -135,6 +136,7 @@ enum Atmospheres {
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
+@export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
@@ -166,10 +168,12 @@ var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
 var drag_length := 0.0
+var _last_frame_position: Vector2
+var motion_frame_delta: Vector2
 
 var selected :bool:
 	get:
-		return Game.ui.side_column.selected_body == self
+		return Game.selected_body == self
 var hovered := false
 var solver_interactions:Array[OrbitSolver.InteractionResource]
 
@@ -182,37 +186,40 @@ var _total_travel := 0.0
 
 func _draw():
 	if Engine.is_editor_hint(): return
-	
+
 	if !OS.has_feature("editor"):
 		return
-		
-	if hovered and is_physics_registered:
-		for i in range(interactions.size()):
-			if i >= solver_interactions.size():
-				push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
-				continue
-			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
-			for body:OrbitSolver.SimulatedBody in reacting_bodies:
-				draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
-				
-				var dir:Vector2 = global_position.direction_to(body.body.global_position)
-				var angle 	:= dir.angle()
-				var arc_half_radius 	:= interaction_arc_radius / 2.0
-				draw_arc(Vector2.ZERO, interactions[i].distance, 
-					angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
-					10, Color.AQUAMARINE, 2, true)
+
+	if not (Game.debug_show_interaction_lines and hovered and is_physics_registered):
+		return
+
+	for i in range(interactions.size()):
+		if i >= solver_interactions.size():
+			push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
+			continue
+		var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+		for body:OrbitSolver.SimulatedBody in reacting_bodies:
+			draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
+			
+			var dir:Vector2 = global_position.direction_to(body.body.global_position)
+			var angle 	:= dir.angle()
+			var arc_half_radius 	:= interaction_arc_radius / 2.0
+			draw_arc(Vector2.ZERO, interactions[i].distance, 
+				angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
+				10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
-	
-	drag_highlight.visible = false
-	traits.init_from_starting_configuration(self)
-	
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	_body_parts.init_atmpshere_type(atmosphere_type)
 	_body_parts.init_ring_type(ring_type)
+	
+	if Engine.is_editor_hint(): return
+	
+	drag_highlight.visible = false
+	traits.init_from_starting_configuration(self)
+	
 
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
@@ -239,6 +246,16 @@ func _ready() -> void:
 		_register_in_orbit_solver()
 		
 	line.body = self
+	
+	EventBus.zoom_changed.connect(on_zoom_change)
+	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
+
+func on_toggle_debug_clickable_areas(enable: bool):
+	clickable_area_debug.visible = enable
+
+func on_zoom_change(new_zoom: float):
+	if new_zoom < 1.0:
+		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
 func on_interaction_discovered(interaction: BodyInteraction):
 	interaction.has_triggered = true
@@ -275,8 +292,12 @@ func _input(event:InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
+
 	if is_physics_registered:
 		_update_orbit_and_position(delta)
+
+	motion_frame_delta = global_position - _last_frame_position
+	_last_frame_position = global_position
 
 	if selected or hovered:
 		queue_redraw()
@@ -335,7 +356,8 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
 		return
 
-	EventBus.body_clicked.emit(self, event as InputEventMouseButton)
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		EventBus.planet_selected.emit(self)
 
 
 func _on_hovered() -> void:

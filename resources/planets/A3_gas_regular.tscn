@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_tbjlu"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_18nus"]
 [ext_resource type="Resource" uid="uid://byg13b542rpnj" path="res://resources/planets/BodyInteractions/likes_seeks_ice_planets.tres" id="3_b1xi2"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="4_fay5e"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="4_fay5e"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="5_ejylt"]
 
 [sub_resource type="Gradient" id="Gradient_henri"]
@@ -17,14 +17,16 @@ body_type = 4
 face_type = 6
 ring_type = 1
 interactions = Array[ExtResource("2_18nus")]([ExtResource("3_b1xi2"), ExtResource("4_fay5e"), ExtResource("5_ejylt")])
+lore = "In search for cool folk."
 ring_rotation = -1.03
 ring_flip = true
+spawning_distance = 600.0
 light_color = Color(0.83, 0.73538, 0.6806, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.83, 0.73538, 0.6806, 1)
 
-[node name="OrbitLine" parent="." index="2" unique_id=686229439]
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
 width = 8.0
 gradient = SubResource("Gradient_henri")
 
@@ -34,15 +36,15 @@ frame_progress = 0.51172554
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.97733337, 0.83, 1, 1)
-animation = &"gas_neutral"
-frame_progress = 0.41521204
+animation = &"gas_body_adult_neutral"
+frame_progress = 0.29620725
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"louis_neutral"
-frame_progress = 0.88603514
+frame_progress = 0.5422827
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = -1.03
-frame_progress = 0.12482929
+frame_progress = 0.7387952
 flip_h = true

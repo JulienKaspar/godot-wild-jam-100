@@ -13,6 +13,6 @@ script = ExtResource("1_4w4kh")
 trait_any = Array[ExtResource("2_74ch8")]([SubResource("Resource_jo3a0")])
 reaction = 4
 emote = 7
-title = "Ice Good"
+title = "So Cool!"
 description = "Likes and seeks ice."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

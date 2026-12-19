@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cssd1vin8dxlh"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_7hjra"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_idtn5"]
+[ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_2fnj3"]
+[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_idtn5"]
+[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="4_jk6js"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="5_fd80m"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="6_v5l7f"]
+[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="7_5yp8m"]
+
+[sub_resource type="Gradient" id="Gradient_jules"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
+
+[node name="Gliecey" unique_id=1609519883 instance=ExtResource("1_7hjra")]
+color_tint = Color(0.9935, 1, 0.61, 1)
+body_type = 20
+face_type = 5
+atmosphere_type = 1
+interactions = Array[ExtResource("2_idtn5")]([ExtResource("3_2fnj3"), ExtResource("4_idtn5"), ExtResource("4_jk6js"), ExtResource("5_fd80m"), ExtResource("6_v5l7f")])
+atmosphere_scale = 1.171
+ring_scale = 1.06
+light_color = Color(0.55609995, 0.69761497, 0.83, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.55609995, 0.69761497, 0.83, 1)
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_jules")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.29509202, 0.29509202)
+animation = &"atmosphere_ice"
+frame_progress = 0.4315336
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+modulate = Color(0.9935, 1, 0.61, 1)
+animation = &"water_body_senior_neutral"
+frame_progress = 0.13363245
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+animation = &"josephine_neutral"
+frame_progress = 0.4315336
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+scale = Vector2(0.26712, 0.26712)
+frame_progress = 0.16873534
+
+[node name="Moon1" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("7_5yp8m")]
+moon_type = 1
+size = 0.15
+speed_multiplier = 0.38
+
+[node name="Moon2" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="1" unique_id=164320439 instance=ExtResource("7_5yp8m")]
+moon_type = 1
+size = 0.22
+speed_multiplier = 0.38
+distance = 110.0
+angle = 110.0
+
+[node name="Moon3" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="2" unique_id=1381119821 instance=ExtResource("7_5yp8m")]
+size = 0.11
+speed_multiplier = 0.38
+distance = 150.0
+angle = 30.0

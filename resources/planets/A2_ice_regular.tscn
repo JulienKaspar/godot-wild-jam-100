@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_rfkl5"]
 [ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_busqu"]
 [ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="4_iwxvs"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="5_hi0my"]
+[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_wee3q"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="5_hi0my"]
 [ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="6_xkqi7"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="7_l3053"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="8_sc0vm"]
@@ -17,30 +18,32 @@ colors = PackedColorArray(0.15640002, 0.80546016, 0.92, 1, 0.06050001, 0.1747167
 body_type = 5
 face_type = 8
 atmosphere_type = 1
-interactions = Array[ExtResource("2_rfkl5")]([ExtResource("3_busqu"), ExtResource("4_iwxvs"), ExtResource("5_hi0my"), ExtResource("6_xkqi7"), ExtResource("7_l3053")])
+interactions = Array[ExtResource("2_rfkl5")]([ExtResource("3_busqu"), ExtResource("4_wee3q"), ExtResource("4_iwxvs"), ExtResource("5_hi0my"), ExtResource("6_xkqi7"), ExtResource("7_l3053")])
+lore = "Happy by herself. Just wants to be far away."
 atmosphere_scale = 1.193
 initial_velocity = Vector2(10, 0)
+spawning_distance = 300.0
 light_color = Color(0.33192214, 0.6935605, 0.8240915, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.33192214, 0.6935605, 0.8240915, 1)
 
-[node name="OrbitLine" parent="." index="2" unique_id=686229439]
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 visible = true
 scale = Vector2(0.300636, 0.300636)
 animation = &"atmosphere_ice"
-frame_progress = 0.8046674
+frame_progress = 0.5674621
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_adult_neutral"
-frame_progress = 0.78772455
+frame_progress = 0.6227674
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"heloise_neutral"
-frame_progress = 0.5579547
+frame_progress = 0.32075027
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"

@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="2_le7mq"]
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="3_ayfcv"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="4_1332b"]
-[ext_resource type="PackedScene" uid="uid://2qspcmj4min4" path="res://resources/planets/A1_tess.tscn" id="5_ayfcv"]
-[ext_resource type="PackedScene" uid="uid://b0e6jye0lbueg" path="res://resources/planets/A2_regina.tscn" id="6_1332b"]
-[ext_resource type="PackedScene" uid="uid://6fyplmlg33gy" path="res://resources/planets/A3_stephane.tscn" id="7_txstq"]
+[ext_resource type="PackedScene" uid="uid://2qspcmj4min4" path="res://resources/planets/A1_fire_tiny.tscn" id="5_ayfcv"]
+[ext_resource type="PackedScene" uid="uid://b0e6jye0lbueg" path="res://resources/planets/A2_ice_regular.tscn" id="6_1332b"]
+[ext_resource type="PackedScene" uid="uid://6fyplmlg33gy" path="res://resources/planets/A3_gas_regular.tscn" id="7_txstq"]
 
 [node name="GameLevel2" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 5

@@ -5,7 +5,7 @@ extends Node
 signal body_hovered(CelestialBody)
 signal body_unhovered(CelestialBody)
 
-signal body_clicked(CelestialBody, InputEventMouseButton)
+signal planet_selected(CelestialBody)
 
 signal body_grab_start(CelestialBody)
 signal body_grab_end(CelestialBody)
@@ -19,3 +19,8 @@ signal button_clicked(TextureButton)
 
 signal planet_spawner_appears(PlanetSpawner)
 signal planet_spawner_activates(PlanetSpawner, CelestialBody)
+
+signal zoom_changed(float)
+
+signal debug_toggle_clickable_areas(bool)
+signal debug_spawn_planet()
