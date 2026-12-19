@@ -1,25 +1,19 @@
-[gd_scene format=3 uid="uid://bq52c15avvrl6"]
+[gd_scene format=3 uid="uid://dk2th2yjnfc1n"]
 
 [ext_resource type="Script" uid="uid://do3dew46ybfw5" path="res://source/game_level/game_level.gd" id="1_ilp1r"]
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="2_furgi"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="2_gjcxt"]
-[ext_resource type="PackedScene" uid="uid://cx8le1w2th4nk" path="res://resources/planets/hospitable_regular.tscn" id="4_furgi"]
-[ext_resource type="PackedScene" uid="uid://buefvkucq8msb" path="res://resources/planets/B4_radioactive_regular.tscn" id="4_qbs4g"]
-[ext_resource type="PackedScene" uid="uid://cyxlgpjcyhgju" path="res://resources/planets/gas_senior.tscn" id="5_wjqkv"]
-[ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/B2_fire_regular.tscn" id="6_jb073"]
-[ext_resource type="PackedScene" uid="uid://c4d13t4l31yhl" path="res://resources/planets/B1_ice_senior.tscn" id="7_jb073"]
-[ext_resource type="PackedScene" uid="uid://2qspcmj4min4" path="res://resources/planets/A1_fire_tiny.tscn" id="9_mefaf"]
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="10_mefaf"]
-[ext_resource type="PackedScene" uid="uid://cssd1vin8dxlh" path="res://resources/planets/hospitable_senior.tscn" id="11_kjerm"]
 
-[node name="GameLevel" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
+[node name="GameLevel3" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
 visibility_layer = 5
 script = ExtResource("1_ilp1r")
 orbit_solver = NodePath("OrbitSolver")
 metadata/_custom_type_script = "uid://do3dew46ybfw5"
 
 [node name="PlanetSpawner" parent="." unique_id=1901585574 instance=ExtResource("10_mefaf")]
-position = Vector2(-370, -109)
+unique_name_in_owner = true
+position = Vector2(-762, -737)
 
 [node name="OrbitSolver" type="Node2D" parent="." unique_id=2143317504]
 unique_name_in_owner = true
@@ -33,39 +27,3 @@ self_register_physics = true
 unique_name_in_owner = true
 visibility_layer = 5
 z_index = 25
-
-[node name="Chloe" parent="Planets" unique_id=1975289884 instance=ExtResource("4_qbs4g")]
-position = Vector2(-858, 32)
-initial_velocity = Vector2(20, -40)
-self_register_physics = true
-
-[node name="Corentin" parent="Planets" unique_id=541967046 instance=ExtResource("6_jb073")]
-position = Vector2(-282, -601)
-initial_velocity = Vector2(50, -20)
-self_register_physics = true
-
-[node name="Gajus" parent="Planets" unique_id=1692020420 instance=ExtResource("4_furgi")]
-position = Vector2(444, -601)
-atmosphere_scale = 2.0
-initial_velocity = Vector2(60, -20)
-self_register_physics = true
-
-[node name="Keplerette" parent="Planets" unique_id=1428328292 instance=ExtResource("7_jb073")]
-position = Vector2(-494, 368)
-initial_velocity = Vector2(-30, -80)
-self_register_physics = true
-
-[node name="Sir Chamaeleontis" parent="Planets" unique_id=1905504199 instance=ExtResource("5_wjqkv")]
-position = Vector2(206, 861)
-initial_velocity = Vector2(-80, 30)
-self_register_physics = true
-
-[node name="ToiToi" parent="Planets" unique_id=322107611 instance=ExtResource("9_mefaf")]
-position = Vector2(304, 51)
-initial_velocity = Vector2(-40, 40)
-self_register_physics = true
-
-[node name="Gliecey" parent="Planets" unique_id=900776187 instance=ExtResource("11_kjerm")]
-position = Vector2(470, 275)
-initial_velocity = Vector2(-60, -90)
-self_register_physics = true
