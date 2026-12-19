@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bvi7od840y2ud"]
 
-[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_1xcqg"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_q6jph"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_1xcqg"]
 

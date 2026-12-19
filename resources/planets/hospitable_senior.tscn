@@ -13,10 +13,10 @@
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
-[node name="Gliecey" unique_id=1609519883 instance=ExtResource("1_7hjra")]
+[node name="Madam Gliece" unique_id=1609519883 instance=ExtResource("1_7hjra")]
 color_tint = Color(0.9941667, 1, 0.65, 1)
 body_type = 20
-face_type = 5
+face_type = 7
 interactions = Array[ExtResource("2_idtn5")]([ExtResource("3_2fnj3"), ExtResource("4_idtn5"), ExtResource("4_jk6js"), ExtResource("5_fd80m"), ExtResource("6_v5l7f")])
 atmosphere_scale = 1.171
 ring_scale = 1.06
@@ -32,16 +32,16 @@ gradient = SubResource("Gradient_jules")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 position = Vector2(-1, -3)
 scale = Vector2(0.29509202, 0.29509202)
-frame_progress = 0.28575546
+frame_progress = 0.16594316
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.9941667, 1, 0.65, 1)
 animation = &"water_body_senior_neutral"
-frame_progress = 0.041485112
+frame_progress = 0.8977019
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-animation = &"josephine_neutral"
-frame_progress = 0.24039918
+animation = &"marguerite_neutral"
+frame_progress = 0.98951966
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

@@ -195,10 +195,13 @@ script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/rings"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="Emotes" type="AnimatedSprite2D" parent="BodyParts" unique_id=1009490546]
+[node name="EmotesPivot" type="Node2D" parent="BodyParts" unique_id=91464269]
 unique_name_in_owner = true
-visible = false
-position = Vector2(30.000002, -91)
+position = Vector2(25, -40)
+
+[node name="Emotes" type="AnimatedSprite2D" parent="BodyParts/EmotesPivot" unique_id=1009490546]
+unique_name_in_owner = true
+position = Vector2(5.000002, -51)
 scale = Vector2(0.53239584, 0.53239584)
 sprite_frames = ExtResource("9_fgwbo")
 animation = &"sun_is_good"

@@ -11,12 +11,35 @@ enum SFX_SOUNDS {
 
 @export_group("Emotes")
 enum EMOTE_SOUNDS {
-	REACT_JOY = 0, 
-	REACT_ANGER, 
-	REACT_CROWD,
-	REACT_GIGGLE,
-	REACT_CHUCKLE, 
-	REACT_SMOOTCH
+	REACT_CROWD_GASP = 0,
+	
+	REACT_FEM_TEEN_POSITIVE = 1, 
+	REACT_FEM_TEEN_NEGATIVE = 2,
+	REACT_FEM_TEEN_KERFUFFLE = 3,
+	
+	REACT_FEM_ADULT_POSITIVE = 4, 
+	REACT_FEM_ADULT_NEGATIVE = 5,
+	REACT_FEM_ADULT_KERFUFFLE = 6,
+	
+	REACT_FEM_SENIOR_POSITIVE = 7, 
+	REACT_FEM_SENIOR_NEGATIVE = 8,
+	REACT_FEM_SENIOR_KERFUFFLE = 9,
+	
+	REACT_MAL_TEEN_POSITIVE = 10, 
+	REACT_MAL_TEEN_NEGATIVE = 11,
+	REACT_MAL_TEEN_KERFUFFLE = 12,
+	
+	REACT_MAL_ADULT_POSITIVE = 13, 
+	REACT_MAL_ADULT_NEGATIVE = 14,
+	REACT_MAL_ADULT_KERFUFFLE = 15,
+	
+	REACT_MAL_SENIOR_POSITIVE = 16, 
+	REACT_MAL_SENIOR_NEGATIVE = 17,
+	REACT_MAL_SENIOR_KERFUFFLE = 18,
+	
+	REACT_BABY_POSITIVE = 19, 
+	REACT_BABY_NEGATIVE = 20,
+	REACT_BABY_KERFUFFLE = 21
 }
 @export var emote_sound_selector: Dictionary[EMOTE_SOUNDS, AudioStream]
 
@@ -184,6 +207,10 @@ func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = emote_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	
+func play_planet_emote() -> void:
+	#play_emote(EMOTE_SOUNDS.REACT_FEM_TEEN_POSITIVE)
+	pass
 #endregion
 
 #region SFX Stuff

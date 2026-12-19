@@ -155,11 +155,13 @@ enum Atmospheres {
 		light_radius = value
 		if light:
 			light.texture_scale = value
+
 @export var light_energy := 1.0:
 	set(value):
 		light_energy = value
 		if light:
 			light.energy = value
+
 @export var light_color := Color.WHITE:
 	set(value):
 		light_color = value
@@ -236,12 +238,8 @@ func _ready() -> void:
 	state.reacted.connect(_body_parts.play_animation)
 	state.reacted.connect(_body_parts.player_kerfuffle_smoke)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
-	state.sun_slapped.connect(_body_parts.play_sun_slap)
-	state.sun_slapped.connect((_body_parts.play_animation.bind("aggravated")))
 	
-	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
-	
-	state.interaction_discovered.connect(on_interaction_discovered)
+	state.interaction_triggered.connect(on_interaction_triggered)
 
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
@@ -262,7 +260,7 @@ func on_zoom_change(new_zoom: float):
 	if new_zoom < 1.0:
 		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
-func on_interaction_discovered(interaction: BodyInteraction):
+func on_interaction_triggered(interaction: BodyInteraction):
 	interaction.has_triggered = true
 	Game.ui.side_column.show_planet_in_ui(self)
 
@@ -334,14 +332,6 @@ func _update_orbit_and_position(delta: float) -> void:
 	line.add_point(line.to_local(future_pos[0] + backwards * fmod(_total_travel, dash_length)))
 	for pos: Vector2 in future_pos:
 		line.add_point(line.to_local(pos))
-
-
-func _kick_body_from_slap() -> void:
-	for child in Game.level.planets.get_children():
-		var planet : CelestialBody = child
-		var vector_to_sun := planet.global_position - global_position
-		if vector_to_sun.length() < 100.0:
-			slap_planet_away(planet, vector_to_sun)
 
 
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:

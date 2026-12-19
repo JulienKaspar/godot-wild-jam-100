@@ -54,6 +54,18 @@
 [ext_resource type="Texture2D" uid="uid://bkcqa716hy7nn" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_adult_neutral/radioactive_body_adult_neutral_0003.png" id="35_brfiu"]
 [ext_resource type="Texture2D" uid="uid://drvbff86ejj5d" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_senior_neutral/radioactive_body_senior_neutral_0003.png" id="37_l2yjb"]
 [ext_resource type="Texture2D" uid="uid://csxsuyj0kysak" path="res://assets/celestial_bodies/animations/bodies/radioactive_body_tiny_neutral/radioactive_body_tiny_neutral_0003.png" id="39_c0q7b"]
+[ext_resource type="Texture2D" uid="uid://cwg581qj21tds" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0000.png" id="40_hc2fk"]
+[ext_resource type="Texture2D" uid="uid://7oy37pdbiw2q" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0001.png" id="41_aj664"]
+[ext_resource type="Texture2D" uid="uid://w2vtxgcsc1bx" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0002.png" id="42_aiwx5"]
+[ext_resource type="Texture2D" uid="uid://de4kcqr55c7di" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0003.png" id="43_1j23b"]
+[ext_resource type="Texture2D" uid="uid://b563cf517hxii" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0004.png" id="44_wvlax"]
+[ext_resource type="Texture2D" uid="uid://26utwco8r2js" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0005.png" id="45_ex034"]
+[ext_resource type="Texture2D" uid="uid://c2cgwn5ydg5u1" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0006.png" id="46_0u6v4"]
+[ext_resource type="Texture2D" uid="uid://b08fv5nflax1q" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0007.png" id="47_wo0jg"]
+[ext_resource type="Texture2D" uid="uid://bvs6gqvosngg8" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0008.png" id="48_jhsds"]
+[ext_resource type="Texture2D" uid="uid://dyd86lwk4ppx" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0009.png" id="49_7lqtm"]
+[ext_resource type="Texture2D" uid="uid://06dn0lsby4ou" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0010.png" id="50_6jbqp"]
+[ext_resource type="Texture2D" uid="uid://bskg2rlbcsg3d" path="res://assets/celestial_bodies/animations/bodies/sun_exploding_1/sun_exploding_1_0011.png" id="51_wid62"]
 
 [resource]
 animations = [{
@@ -253,6 +265,47 @@ animations = [{
 "loop": 1,
 "name": &"radioactive_body_tiny_neutral",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_hc2fk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_aj664")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_aiwx5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_1j23b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_wvlax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ex034")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_0u6v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_wo0jg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_jhsds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_7lqtm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_6jbqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_wid62")
+}],
+"loop": 1,
+"name": &"sun_exploding_1",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

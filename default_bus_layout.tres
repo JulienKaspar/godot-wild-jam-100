@@ -11,6 +11,14 @@ volume_db = -12.0
 resource_name = "LowPassFilter"
 cutoff_hz = 1321.0
 
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_j3pel"]
+resource_name = "Compressor"
+threshold = -32.4
+ratio = 36.2
+attack_us = 67.0
+release_ms = 805.0
+sidechain = &"SFX"
+
 [sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_g28q7"]
 resource_name = "Amplify"
 volume_db = -12.0
@@ -38,6 +46,8 @@ bus/2/effect/0/effect = SubResource("AudioEffectAmplify_j3pel")
 bus/2/effect/0/enabled = false
 bus/2/effect/1/effect = SubResource("AudioEffectLowPassFilter_j3pel")
 bus/2/effect/1/enabled = false
+bus/2/effect/2/effect = SubResource("AudioEffectCompressor_j3pel")
+bus/2/effect/2/enabled = true
 bus/3/name = &"SFX"
 bus/3/solo = false
 bus/3/mute = false
