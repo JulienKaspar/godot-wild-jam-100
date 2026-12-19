@@ -13,12 +13,8 @@ var is_curtain_open := false
 
 func _ready():
 	but_quit.pressed.connect(Game.quit)
-	but_start.pressed.connect(start_game)
+	but_start.pressed.connect(Game.start_game)
 	but_settings.pressed.connect(toggle_curtain_open)
-
-func start_game():
-	get_tree().change_scene_to_packed(GAME_SCENE)
-	Game.game_state = Game.GameState.PLAYING
 
 func toggle_curtain_open():
 	if is_curtain_open:
@@ -50,7 +46,6 @@ func open_curtain_a_bit():
 		curtain_left.material.set_shader_parameter("wobble_x", value)
 		,0.03, 0.0, 0.2
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
-
 
 func curtains_close():
 	if not is_curtain_open:

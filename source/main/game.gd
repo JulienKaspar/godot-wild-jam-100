@@ -1,5 +1,8 @@
 extends Node
 
+var main_menu:= preload("res://source/ui/main_menu/main_menu.tscn")
+var game_scene = preload("res://source/main/main.tscn")
+
 # Not final game states, change if needed.
 enum GameState {
 	MAIN_MENU = 0,
@@ -68,8 +71,25 @@ func fade_in_orbit_lines(_planet: CelestialBody):
 func quit():
 	get_tree().quit(0)
 
-func switch_scene(scene_path: String):
-	get_tree().change_scene_to_file(scene_path)
+func switch_scene(packed_scene: PackedScene):
+	get_tree().change_scene_to_packed(packed_scene)
+
+func start_game():
+	set_paused(false)
+	game_state = GameState.PLAYING
+	switch_scene(game_scene)
+
+func go_main_menu():
+	set_paused(false)
+	game_state = GameState.MAIN_MENU
+	switch_scene(main_menu)
+
+func set_paused(paused=false):
+	get_tree().paused = paused
+	if paused:
+		game_state = GameState.PAUSED
+	else:
+		game_state = GameState.PLAYING
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://l5xjlji5gyo4" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_text_backdrop.png" id="10_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://cmgn6ymtwl53q" path="res://assets/ui/cleaned_up_gameplay_ui_bits/magenta_broken_heart.png" id="10_sac2w"]
 [ext_resource type="Texture2D" uid="uid://cleoswqqdsiiv" path="res://assets/ui/cleaned_up_gameplay_ui_bits/green_happy_heart.png" id="11_0ekrk"]
+[ext_resource type="PackedScene" uid="uid://djw8uwc6d81dj" path="res://source/ui/pause_menu.tscn" id="16_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="18_3ldab"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
@@ -50,6 +51,11 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 metadata/_edit_lock_ = true
+
+[node name="PauseMenu" parent="." unique_id=998381228 instance=ExtResource("16_0ekrk")]
+unique_name_in_owner = true
+z_index = 10
+layout_mode = 1
 
 [node name="SideColumn" type="TextureRect" parent="." unique_id=1090117535]
 unique_name_in_owner = true

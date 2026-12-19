@@ -43,6 +43,9 @@ func _ready():
 	Game.level = self
 	Game.game_state = Game.GameState.PLAYING
 	Game.ui.side_column.show_planet_in_ui(sun)
+	Game.set_paused(false)
+	Game.ui.pause_menu.resume()
+
 
 func _death_anim():
 	game_over_playing = true
