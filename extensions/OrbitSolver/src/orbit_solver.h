@@ -6,45 +6,86 @@
 
 namespace godot {
 
-	class OrbitSolver : public Node2D
+struct InteractionResource : public Object
+{
+	GDCLASS(InteractionResource, Object);
+
+public:
+	SimulatedBody* sim_body;				// The source body of this interaction
+	int interaction_mask_opt = -1;			// The mask of the interaction
+	int interaction_mask_req = 0;			// The mask of the interaction
+	int interaction_uid = -1;				// The unique id of a body target of the interaction
+	float strength = 1.0;  					// The strength of the interaction.Negative means push
+	float distance = 400.0; 				// The distance to start the interaction
+
+	bool outside_trigger = false;  			// Trigger only when outside the radius
+
+	bool collision = false;   				// Should we collide on impact
+	float friction = 0.8;		   			// TODO Friction applied on collision(speed reduction in the collision tangent)
+	float bounce_percent = 0.2;   			// How much should the bodies bounce from interaction
+
+protected:
+	static 	void 	_bind_methods();
+
+public:
+	SimulatedBody*	get_sim_body() const											{ return sim_body; }
+	void			set_sim_body(SimulatedBody* _sim_body)							{ sim_body = _sim_body; }
+	
+	int				get_interaction_mask_opt() const								{ return interaction_mask_opt; }
+	void			set_interaction_mask_opt(int _interaction_mask_opt)				{ interaction_mask_opt = _interaction_mask_opt; }
+	
+	int				get_interaction_mask_req() const								{ return interaction_mask_req; }
+	void			set_interaction_mask_req(int _interaction_mask_req)				{ interaction_mask_req = _interaction_mask_req; }
+
+	int				get_interaction_uid() const										{ return interaction_uid; }
+	void			set_interaction_uid(int _interaction_uid)						{ interaction_uid = _interaction_uid; }
+
+	float			get_strength() const											{ return strength; }
+	void			set_strength(float _strength)									{ strength = _strength; }
+
+	float			get_distance() const											{ return distance; }
+	void			set_distance(float _distance)									{ distance = _distance; }
+
+	bool			get_outside_trigger() const										{ return outside_trigger; }
+	void			set_outside_trigger(bool _outside_trigger)						{ outside_trigger = _outside_trigger; }
+	
+	bool			get_collision() const											{ return collision; }
+	void			set_collision(bool _collision)									{ collision = _collision; }
+
+	float			get_friction() const											{ return friction; }
+	void			set_friction(float _friction)									{ friction = _friction; }
+
+	float			get_bounce_percent() const										{ return bounce_percent; }
+	void			set_bounce_percent(float _bounce_percent)						{ bounce_percent = _bounce_percent; }
+}
+
+class OrbitSolver : public Node2D
+{
+	GDCLASS(OrbitSolver, Node2D)
+
+public:
+
+	struct BodyState
 	{
-		GDCLASS(OrbitSolver, Node2D)
+		Vector2 position 		= { 0.f, 0.f };
+		Vector2 velocity 		= { 0.f, 0.f };
+		Vector2 acceleration 	= { 0.f, 0.f };
+	}
 
-	public:
-
-	class BodyState :
-		Vector2 position = { 0.f, 0.f }
-		Vector2 velocity = { 0.f, 0.f }
-		Vector2 acceleration = { 0.f, 0.f }
-
-	class SimulatedBody :
+	struct SimulatedBody
+	{
 		int id = 0						// The id of that body resource.Can change when we add or remove bodies
 		int cache_id = 0				// The id of that body resource in the state cache
 		int property_mask = 0			// Property mask of the interaction
 		int uid = 0						// The unique id of that body resource
-		int body : CelestialBody		// TODO
-
-	class InteractionResource
-	{
-		SimulatedBody sim_body;					// The source body of this interaction
-		int interaction_mask_opt = -1;			// The mask of the interaction
-		int interaction_mask_req = 0;			// The mask of the interaction
-		int interaction_uid = -1;				// The unique id of a body target of the interaction
-		float strength = 1.0;  					// The strength of the interaction.Negative means push
-		float distance = 400.0; 				// The distance to start the interaction
-
-		bool outside_trigger = false;  			// Trigger only when outside the radius
-
-		bool collision = false;   				// Should we collide on impact
-		float friction = 0.8;		   			// TODO Friction applied on collision(speed reduction in the collision tangent)
-		float bounce_percent = 0.2;   			// How much should the bodies bounce from interaction
+		Node2D* body			 		// The Node2D linked to this simulation
 	}
 
 	struct FoundInteraction
 	{
 		int body_a_id;
 		int body_b_id;
-		InteractionResource interaction;
+		InteractionResource* interaction;
 	}
 
 private:
@@ -72,31 +113,50 @@ private:
 	// Non-export
 	int total_interaction_count = 0;
 	Array<int> per_step_interaction_count;
-	Array<FoundInteraction> all_interactions;
-	Array<FoundInteraction> possible_interactions;
-	Array<FoundInteraction> actual_interactions;
+	Array<FoundInteraction*> all_interactions;
+	Array<FoundInteraction*> possible_interactions;
+	Array<FoundInteraction*> actual_interactions;
 	int actual_interaction_count = 0;
 	int possible_interaction_count = 0;
 
 	Array<String> name_cache;
 	Array<Vector2> current_state;
 
-	Array<BodyState> cache_state;
+	Array<BodyState*> cache_state;
 	int cache_body_size = 0;
-	Array<InteractionResource> interactions;
+	Array<InteractionResource*> interactions;
 
-	Array<SimulatedBody> bodies;
-	Dictionary<SimulatedBody, BodyState> state_change;
+	Array<SimulatedBody*> bodies;
+	Dictionary<SimulatedBody*, BodyState*> state_change;
 
 protected:
-	static void _bind_methods();
+	static void 			_bind_methods();
 
 public:
-	OrbitSolver();
-	~OrbitSolver();
+							OrbitSolver();
+							~OrbitSolver();
 
-	void _on_ready() override;
-	void _process(double delta) override;
+	void 					_on_ready() override;
+	void 					_process(double delta) override;
+
+	bool 					does_interaction_reacts_to_body(InteractionResource const* interaction, SimulatedBody const* body);
+	Array<SimulatedBody*> 	get_all_reacting_bodies(InteractionResource const* interaction);
+
+	void 					solve_step(int prev_cache_start, int current_cache_start);
+	SimulatedBody* 			find_body(Node2D const& body);
+
+	int 					find_body_id(Node2D const* body);
+	void 					set_body_acceleration(Node2D const* body, Vector2 const* acceleration);
+	void 					register_body(Node2D const* body, Vector2 const* initial_velocity, int uid, int property_mask, Array<InteractionResource> const& available_interactions);
+	void 					remove_body(Node2D const* body);
+	
+	BodyState&		 		get_cache_value(int body_id, int iteration);
+	BodyState		 		get_cache_value_interp(int body_id, float value);
+
+	Array<Vector2>			get_body_future_state_range(Node2D const* body, float start, float end);
+	Vector2 				get_body_future_state(Node2D const* body, float delta);
+	Array<Vector2> 			get_future_state(float delta);
+	void 					compute_future_state(float start, float delta);
 
 public:
 	float	get_substep_frequency() const											{ return substep_frequency; }

@@ -18,3 +18,4 @@ export_credentials.cfg
 _builds/
 /android/
 extensions/OrbitSolver/.sconsign.dblite
+extensions/OrbitSolver/.vscode/settings.json
