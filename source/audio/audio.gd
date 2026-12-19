@@ -39,7 +39,8 @@ enum EMOTE_SOUNDS {
 	
 	REACT_BABY_POSITIVE = 19, 
 	REACT_BABY_NEGATIVE = 20,
-	REACT_BABY_KERFUFFLE = 21
+	REACT_BABY_KERFUFFLE = 21,
+	SUN_EXPLODE = 22
 }
 @export var emote_sound_selector: Dictionary[EMOTE_SOUNDS, AudioStream]
 

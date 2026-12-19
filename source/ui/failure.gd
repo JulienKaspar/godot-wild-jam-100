@@ -12,4 +12,3 @@ func _ready():
 
 func toggle():
 	visible = not visible
-	Audio.pause_menu_dim(visible)

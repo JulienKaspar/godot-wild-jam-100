@@ -6,7 +6,7 @@ const ZOOM_MIN := 0.4
 const ZOOM_MAX := 2.0
 
 # How much to zoom on mouse scroll.
-const ZOOM_INCREMENT := 0.03
+const ZOOM_INCREMENT := 0.06
 
 const ZOOM_SPEED_MIN := 0.1
 const ZOOM_SPEED_MAX := 15.0
