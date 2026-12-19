@@ -7,6 +7,7 @@ signal returned_to_neutral
 signal reacted(reaction: Reactions)
 signal stopped_reacting
 signal sun_slapped
+signal interaction_discovered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.1
@@ -32,7 +33,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
 	Reactions.JOLLIFIED 	: _trigger_one_off_good,
-	Reactions.SUN_SLAP		:_trigger_sun_slap,
+	Reactions.SUN_SLAP		: _trigger_sun_slap,
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interaction : Array[BodyInteraction]
@@ -62,20 +63,29 @@ func _process(delta: float) -> void:
 		var original_mood := mood_meter
 		var drain_speed := 0.02
 		var planets : Array[Node] = Game.level.planets.get_children()
+		var sad_planet := false
+		var mood_weight := 0
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
-			if body.state.mood_meter == -1.0:
-				mood_meter -= drain_speed * delta * Game.level.game_speed
+			if body.state.mood_meter < -0.9:
+				mood_weight -= 1
+				sad_planet = true
 			if body.state.mood_meter > 0.9:
-				mood_meter += drain_speed * delta * Game.level.game_speed
+				mood_weight += 1
+			
+		if sad_planet:
+			mood_meter -= drain_speed * delta * Game.level.game_speed
+		elif mood_weight > 0:
+			mood_meter += drain_speed * delta * Game.level.game_speed
 		
 		if mood_meter > original_mood:
 			planet._body_parts.play_emote("heart_up")
 		elif mood_meter < original_mood:
 			planet._body_parts.play_emote("heart_down")
 		else:
-			_reset_reaction()
+			if reaction_countdown.is_finished():
+				_reset_reaction()
 	
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
@@ -106,9 +116,12 @@ func _start_reaction() -> void:
 		if not interaction.reaction: continue
 		if interaction.reaction == Reactions.NONE: continue
 		
+		if not interaction.has_triggered:
+			interaction_discovered.emit(interaction)
+
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
-		
+
 		if interaction.reaction == Reactions.AGGRAVATED:
 			reaction_effects[Reactions.AGGRAVATED].call()
 			reacted.emit(reaction_name)
@@ -122,7 +135,10 @@ func _start_reaction() -> void:
 		for interaction in received_interaction:
 			if not interaction.reaction: continue
 			if interaction.reaction == Reactions.NONE: continue
-			
+
+			if not interaction.has_triggered:
+				interaction_discovered.emit(interaction)
+
 			var reaction_name : String = Reactions.find_key(interaction.reaction)
 			reaction_name = reaction_name.to_lower()
 			if interaction.reaction == Reactions.JOLLIFIED:
@@ -163,7 +179,7 @@ func _trigger_one_off_good() -> void:
 
 func _trigger_sun_slap() -> void:
 	if reaction_countdown.is_finished():
-		mood_meter += 0.1
+		mood_meter -= 0.1
 		reaction_countdown.reset(2.5)
 
 

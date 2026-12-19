@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bxjvs6jj14byp"]
 
+[ext_resource type="Script" uid="uid://cs4stdewf6b5u" path="res://source/ui/ui.gd" id="1_8yqvj"]
 [ext_resource type="PackedScene" uid="uid://drbpl5tsfl2hl" path="res://source/ui/side_column/side_column.tscn" id="1_mcman"]
 [ext_resource type="PackedScene" uid="uid://b54ps1dwgv1rt" path="res://source/ui/speed_control/speed_controls.tscn" id="2_mf8ie"]
 [ext_resource type="PackedScene" uid="uid://dbiige5sex6px" path="res://source/ui/failure.tscn" id="3_fsirk"]
@@ -12,9 +13,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_8yqvj")
 metadata/_edit_lock_ = true
 
 [node name="SideColumn" parent="." unique_id=571757311 instance=ExtResource("1_mcman")]
+unique_name_in_owner = true
+z_index = 1000
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

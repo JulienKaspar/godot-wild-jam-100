@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://drbpl5tsfl2hl"]
 
-[ext_resource type="Texture2D" uid="uid://clsk1a70mwkue" path="res://game_logo.png" id="1_ganyp"]
 [ext_resource type="Texture2D" uid="uid://dr71m8d6xs08f" path="res://assets/ui/frame_character_overview.png" id="1_reqyo"]
 [ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column/side_column.gd" id="1_sguob"]
 [ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/preference_item.tscn" id="2_0juqn"]
+[ext_resource type="Script" uid="uid://bdtty6thcmcwv" path="res://source/ui/side_column/portrait_viewport.gd" id="3_7poyg"]
 [ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="3_cutebut"]
 [ext_resource type="ButtonGroup" uid="uid://dfjv0mm1niarj" path="res://source/ui/side_column/side_column_butt_group.tres" id="5_bxacf"]
 [ext_resource type="Texture2D" uid="uid://dslarqhvkm2eu" path="res://assets/ui/lore_button_neutral.png" id="5_r7dam"]
@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://bs7g3ean7ottl" path="res://assets/ui/preferences_button_hovered.png" id="10_lixdi"]
 [ext_resource type="Texture2D" uid="uid://bop3e1v2eohjr" path="res://assets/ui/happiness_juice_frame.png" id="13_wo83f"]
 [ext_resource type="Texture2D" uid="uid://b2mxeebfukw7m" path="res://assets/ui/happiness_juice_bar.png" id="14_lixdi"]
+[ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="15_cjutx"]
+[ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="16_nps5l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7dam"]
 content_margin_left = 0.0
@@ -31,11 +33,9 @@ corner_detail = 5
 
 [node name="SideColumn" type="TextureRect" unique_id=1869114870]
 z_index = 2000
-custom_minimum_size = Vector2(510, 974)
-offset_right = 510.0
-offset_bottom = 974.0
+offset_right = 587.0
+offset_bottom = 1080.0
 texture = ExtResource("1_reqyo")
-expand_mode = 1
 script = ExtResource("1_sguob")
 column_mode = 1
 metadata/_edit_lock_ = true
@@ -47,10 +47,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 58
-theme_override_constants/margin_top = 33
-theme_override_constants/margin_right = 35
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 111
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 metadata/_edit_lock_ = true
 
 [node name="PanelCon_BG" type="PanelContainer" parent="MarginContainer" unique_id=1690292830]
@@ -63,31 +63,40 @@ custom_minimum_size = Vector2(412, 905)
 layout_mode = 2
 theme_override_constants/separation = 0
 theme_override_icons/grabber = SubResource("PlaceholderTexture2D_n4oiw")
-split_offsets = PackedInt32Array(1, 406)
+split_offsets = PackedInt32Array(485)
 dragging_enabled = false
-split_offset = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1741408790]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_right = 79
+split_offset = 485
 
 [node name="Margin_Portrait" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1476599515]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 82
 
-[node name="TexRect_Portrait" type="TextureRect" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait" unique_id=1623378961]
+[node name="Portrait" type="SubViewportContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait" unique_id=873583179]
+z_index = 2001
 layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 17
-texture = ExtResource("1_ganyp")
-expand_mode = 1
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait/Portrait" unique_id=1707516006]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_cull_mask = 4
+size = Vector2i(378, 485)
+render_target_update_mode = 4
+
+[node name="PortraitCamera" type="Camera2D" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Portrait/Portrait/SubViewport" unique_id=1592516881]
+unique_name_in_owner = true
+visibility_layer = 2
+zoom = Vector2(2, 2)
+script = ExtResource("3_7poyg")
 
 [node name="Margin_Info" type="MarginContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main" unique_id=1442131557]
 layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 69
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 71
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 26
 
@@ -97,6 +106,8 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer" unique_id=1802359760]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 19
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelCon_BG/VSplit_Main/Margin_Info/ScrollContainer/VBoxContainer" unique_id=930284393]
@@ -107,7 +118,8 @@ theme_override_constants/separation = -2
 unique_name_in_owner = true
 modulate = Color(0.8, 0.6562667, 0.015999986, 1)
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 35
+theme_override_fonts/normal_font = ExtResource("16_nps5l")
+theme_override_font_sizes/normal_font_size = 43
 text = "Sundra"
 fit_content = true
 horizontal_alignment = 1
@@ -119,6 +131,8 @@ modulate = Color(0.60933006, 0.6093301, 0.60933006, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("16_nps5l")
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[i]Youthful look yet emotionally mature, no one's sure if she's 16 or 16 billion"
 fit_content = true
@@ -154,10 +168,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 141
-theme_override_constants/margin_top = 416
+theme_override_constants/margin_left = 163
+theme_override_constants/margin_top = 465
 theme_override_constants/margin_right = 74
-theme_override_constants/margin_bottom = 475
+theme_override_constants/margin_bottom = 528
 metadata/_edit_lock_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=988771172]
@@ -165,7 +179,7 @@ layout_mode = 2
 
 [node name="InfoButton" parent="MarginContainer2/HBoxContainer" unique_id=308859023 instance=ExtResource("3_cutebut")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(160, 80)
 layout_mode = 2
 button_group = ExtResource("5_bxacf")
 texture_normal = ExtResource("5_r7dam")
@@ -197,10 +211,10 @@ hover_scale = Vector2(1, 1.1)
 z_index = -1
 clip_contents = true
 layout_mode = 0
-offset_left = 372.0
-offset_top = 29.0
-offset_right = 476.0
-offset_bottom = 451.0
+offset_left = 468.495
+offset_top = 84.39
+offset_right = 572.493
+offset_bottom = 506.39
 texture = ExtResource("13_wo83f")
 expand_mode = 1
 stretch_mode = 4
@@ -215,6 +229,26 @@ offset_bottom = 420.0
 texture = ExtResource("14_lixdi")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="BarkBubble" type="Sprite2D" parent="." unique_id=1753164337]
+position = Vector2(-13, 371)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_cjutx")
+
+[node name="BarkLabel" type="RichTextLabel" parent="BarkBubble" unique_id=1062720926]
+unique_name_in_owner = true
+offset_left = -322.0
+offset_top = -184.0
+offset_right = 244.0
+offset_bottom = 164.0
+theme_override_fonts/normal_font = ExtResource("16_nps5l")
+theme_override_font_sizes/normal_font_size = 16
+text = "Sandra was saying between 40 and 80 but I didn't check."
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 77
+visible_characters_behavior = 2
 
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/InfoButton" to="." method="set_column_mode" binds= [0]]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/PreferencesButton" to="." method="set_column_mode" binds= [1]]

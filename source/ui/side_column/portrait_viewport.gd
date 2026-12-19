@@ -1,11 +1,42 @@
 extends Camera2D
 
-var target: Node2D
+# Visibility layer 3 ("Portrait"). Bits count from 0, layers in the inspector from 1.
+const PORTRAIT_LAYER_BIT := 2
+
+var target: Node2D:
+	set(value):
+		target = value
+		if target is CelestialBody:
+			var body = target as CelestialBody
+			var body_type: String = CelestialBody.BodyTypes.find_key(body.body_type)
+			if body_type.contains("SUN"):
+				zoom = Vector2(1.5, 1.5)
+			elif body_type.contains("SENIOR"):
+				zoom = Vector2(2.4, 2.4)
+			elif body_type.contains("ADULT"):
+				zoom = Vector2(2.4, 2.4)
+			elif body_type.contains("TINY"):
+				zoom = Vector2(2.7, 2.7)
+			else:
+				zoom = Vector2(2.5, 2.5)
 
 func _ready() -> void:
 	get_viewport().world_2d = get_tree().root.world_2d
-	EventBus.body_clicked.connect(func(body, _event): target = body)
 
 func _process(_delta: float) -> void:
 	if target:
 		global_position = target.global_position
+
+func set_planet_in_portrait(planet: CelestialBody, visible_in_view: bool) -> void:
+	# Set the visibility layers such that this planet shows up in the portrait viewport.
+	target = planet
+	planet.set_visibility_layer_bit(PORTRAIT_LAYER_BIT, visible_in_view)
+	set_visibility_layer_bit_recursive(planet._body_parts, PORTRAIT_LAYER_BIT, visible_in_view)
+	set_visibility_layer_bit_recursive(planet.moons, PORTRAIT_LAYER_BIT, visible_in_view)
+	
+static func set_visibility_layer_bit_recursive(node: Node, bit: int, visible_in_view: bool) -> void:
+	# Toggle a visibility layer on a node and everything below it.
+	if node is CanvasItem:
+		node.set_visibility_layer_bit(bit, visible_in_view)
+	for child in node.get_children():
+		set_visibility_layer_bit_recursive(child, bit, visible_in_view)

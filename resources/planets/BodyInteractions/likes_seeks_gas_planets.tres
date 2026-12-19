@@ -13,4 +13,6 @@ script = ExtResource("1_1myuc")
 trait_any = Array[ExtResource("2_puw5t")]([SubResource("Resource_eiswq")])
 reaction = 4
 emote = 29
+title = "Firestarter"
+description = "Seeks gas planets."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

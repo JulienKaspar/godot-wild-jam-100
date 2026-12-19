@@ -12,7 +12,7 @@ config_version=5
 
 config/name="GWJ-100"
 config/description="A game about dancing planets!"
-run/main_scene="uid://cmsv6gvmmn5js"
+run/main_scene="uid://d1p7y08fh1n4j"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="uid://clsk1a70mwkue"
@@ -35,7 +35,6 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/energy_saving/keep_screen_on=false
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 
@@ -537,6 +536,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 [layer_names]
 
 2d_render/layer_2="Light"
+2d_render/layer_3="Portrait"
 
 [physics]
 

@@ -1,41 +1,77 @@
+class_name PlanetSpawner
 extends Node2D
 
 const PLANET_DIR := "res://resources/planets/"
-static var planets: Dictionary[String, PackedScene] = _load_planets()
+static var planets: Array[LoadedPlanet] = _load_planets()
 
 
 @onready var clickable_area: Area2D = %Clickable
 @onready var curtains: AnimatedSprite2D = %Curtains
+@onready var game_level: GameLevel = owner
 
 var planet_to_spawn: CelestialBody
+var next_planet_idx := 0
 
 # Spawns are based on real life time, not physics time, likely a temp solution.
 var last_spawn := 0.0
+const SPAWNER_COOLDOWN := 15.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
-	_set_planet_by_name("Chloe")
+	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
+	prepare_next_spawn.call_deferred()
+	
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
-			spawn_the_planet(Vector2(50, 50))
+			spawn_planet(Vector2(50, 50))
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if planet_to_spawn:
-		return
+func ready_to_spawn() -> bool:
 	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
-	if seconds_since_spawn > 5:
-		prepare_spawn(random_point_in_ring(200, 500, Game.level.sun.position), random_planet_name())
+	
+	if seconds_since_spawn > SPAWNER_COOLDOWN:
+		last_spawn = Time.get_ticks_msec()
+		return true
+	return false 
+
+
+func prepare_random_spawn() -> void:
+	prepare_spawn(
+		PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
+		PlanetSpawner.random_planet_name()
+	)
+
+
+func prepare_next_spawn() -> void:
+	if next_planet_idx == planets.size(): 
+		print("Ran out of planets to spawn!")
+		return
+	
+	var target_planet := planets[next_planet_idx]
+	var orbit_distance := target_planet.spawn_distance
+	if orbit_distance != 0.0:
+		prepare_spawn(
+			PlanetSpawner.random_point_in_ring(orbit_distance, orbit_distance, Game.level.sun.position), 
+			planets[next_planet_idx].name
+		)
+	else:
+		prepare_spawn(
+			PlanetSpawner.random_point_in_ring(600, 1200, Game.level.sun.position), 
+			planets[next_planet_idx].name
+		)
+	
+	next_planet_idx += 1
+
 
 func prepare_spawn(pos: Vector2, planet_name: String):
 	position = pos
 	_set_planet_by_name(planet_name)
 
 	# Fade in.
+	EventBus.planet_spawner_appears.emit(self)
 	self.modulate.a = 0.0
 	visible = true
 	var tween = create_tween()
@@ -47,31 +83,35 @@ static func random_point_in_ring(min_radius: float, max_radius: float, center=Ve
 	return center + Vector2.from_angle(randf() * TAU) * length
 
 static func random_planet_name() -> String:
-	return planets.keys().pick_random()
+	return planets.pick_random().name
 
 
-func spawn_the_planet(initial_vel: Vector2) -> void:
+func spawn_planet(initial_vel: Vector2) -> void:
 	if not planet_to_spawn:
-		push_warning("No planet to spawn!")
+		push_warning("No planet to spawn!")                       
 		return
+	if curtains.animation == "curtain_opening_anim":
+		return
+
+	EventBus.planet_spawner_activates.emit(self, planet_to_spawn)
+	curtains.animation = "curtain_opening_anim"
+	await curtains.animation_looped
 	planet_to_spawn.reparent(Game.level.planets)
 	# TODO: Maybe initial velocity should just be a float where positive means clockwise, its direction always tangential to the sun.
 	planet_to_spawn.initial_velocity = initial_vel
 	planet_to_spawn._register_in_orbit_solver()
-	planet_to_spawn = null
 	last_spawn = Time.get_ticks_msec()
-	
-	# Curtain lift & fade out.
-	var orig_pos = curtains.position
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(curtains, "position:y", -300, 1.0)
-	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_delay(0.5)
-	await tween.finished
-	curtains.position = orig_pos
+
+	curtains.animation = "curtain_anim"
+
 	visible = false
+	planet_to_spawn = null
 
 func _set_planet_by_name(planet_name: String) -> CelestialBody:
-	var planet_scene: PackedScene = planets.get(planet_name)
+	var planet_scene: PackedScene
+	for loaded_planet in planets:
+		if loaded_planet.name == planet_name:
+			planet_scene = loaded_planet.scene
 	if not planet_scene:
 		push_warning("No planet named ", planet_name)
 		return planet_to_spawn
@@ -83,9 +123,74 @@ func _set_planet_by_name(planet_name: String) -> CelestialBody:
 	return planet_to_spawn
 
 
-static func _load_planets() -> Dictionary[String, PackedScene]:
-	var result: Dictionary[String, PackedScene] = {}
+static func _load_planets() -> Array[LoadedPlanet]:
+	var unsorted_list: Array[LoadedPlanet] = []
+	var sorted_list: Array[LoadedPlanet] = []
+	var tutorial_sequences_spotted : Array[String]
+	
+	# Find all planets and load them
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
-			result[file.get_basename().capitalize()] = load(PLANET_DIR + file)
-	return result
+			var planet_name := file.get_basename().capitalize()
+			var scene: PackedScene = load(PLANET_DIR + file)
+			var spawn_distance: float = scene.instantiate().spawning_distance
+			
+			var tutorial_sequence: String
+			var tutorial_step: int
+			var first_word := file.get_basename().split("_")[0]
+			if first_word.length() == 2:
+				tutorial_sequence = first_word[0]
+				if not tutorial_sequences_spotted.has(tutorial_sequence):
+					tutorial_sequences_spotted.append(tutorial_sequence)
+				tutorial_step = int(first_word[1])
+				
+			unsorted_list.append(LoadedPlanet.new(planet_name, scene, tutorial_sequence, tutorial_step, spawn_distance, file.get_basename()))
+	
+	# Pick a random tutorial sequence
+	var chosen_sequence: String = tutorial_sequences_spotted.pick_random()
+	
+	# Sort planet sequence. Starting with the tutorial sequence
+	var found_tutorial_steps := true
+	var current_step := 1
+	while found_tutorial_steps:
+		var found_one := false
+		for planet in unsorted_list:
+			if planet.file_name[0] == chosen_sequence and planet.file_name[1] == str(current_step):
+				sorted_list.append(planet)
+				unsorted_list.remove_at(unsorted_list.find(planet))
+				current_step += 1
+				found_one = true
+				break
+		if not found_one:
+			found_tutorial_steps = false
+	
+	# Shuffle remaining planets
+	unsorted_list.shuffle()
+	for planet in unsorted_list:
+		sorted_list.append(planet)
+	
+	return sorted_list
+
+
+class LoadedPlanet:
+	var name: String
+	var scene: PackedScene
+	var tutorial_sequence: String
+	var tutorial_step: int
+	var spawn_distance : float
+	var file_name: String
+	
+	func _init(
+			_name: String,
+			_scene: PackedScene,
+			_tutorial_sequence: String,
+			_tutorial_step: int,
+			_spawn_distance: float,
+			_file_name: String
+	) -> void:
+		name = _name
+		scene = _scene
+		tutorial_sequence = _tutorial_sequence
+		tutorial_step = _tutorial_step
+		spawn_distance = _spawn_distance
+		file_name = _file_name

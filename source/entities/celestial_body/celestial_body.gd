@@ -13,13 +13,21 @@ enum BodyTypes {
 	FIRE_BODY_SENIOR = 30,
 	FIRE_BODY_TINY = 300,
 	
-	GAS = 4,
+	GAS_BODY_ADULT = 4,
+	GAS_BODY_SENIOR = 40,
+	GAS_BODY_TINY = 400,
 	
 	ICE_BODY_ADULT = 5,
 	ICE_BODY_SENIOR = 50,
 	ICE_BODY_TINY = 500,
 	
-	RADIOACTIVE = 6,
+	RADIOACTIVE_BODY_ADULT = 6,
+	RADIOACTIVE_BODY_SENIOR = 60,
+	RADIOACTIVE_BODY_TINY = 600,
+	
+	BARREN_BODY_ADULT = 7,
+	BARREN_BODY_SENIOR = 70,
+	BARREN_BODY_TINY = 700,
 }
 enum FaceTypes {
 	SUN = 0,
@@ -41,6 +49,9 @@ enum Atmospheres {
 	NONE = 0,
 	ATMOSPHERE_ICE = 1,
 	ATMOSPHERE_RADIOACTIVE = 2,
+	ATMOSPHERE_RADIOACTIVE_GLOW = 3,
+	ATMOSPHERE_FIRE = 4,
+	ATMOSPHERE_SUN = 5,
 }
 
 # Configuration
@@ -118,15 +129,18 @@ enum Atmospheres {
 # Local reference variables
 @onready var _body_parts: BodyParts = %BodyParts
 @onready var moons: Node2D = %Moons
-@onready var line: Line2D = %OrbitLine
+@onready var line: OrbitLine = %OrbitLine
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var clickable_area_debug: ReferenceRect = %ClickableAreaDebug
 @onready var collision_shape: CollisionShape2D = %Collision
 @onready var light: PointLight2D = $CelestialLight
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
+@onready var drag_highlight: Sprite2D = %DragHighlight
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
+@export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
@@ -157,8 +171,13 @@ var is_dragged := false
 var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
+var drag_length := 0.0
+var _last_frame_position: Vector2
+var motion_frame_delta: Vector2
 
-var selected := false
+var selected :bool:
+	get:
+		return Game.selected_body == self
 var hovered := false
 var solver_interactions:Array[OrbitSolver.InteractionResource]
 
@@ -171,36 +190,40 @@ var _total_travel := 0.0
 
 func _draw():
 	if Engine.is_editor_hint(): return
-	
+
 	if !OS.has_feature("editor"):
 		return
-		
-	if hovered and is_physics_registered:
-		for i in range(interactions.size()):
-			if i >= solver_interactions.size():
-				push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
-				continue
-			var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
-			for body:OrbitSolver.SimulatedBody in reacting_bodies:
-				draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
-				
-				var dir:Vector2 = global_position.direction_to(body.body.global_position)
-				var angle 	:= dir.angle()
-				var arc_half_radius 	:= interaction_arc_radius / 2.0
-				draw_arc(Vector2.ZERO, interactions[i].distance, 
-					angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
-					10, Color.AQUAMARINE, 2, true)
+
+	if not (Game.debug_show_interaction_lines and hovered and is_physics_registered):
+		return
+
+	for i in range(interactions.size()):
+		if i >= solver_interactions.size():
+			push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
+			continue
+		var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+		for body:OrbitSolver.SimulatedBody in reacting_bodies:
+			draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
+			
+			var dir:Vector2 = global_position.direction_to(body.body.global_position)
+			var angle 	:= dir.angle()
+			var arc_half_radius 	:= interaction_arc_radius / 2.0
+			draw_arc(Vector2.ZERO, interactions[i].distance, 
+				angle - arc_half_radius / (2 * PI * interactions[i].distance), angle + arc_half_radius / (2 * PI * interactions[i].distance), 
+				10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
-	
-	traits.init_from_starting_configuration(self)
-	
 	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	_body_parts.init_atmpshere_type(atmosphere_type)
 	_body_parts.init_ring_type(ring_type)
+	
+	if Engine.is_editor_hint(): return
+	
+	drag_highlight.visible = false
+	traits.init_from_starting_configuration(self)
+	
 
 	clickable_area.mouse_entered.connect(_on_hovered)
 	clickable_area.mouse_exited.connect(_on_unhovered)
@@ -217,12 +240,34 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
+	state.interaction_discovered.connect(on_interaction_discovered)
+
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
 		_register_in_orbit_solver()
+		
+	line.body = self
+	
+	EventBus.zoom_changed.connect(on_zoom_change)
+	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
+
+func on_toggle_debug_clickable_areas(enable: bool):
+	clickable_area_debug.visible = enable
+
+func on_zoom_change(new_zoom: float):
+	if new_zoom < 1.0:
+		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
+
+func on_interaction_discovered(interaction: BodyInteraction):
+	interaction.has_triggered = true
+	Game.ui.side_column.show_planet_in_ui(self)
+
+func _exit_tree():
+	if is_physics_registered:
+		Game.orbit_solver.remove_child(self)
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
@@ -246,33 +291,25 @@ func _register_in_orbit_solver() -> void:
 	is_physics_registered = true
 
 func _input(event:InputEvent) -> void:
-	if !selected: return
-	
-
 	if is_dragged and event is InputEventMouseMotion:
 		drag_offset_accumulate += event.relative
 
-	if event is InputEventMouseButton:
-		var e = event as InputEventMouseButton
-		if !e.pressed:
-			selected = false
-
-
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
+
 	if is_physics_registered:
 		_update_orbit_and_position(delta)
-		#print("Sun interaction: ", sun_interaction.strength, sun_interaction.distance, sun_interaction.planet_name)
-	
+
+	motion_frame_delta = global_position - _last_frame_position
+	_last_frame_position = global_position
+
 	if selected or hovered:
 		queue_redraw()
 
-
 func _update_orbit_and_position(delta: float) -> void:
 	if not Game.orbit_solver: return
-	
-	if selected and draggable and is_dragged:
-		var drag_length: float
+
+	if draggable and is_dragged:
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
@@ -281,13 +318,16 @@ func _update_orbit_and_position(delta: float) -> void:
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
 		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * delta)
-	
+
 	var future_pos:Array[Vector2] = Game.orbit_solver.get_body_future_state_range(self, 0, Game.orbit_solver.compute_ahead_time)
 
+	### Set up the orbit prediction line
 	line.clear_points()
 	_total_travel += future_pos[0].distance_to(_prev_position)
 	_prev_position = future_pos[0]
 
+	# Offset it backwards by modulo of all distance ever travelled / dash_length 
+	# to prevent the dashed line from sliding.
 	var dash_length := line.width * line.texture.get_width() / line.texture.get_height()
 	var backwards := (future_pos[0] - future_pos[1]).normalized()
 	line.add_point(line.to_local(future_pos[0] + backwards * fmod(_total_travel, dash_length)))
@@ -316,14 +356,12 @@ func interaction_found(interaction: BodyInteraction) -> void:
 	if interaction.emote:
 		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
-
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is not InputEventMouseButton: return
-	
-	var e = event as InputEventMouseButton
-	selected = e.pressed == true
-	
-	EventBus.body_clicked.emit(self, event)
+	if event is not InputEventMouseButton:
+		return
+
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		EventBus.planet_selected.emit(self)
 
 
 func _on_hovered() -> void:
@@ -337,4 +375,5 @@ func _on_unhovered() -> void:
 	if draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
+		drag_highlight.visible = true
 	queue_redraw()

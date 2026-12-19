@@ -16,7 +16,7 @@ func _ready():
 	EventBus.body_hovered.connect(on_planet_hover)
 	EventBus.body_unhovered.connect(on_planet_unhover)
 
-	EventBus.body_clicked.connect(on_planet_grab)
+	EventBus.planet_selected.connect(on_planet_grab)
 	EventBus.body_grab_end.connect(on_planet_release)
 
 func set_anim(anim_name: String):

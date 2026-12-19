@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c4d13t4l31yhl"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_65x3b"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_82rek"]
+[ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_kv4ai"]
+[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_qrwne"]
+[ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="5_yb40n"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="6_8e1ch"]
+[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_5m2vb"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="8_h7xw2"]
+
+[sub_resource type="Gradient" id="Gradient_josephine"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.15640002, 0.80546016, 0.92, 1, 0.06050001, 0.17471679, 0.55, 1, 0.55, 0.068658344, 0.06050001, 0)
+
+[node name="Keplerette" unique_id=1609519883 instance=ExtResource("1_65x3b")]
+body_type = 50
+face_type = 7
+ring_type = 2
+atmosphere_type = 1
+interactions = Array[ExtResource("2_82rek")]([ExtResource("3_kv4ai"), ExtResource("4_qrwne"), ExtResource("5_yb40n"), ExtResource("6_8e1ch"), ExtResource("7_5m2vb"), ExtResource("8_h7xw2")])
+lore = "Values class and isolation."
+atmosphere_scale = 1.543
+initial_velocity = Vector2(10, 0)
+spawning_distance = 700.0
+light_color = Color(0.33192214, 0.6935605, 0.8240915, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.33192214, 0.6935605, 0.8240915, 1)
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_josephine")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.388836, 0.388836)
+animation = &"atmosphere_ice"
+frame_progress = 0.61183417
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+animation = &"ice_body_senior_neutral"
+frame_progress = 0.5322356
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+animation = &"marguerite_neutral"
+frame_progress = 0.61183417
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+visible = true
+animation = &"sparkly_ice_ring"
+frame_progress = 0.21479626

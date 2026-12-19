@@ -12,6 +12,10 @@ static var cStep:float 							= 0.033
 @onready var world_limit_radius_sq:float		= world_limit_radius * world_limit_radius
 @export var world_limits_transition_depth:float = 300
 @export var world_limits_strength:Vector2		= Vector2(10000, 100000)
+@export var asteroid_bouce_velocity:float			= 50
+@onready var asteroid_bouce_velocity_square:float	= asteroid_bouce_velocity * asteroid_bouce_velocity
+@export var maximum_velocity: float = 150
+@onready var maximum_velocity_square := maximum_velocity * maximum_velocity
 
 var account_radius:bool							= false
 var accum_delta = 0
@@ -30,6 +34,12 @@ class InteractionResource:
 	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
 	var strength:float				= 1.0   	# The strength of the interaction. Negative means push
 	var distance:float				= 400.0 	# The distance to start the interaction
+	
+	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
+	
+	var collision:bool				= false   	# Should we collide on impact
+	var friction:float				= 0.8   	# TODO Friction applied on collision (speed reduction in the collision tangent)
+	var bounce_percent:float		= 0.2   	# How much should the bodies bounce from interaction
 
 class SimulatedBody:
 	var id:int 					= 0	# The id of that body resource. Can change when we add or remove bodies
@@ -47,12 +57,15 @@ var total_interaction_count = 0
 var per_step_interaction_count:Array[int]
 var all_interactions:Array[FoundInteraction]
 var possible_interactions:Array[FoundInteraction]
+var actual_interactions:Array[FoundInteraction]
+var actual_interaction_count = 0
 var possible_interaction_count = 0
 
 var name_cache:Array[String]
 var current_state:Array[Vector2]
 
 var cache_state:Array[BodyState]
+var cache_body_size:int = 0
 var interactions:Array[InteractionResource]
 
 var bodies:Array[SimulatedBody]
@@ -60,7 +73,8 @@ var state_change:Dictionary[SimulatedBody,BodyState]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	all_interactions.resize(16384)
+	all_interactions.resize(32768)
+	actual_interactions.resize(1024)
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
 	Game.orbit_solver = self
 
@@ -94,8 +108,7 @@ func get_all_reacting_bodies(interaction:InteractionResource) -> Array[Simulated
 	
 
 func solve_step(prev_cache_start:int, current_cache_start:int):
-	var start_interaction_id = total_interaction_count
-
+	actual_interaction_count = 0
 	# Go through all interactions we found possible for that simulation
 	for i in range(possible_interaction_count):
 		var possible_interaction:FoundInteraction = possible_interactions[i]
@@ -104,13 +117,21 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		
 		# Now check the distance
 		var distance:float = source_state.position.distance_to(dest_state.position)
-		if distance > possible_interaction.interaction.distance:
-			continue
+		if possible_interaction.interaction.outside_trigger == false:
+			if distance > possible_interaction.interaction.distance:
+				continue
+		else:
+			if distance <= possible_interaction.interaction.distance:
+				continue
 		
 		# Interaction active, compute the properties
 		#print("Interaction, body_a : ", bodies[body_a_id].body, ", body_b : ", bodies[body_b_id].body)
 		all_interactions[total_interaction_count] = possible_interaction
 		total_interaction_count += 1
+		
+		if possible_interaction.interaction.strength > 0.0:
+			actual_interactions[actual_interaction_count] = possible_interaction
+			actual_interaction_count += 1
 			
 	for body in bodies:
 		var prev_sim_state :BodyState = cache_state[prev_cache_start + body.id]
@@ -131,21 +152,26 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 		#print("Substep ", substep)
 		
 		# Solve forces
-		for i in range(total_interaction_count - start_interaction_id):
-			var found_interaction:FoundInteraction = all_interactions[start_interaction_id + i]
+		for i in range(actual_interaction_count):
+			var found_interaction:FoundInteraction = actual_interactions[i]
 			var body_a_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			var body_b_state :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
 			
-			var new_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
+			var new_state_a :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			
 			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
 
-			if account_radius:
-				var strength_mult := 500 * 500
-				var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
-				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
+			if !found_interaction.interaction.collision:
+				if account_radius:
+					var strength_mult := 500 * 500
+					var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
+					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
+				else:
+					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
 			else:
-				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
+				var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
+				new_state_a.velocity		+= dir * dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
+				new_state_b.velocity 		-= dir * dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
 			
 		# Per body update
 		for body in bodies:
@@ -154,10 +180,15 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 			# Apply the world boundaries
 			if sim_state.position.length_squared() > world_limit_radius_sq:
 				var alpha := (sim_state.position.length_squared() - world_limit_radius_sq)
-				sim_state.acceleration -= sim_state.position.normalized() * lerp(world_limits_strength.x, world_limits_strength.y, clamp(0.0, 1.0, alpha)) * substep_dt
+				var dir := sim_state.position.normalized()
+				sim_state.acceleration -= dir * lerp(world_limits_strength.x, world_limits_strength.y, clamp(0.0, 1.0, alpha)) * substep_dt
+				
+				# Apply a velocity damp to avoid things going crazy fast
+				sim_state.velocity = sim_state.velocity.normalized() * min(sim_state.velocity.length(), asteroid_bouce_velocity)
 				
 			# Integrate
 			sim_state.velocity += sim_state.acceleration * substep_dt
+			sim_state.velocity = sim_state.velocity.normalized() * min(sim_state.velocity.length(), maximum_velocity)
 			sim_state.position += sim_state.velocity * substep_dt
 			
 			sim_state.acceleration = Vector2.ZERO
@@ -212,8 +243,8 @@ func register_body(body:CelestialBody, initial_velocity:Vector2, uid:int, proper
 		possible_interactions[i] = FoundInteraction.new()
 	
 func remove_body(body:CelestialBody):
+	assert(bodies.has(body), "Celestial body removed but was never added!")
 	bodies.erase(body)
-	
 	var interactions_to_remove:Array[int]
 	for i in range(interactions.size()):
 		if interactions[i].sim_body.body == body:
@@ -223,7 +254,7 @@ func remove_body(body:CelestialBody):
 	
 func get_cache_value(body_id:int, iteration:int) -> BodyState:
 	var total_iterations = ceil(compute_ahead_time / cStep)
-	return cache_state[body_id + clamp(iteration, 0, total_iterations) * bodies.size()]
+	return cache_state[body_id + clamp(iteration, 0, total_iterations) * cache_body_size]
 			
 func get_cache_value_interp(body_id:int, value:float) -> BodyState:
 	var float_iteration_count = value / cStep
@@ -258,13 +289,21 @@ func get_body_future_state_range(body:CelestialBody, start:float, end: float) ->
 	return res
 			
 func get_body_future_state(body:CelestialBody, delta: float) -> Vector2:
+	if body.cache_id < 0:
+		assert(false, "Not implemented, not sure what to return")
+		return Vector2.ZERO
+		
 	var body_id:int = find_body_id(body)
 	return get_cache_value_interp(bodies[body_id].cache_id, delta).position
 	
 func get_future_state(delta: float) -> Array[Vector2]:
 	var res:Array[Vector2]
 	for body in bodies:
-		res.append(get_cache_value_interp(body.cache_id, delta).position)
+		if body.cache_id < 0:
+			assert(false, "Not implemented, not sure what to return")
+			res.append(Vector2.ZERO)
+		else:
+			res.append(get_cache_value_interp(body.cache_id, delta).position)
 	return res
 	
 func compute_future_state(start:float, delta:float):
@@ -280,7 +319,7 @@ func compute_future_state(start:float, delta:float):
 	var iteration_count:int = ceil(delta / cStep)
 	var prev_size:int = cache_state.size();
 	var new_size:int = (iteration_count+1) * bodies.size()
-	
+
 	# Start exactly on the new delta
 	for body in bodies:
 		# If we don't have a cache yet, ignore, it will be set when we apply the state changes
@@ -298,6 +337,9 @@ func compute_future_state(start:float, delta:float):
 		cache_state.resize((iteration_count+1) * bodies.size())
 		for i in range(prev_size, new_size):
 			cache_state[i] = BodyState.new()
+			
+	# Update the count of bodies we have in our cache
+	cache_body_size = bodies.size()
 	
 	# Update the body index of all bodies to have a quick packed lookup
 	for i in range(bodies.size()):

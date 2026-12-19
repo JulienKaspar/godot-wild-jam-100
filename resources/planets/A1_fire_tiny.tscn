@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://2qspcmj4min4"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_r58ei"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_2u2u4"]
+[ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="3_la5km"]
+[ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="4_xy7ku"]
+[ext_resource type="Resource" uid="uid://dpcpyiivhg7xv" path="res://resources/planets/BodyInteractions/likes_seeks_gas_planets.tres" id="5_csmyn"]
+[ext_resource type="Resource" uid="uid://dl0caowb56gk4" path="res://resources/planets/BodyInteractions/hates_ice_planets.tres" id="6_wadjv"]
+[ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="7_owyaj"]
+
+[sub_resource type="Gradient" id="Gradient_josephine"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.06050001, 1, 0.55, 0.068658344, 0.06050001, 0)
+
+[node name="Tess" unique_id=1609519883 instance=ExtResource("1_r58ei")]
+visibility_layer = 1
+body_type = 300
+face_type = 2
+atmosphere_type = 4
+interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("6_wadjv"), ExtResource("7_owyaj")])
+lore = "Needs warmth (or anything that can be set ablaze)"
+atmosphere_scale = 0.755
+spawning_distance = 800.0
+light_color = Color(0.83, 0.65072, 0.5312, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.83, 0.65072, 0.5312, 1)
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_josephine")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.19026001, 0.19026001)
+animation = &"atmosphere_fire"
+frame_progress = 0.7375478
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+animation = &"fire_body_tiny_neutral"
+frame_progress = 0.6388238
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+animation = &"bubu_neutral"
+frame_progress = 0.17914219

@@ -18,23 +18,27 @@ emission_ring_cone_angle = 90.0
 angle_min = -31.79999
 angle_max = 1.0728835e-05
 direction = Vector3(0, 0, 0)
+angular_velocity_min = -10.750016
+angular_velocity_max = 10.299984
 orbit_velocity_min = 0.010000096
 orbit_velocity_max = 0.016000096
 gravity = Vector3(0, 0, 0)
 
 [node name="Background" type="Node2D" unique_id=2091759681]
 
-[node name="FloorPivot" type="Node2D" parent="." unique_id=11282553]
+[node name="FloorParallax" type="Parallax2D" parent="." unique_id=13845963]
+z_index = -2000
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="FloorPivot" type="Node2D" parent="FloorParallax" unique_id=11282553]
 script = ExtResource("3_6urwd")
 metadata/_edit_lock_ = true
 
-[node name="FloorParallax" type="Parallax2D" parent="FloorPivot" unique_id=1498982356]
-scroll_scale = Vector2(0.5, 0.5)
+[node name="FloorTiling" type="Parallax2D" parent="FloorParallax/FloorPivot" unique_id=1498982356]
 repeat_size = Vector2(186, 186)
 repeat_times = 50
 
-[node name="Floor" type="Sprite2D" parent="FloorPivot/FloorParallax" unique_id=2028470139]
-z_index = -4096
+[node name="Floor" type="Sprite2D" parent="FloorParallax/FloorPivot/FloorTiling" unique_id=2028470139]
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("1_kr6ly")
 centered = false
@@ -43,29 +47,29 @@ metadata/_edit_lock_ = true
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
-z_index = 1
 amount = 300
 texture = ExtResource("3_mrs7f")
 lifetime = 500.0
 explosiveness = 1.0
-visibility_rect = Rect2(-1500, -1500, 3000, 3000)
+visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_sj3vb")
 
 [node name="StarsParallax" type="Parallax2D" parent="Pivot" unique_id=1625584715]
-scroll_scale = Vector2(1.2, 1.2)
-repeat_size = Vector2(4000, 4000)
-repeat_times = 2
+z_index = 10
+scroll_scale = Vector2(0.8, 0.8)
 
 [node name="Stars" parent="Pivot/StarsParallax" unique_id=1844182301 instance=ExtResource("2_wxy64")]
 
 [node name="StarsParallax2" type="Parallax2D" parent="Pivot" unique_id=268027807]
-scroll_scale = Vector2(0.8, 0.8)
-repeat_size = Vector2(4000, 4000)
-repeat_times = 3
+z_index = 30
+texture_repeat = 1
+scroll_scale = Vector2(1.2, 1.2)
 
 [node name="Stars2" parent="Pivot/StarsParallax2" unique_id=1980611503 instance=ExtResource("2_wxy64")]
+texture_repeat = 1
 
 [node name="FogParallaxCross" type="Parallax2D" parent="Pivot" unique_id=96727384]
+scroll_scale = Vector2(0.7, 0.7)
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(20, -20)
 repeat_times = 20
@@ -75,6 +79,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("16_h14lq")
 
 [node name="FogParallaxCriss" type="Parallax2D" parent="Pivot" unique_id=1839788545]
+scroll_scale = Vector2(0.9, 0.9)
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(20, 20)
 repeat_times = 20

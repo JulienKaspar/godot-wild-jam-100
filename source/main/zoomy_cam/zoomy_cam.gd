@@ -4,7 +4,7 @@ const ZOOM_MIN := 0.4
 const ZOOM_MAX := 2.0
 
 # How much to zoom on mouse scroll.
-const ZOOM_INCREMENT := 0.2
+const ZOOM_INCREMENT := 0.03
 
 const ZOOM_SPEED_MIN := 0.1
 const ZOOM_SPEED_MAX := 15.0
@@ -13,12 +13,21 @@ const ZOOM_SPEED_MAX := 15.0
 const EDGE_SIZE := 0.02
 const EDGE_SPEED_MIN := 50
 const EDGE_SPEED_MAX := 1000
+
+const CAMERA_FOLLOW_TIMEOUT := 1.0
+var follow_target: CelestialBody
+var follow_offset: Vector2
+
 var edge_scroll_enabled = false
+
+# Width of the right side of the screen that is covered by the SideColumn UI.
+const UI_WIDTH := 480.0
 
 const WASD_SPEED = 1000
 const WASD_MULT = 3
+var timestamp_last_camera_input:= 0.0
 
-const DRAG_MOUSE = MouseButton.MOUSE_BUTTON_RIGHT
+const DRAG_MICE = [MouseButton.MOUSE_BUTTON_RIGHT, MouseButton.MOUSE_BUTTON_MIDDLE]
 var prev_mouse_pos: Vector2
 
 # We smoothly zoom towards this in _process
@@ -30,6 +39,10 @@ var goal_offset := Vector2.ZERO
 
 var last_zoom_position := Vector2.ZERO
 
+func _ready():
+	# Make sure camera evaluates last, so it can follow positions without jitter.
+	process_priority = 100
+
 func _unhandled_input(event: InputEvent) -> void:
 	var zoom_command = Input.get_axis("zoom_out", "zoom_in")
 	if zoom_command != 0.0:
@@ -37,11 +50,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		last_zoom_position = get_mouse_as_ratio()
 
 	# Start of a mouse drag.
-	if event is InputEventMouseButton and event.button_index == DRAG_MOUSE and event.is_pressed():
+	if event is InputEventMouseButton and event.button_index in DRAG_MICE and event.is_pressed():
 		prev_mouse_pos = event.position
 
 func _process(delta: float) -> void:
-	var screen_size: Vector2 = get_viewport().get_visible_rect().size
+	var screen_size: Vector2 = get_free_screen_size()
 	var mouse_ratio := get_mouse_as_ratio()
 
 	### ZOOMIES
@@ -59,6 +72,8 @@ func _process(delta: float) -> void:
 		var new_zoom: float = clamp(zoom.x + zoom_speed, ZOOM_MIN, ZOOM_MAX)
 		var prev_zoom = zoom.x
 		zoom = Vector2(new_zoom, new_zoom)
+		EventBus.zoom_changed.emit(new_zoom)
+		update_input_timestamp()
 
 		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 
@@ -70,12 +85,20 @@ func _process(delta: float) -> void:
 	var is_controller_input = fmod(move_x, 1.0) != 0.0
 	if Input.is_action_pressed("faster") or is_controller_input:
 		wasd_speed *= WASD_MULT
+	if absf(move_x + move_y) > 0.1:
+		update_input_timestamp()
 	goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
 
 	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
 	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
-	if Input.is_mouse_button_pressed(DRAG_MOUSE):
+	var any_mouse_drag = false
+	for mouse in DRAG_MICE:
+		if Input.is_mouse_button_pressed(mouse):
+			any_mouse_drag = true
+			update_input_timestamp()
+
+	if any_mouse_drag:
 		### MOUSE DRAG
 		goal_offset -= get_mouse_delta()
 		prev_mouse_pos = get_viewport().get_mouse_position()
@@ -95,13 +118,38 @@ func _process(delta: float) -> void:
 			speed_factor = clamp(speed_factor, 0.0, 1.0)
 			goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
 
+	# Center the view in the part of the screen that isn't covered by the SideColumn.
+	position.x = UI_WIDTH / 2.0 / zoom.x
+
+	### FOLLOW
+	var idle_seconds := (Time.get_ticks_msec() - timestamp_last_camera_input) / 1000.0
+	var target_planet = Game.selected_body
+	var following := idle_seconds > CAMERA_FOLLOW_TIMEOUT
+	if following and target_planet and Game.debug_enable_follow_cam:
+		var rect := Rect2(target_planet.line.points[0], Vector2.ZERO)
+		for p in target_planet.line.points:
+			rect = rect.expand(p)
+		var first_point:Vector2 = target_planet.position + target_planet.line.points[0]
+		var last_point:Vector2 = target_planet.position + target_planet.line.points[400]
+		var center = first_point.lerp(last_point, 0.5)
+		goal_offset = center
 
 	### Apply Smoothed offset
 	var offset_delta: Vector2 = goal_offset-offset
 	var MAX_SPEED = 2000.0
 	var offset_hurry: float = lerp(0.1, MAX_SPEED, inverse_lerp(0, 300, offset_delta.length()))
 
-	offset += offset_delta.normalized() * offset_hurry * delta	
+	offset += offset_delta.normalized() * offset_hurry * delta
+
+
+func update_input_timestamp():
+	timestamp_last_camera_input = Time.get_ticks_msec()
+	follow_target = null
+	follow_offset = Vector2.ZERO
+
+func get_free_screen_size() -> Vector2:
+	# Size of the part of the screen that isn't covered by the SideColumn.
+	return get_viewport().get_visible_rect().size - Vector2(UI_WIDTH, 0)
 
 func get_mouse_as_ratio() -> Vector2:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
@@ -115,5 +163,5 @@ func get_mouse_delta() -> Vector2:
 
 func to_screenspace_relative(vec: Vector2) -> Vector2:
 	# Return a screenspace absolute coordinate as -1 to +1 range.
-	var screen_size: Vector2 = get_viewport().get_visible_rect().size
+	var screen_size: Vector2 = get_free_screen_size()
 	return vec / screen_size * 2.0 - Vector2.ONE

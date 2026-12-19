@@ -14,5 +14,5 @@ trait_any = Array[ExtResource("2_8hmso")]([SubResource("Resource_0st04")])
 reaction = 4
 emote = 13
 title = "ALIENS!?"
-description = "Seeks other life"
+description = "Seeks other life."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

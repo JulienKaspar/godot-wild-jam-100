@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bxf0yh8wexa20"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_0rkev"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_7nmbd"]
+[ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_6p0eu"]
+[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_ablxh"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="5_invdw"]
+[ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="6_j1cii"]
+[ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="7_0rkev"]
+
+[sub_resource type="Gradient" id="Gradient_jules"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
+
+[node name="Devon" unique_id=1609519883 instance=ExtResource("1_0rkev")]
+body_type = 200
+face_type = 2
+ring_type = 2
+atmosphere_type = 1
+interactions = Array[ExtResource("2_7nmbd")]([ExtResource("7_0rkev"), ExtResource("3_6p0eu"), ExtResource("4_ablxh"), ExtResource("5_invdw"), ExtResource("6_j1cii")])
+lore = "Shy and afraid, looking for friends."
+face_offset = Vector2(0, -3.335)
+face_rotation = -0.02200000000000002
+face_scale = 0.9299999999999999
+atmosphere_scale = 0.7829999999999999
+ring_rotation = 2.475
+ring_scale = 0.758
+light_color = Color(0.55609995, 0.69761497, 0.83, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.55609995, 0.69761497, 0.83, 1)
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_jules")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+visible = true
+scale = Vector2(0.197316, 0.197316)
+animation = &"atmosphere_ice"
+frame_progress = 0.5659459
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+animation = &"water_body_tiny_neutral"
+frame_progress = 0.1285693
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+position = Vector2(0, -3.335)
+rotation = -0.022
+scale = Vector2(0.23436001, 0.23436001)
+animation = &"bubu_neutral"
+frame_progress = 0.5659459
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+visible = true
+rotation = 2.475
+scale = Vector2(0.191016, 0.191016)
+animation = &"sparkly_ice_ring"
+frame_progress = 0.8738608

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dgkmyul1lqgww"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_8ot5m"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_b6vur"]
+[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="3_wyqv0"]
+[ext_resource type="Resource" uid="uid://cu5hc10kxsgrk" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive_planets.tres" id="4_31q88"]
+[ext_resource type="Resource" uid="uid://dl0caowb56gk4" path="res://resources/planets/BodyInteractions/hates_ice_planets.tres" id="5_4766i"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="6_mxawp"]
+[ext_resource type="Resource" uid="uid://dpui4n7saeq6c" path="res://resources/planets/BodyInteractions/hates_flees_very_close_proximity.tres" id="7_n0wr3"]
+
+[sub_resource type="Gradient" id="Gradient_henri"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.69411767, 0.6666667, 0.6313726, 1, 0.3071, 0.37, 0.36580667, 1, 0.3071, 0.37, 0.36580667, 0)
+
+[node name="Lil Charron" unique_id=1609519883 instance=ExtResource("1_8ot5m")]
+visibility_layer = 1
+body_type = 400
+face_type = 2
+ring_type = 1
+interactions = Array[ExtResource("2_b6vur")]([ExtResource("3_wyqv0"), ExtResource("4_31q88"), ExtResource("5_4766i"), ExtResource("6_mxawp"), ExtResource("7_n0wr3")])
+lore = "Scared of contact, especially warm ones."
+face_offset = Vector2(0, 5.96)
+face_rotation = 0.07499999999999996
+ring_scale = 0.763
+ring_flip = true
+spawning_distance = 400.0
+light_color = Color(0.83, 0.73538, 0.6806, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.83, 0.73538, 0.6806, 1)
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+width = 8.0
+gradient = SubResource("Gradient_henri")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+animation = &"atmosphere_ice"
+frame_progress = 0.13803168
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+animation = &"gas_body_tiny_neutral"
+frame_progress = 0.1245326
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+position = Vector2(0, 5.96)
+rotation = 0.075
+animation = &"bubu_neutral"
+frame_progress = 0.1245326
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+visible = true
+scale = Vector2(0.192276, 0.192276)
+frame_progress = 0.57985204
+flip_h = true
