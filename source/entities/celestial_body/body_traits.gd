@@ -35,39 +35,49 @@ enum Satelites {
 
 
 func init_from_starting_configuration(planet: CelestialBody) -> void:
+	planet_type = get_planet_type_from_celestial_body(planet)
+	size = get_size_from_celestial_body(planet)
+	satelite = get_satelite_from_celestial_body(planet)
+
+
+static func get_planet_type_from_celestial_body(planet: CelestialBody) -> PlanetTypes:
 	var enum_name: String = CelestialBody.BodyTypes.find_key(planet.body_type).to_lower()
-	
 	if enum_name.contains("sun"):
-		planet_type = PlanetTypes.SUN
+		return PlanetTypes.SUN
 	elif enum_name.contains("water"):
-		planet_type = PlanetTypes.HOSPITABLE
+		return PlanetTypes.HOSPITABLE
 	elif enum_name.contains("fire"):
-		planet_type = PlanetTypes.FIRE
+		return PlanetTypes.FIRE
 	elif enum_name.contains("gas"):
-		planet_type = PlanetTypes.GAS
+		return PlanetTypes.GAS
 	elif enum_name.contains("ice"):
-		planet_type = PlanetTypes.ICE
+		return PlanetTypes.ICE
 	elif enum_name.contains("radioactive"):
-		planet_type = PlanetTypes.RADIOACTIVE
+		return PlanetTypes.RADIOACTIVE
 	elif enum_name.contains("barren"):
-		planet_type = PlanetTypes.BARREN
-	
+		return PlanetTypes.BARREN
+	return PlanetTypes.NONE
+
+static func get_size_from_celestial_body(planet: CelestialBody) -> Sizes:
+	var enum_name: String = CelestialBody.BodyTypes.find_key(planet.body_type).to_lower()
 	if enum_name.contains("tiny"):
-		size = Sizes.SMALL
+		return Sizes.SMALL
 	elif enum_name.contains("senior"):
-		size = Sizes.BIG
+		return Sizes.BIG
 	else:
-		size = Sizes.AVERAGE
-	
-	var moon_amount := planet.moons.get_children().size()
+		return Sizes.AVERAGE
+
+static func get_satelite_from_celestial_body(planet: CelestialBody) -> Satelites:
+	var moon_amount: int = planet.find_child("Moons").get_children().size()
 	if moon_amount > 1:
-		satelite = Satelites.MANY_MOONS
+		return Satelites.MANY_MOONS
 	elif moon_amount > 0:
-		satelite = Satelites.MOON
-	elif planet._body_parts.rings.visible:
-		satelite = Satelites.RING
+		return Satelites.MOON
+	elif planet.find_child("Rings").visible:
+		return Satelites.RING
 	else:
-		satelite = Satelites.NONE
+		return Satelites.NONE
+
 
 func trait_to_mask() -> int:
 	var res:int = 0
