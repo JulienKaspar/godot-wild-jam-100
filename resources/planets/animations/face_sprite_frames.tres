@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c1p6b0faww3kn" path="res://assets/celestial_bodies/animations/faces/jules_neutral/jules_neutral_0000.png" id="3_qi3et"]
 [ext_resource type="Texture2D" uid="uid://ba84lxw4hc6y4" path="res://assets/celestial_bodies/animations/faces/bubu_good/bubu_good_0000.png" id="3_r6ohh"]
 [ext_resource type="Texture2D" uid="uid://vvi4j8d53qe2" path="res://assets/celestial_bodies/animations/faces/bubu_neutral/bubu_neutral_0000.png" id="4_87mou"]
+[ext_resource type="Texture2D" uid="uid://b7r22fcd3jst8" path="res://assets/celestial_bodies/animations/faces/bubu_good/bubu_good_0002.png" id="4_dhgrj"]
 [ext_resource type="Texture2D" uid="uid://bvrvdnepj85fk" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0000.png" id="5_3yfm8"]
 [ext_resource type="Texture2D" uid="uid://ctxwx1gegp0xu" path="res://assets/celestial_bodies/animations/faces/heloise_neutral/heloise_neutral_0000.png" id="5_ekc72"]
 [ext_resource type="Texture2D" uid="uid://b1g68fg5gbya6" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0000.png" id="5_osk7o"]
@@ -14,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ccc0t22hitrda" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0001.png" id="6_0i550"]
 [ext_resource type="Texture2D" uid="uid://rbeu285y06qn" path="res://assets/celestial_bodies/animations/faces/hugo_bad/hugo_bad_0005.png" id="6_04stk"]
 [ext_resource type="Texture2D" uid="uid://cci7vfv15poc5" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0003.png" id="6_upgs7"]
-[ext_resource type="Texture2D" uid="uid://bdi37yxittlxn" path="res://assets/celestial_bodies/animations/faces/henri_bad/henri_bad_0000.png" id="6_yg4vv"]
+[ext_resource type="Texture2D" uid="uid://c1pohgcrxnkq0" path="res://assets/celestial_bodies/animations/faces/bubu_neutral/bubu_neutral_0002.png" id="6_yg4vv"]
 [ext_resource type="Texture2D" uid="uid://mi8l0fpo31fc" path="res://assets/celestial_bodies/animations/faces/henri_good/henri_good_0000.png" id="7_04stk"]
 [ext_resource type="Texture2D" uid="uid://cj7ntto2t67jo" path="res://assets/celestial_bodies/animations/faces/hugo_good/hugo_good_0000.png" id="7_aqg40"]
 [ext_resource type="Texture2D" uid="uid://ch4rjqgg0obip" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0002.png" id="7_boi0x"]
@@ -42,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://bjuhj78bhkhep" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0002.png" id="17_ofcti"]
 [ext_resource type="Texture2D" uid="uid://dlwmjsdssu70o" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0005.png" id="18_0ni2b"]
 [ext_resource type="Texture2D" uid="uid://c2gkx8dg67yhg" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0003.png" id="18_0qh4c"]
+[ext_resource type="Texture2D" uid="uid://bdi37yxittlxn" path="res://assets/celestial_bodies/animations/faces/henri_bad/henri_bad_0000.png" id="18_8gi1o"]
 [ext_resource type="Texture2D" uid="uid://dy6afm7ywy7h" path="res://assets/celestial_bodies/animations/faces/josephine_jollified/josephine_jollified_0004.png" id="19_47cx2"]
 [ext_resource type="Texture2D" uid="uid://drh2f1jivn5pj" path="res://assets/celestial_bodies/animations/faces/louis_bad/louis_bad_0000.png" id="19_c0mqw"]
 [ext_resource type="Texture2D" uid="uid://boigp4nen0csj" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0006.png" id="19_r3spi"]
@@ -76,18 +78,24 @@ animations = [{
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("3_r6ohh")
+}, {
+"duration": 2.0,
+"texture": ExtResource("4_dhgrj")
 }],
 "loop": 1,
 "name": &"bubu_good",
-"speed": 30.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("4_87mou")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_yg4vv")
 }],
 "loop": 1,
 "name": &"bubu_neutral",
-"speed": 30.0
+"speed": 3.0
 }, {
 "frames": [],
 "loop": 1,
@@ -144,7 +152,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("6_yg4vv")
+"texture": ExtResource("18_8gi1o")
 }],
 "loop": 1,
 "name": &"henri_bad",
@@ -379,10 +387,10 @@ animations = [{
 "duration": 3.0,
 "texture": ExtResource("7_xeiv5")
 }, {
-"duration": 4.0,
+"duration": 3.0,
 "texture": ExtResource("8_0mktt")
 }],
 "loop": 1,
 "name": &"sun_screaming",
-"speed": 10.0
+"speed": 12.0
 }]
