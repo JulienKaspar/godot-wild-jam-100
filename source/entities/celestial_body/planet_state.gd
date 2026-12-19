@@ -77,21 +77,22 @@ func _process(delta: float):
 		var original_mood := mood_meter
 		var drain_speed := 0.02
 		var planets : Array[Node] = Game.level.planets.get_children()
-		var sad_planet := false
+		var planet_count := planets.size()
 		var mood_weight := 0
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
 			if body.state.mood_meter < -0.9:
 				mood_weight -= 1
-				sad_planet = true
 			if body.state.mood_meter > 0.9:
 				mood_weight += 1
-
-		if sad_planet:
-			mood_meter -= drain_speed *  physics_delta
-		elif mood_weight > 0:
-			mood_meter += drain_speed * physics_delta
+		
+		if mood_weight == 0:
+			pass
+		elif mood_weight < planet_count * 0.333:
+			mood_meter -= drain_speed * physics_delta
+		elif mood_weight == planet_count:
+			mood_meter += (drain_speed * 3.0) * physics_delta
 
 		# Hacky re-implementatino of the reaction system, 
 		# since the sun's mood changes are not a BodyInteraction, but they display emotes similarly.
