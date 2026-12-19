@@ -44,6 +44,7 @@ enum RingTypes {
 	None = 0,
 	PINK_RING = 1,
 	SPARKLY_ICE_RING = 2,
+	SPARKLY_MILITARY_SPACE_POTATO_RING = 3,
 }
 enum Atmospheres {
 	NONE = 0,
