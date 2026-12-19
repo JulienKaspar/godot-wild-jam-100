@@ -1,5 +1,7 @@
 extends Camera2D
 
+class_name ZoomyCam
+
 const ZOOM_MIN := 0.4
 const ZOOM_MAX := 2.0
 
@@ -26,6 +28,7 @@ const UI_WIDTH := 480.0
 const WASD_SPEED = 1000
 const WASD_MULT = 3
 var timestamp_last_camera_input:= 0.0
+var player_controled := true
 
 const DRAG_MICE = [MouseButton.MOUSE_BUTTON_RIGHT, MouseButton.MOUSE_BUTTON_MIDDLE]
 var prev_mouse_pos: Vector2
@@ -77,46 +80,47 @@ func _process(delta: float) -> void:
 
 		goal_offset += last_zoom_position * screen_size / 2.0 * (1.0 / prev_zoom - 1.0 / zoom.x)
 
-	### WASD
-	var move_x = Input.get_axis("move_cam_left", "move_cam_right")
-	var move_y = Input.get_axis("move_cam_up", "move_cam_down")
-	
-	var wasd_speed = WASD_SPEED
-	var is_controller_input = fmod(move_x, 1.0) != 0.0
-	if Input.is_action_pressed("faster") or is_controller_input:
-		wasd_speed *= WASD_MULT
-	if absf(move_x + move_y) > 0.1:
-		update_input_timestamp()
-	goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
-
-	var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
-	goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
-
-	var any_mouse_drag = false
-	for mouse in DRAG_MICE:
-		if Input.is_mouse_button_pressed(mouse):
-			any_mouse_drag = true
+	if player_controled:
+		### WASD
+		var move_x = Input.get_axis("move_cam_left", "move_cam_right")
+		var move_y = Input.get_axis("move_cam_up", "move_cam_down")
+		
+		var wasd_speed = WASD_SPEED
+		var is_controller_input = fmod(move_x, 1.0) != 0.0
+		if Input.is_action_pressed("faster") or is_controller_input:
+			wasd_speed *= WASD_MULT
+		if absf(move_x + move_y) > 0.1:
 			update_input_timestamp()
+		goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
 
-	if any_mouse_drag:
-		### MOUSE DRAG
-		goal_offset -= get_mouse_delta()
-		prev_mouse_pos = get_viewport().get_mouse_position()
-	elif edge_scroll_enabled:
-		### EDGE SCROLL
-		var speed_factor := 0.0
-		if mouse_ratio.x < -1.0 + EDGE_SIZE:
-			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
-		elif mouse_ratio.x > 1.0 - EDGE_SIZE:
-			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
-		elif mouse_ratio.y < -1.0 + EDGE_SIZE:
-			speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
-		elif mouse_ratio.y > 1.0 - EDGE_SIZE:
-			speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
+		var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
+		goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
-		if speed_factor > 0.0:
-			speed_factor = clamp(speed_factor, 0.0, 1.0)
-			goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
+		var any_mouse_drag = false
+		for mouse in DRAG_MICE:
+			if Input.is_mouse_button_pressed(mouse):
+				any_mouse_drag = true
+				update_input_timestamp()
+
+		if any_mouse_drag:
+			### MOUSE DRAG
+			goal_offset -= get_mouse_delta()
+			prev_mouse_pos = get_viewport().get_mouse_position()
+		elif edge_scroll_enabled:
+			### EDGE SCROLL
+			var speed_factor := 0.0
+			if mouse_ratio.x < -1.0 + EDGE_SIZE:
+				speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.x)
+			elif mouse_ratio.x > 1.0 - EDGE_SIZE:
+				speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.x)
+			elif mouse_ratio.y < -1.0 + EDGE_SIZE:
+				speed_factor = inverse_lerp(-1.0 + EDGE_SIZE, -1.0, mouse_ratio.y)
+			elif mouse_ratio.y > 1.0 - EDGE_SIZE:
+				speed_factor = inverse_lerp(1.0 - EDGE_SIZE, 1.0, mouse_ratio.y)
+
+			if speed_factor > 0.0:
+				speed_factor = clamp(speed_factor, 0.0, 1.0)
+				goal_offset += mouse_ratio * lerp(EDGE_SPEED_MIN, EDGE_SPEED_MAX, pow(speed_factor, 2)) * delta
 
 	# Center the view in the part of the screen that isn't covered by the SideColumn.
 	position.x = UI_WIDTH / 2.0 / zoom.x
@@ -141,6 +145,13 @@ func _process(delta: float) -> void:
 
 	offset += offset_delta.normalized() * offset_hurry * delta
 
+func pan_to(dest:Vector2, acceptable_radius:float):
+	# Set the goal
+	goal_offset = dest
+	
+	# Wait that we reach the goal
+	while (goal_offset.distance_to(offset) > acceptable_radius):
+		await get_tree().create_timer(0.1).timeout
 
 func update_input_timestamp():
 	timestamp_last_camera_input = Time.get_ticks_msec()

@@ -338,6 +338,9 @@ func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
 	Game.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
 
+func explode():
+	await _body_parts.play_animation("screaming", 1000)
+	await get_tree().create_timer(3).timeout
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
 ## Passes the relevent information on.

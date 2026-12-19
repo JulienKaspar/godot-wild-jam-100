@@ -36,7 +36,9 @@ extends HBoxContainer
 	set(value):
 		emote = value
 		if emote_sprite:
-			BodyParts._play_if_exists(emote_sprite, BodyParts.get_emote_name(value))
+			var sprite_name := BodyParts.get_emote_name(value)
+			if emote_sprite and emote_sprite.sprite_frames.has_animation(sprite_name):
+				emote_sprite.play(sprite_name)
 
 func _ready():
 	update()

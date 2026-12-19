@@ -22,6 +22,7 @@ script = ExtResource("1_uyvue")
 environment = SubResource("Environment_qkuhj")
 
 [node name="ZoomyCam" parent="." unique_id=109402963 instance=ExtResource("1_qkuhj")]
+unique_name_in_owner = true
 
 [node name="ClickDrag" parent="." unique_id=104409597 instance=ExtResource("2_2a4ee")]
 visible = false

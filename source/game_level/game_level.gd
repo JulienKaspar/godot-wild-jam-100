@@ -12,6 +12,11 @@ var game_speed := 1.0
 @onready var sun: CelestialBody = %Sun
 @onready var solver: OrbitSolver = %OrbitSolver
 @onready var planet_spawner: PlanetSpawner = %PlanetSpawner
+@onready var zoomy_cam: ZoomyCam = %ZoomyCam
+
+@export var camera_pan_accept_radius:float = 100.0
+
+var game_over_playing:bool = false
 
 func set_physics_speed(speed: float):
 	solver.dt_mult = speed
@@ -37,6 +42,14 @@ func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
 	Game.level = self
 	Game.game_state = Game.GameState.PLAYING
+	Game.ui.side_column.show_planet_in_ui(sun)
+
+func _death_anim():
+	game_over_playing = true
+	await zoomy_cam.pan_to(sun.global_position, camera_pan_accept_radius)
+	await sun.explode()
+	Game.game_over()
+	game_over_playing = false
 
 func _process(_delta: float) -> void:
 	if not planet_spawner: return
@@ -47,5 +60,5 @@ func _process(_delta: float) -> void:
 		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
 		planet_spawner.prepare_next_spawn()
 		
-	if is_equal_approx(sun_happiness, -1.0) and Game.game_state == Game.GameState.PLAYING:
-		Game.game_over()
+	if !game_over_playing and is_equal_approx(sun_happiness, -1.0) and Game.game_state == Game.GameState.PLAYING:
+		_death_anim()
