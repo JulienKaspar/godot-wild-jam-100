@@ -5,10 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="2_gjcxt"]
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="10_mefaf"]
 
-[node name="GameLevel3" type="Node2D" unique_id=615979922 node_paths=PackedStringArray("orbit_solver")]
+[node name="GameLevel3" type="Node2D" unique_id=615979922]
 visibility_layer = 5
 script = ExtResource("1_ilp1r")
-orbit_solver = NodePath("OrbitSolver")
 metadata/_custom_type_script = "uid://do3dew46ybfw5"
 
 [node name="PlanetSpawner" parent="." unique_id=1901585574 instance=ExtResource("10_mefaf")]

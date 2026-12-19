@@ -122,8 +122,11 @@ func init_atmpshere_type(type: CelestialBody.Atmospheres) -> void:
 		play_animation("neutral")
 
 
-func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String) -> void:
-	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation_name):
+func _play_if_exists(sprite: AnimatedSprite2D, animation_name: String, must_exist=false) -> void:
+	var exists = sprite.sprite_frames.has_animation(animation_name)
+	if must_exist and not exists:
+		assert(false, "Animation missing: " + animation_name)
+	if sprite.sprite_frames and exists:
 		sprite.play(animation_name)
 		if sprite.sprite_frames.get_animation_loop_mode(animation_name) == sprite.sprite_frames.LoopMode.LOOP_NONE:
 			await sprite.animation_finished
@@ -188,7 +191,7 @@ func play_emote(animation_name: String) -> void:
 		.set_ease(Tween.EASE_IN)
 	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
 		.set_ease(Tween.EASE_OUT)
-	_play_if_exists(emotes, animation_name)
+	_play_if_exists(emotes, animation_name, true)
 
 static func get_emote_name(emote: EmoteTypes) -> String:
 	return EmoteTypes.find_key(emote).to_lower()

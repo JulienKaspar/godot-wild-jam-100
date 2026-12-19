@@ -1079,3 +1079,7 @@ bus = &"UI"
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1107655106]
 bus = &"SFX"
+
+[node name="EmoteCooldown" type="Timer" parent="." unique_id=1019425793]
+wait_time = 10.0
+one_shot = true

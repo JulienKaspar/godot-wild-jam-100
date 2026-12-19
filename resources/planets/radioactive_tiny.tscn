@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="4_e2b4n"]
 [ext_resource type="Resource" uid="uid://cglm0vrelw72k" path="res://resources/planets/BodyInteractions/likes_all_others.tres" id="4_p88ue"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="5_5tub8"]
-[ext_resource type="Resource" uid="uid://bd2weq6tukngd" path="res://resources/planets/BodyInteractions/likes_fighting_others.tres" id="5_e2b4n"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -16,7 +15,7 @@ color_tint = Color(0.85, 1, 0.96999997, 1)
 body_type = 600
 face_type = 2
 atmosphere_type = 3
-interactions = Array[ExtResource("2_5tub8")]([ExtResource("4_p88ue"), ExtResource("4_e2b4n"), ExtResource("5_e2b4n")])
+interactions = Array[ExtResource("2_5tub8")]([ExtResource("4_p88ue"), ExtResource("4_e2b4n")])
 lore = "Overactive, overexcited and easily aggrevated.."
 atmosphere_scale = 1.026
 spawning_distance = 900.0

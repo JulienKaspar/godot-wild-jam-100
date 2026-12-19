@@ -6,7 +6,6 @@
 [ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="3_b6vur"]
 [ext_resource type="Resource" uid="uid://byg13b542rpnj" path="res://resources/planets/BodyInteractions/likes_seeks_ice_planets.tres" id="4_x8qe3"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="6_mxawp"]
-[ext_resource type="Resource" uid="uid://dpui4n7saeq6c" path="res://resources/planets/BodyInteractions/hates_flees_very_close_proximity.tres" id="7_n0wr3"]
 
 [sub_resource type="Gradient" id="Gradient_henri"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -19,7 +18,7 @@ body_type = 400
 face_type = 2
 ring_type = 1
 atmosphere_type = 0
-interactions = Array[ExtResource("2_b6vur")]([ExtResource("3_b6vur"), ExtResource("3_8ot5m"), ExtResource("4_x8qe3"), ExtResource("6_mxawp"), ExtResource("7_n0wr3")])
+interactions = Array[ExtResource("2_b6vur")]([ExtResource("3_b6vur"), ExtResource("3_8ot5m"), ExtResource("4_x8qe3"), ExtResource("6_mxawp")])
 lore = "Scared of contact, especially warm ones."
 face_offset = Vector2(0, 5.96)
 face_rotation = 0.07499999999999996
