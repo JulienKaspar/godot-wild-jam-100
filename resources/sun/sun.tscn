@@ -5,18 +5,18 @@
 [ext_resource type="Resource" uid="uid://cviqoryl8i2oh" path="res://resources/sun/body_interactions/sun_slap.tres" id="3_05twe"]
 
 [node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
+atmosphere_type = 5
+initial_velocity = Vector2(0, 0)
+sun_interaction = null
+light_radius = 50.0
+light_color = Color(0.89, 0.86226165, 0.79209995, 1)
 body_type = 0
 face_type = 0
-atmosphere_type = 5
 interactions = Array[ExtResource("2_loqkw")]([ExtResource("3_05twe")])
 lore = "The star and center of the event."
 gender = "Female"
 atmosphere_scale = 2.0
-initial_velocity = Vector2(0, 0)
-sun_interaction = null
 draggable = false
-light_radius = 50.0
-light_color = Color(0.89, 0.86226165, 0.79209995, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.89, 0.86226165, 0.79209995, 1)

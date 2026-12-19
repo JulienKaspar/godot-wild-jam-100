@@ -173,7 +173,8 @@ func play_sun_slap() -> void:
 	Audio.play_sfx_sun_slap(get_parent())
 	sun_slap.show()
 	sun_slap.play("slap_anim")
-
+	await sun_slap.animation_finished
+	sun_slap.hide()
 
 func stop_emotes() -> void:
 	if _emote_tween:
@@ -186,16 +187,6 @@ func stop_emotes() -> void:
 		emotes.stop()
 		emotes.hide()
 	)
-
-static func get_emote_name(emote: EmoteTypes):
-	return EmoteTypes.find_key(emote).to_lower()
-
-func play_sun_slap() -> void:
-	sun_slap.show()
-	sun_slap.play("slap_anim")
-	await sun_slap.animation_finished
-	sun_slap.hide()
-
 
 func _hover_over_start() -> void:
 	if planet.state._is_sun(): return
