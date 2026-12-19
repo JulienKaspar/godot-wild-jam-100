@@ -10,7 +10,8 @@ enum PlanetTypes {
 	FIRE = 6,
 	ICE = 7,
 	SUN = 8,
-	MAX = 9 # Last value of this enum
+	BARREN = 9,
+	MAX = 10 # Last value of this enum
 }
 enum Sizes {
 	NONE = 0,
@@ -48,6 +49,8 @@ func init_from_starting_configuration(planet: CelestialBody) -> void:
 		planet_type = PlanetTypes.ICE
 	elif enum_name.contains("radioactive"):
 		planet_type = PlanetTypes.RADIOACTIVE
+	elif enum_name.contains("barren"):
+		planet_type = PlanetTypes.BARREN
 	
 	if enum_name.contains("tiny"):
 		size = Sizes.SMALL
