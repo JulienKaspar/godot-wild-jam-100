@@ -14,6 +14,7 @@ colors = PackedColorArray(0.69411767, 0.6666667, 0.6313726, 1, 0.3071, 0.37, 0.3
 
 [node name="Lil Charron" unique_id=1609519883 instance=ExtResource("1_8ot5m")]
 visibility_layer = 1
+color_tint = Color(1, 0.84000003, 0.8426666, 1)
 body_type = 400
 face_type = 2
 ring_type = 1
@@ -30,7 +31,6 @@ light_color = Color(0.83, 0.73538, 0.6806, 1)
 color = Color(0.83, 0.73538, 0.6806, 1)
 
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
-width = 8.0
 gradient = SubResource("Gradient_henri")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
@@ -38,17 +38,18 @@ animation = &"atmosphere_ice"
 frame_progress = 0.13803168
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+modulate = Color(1, 0.84000003, 0.8426666, 1)
 animation = &"gas_body_tiny_neutral"
-frame_progress = 0.1245326
+frame_progress = 0.94699854
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, 5.96)
 rotation = 0.075
 animation = &"bubu_neutral"
-frame_progress = 0.1245326
+frame_progress = 0.94699854
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 scale = Vector2(0.192276, 0.192276)
-frame_progress = 0.57985204
+frame_progress = 0.87431854
 flip_h = true

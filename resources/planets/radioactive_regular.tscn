@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://buefvkucq8msb"]
 
-[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_hm1ey"]
-[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_p12pm"]
-[ext_resource type="Resource" uid="uid://c6yxm6hvxj8mb" path="res://resources/planets/BodyInteractions/flees_all_others.tres" id="3_1sqsx"]
-[ext_resource type="Resource" uid="uid://cglm0vrelw72k" path="res://resources/planets/BodyInteractions/likes_all_others.tres" id="4_hgm5t"]
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_455vr"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_2gi45"]
+[ext_resource type="Resource" uid="uid://c6yxm6hvxj8mb" path="res://resources/planets/BodyInteractions/flees_all_others.tres" id="3_nxeji"]
+[ext_resource type="Resource" uid="uid://cglm0vrelw72k" path="res://resources/planets/BodyInteractions/likes_all_others.tres" id="4_kjgut"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.69092005, 0.92, 0.15640002, 1, 0.1502417, 0.55, 0.06050001, 1, 0.55, 0.068658344, 0.06050001, 0)
 
-[node name="Chloe" unique_id=1609519883 instance=ExtResource("1_hm1ey")]
+[node name="Chloe" unique_id=1609519883 instance=ExtResource("1_455vr")]
 body_type = 6
 face_type = 8
 atmosphere_type = 3
-interactions = Array[ExtResource("2_p12pm")]([ExtResource("3_1sqsx"), ExtResource("4_hgm5t")])
+interactions = Array[ExtResource("2_2gi45")]([ExtResource("3_nxeji"), ExtResource("4_kjgut")])
 lore = "A conflicted teenager."
 atmosphere_scale = 1.11
 spawning_distance = 900.0
@@ -33,12 +33,12 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.27972, 0.27972)
 animation = &"atmosphere_radioactive_glow"
-frame_progress = 0.21635534
+frame_progress = 0.101305224
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"radioactive_body_adult_neutral"
-frame_progress = 0.5745902
+frame_progress = 0.45953935
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"heloise_neutral"
-frame_progress = 0.5745902
+frame_progress = 0.45953935

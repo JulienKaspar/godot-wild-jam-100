@@ -14,6 +14,7 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 
 [node name="Tess" unique_id=1609519883 instance=ExtResource("1_r58ei")]
 visibility_layer = 1
+color_tint = Color(0.66999996, 1, 0.8955, 1)
 body_type = 300
 face_type = 2
 atmosphere_type = 4
@@ -33,12 +34,13 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.19026001, 0.19026001)
 animation = &"atmosphere_fire"
-frame_progress = 0.7375478
+frame_progress = 0.17456485
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+modulate = Color(0.66999996, 1, 0.8955, 1)
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.6388238
+frame_progress = 0.2116525
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.17914219
+frame_progress = 0.6161607

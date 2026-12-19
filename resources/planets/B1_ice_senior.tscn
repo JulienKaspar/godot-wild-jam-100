@@ -29,23 +29,24 @@ light_color = Color(0.33192214, 0.6935605, 0.8240915, 1)
 color = Color(0.33192214, 0.6935605, 0.8240915, 1)
 
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
+width = 8.0
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 visible = true
 scale = Vector2(0.388836, 0.388836)
 animation = &"atmosphere_ice"
-frame_progress = 0.61183417
+frame_progress = 0.5763378
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_senior_neutral"
-frame_progress = 0.5322356
+frame_progress = 0.26083824
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"marguerite_neutral"
-frame_progress = 0.61183417
+frame_progress = 0.5763378
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 animation = &"sparkly_ice_ring"
-frame_progress = 0.21479626
+frame_progress = 0.095787875
