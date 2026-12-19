@@ -348,7 +348,7 @@ func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 
 ## Triggered every frame where a body interaction is happening with this celestial body.
 ## Passes the relevent information on.
-func interaction_found(interaction: BodyInteraction) -> void:
+func interaction_found(_body_a:CelestialBody, _body_b:CelestialBody, interaction: BodyInteraction) -> void:
 	if interaction.reaction:
 		state.receive_body_interaction(interaction)
 	if interaction.emote:
