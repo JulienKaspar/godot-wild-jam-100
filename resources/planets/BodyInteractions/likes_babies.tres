@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://b1881qylnvvi2"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_jkdee"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_ew1xi"]
+
+[sub_resource type="Resource" id="Resource_5547o"]
+script = ExtResource("2_ew1xi")
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_jkdee")
+trait_any = Array[ExtResource("2_ew1xi")]([SubResource("Resource_5547o")])
+strength = 0.0
+reaction = 3
+emote = 4
+title = "So Cute!"
+description = "Loves babies!"
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

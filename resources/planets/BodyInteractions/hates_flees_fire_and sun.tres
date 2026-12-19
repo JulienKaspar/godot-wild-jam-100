@@ -1,22 +1,22 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cc2u5b74q3jvq"]
 
-[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_51shc"]
-[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_bre3t"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_bybgv"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aqccm"]
 
 [sub_resource type="Resource" id="Resource_8bpli"]
 resource_local_to_scene = true
-script = ExtResource("2_bre3t")
+script = ExtResource("2_aqccm")
 planet_type = 6
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [sub_resource type="Resource" id="Resource_lrv8v"]
-script = ExtResource("2_bre3t")
+script = ExtResource("2_aqccm")
 planet_type = 8
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
-script = ExtResource("1_51shc")
-trait_any = Array[ExtResource("2_bre3t")]([SubResource("Resource_8bpli"), SubResource("Resource_lrv8v")])
+script = ExtResource("1_bybgv")
+trait_any = Array[ExtResource("2_aqccm")]([SubResource("Resource_8bpli"), SubResource("Resource_lrv8v")])
 strength = -1.0
 reaction = 3
 emote = 8

@@ -12,6 +12,6 @@ script = ExtResource("1_byyau")
 trait_any = Array[ExtResource("2_p25y1")]([SubResource("Resource_khv18")])
 strength = -1.0
 emote = 16
-title = "Opinionated"
+title = "Introverted."
 description = "Keeps distance to others."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

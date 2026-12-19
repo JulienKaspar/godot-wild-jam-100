@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="4_xy7ku"]
 [ext_resource type="Resource" uid="uid://dpcpyiivhg7xv" path="res://resources/planets/BodyInteractions/likes_seeks_gas_planets.tres" id="5_csmyn"]
 [ext_resource type="Resource" uid="uid://dl0caowb56gk4" path="res://resources/planets/BodyInteractions/hates_ice_planets.tres" id="6_wadjv"]
+[ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="7_owyaj"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -16,7 +17,8 @@ visibility_layer = 1
 body_type = 300
 face_type = 2
 atmosphere_type = 4
-interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("6_wadjv")])
+interactions = Array[ExtResource("2_2u2u4")]([ExtResource("3_la5km"), ExtResource("4_xy7ku"), ExtResource("5_csmyn"), ExtResource("6_wadjv"), ExtResource("7_owyaj")])
+lore = "Needs warmth (or anything that can be set ablaze)"
 atmosphere_scale = 0.755
 spawning_distance = 800.0
 light_color = Color(0.83, 0.65072, 0.5312, 1)
@@ -31,12 +33,12 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.19026001, 0.19026001)
 animation = &"atmosphere_fire"
-frame_progress = 0.9347963
+frame_progress = 0.7375478
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.33837283
+frame_progress = 0.6388238
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.3763902
+frame_progress = 0.17914219
