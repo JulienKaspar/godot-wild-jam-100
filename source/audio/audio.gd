@@ -112,7 +112,7 @@ func play_ui_audio(index: UI_SOUNDS, pitch: float) -> void:
 func play_ui_focus():
 	play_ui_audio(UI_SOUNDS.BUTTON_PRESSED, randf_range(0.8, 1.6))
 	
-var drag_stream: float = 0
+var drag_stream: int = 0
 var last_game_speed: float = 1.0
 
 func init_planet_drag(planet: CelestialBody):

@@ -6,7 +6,11 @@ const day_length := 30.0 ## Total daytime in seconds. Same amount of time for th
 var overall_happiness: float
 var day_time: float
 
-var game_speed := 1.0
+var game_speed: float:
+	get:
+		return solver.dt_mult
+	set(value):
+		solver.dt_mult = value
 
 @onready var planets: Node2D = %Planets
 @onready var sun: CelestialBody = %Sun
@@ -26,16 +30,12 @@ func speed_button_click(button: TextureButton):
 		return
 	match button.get_meta("ButtonName"):
 		"PauseButton":
-			set_physics_speed(0.0)
 			game_speed = 0.0
 		"Speed1Button":
-			set_physics_speed(1.0)
 			game_speed = 0.4
 		"Speed2Button":
-			set_physics_speed(3.0)
 			game_speed = 1.5
 		"Speed3Button":
-			set_physics_speed(8.0)
 			game_speed = 8.0
 
 func _ready():
@@ -56,6 +56,9 @@ func _process(_delta: float) -> void:
 	
 	var sun_happiness := sun.state.mood_meter
 	
+	if sun_happiness == 1.0 and planet_spawner.visible:
+		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
+		planet_spawner.spawn_planet(Vector2(50, 50))
 	if sun_happiness == 1.0 and planet_spawner.ready_to_spawn():
 		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
 		planet_spawner.prepare_next_spawn()

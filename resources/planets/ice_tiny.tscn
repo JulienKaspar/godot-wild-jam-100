@@ -3,12 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_iks01"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_fucmv"]
 [ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_fdk5g"]
-[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_8185m"]
-[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_fdk5g"]
+[ext_resource type="Resource" uid="uid://b1881qylnvvi2" path="res://resources/planets/BodyInteractions/likes_babies.tres" id="3_iks01"]
 [ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="5_8m7so"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="6_i15ub"]
 [ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_k81yl"]
-[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="8_fucmv"]
 
 [sub_resource type="Gradient" id="Gradient_e2b4n"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -16,11 +14,11 @@ colors = PackedColorArray(0.15640002, 0.80546016, 0.92, 1, 0.06050001, 0.1747167
 
 [node name="Fifi" unique_id=1609519883 instance=ExtResource("1_iks01")]
 visibility_layer = 1
-color_tint = Color(0.68, 1, 0.7279999, 1)
+color_tint = Color(0.81, 1, 0.83849996, 1)
 body_type = 500
 face_type = 2
 atmosphere_type = 1
-interactions = Array[ExtResource("2_fucmv")]([ExtResource("3_fdk5g"), ExtResource("4_fdk5g"), ExtResource("4_8185m"), ExtResource("5_8m7so"), ExtResource("6_i15ub"), ExtResource("7_k81yl")])
+interactions = Array[ExtResource("2_fucmv")]([ExtResource("3_iks01"), ExtResource("3_fdk5g"), ExtResource("5_8m7so"), ExtResource("6_i15ub"), ExtResource("7_k81yl")])
 lore = "Likes all the shiny things. Wants more things!"
 atmosphere_scale = 0.902
 light_color = Color(0.83, 0.65072, 0.5312, 1)
@@ -32,26 +30,19 @@ color = Color(0.83, 0.65072, 0.5312, 1)
 gradient = SubResource("Gradient_e2b4n")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
 scale = Vector2(0.22730401, 0.22730401)
 animation = &"atmosphere_ice"
-frame_progress = 0.37670955
+frame_progress = 0.2325166
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
-modulate = Color(0.68, 1, 0.7279999, 1)
+modulate = Color(0.81, 1, 0.83849996, 1)
 animation = &"ice_body_tiny_neutral"
-frame_progress = 0.50803053
+frame_progress = 0.13493352
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.37670955
+frame_progress = 0.52821904
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"
 frame_progress = 0.7900704
-
-[node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("8_fucmv")]
-tint = Color(0.61, 0.98050004, 1, 1)
-speed_multiplier = -0.37
-distance = 86.96
-angle = 60.0

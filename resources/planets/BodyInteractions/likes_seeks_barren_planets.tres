@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://c2flc3aqll8k0"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_u7k3w"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_rce8n"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_cc37g"]
+
+[sub_resource type="Resource" id="Resource_w18t3"]
+script = ExtResource("3_cc37g")
+planet_type = 9
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("2_rce8n")
+trait_any = Array[ExtResource("3_cc37g")]([SubResource("Resource_w18t3")])
+reaction = 4
+emote = 1
+title = "Terraforming"
+description = "Seeks barren planets."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"
