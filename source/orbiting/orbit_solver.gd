@@ -401,6 +401,6 @@ func _process(delta: float) -> void:
 	var tot = 0
 	for step in range(ceil(delta/cStep)):
 		for interaction in range(per_step_interaction_count[step]):
-			all_interactions[tot].interaction.on_interaction.emit()
+			all_interactions[tot].interaction.on_interaction.emit(bodies[all_interactions[tot].body_a_id].body, bodies[all_interactions[tot].body_b_id].body)
 			tot+=1
 	
