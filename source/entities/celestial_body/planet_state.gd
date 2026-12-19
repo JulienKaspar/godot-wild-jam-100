@@ -94,7 +94,6 @@ func _process(delta: float) -> void:
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta * Game.level.game_speed)
 
-
 # TODO: This is starting to get messy :D
 func _start_reaction() -> void:
 	# First check for sun slap
