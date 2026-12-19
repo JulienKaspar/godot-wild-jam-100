@@ -58,7 +58,6 @@ enum EmoteTypes {
 
 @onready var original_scale := self.scale
 
-
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
@@ -141,18 +140,29 @@ func play_animation(animation_name: String) -> void:
 
 var _emote_tween: Tween
 
-func player_kerfuffle_smoke(animation_name: String) -> void:
-	if animation_name != "kerfuffle": return
-	
-	var kerfuffle_animations := ["kerfuffle_fx_1", "kerfuffle_fx_1"]
-	
-	# TODO: This gets triggered every frame :(((
+var _kerfuffle_time_left := 0.0
+
+func kerfuffle_contact() -> void:
+	_kerfuffle_time_left = 0.5
+	if not kerfuffle.visible:
+		play_kerfuffle_smoke()
+
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint() or _kerfuffle_time_left <= 0.0:
+		return
+
+	_kerfuffle_time_left -= delta * Game.level.game_speed
+	if _kerfuffle_time_left <= 0.0:
+		kerfuffle.hide()
+
+
+func play_kerfuffle_smoke() -> void:
+	var kerfuffle_animations := ["kerfuffle_fx_1", "kerfuffle_fx_2"]
+
 	kerfuffle.show()
 	kerfuffle.play(kerfuffle_animations.pick_random())
 	kerfuffle.rotation = randf_range(-PI, PI)
 	kerfuffle.flip_h = bool(randi_range(0, 1))
-	await kerfuffle.animation_finished
-	kerfuffle.hide()
 
 func play_emote(animation_name: String) -> void:
 	if _emote_tween:
@@ -186,6 +196,7 @@ func stop_emotes() -> void:
 	_emote_tween.tween_callback(func():
 		emotes.stop()
 		emotes.hide()
+		sun_slap.hide()
 	)
 
 func _hover_over_start() -> void:
