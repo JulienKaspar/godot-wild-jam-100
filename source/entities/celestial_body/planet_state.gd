@@ -7,7 +7,7 @@ signal returned_to_neutral
 signal reacted(reaction: Reactions)
 signal stopped_reacting
 signal sun_slapped
-signal interaction_discovered(BodyInteraction)
+signal interaction_triggered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
 const mood_change_speed := 0.1
@@ -120,7 +120,7 @@ func _start_reaction() -> void:
 		if interaction.reaction == Reactions.NONE: continue
 		
 		if not interaction.has_triggered:
-			interaction_discovered.emit(interaction)
+			interaction_triggered.emit(interaction)
 
 		var reaction_name : String = Reactions.find_key(interaction.reaction)
 		reaction_name = reaction_name.to_lower()
@@ -140,7 +140,7 @@ func _start_reaction() -> void:
 			if interaction.reaction == Reactions.NONE: continue
 
 			if not interaction.has_triggered:
-				interaction_discovered.emit(interaction)
+				interaction_triggered.emit(interaction)
 
 			var reaction_name : String = Reactions.find_key(interaction.reaction)
 			reaction_name = reaction_name.to_lower()

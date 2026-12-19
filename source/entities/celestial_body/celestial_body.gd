@@ -241,7 +241,7 @@ func _ready() -> void:
 	
 	_body_parts.sun_slap_impacted.connect(_kick_body_from_slap)
 	
-	state.interaction_discovered.connect(on_interaction_discovered)
+	state.interaction_triggered.connect(on_interaction_triggered)
 
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
@@ -262,7 +262,7 @@ func on_zoom_change(new_zoom: float):
 	if new_zoom < 1.0:
 		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
-func on_interaction_discovered(interaction: BodyInteraction):
+func on_interaction_triggered(interaction: BodyInteraction):
 	interaction.has_triggered = true
 	Game.ui.side_column.show_planet_in_ui(self)
 
