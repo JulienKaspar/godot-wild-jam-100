@@ -52,6 +52,7 @@ enum Atmospheres {
 	ATMOSPHERE_RADIOACTIVE_GLOW = 3,
 	ATMOSPHERE_FIRE = 4,
 	ATMOSPHERE_SUN = 5,
+	ATMOSPHERE_WATER = 6,
 }
 
 # Configuration
@@ -83,6 +84,7 @@ enum Atmospheres {
 			_body_parts.init_atmpshere_type(value)
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
+@export_enum("Male", "Female") var gender := "Male"
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:

@@ -22,7 +22,7 @@ interactions = Array[ExtResource("2_b0jds")]([ExtResource("3_b0jds"), ExtResourc
 lore = "Old general who hates the youth."
 face_offset = Vector2(0, -6.295)
 face_scale = 0.958
-atmosphere_scale = 1.546
+atmosphere_scale = 1.505
 ring_rotation = 0.54
 ring_scale = 0.95
 ring_flip = true
@@ -39,26 +39,25 @@ visible = false
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-visible = true
-scale = Vector2(0.38959202, 0.38959202)
+scale = Vector2(0.37926, 0.37926)
 animation = &"atmosphere_fire"
-frame_progress = 0.34846547
+frame_progress = 0.9046282
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.65, 1, 0.83666664, 1)
 animation = &"fire_body_senior_neutral"
-frame_progress = 0.43674058
+frame_progress = 0.9929036
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, -6.295)
 scale = Vector2(0.241416, 0.241416)
 animation = &"henri_neutral"
-frame_progress = 0.37536526
+frame_progress = 0.7124228
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = 0.54
 scale = Vector2(0.2394, 0.2394)
 animation = &"sparkly_ice_ring"
-frame_progress = 0.80990624
+frame_progress = 0.55145144
 flip_h = true
