@@ -16,6 +16,7 @@ colors = PackedColorArray(0.69411767, 0.6666667, 0.6313726, 1, 0.3071, 0.37, 0.3
 visibility_layer = 1
 body_type = 40
 face_type = 4
+atmosphere_type = 0
 interactions = Array[ExtResource("2_is33o")]([ExtResource("3_pttdg"), ExtResource("4_wfu58"), ExtResource("5_1l07h"), ExtResource("6_rfbly"), ExtResource("7_ev4al")])
 lore = "Seeks quiet folk of his generation. Away from the ruccus."
 light_color = Color(0.83, 0.73538, 0.6806, 1)
@@ -28,16 +29,16 @@ width = 8.0
 gradient = SubResource("Gradient_henri")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
-animation = &"atmosphere_ice"
-frame_progress = 0.51172554
+visible = false
+frame_progress = 0.5595715
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"gas_body_senior_neutral"
-frame_progress = 0.40770137
+frame_progress = 0.54525214
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.26161423
+frame_progress = 0.29774243
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"
