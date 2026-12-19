@@ -33,8 +33,13 @@ class InteractionResource:
 	var interaction_mask_req:int 	= 0			# The mask of the interaction
 	var interaction_uid:int 		= -1		# The unique id of a body target of the interaction
 	var strength:float				= 1.0   	# The strength of the interaction. Negative means push
-	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
 	var distance:float				= 400.0 	# The distance to start the interaction
+	
+	var outside_trigger:bool		= false   	# Trigger only when outside the radius 
+	
+	var collision:bool				= false   	# Should we collide on impact
+	var friction:float				= 0.8   	# TODO Friction applied on collision (speed reduction in the collision tangent)
+	var bounce_percent:float		= 0.2   	# How much should the bodies bounce from interaction
 
 class SimulatedBody:
 	var id:int 					= 0	# The id of that body resource. Can change when we add or remove bodies
@@ -152,16 +157,21 @@ func solve_step(prev_cache_start:int, current_cache_start:int):
 			var body_a_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			var body_b_state :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
 			
-			var new_state :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
+			var new_state_a :BodyState	= cache_state[current_cache_start + found_interaction.body_a_id]
 			
 			var dir:Vector2 = (body_b_state.position - body_a_state.position).normalized()
 
-			if account_radius:
-				var strength_mult := 500 * 500
-				var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
-				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
+			if !found_interaction.interaction.collision:
+				if account_radius:
+					var strength_mult := 500 * 500
+					var dist_sq:float = body_a_state.position.distance_squared_to(body_b_state.position)
+					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength * strength_mult) / dist_sq)
+				else:
+					new_state_a.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
 			else:
-				new_state.acceleration += dir * ((cGravPull * found_interaction.interaction.strength))
+				var new_state_b :BodyState	= cache_state[current_cache_start + found_interaction.body_b_id]
+				new_state_a.velocity		+= dir * dir.dot(new_state_b.velocity) * found_interaction.interaction.bounce_percent
+				new_state_b.velocity 		-= dir * dir.dot(new_state_a.velocity) * found_interaction.interaction.bounce_percent
 			
 		# Per body update
 		for body in bodies:
