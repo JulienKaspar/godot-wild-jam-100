@@ -36,9 +36,9 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_k7qex")
 trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_k7qex"), SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_tksvx"), SubResource("Resource_0ofum")])
-strength = 8.0
-distance = 80.0
+distance = 100.0
 collision = true
+bounce_percent = 0.3
 reaction = 3
 emote = 3
 title = "I'm Walking Here!"

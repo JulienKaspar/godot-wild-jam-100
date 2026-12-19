@@ -25,6 +25,9 @@ light_color = Color(1, 0.31, 0.31, 1)
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(1, 0.31, 0.31, 1)
 
+[node name="DragHighlight" parent="." index="1" unique_id=909347490]
+visible = false
+
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
@@ -32,12 +35,12 @@ gradient = SubResource("Gradient_josephine")
 visible = true
 scale = Vector2(0.27972, 0.27972)
 animation = &"atmosphere_fire"
-frame_progress = 0.035370585
+frame_progress = 0.2935553
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_adult_neutral"
-frame_progress = 0.983776
+frame_progress = 0.5267733
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"hugo_neutral"
-frame_progress = 0.035370585
+frame_progress = 0.2935553

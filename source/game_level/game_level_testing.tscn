@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="2_furgi"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="2_gjcxt"]
 [ext_resource type="PackedScene" uid="uid://cx8le1w2th4nk" path="res://resources/planets/hospitable_regular.tscn" id="4_furgi"]
-[ext_resource type="PackedScene" uid="uid://buefvkucq8msb" path="res://resources/planets/B4_radioactive_regular.tscn" id="4_qbs4g"]
+[ext_resource type="PackedScene" uid="uid://buefvkucq8msb" path="res://resources/planets/radioactive_regular.tscn" id="4_qbs4g"]
 [ext_resource type="PackedScene" uid="uid://cyxlgpjcyhgju" path="res://resources/planets/gas_senior.tscn" id="5_wjqkv"]
 [ext_resource type="PackedScene" uid="uid://cbxqkjd3eslv4" path="res://resources/planets/B2_fire_regular.tscn" id="6_jb073"]
 [ext_resource type="PackedScene" uid="uid://c4d13t4l31yhl" path="res://resources/planets/B1_ice_senior.tscn" id="7_jb073"]
