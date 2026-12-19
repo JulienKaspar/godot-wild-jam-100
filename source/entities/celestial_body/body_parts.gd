@@ -151,6 +151,8 @@ func player_kerfuffle_smoke(animation_name: String) -> void:
 	kerfuffle.play(kerfuffle_animations.pick_random())
 	kerfuffle.rotation = randf_range(-PI, PI)
 	kerfuffle.flip_h = bool(randi_range(0, 1))
+	await kerfuffle.animation_finished
+	kerfuffle.hide()
 
 func play_emote(animation_name: String) -> void:
 	if _emote_tween:
@@ -180,14 +182,19 @@ func stop_emotes() -> void:
 	_emote_tween.tween_property(emotes_pivot, "scale", Vector2.ZERO, 0.1)\
 		.set_ease(Tween.EASE_IN)\
 		.set_trans(Tween.TRANS_BOUNCE)
-	# A callback on the tween instead of `await`: if a new emote starts in the meantime,
-	# killing this tween also cancels the hide.
 	_emote_tween.tween_callback(func():
 		emotes.stop()
 		emotes.hide()
-		sun_slap.hide()
-		kerfuffle.hide()
 	)
+
+static func get_emote_name(emote: EmoteTypes):
+	return EmoteTypes.find_key(emote).to_lower()
+
+func play_sun_slap() -> void:
+	sun_slap.show()
+	sun_slap.play("slap_anim")
+	await sun_slap.animation_finished
+	sun_slap.hide()
 
 
 func _hover_over_start() -> void:
