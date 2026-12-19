@@ -179,7 +179,7 @@ func _trigger_one_off_good() -> void:
 
 func _trigger_sun_slap() -> void:
 	if reaction_countdown.is_finished():
-		mood_meter += 0.1
+		mood_meter -= 0.1
 		reaction_countdown.reset(2.5)
 
 
