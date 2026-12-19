@@ -377,7 +377,7 @@ func _on_hovered() -> void:
 func _on_unhovered() -> void:
 	hovered = false
 	EventBus.body_unhovered.emit(self)
-	if Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
+	if is_physics_registered and Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
 		drag_highlight.visible = true
