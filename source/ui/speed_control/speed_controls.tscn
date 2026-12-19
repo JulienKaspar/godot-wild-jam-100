@@ -44,6 +44,7 @@ script = ExtResource("1_w4dg5")
 [node name="Pause" parent="." unique_id=1442871199 instance=ExtResource("1_hieg8")]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 button_group = ExtResource("2_hieg8")
 texture_normal = ExtResource("1_hj3bw")
 texture_pressed = ExtResource("2_bh62k")
@@ -53,6 +54,7 @@ metadata/ButtonName = &"PauseButton"
 [node name="Speed1" parent="." unique_id=516195866 instance=ExtResource("1_hieg8")]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 button_pressed = true
 button_group = ExtResource("2_hieg8")
 shortcut = SubResource("Shortcut_36mn3")
@@ -60,6 +62,7 @@ metadata/ButtonName = &"Speed1Button"
 
 [node name="Speed2" parent="." unique_id=885620913 instance=ExtResource("1_hieg8")]
 layout_mode = 2
+focus_mode = 0
 button_group = ExtResource("2_hieg8")
 shortcut = SubResource("Shortcut_s4y2m")
 texture_normal = ExtResource("7_lm2ar")
@@ -69,6 +72,7 @@ metadata/ButtonName = &"Speed2Button"
 
 [node name="Speed3" parent="." unique_id=1489229643 instance=ExtResource("1_hieg8")]
 layout_mode = 2
+focus_mode = 0
 button_group = ExtResource("2_hieg8")
 shortcut = SubResource("Shortcut_q2nsb")
 texture_normal = ExtResource("10_wdgrs")
