@@ -28,15 +28,15 @@ scale = Vector2(2.326416, 2.326416)
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
 scale = Vector2(0.504, 0.504)
 animation = &"atmosphere_sun"
-frame_progress = 0.007760743
+frame_progress = 0.3566351
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 animation = &"sun_neutral"
-frame_progress = 0.55203927
+frame_progress = 0.17840698
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.1812738
+frame_progress = 0.094003476
 
 [node name="Emotes" parent="BodyParts/EmotesPivot" parent_id_path=PackedInt32Array(91464269) index="0" unique_id=1009490546]
 visible = true
@@ -45,3 +45,6 @@ scale = Vector2(0.2320613, 0.2320613)
 
 [node name="SunSlap" parent="BodyParts" index="5" unique_id=1143011268]
 frame_progress = 0.0
+
+[node name="ProgressBar" parent="." index="7" unique_id=593559541]
+visible = true
