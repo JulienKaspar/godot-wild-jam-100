@@ -261,7 +261,8 @@ func on_zoom_change(new_zoom: float):
 
 func on_interaction_triggered(interaction: BodyInteraction):
 	interaction.has_triggered = true
-	Game.ui.side_column.show_planet_in_ui(self)
+	if Game.selected_body == self:
+		Game.ui.side_column.show_planet_in_ui(self)
 
 func _exit_tree():
 	if is_physics_registered:

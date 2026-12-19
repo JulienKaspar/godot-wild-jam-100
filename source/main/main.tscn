@@ -37,16 +37,8 @@ blend_mode = 1
 unique_name_in_owner = true
 script = ExtResource("5_5yu6p")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
-
-[node name="UI" parent="CanvasLayer" unique_id=1275971305 instance=ExtResource("2_h5hv5")]
-unique_name_in_owner = true
-offset_left = -960.0
-offset_top = -540.0
-offset_right = -960.0
-offset_bottom = -540.0
-
 [node name="Level" type="Node2D" parent="." unique_id=1414627997]
+visibility_layer = 7
 
 [node name="PlanetSpawner" parent="Level" unique_id=1901585574 instance=ExtResource("7_falkx")]
 unique_name_in_owner = true
@@ -62,3 +54,12 @@ self_register_physics = true
 unique_name_in_owner = true
 visibility_layer = 5
 z_index = 25
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
+
+[node name="UI" parent="CanvasLayer" unique_id=1275971305 instance=ExtResource("2_h5hv5")]
+unique_name_in_owner = true
+offset_left = -960.0
+offset_top = -540.0
+offset_right = -960.0
+offset_bottom = -540.0
