@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_is33o"]
 [ext_resource type="Resource" uid="uid://byg13b542rpnj" path="res://resources/planets/BodyInteractions/likes_seeks_ice_planets.tres" id="3_pttdg"]
 [ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="4_wfu58"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and sun.tres" id="5_1l07h"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="5_1l07h"]
 [ext_resource type="Resource" uid="uid://dpui4n7saeq6c" path="res://resources/planets/BodyInteractions/hates_flees_very_close_proximity.tres" id="6_rfbly"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="7_ev4al"]
 
