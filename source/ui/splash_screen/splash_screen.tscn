@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dlmpleigfaofk"]
+
+[ext_resource type="Script" uid="uid://dmyxcofji42mf" path="res://splash_screen.gd" id="1_8lbb8"]
+[ext_resource type="Texture2D" uid="uid://bp2iqrt50lp8v" path="res://assets/splash_screen_art/splash_screen_empty.png" id="2_p5sl6"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="2_u4vvl"]
+[ext_resource type="Texture2D" uid="uid://dkfqb003s2rib" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0000.png" id="3_jw5ek"]
+[ext_resource type="Texture2D" uid="uid://blkqfi3frmgop" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0001.png" id="4_bcwm5"]
+[ext_resource type="Texture2D" uid="uid://c0qxcs58dv64q" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0002.png" id="5_oukoe"]
+[ext_resource type="Texture2D" uid="uid://c2c2ngfgbpvo6" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0003.png" id="6_um2gh"]
+[ext_resource type="Texture2D" uid="uid://bcnp48qapguhx" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0004.png" id="7_wdask"]
+[ext_resource type="Texture2D" uid="uid://c0t8qxcv2hpmj" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0005.png" id="8_20ag4"]
+[ext_resource type="Texture2D" uid="uid://kwpflh2j2aq6" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0006.png" id="9_36ue5"]
+[ext_resource type="Texture2D" uid="uid://dne3pjtuyych3" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0007.png" id="10_j32lm"]
+[ext_resource type="Texture2D" uid="uid://bvdmd7hjxdxw" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0008.png" id="11_cyor3"]
+[ext_resource type="Texture2D" uid="uid://c3eh5vw8wxrbh" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0009.png" id="12_rfr86"]
+[ext_resource type="Texture2D" uid="uid://dtydtebbx8f8l" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0010.png" id="13_lny0k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xd0x0"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jw5ek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bcwm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oukoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_um2gh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wdask")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_20ag4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_36ue5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_j32lm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cyor3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rfr86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_lny0k")
+}],
+"loop": 0,
+"name": &"godot_logo_anim_splash_screen",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"source",
+"speed": 30.0
+}]
+
+[node name="SplashScreen" type="Control" unique_id=1505629040 node_paths=PackedStringArray("sprite_2D")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8lbb8")
+sprite_2D = NodePath("ImportableSprite2D")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1870421459]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_p5sl6")
+
+[node name="ImportableSprite2D" type="AnimatedSprite2D" parent="." unique_id=511820595]
+position = Vector2(988.00006, 550)
+scale = Vector2(0.9297367, 0.97860354)
+sprite_frames = SubResource("SpriteFrames_xd0x0")
+animation = &"godot_logo_anim_splash_screen"
+script = ExtResource("2_u4vvl")
+frames_folder = "res://assets/splash_screen_art"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
