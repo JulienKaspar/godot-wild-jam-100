@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c26dxavxuehd0"
-path="res://.godot/imported/mood_perfect_heart_2_0001.png-73c01dc24441d9204037054725093bc5.ctex"
+uid="uid://cut8j0st56kf7"
+path="res://.godot/imported/mood_perfect_heart_2_0000.png-9b0a545253be2436fb6d5d5e07b22be5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0001.png"
-dest_files=["res://.godot/imported/mood_perfect_heart_2_0001.png-73c01dc24441d9204037054725093bc5.ctex"]
+source_file="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0000.png"
+dest_files=["res://.godot/imported/mood_perfect_heart_2_0000.png-9b0a545253be2436fb6d5d5e07b22be5.ctex"]
 
 [params]
 

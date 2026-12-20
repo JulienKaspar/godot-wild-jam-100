@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d26kr6emskvca"
-path="res://.godot/imported/mood_perfect_sparkle_1_0001.png-4f728d81bf279138b53c31a2c0f1907d.ctex"
+path="res://.godot/imported/mood_perfect_sparkle_1_0001.png-b78ec7f314a65c81c5eb5e439906d85a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0001.png"
-dest_files=["res://.godot/imported/mood_perfect_sparkle_1_0001.png-4f728d81bf279138b53c31a2c0f1907d.ctex"]
+source_file="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0001.png"
+dest_files=["res://.godot/imported/mood_perfect_sparkle_1_0001.png-b78ec7f314a65c81c5eb5e439906d85a.ctex"]
 
 [params]
 

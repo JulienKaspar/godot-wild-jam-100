@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmaua8bw8phwx"
-path="res://.godot/imported/mood_perfect_heart_1_0002.png-5658fb405b0f05adcafd619d21cea8f3.ctex"
+uid="uid://b8dktutsklnmo"
+path="res://.godot/imported/mood_perfect_sparkle_1_0003.png-f4b3a37e50f2b4b1df312fe2e537f677.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/handdrawn_fx/mood_particles/mood_perfect_heart_1/mood_perfect_heart_1_0002.png"
-dest_files=["res://.godot/imported/mood_perfect_heart_1_0002.png-5658fb405b0f05adcafd619d21cea8f3.ctex"]
+source_file="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0003.png"
+dest_files=["res://.godot/imported/mood_perfect_sparkle_1_0003.png-f4b3a37e50f2b4b1df312fe2e537f677.ctex"]
 
 [params]
 
