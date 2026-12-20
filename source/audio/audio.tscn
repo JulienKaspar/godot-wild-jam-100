@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://d21jhd5xi6xhj" path="res://assets/audio/sfx/sfx_slap.ogg" id="2_r88ro"]
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
 [ext_resource type="AudioStream" uid="uid://kneveifpy5m" path="res://assets/audio/sfx/sfx_spawner_spawn_planet.ogg" id="3_38r0y"]
+[ext_resource type="AudioStream" uid="uid://0rbmgb60qp0m" path="res://assets/audio/sfx/sfx_gustav_the_moon_guy_writes.ogg" id="5_e4m1i"]
 [ext_resource type="AudioStream" uid="uid://ddwojqg83icno" path="res://assets/audio/music/loop_main_menu.ogg" id="8_5e477"]
 [ext_resource type="AudioStream" uid="uid://bktlpgootk44v" path="res://assets/audio/emote/emote_fem_teen_positive1.ogg" id="8_ehar2"]
 [ext_resource type="AudioStream" uid="uid://dhpm3d61js0y8" path="res://assets/audio/ui/ui_planet_pickup.ogg" id="8_eo8fy"]
@@ -1028,7 +1029,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 1: ExtResource("3_38r0y"),
 2: null,
 3: SubResource("AudioStreamRandomizer_go4tc"),
-4: null,
+4: ExtResource("5_e4m1i"),
 5: null,
 6: null,
 7: null
@@ -1086,3 +1087,7 @@ bus = &"SFX"
 [node name="EmoteCooldown" type="Timer" parent="." unique_id=1019425793]
 wait_time = 10.0
 one_shot = true
+
+[node name="Gustav" type="AudioStreamPlayer" parent="." unique_id=1393395553]
+stream = ExtResource("5_e4m1i")
+bus = &"SFX"
