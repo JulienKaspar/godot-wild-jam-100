@@ -93,7 +93,7 @@ enum MUSIC_TRACKS {
 @onready var ui_audio_player: AudioStreamPlaybackPolyphonic
 @onready var music_player: AudioStreamPlaybackInteractive
 
-@onready var current_track: MUSIC_TRACKS
+@onready var current_track: MUSIC_TRACKS = MUSIC_TRACKS.LOOP_NEUTRAL
 
 @onready var emote_cooldown: Timer = $EmoteCooldown
 
@@ -351,9 +351,15 @@ func update_music() -> void:
 	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
 	var credits: bool = true
 	
-	var sun_happyness: float = Game.level.sun.state.mood_meter
+	var sun_happyness: float
+	
+	if Game.level:
+		sun_happyness = Game.level.sun.state.mood_meter
+	else:
+		sun_happyness = 0.0
+	 
 	var cue_track: MUSIC_TRACKS = current_track
-	#print("Track to cue: " + str())
+
 	if game_playing:
 		if sun_happyness <= 0.25 && sun_happyness > -0.25:
 			cue_track = MUSIC_TRACKS.LOOP_NEUTRAL
@@ -377,7 +383,12 @@ func update_music() -> void:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
 	elif credits:
 		cue_track = MUSIC_TRACKS.EVENT_CREDITS
-	cue_music_track(cue_track)
+
+	if cue_track != current_track:
+		print("Track to cue: " + str(cue_track))
+		cue_music_track(cue_track)
+	else:
+		return
 
 #endregion
 

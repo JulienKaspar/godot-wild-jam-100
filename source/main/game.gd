@@ -50,6 +50,7 @@ func _process(delta:float):
 func game_over():
 	Game.game_state = Game.GameState.GAME_OVER
 	ui.failure_menu.toggle()
+	Audio.update_music()
 
 func grab_body(planet: CelestialBody):
 	grabbed_body = planet
@@ -76,12 +77,14 @@ func switch_scene(packed_scene: PackedScene):
 func start_game():
 	set_paused(false)
 	game_state = GameState.PLAYING
+	Audio.update_music()
 	switch_scene(game_scene)
 
 func go_main_menu():
 	set_paused(false)
 	game_state = GameState.MAIN_MENU
 	switch_scene(main_menu)
+	Audio.update_music()
 
 func set_paused(paused=false):
 	get_tree().paused = paused
