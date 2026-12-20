@@ -112,6 +112,13 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uhmfg"]
+shader = ExtResource("12_ma1nx")
+shader_parameter/opacity = 0.4
+shader_parameter/strength = 1.888
+shader_parameter/scale = 1.01
+shader_parameter/offset = Vector2(-0.03, -0.065)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_cy22x"]
 radius = 60.0
 
@@ -255,8 +262,9 @@ frames_folder = "res://assets/handdrawn_fx/kerfuffles"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MoodPerfect" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
-position = Vector2(47.000004, -101.00001)
-scale = Vector2(1.5111718, 1.5111718)
+material = SubResource("ShaderMaterial_uhmfg")
+position = Vector2(43, -90.00001)
+scale = Vector2(1.1059444, 1.1059444)
 sprite_frames = ExtResource("32_uhmfg")
 animation = &"mood_perfect_heart_2"
 frame_progress = 0.98965657

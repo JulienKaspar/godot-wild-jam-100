@@ -215,6 +215,8 @@ func play_emote(animation_name: String) -> void:
 		mood_perfect.show()
 		if not mood_perfect.is_playing():
 			mood_perfect.play("mood_perfect_heart_2")
+	else:
+		mood_perfect.hide()
 
 func stop_emotes() -> void:
 	if _emote_tween:
