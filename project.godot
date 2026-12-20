@@ -39,7 +39,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg", "res://addons/yard/plugin.cfg")
 
 [file_customization]
 
