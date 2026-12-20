@@ -98,16 +98,11 @@ func _process(delta: float):
 				mood_weight += 1
 
 		if mood_weight == 0:
-			planet.state._reset_reaction()
 			pass
 		elif mood_weight < planet_count * 0.333:
 			mood_meter -= drain_speed * physics_delta
-			planet.state._reset_reaction()
-		elif mood_weight == planet_count :
+		elif mood_weight == planet_count:
 			mood_meter += (drain_speed * 3.0) * physics_delta
-			planet._body_parts.play_animation("jollified")
-		else:
-			planet.state._reset_reaction()
 
 		# Since the sun's mood changes are not a BodyInteraction, but they display emotes similarly,
 		# it just gets its own countdown.
