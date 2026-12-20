@@ -12,18 +12,10 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_rce8n")
-trait_all = null
 trait_any = Array[ExtResource("3_cc37g")]([SubResource("Resource_w18t3")])
-planet_name = null
 strength = 3.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 4
 emote = 1
-hidden_from_ui = null
 title = "Terraforming"
 description = "Seeks barren planets."
 barks = Array[ExtResource("1_u7k3w")]([ExtResource("2_cc37g")])

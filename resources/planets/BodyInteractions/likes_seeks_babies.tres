@@ -13,18 +13,10 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_3ftip")
-trait_all = null
 trait_any = Array[ExtResource("2_7caam")]([SubResource("Resource_hqef1")])
-planet_name = null
 strength = 3.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 4
 emote = 4
-hidden_from_ui = null
 title = "Play Partners"
 description = "Enjoys the playful crowd."
 barks = Array[ExtResource("1_7caam")]([ExtResource("2_hqef1"), ExtResource("3_g5a7g")])

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://5aooim1ud67x"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_766tm"]
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_d6jfc"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_b0mru"]
 
 [sub_resource type="Resource" id="Resource_22hta"]
@@ -10,19 +11,10 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_766tm")
-trait_all = null
 trait_any = Array[ExtResource("2_b0mru")]([SubResource("Resource_22hta")])
-planet_name = null
 strength = 3.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 4
 emote = 20
-hidden_from_ui = null
 title = "Role Models"
 description = "Seeks old planets."
-barks = null
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

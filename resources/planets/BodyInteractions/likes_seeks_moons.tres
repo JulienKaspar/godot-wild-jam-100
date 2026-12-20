@@ -17,18 +17,10 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_k3olv")
-trait_all = null
 trait_any = Array[ExtResource("3_f30y0")]([SubResource("Resource_545cg"), SubResource("Resource_jh65d")])
-planet_name = null
 strength = 3.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 4
 emote = 29
-hidden_from_ui = null
 title = "Moon Lover"
 description = "Seeks planets with moons."
 barks = Array[ExtResource("1_0s2nd")]([ExtResource("2_f30y0")])
