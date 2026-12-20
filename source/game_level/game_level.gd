@@ -1,7 +1,7 @@
 extends Node2D
 class_name GameLevel
 
-const game_speed_default := 0.4
+const game_speed_default := 0.5
 const game_speed_fast := 1.5
 const game_speed_max := 8.0
 
