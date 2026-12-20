@@ -630,7 +630,7 @@ Vector2i(5, 1): {
 "to_time": 1
 },
 Vector2i(5, 2): {
-"fade_beats": 0.1,
+"fade_beats": 0.3,
 "fade_mode": 3,
 "from_time": 2,
 "to_time": 1
@@ -698,7 +698,7 @@ Vector2i(6, 1): {
 Vector2i(6, 2): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(6, 3): {
@@ -764,7 +764,7 @@ Vector2i(7, 1): {
 Vector2i(7, 2): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(7, 3): {
@@ -830,7 +830,7 @@ Vector2i(8, 1): {
 Vector2i(8, 2): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(8, 3): {
