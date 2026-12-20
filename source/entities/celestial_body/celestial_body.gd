@@ -280,7 +280,26 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	_body_parts.play_animation(reaction_name)
 
 	if interaction.barks:
-		current_bark = interaction.barks.pick_random().line
+		var eligible_barks: Array[Bark]
+		for bark in interaction.barks:
+			if bark.planet_name == name:
+				eligible_barks.append(bark)
+				continue
+			if bark.trait_any:
+				for bark_trait: BodyTraits in bark.trait_any:
+					if (
+						bark_trait.planet_type in [traits.PlanetTypes.NONE, traits.planet_type] or
+						bark_trait.satelite in [traits.PlanetTypes.NONE, traits.satelite] or 
+						bark_trait.size in [traits.PlanetTypes.NONE, traits.size]
+					):
+						eligible_barks.append(bark)
+						break
+
+		if eligible_barks:
+			if Game.level.planets.count() < 3:
+				current_bark = eligible_barks[0].line
+			else:
+				current_bark = eligible_barks.pick_random().line
 	elif name != "Sun":
 		current_bark = default_bark
 
