@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bvmh5u5yda4bv" path="res://source/main/click_drag/click_drag.tscn" id="2_2a4ee"]
 [ext_resource type="PackedScene" uid="uid://bxjvs6jj14byp" path="res://source/ui/gameplay_ui.tscn" id="2_h5hv5"]
 [ext_resource type="PackedScene" uid="uid://jlqdvo4y8im2" path="res://source/ui/background.tscn" id="5_2a4ee"]
-[ext_resource type="Script" uid="uid://cthmw7l3ggpoc" path="res://source/orbiting/orbit_solver.gd" id="5_5yu6p"]
+[ext_resource type="Script" uid="uid://dsb5d1h8nak2w" path="res://source/main/game_orbit_solver.gd" id="5_uyvue"]
 [ext_resource type="PackedScene" uid="uid://dvfmsheo0vt53" path="res://source/game_level/planet_spawner.tscn" id="7_falkx"]
 [ext_resource type="PackedScene" uid="uid://bmo5pmjaix643" path="res://resources/sun/sun.tscn" id="8_b4csw"]
 
@@ -34,9 +34,9 @@ light_mask = 2
 energy = 0.8
 blend_mode = 1
 
-[node name="OrbitSolver" type="Node2D" parent="." unique_id=514480438]
+[node name="OrbitSolver" type="OrbitSolver" parent="." unique_id=1062986236]
 unique_name_in_owner = true
-script = ExtResource("5_5yu6p")
+script = ExtResource("5_uyvue")
 
 [node name="Level" type="Node2D" parent="." unique_id=1414627997]
 visibility_layer = 7
@@ -47,7 +47,6 @@ position = Vector2(-762, -737)
 
 [node name="Sun" parent="Level" unique_id=1609519883 instance=ExtResource("8_b4csw")]
 unique_name_in_owner = true
-lore = ""
 gender = ""
 self_register_physics = true
 

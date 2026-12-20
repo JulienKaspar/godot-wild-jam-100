@@ -186,7 +186,7 @@ var selected :bool:
 	get:
 		return Game.selected_body == self
 var hovered := false
-var solver_interactions:Array[OrbitSolver.InteractionResource]
+var solver_interactions:Array[OrbitalInteractionResource]
 
 # Position on previous frame. Used to accumulate total distance travelled.
 # (Which is used to keep the trail looking sexy.)
@@ -208,11 +208,11 @@ func _draw():
 		if i >= solver_interactions.size():
 			push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
 			continue
-		var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
-		for body:OrbitSolver.SimulatedBody in reacting_bodies:
-			draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
+		var reacting_bodies:Array[Node2D] = Game.level.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+		for body:Node2D in reacting_bodies:
+			draw_line(Vector2.ZERO, to_local(body.global_position), Color.AQUAMARINE, 2)
 			
-			var dir:Vector2 = global_position.direction_to(body.body.global_position)
+			var dir:Vector2 = global_position.direction_to(body.global_position)
 			var angle 	:= dir.angle()
 			var arc_half_radius 	:= interaction_arc_radius / 2.0
 			draw_arc(Vector2.ZERO, interactions[i].distance, 
@@ -292,15 +292,15 @@ func on_interaction_triggered(interaction: BodyInteraction):
 
 func _exit_tree():
 	if is_physics_registered:
-		Game.orbit_solver.remove_child(self)
+		Game.level.orbit_solver.remove_child(self)
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
-	if not Game.orbit_solver:
+	if not Game.level.orbit_solver:
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
-	
-	var solver_iteractions:Array[OrbitSolver.InteractionResource]
+		
+	var solver_iteractions:Array[OrbitalInteractionResource]
 	for interaction in interactions:
 		solver_iteractions.append(interaction.to_solver_resource(self))
 	
@@ -311,7 +311,7 @@ func _register_in_orbit_solver() -> void:
 	if traits:
 		trait_mask = traits.trait_to_mask()
 
-	Game.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
+	Game.level.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
 	solver_interactions.append_array(solver_iteractions)
 	is_physics_registered = true
 
@@ -332,7 +332,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _update_orbit_and_position(delta: float) -> void:
-	if not Game.orbit_solver: return
+	if not Game.level.orbit_solver: return
 
 	if draggable and is_dragged:
 		var direction = drag_offset_accumulate.normalized()
@@ -345,10 +345,9 @@ func _update_orbit_and_position(delta: float) -> void:
 		var game_speed_correction := 1.0
 		if Game.level.game_speed < 1.0:
 			game_speed_correction = (1.0 / Game.level.game_speed) * 3.0
-		print("game_speed_correction = " + str(game_speed_correction))
-		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * game_speed_correction * delta)
+		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
-	var future_pos:Array[Vector2] = Game.orbit_solver.get_body_future_state_range(self, 0, Game.orbit_solver.compute_ahead_time)
+	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)
 
 	### Set up the orbit prediction line
 	line.clear_points()
@@ -366,7 +365,7 @@ func _update_orbit_and_position(delta: float) -> void:
 
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
-	Game.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
+	Game.level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
 
 func explode():
 	Audio.play_emote(Audio.EMOTE_SOUNDS.SUN_EXPLODE, global_position)

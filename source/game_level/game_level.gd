@@ -11,13 +11,13 @@ var day_time: float
 
 var game_speed: float:
 	get:
-		return solver.dt_mult
+		return orbit_solver.dt_mult
 	set(value):
-		solver.dt_mult = value
+		orbit_solver.dt_mult = value
 
 @onready var planets: Node2D = %Planets
 @onready var sun: CelestialBody = %Sun
-@onready var solver: OrbitSolver = %OrbitSolver
+var orbit_solver: OrbitSolver
 @onready var planet_spawner: PlanetSpawner = %PlanetSpawner
 @onready var zoomy_cam: ZoomyCam = %ZoomyCam
 
@@ -26,7 +26,7 @@ var game_speed: float:
 var game_over_playing:bool = false
 
 func set_physics_speed(speed: float):
-	solver.dt_mult = speed
+	orbit_solver.dt_mult = speed
 
 func speed_button_click(button: TextureButton):
 	if not button.has_meta("ButtonName"):
@@ -41,9 +41,11 @@ func speed_button_click(button: TextureButton):
 		"Speed3Button":
 			game_speed = game_speed_max
 
+func _enter_tree() -> void:
+	Game.level = self
+
 func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
-	Game.level = self
 	Game.game_state = Game.GameState.PLAYING
 	Game.ui.side_column.show_planet_in_ui(sun)
 	Game.set_paused(false)

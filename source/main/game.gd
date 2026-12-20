@@ -17,7 +17,6 @@ var game_state = GameState.MAIN_MENU
 var grabbed_body: CelestialBody = null
 var selected_body: CelestialBody = null
 var use_relative_drag := false
-var orbit_solver: OrbitSolver
 var level: GameLevel
 var ui: GameplayUI
 
