@@ -170,53 +170,47 @@ static func _load_planets() -> Array[LoadedPlanet]:
 	# Check all interactions if the next planet with all planets in the already sorted list
 	for next_planet in unsorted_list:
 		var next_planet_instance: CelestialBody = next_planet.scene.instantiate()
-		var found_any_match := false
+		var found_positive_match := false
 		for picked_planet in sorted_list:
 			var picked_planet_instance: CelestialBody = picked_planet.scene.instantiate()
-			var body_type_match := 0
-			var size_match := 0
-			var satelite_match := 0
 			var can_match:= true
+			var any_matching_negative_interactions := false
 			for interaction in next_planet_instance.interactions:
 				if not can_match: break
+				if any_matching_negative_interactions: break
 				for body_trait in interaction.trait_any:
 					if not can_match: break
 					
-					if body_trait.planet_type == BodyTraits.PlanetTypes.NONE:
-						body_type_match = 0
-					elif body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(picked_planet_instance):
-						body_type_match = 1
-					else:
-						body_type_match = -1
+					if body_trait.planet_type not in [
+						BodyTraits.PlanetTypes.NONE, 
+						BodyTraits.get_planet_type_from_celestial_body(picked_planet_instance)
+					]:
 						can_match = false
 						break
 					
-					if body_trait.size == BodyTraits.Sizes.NONE:
-						size_match = 0
-					elif body_trait.size == BodyTraits.get_size_from_celestial_body(picked_planet_instance):
-						size_match = 1
-					else:
-						size_match = -1
+					if body_trait.size not in [
+						BodyTraits.Sizes.NONE,
+						BodyTraits.get_size_from_celestial_body(picked_planet_instance)
+					]:
 						can_match = false
 						break
 					
-					if body_trait.satelite == BodyTraits.Satelites.NONE:
-						satelite_match = 0
-					elif body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(picked_planet_instance):
-						satelite_match = 1
-					else:
-						satelite_match = -1
+					if body_trait.satelite not in [
+						BodyTraits.Satelites.NONE,
+						BodyTraits.get_satelite_from_celestial_body(picked_planet_instance)
+					]:
 						can_match = false
 						break
 				
-				# If no mismatches were found, check if any matches were found
-				if body_type_match + size_match + satelite_match == 0:
-					can_match = false
-				else:
-					found_any_match = true
+				# Check if the match is a positive interaction
+				if interaction.reaction != PlanetState.Reactions.JOLLIFIED: 
+					any_matching_negative_interactions = true
+			
+			if not any_matching_negative_interactions:
+				found_positive_match = true
 		
-		# Add as next planet or discard for now
-		if found_any_match:
+		# Add as next planet or discard for now if it's incompatible
+		if found_positive_match:
 			sorted_list.append(next_planet)
 			print("Next planet = " + next_planet.name)
 		else:
