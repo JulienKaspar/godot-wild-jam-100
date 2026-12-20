@@ -279,7 +279,7 @@ clip_9/name = &"Event Win"
 clip_9/stream = ExtResource("17_fg5er")
 clip_9/auto_advance = 0
 clip_10/name = &"Event Credits"
-clip_10/stream = ExtResource("12_5g0nf")
+clip_10/stream = ExtResource("8_5e477")
 clip_10/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
