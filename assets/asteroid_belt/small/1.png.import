@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnj7losuv78te"
-path="res://.godot/imported/4.png-00de8e435e150e37fa435bb9d3fcf958.ctex"
+uid="uid://d15a2d3myol2j"
+path="res://.godot/imported/1.png-81ff30f56bcd2fcb98e8a4b5f2acfe8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/asteroid_belt/4.png"
-dest_files=["res://.godot/imported/4.png-00de8e435e150e37fa435bb9d3fcf958.ctex"]
+source_file="res://assets/asteroid_belt/small/1.png"
+dest_files=["res://.godot/imported/1.png-81ff30f56bcd2fcb98e8a4b5f2acfe8d.ctex"]
 
 [params]
 
