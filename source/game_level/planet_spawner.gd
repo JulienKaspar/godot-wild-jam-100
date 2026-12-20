@@ -20,6 +20,7 @@ func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
 	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
 	prepare_next_spawn.call_deferred()
+	planets = _load_planets()
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
