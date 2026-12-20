@@ -165,6 +165,17 @@ func kerfuffle_contact() -> void:
 		play_kerfuffle_smoke()
 
 func _process(delta: float) -> void:
+	
+	if planet.body_type == CelestialBody.BodyTypes.SUN:
+		var time := Time.get_ticks_msec() * 0.001
+		var size := 0.5
+		var sine := sin(size + time)
+		var scale_sine := remap(sine, -1.0, 1.0, 0.45, 0.52)
+		var alpha_sime := remap(sine, -1.0, 1.0, 0.6, 0.85)
+		atmospheres.scale = (Vector2.ONE * scale_sine)
+		atmospheres.modulate.a = alpha_sime
+		
+	
 	if Engine.is_editor_hint() or _kerfuffle_time_left <= 0.0:
 		return
 
