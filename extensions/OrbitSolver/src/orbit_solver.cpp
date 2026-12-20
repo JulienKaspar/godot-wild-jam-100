@@ -1,3 +1,5 @@
+#include <float.h>
+
 #include "orbit_solver.h"
 #include <godot_cpp/core/class_db.hpp>
 
