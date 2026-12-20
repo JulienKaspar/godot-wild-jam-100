@@ -272,7 +272,13 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	interaction.has_triggered = true
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
 	_body_parts.play_animation(reaction_name)
+	if interaction.barks:
+		current_bark = interaction.barks.pick_random().line
+	else:
+		current_bark = default_bark
 	if Game.selected_body == self:
+		# If we're selected in the UI, refresh it, so that any potentially just now discovered
+		# interactions get their description displayed properly. Also the bark.
 		Game.ui.side_column.show_planet_in_ui(self)
 
 func _exit_tree():
