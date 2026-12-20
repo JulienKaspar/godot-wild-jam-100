@@ -133,18 +133,20 @@ func end_planet_drag(planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
 	
 func ui_button_sounds(button: TextureButton):
+	if not Game.level:
+		return
 	var is_pause_button: bool = (button.name == 'Pause')
 	var is_play_button: bool = (button.name == 'Speed1')
 	var is_faster_button: bool = (button.name == 'Speed2')
 	var is_fastest_button: bool = (button.name == 'Speed3')
 
-	var game_speed = Game.level.game_speed
 	var paused: float = 0.0
 	var normal: float = 0.4
 	var faster: float = 1.5
 	var fastest: float = 8.0
 
 	# Pause State
+	var game_speed = Game.level.game_speed
 	if game_speed <= paused:
 		if is_pause_button:
 			#print("No sound")

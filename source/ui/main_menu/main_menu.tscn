@@ -106,3 +106,5 @@ texture = ExtResource("18_1hbnq")
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 1
+offset_left = -86.0
+offset_right = -86.0
