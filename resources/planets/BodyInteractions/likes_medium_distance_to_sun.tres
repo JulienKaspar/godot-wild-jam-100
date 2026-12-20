@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bsmcj444c7235"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_gedvc"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_5yj3m"]
+[ext_resource type="Resource" uid="uid://b2gulmcgvirlb" path="res://resources/barks/bark_likes_medium_distance_to_sun_generic_1.tres" id="2_jclr2"]
+[ext_resource type="Resource" uid="uid://drk3pu2hjslfj" path="res://resources/barks/bark_likes_medium_distance_to_sun_geneeric_tiny_1.tres" id="3_eqnk7"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_jclr2"]
 
 [sub_resource type="Resource" id="Resource_hqef1"]
@@ -24,5 +27,5 @@ emote = 24
 hidden_from_ui = null
 title = "Goldilocks"
 description = "Enjoys a temperate orbit."
-barks = null
+barks = Array[ExtResource("1_gedvc")]([ExtResource("2_jclr2"), ExtResource("3_eqnk7")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_72b48"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_akdgr"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_akdgr"]
+[ext_resource type="Resource" uid="uid://16fqaq4cirr" path="res://resources/barks/bark_likes_rings_generic_1.tres" id="2_nyhad"]
 
 [sub_resource type="Resource" id="Resource_3vpt3"]
 script = ExtResource("2_akdgr")
@@ -17,4 +18,5 @@ reaction = 4
 emote = 14
 title = "Oppulence"
 description = "Likes beautiful rings."
+barks = Array[ExtResource("1_akdgr")]([ExtResource("2_nyhad")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

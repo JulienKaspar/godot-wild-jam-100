@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://bd0pbi8ksvq3a"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_2sago"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_cj8bl"]
+
+[resource]
+script = ExtResource("1_2sago")
+line = "I'll look after the little fluffy puffs!"
+planet_name = "Sir Chamaeleontis"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
