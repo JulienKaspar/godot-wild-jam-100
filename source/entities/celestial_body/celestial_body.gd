@@ -292,6 +292,8 @@ func on_interaction_triggered(interaction: BodyInteraction):
 					):
 						eligible_barks.append(bark)
 						break
+			else:
+				eligible_barks.append(bark)
 
 		if eligible_barks:
 			var planets: Array[Node]
