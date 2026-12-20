@@ -148,9 +148,9 @@ func ui_button_sounds(button: TextureButton):
 	var is_fastest_button: bool = (button.name == 'Speed3')
 
 	var paused: float = 0.0
-	var normal: float = 0.4
-	var faster: float = 1.5
-	var fastest: float = 8.0
+	var normal: float = Game.level.game_speed_default
+	var faster: float = Game.level.game_speed_fast
+	var fastest: float = Game.level.game_speed_max
 
 	# Pause State
 	var game_speed = Game.level.game_speed
@@ -353,7 +353,7 @@ func update_music() -> void:
 	
 	var sun_happyness: float = Game.level.sun.state.mood_meter
 	var cue_track: MUSIC_TRACKS = current_track
-
+	#print("Track to cue: " + str())
 	if game_playing:
 		if sun_happyness <= 0.25 && sun_happyness > -0.25:
 			cue_track = MUSIC_TRACKS.LOOP_NEUTRAL
