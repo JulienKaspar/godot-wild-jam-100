@@ -86,7 +86,8 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var bark := "What a lovely day and night cycle!"
+@export var default_bark := "What a lovely day and night cycle!"
+var current_bark: String
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
@@ -258,6 +259,8 @@ func _ready() -> void:
 	
 	EventBus.zoom_changed.connect(on_zoom_change)
 	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
+
+	current_bark = default_bark
 
 func on_toggle_debug_clickable_areas(enable: bool):
 	clickable_area_debug.visible = enable

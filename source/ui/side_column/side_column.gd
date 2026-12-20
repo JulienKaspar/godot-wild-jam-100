@@ -68,7 +68,7 @@ func update_bark_label():
 		bark_label.visible = false
 		return
 	bark_label.visible = true
-	bark_label.text = Game.selected_body.bark
+	bark_label.text = Game.selected_body.current_bark
 	var tween = create_tween()
 	bark_label.visible_ratio = 0
 	tween.tween_property(bark_label, "visible_ratio", 1.0, 0.5)
