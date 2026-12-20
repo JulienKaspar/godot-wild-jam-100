@@ -3,11 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_65x3b"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_82rek"]
 [ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_kv4ai"]
-[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_qrwne"]
 [ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="5_yb40n"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="6_8e1ch"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_5m2vb"]
-[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="8_h7xw2"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="6_8e1ch"]
+[ext_resource type="Resource" uid="uid://ch1vqc6et1cgl" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets.tres" id="7_82rek"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="8_h7xw2"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -18,7 +17,7 @@ body_type = 50
 face_type = 7
 ring_type = 2
 atmosphere_type = 1
-interactions = Array[ExtResource("2_82rek")]([ExtResource("3_kv4ai"), ExtResource("4_qrwne"), ExtResource("5_yb40n"), ExtResource("6_8e1ch"), ExtResource("7_5m2vb"), ExtResource("8_h7xw2")])
+interactions = Array[ExtResource("2_82rek")]([ExtResource("3_kv4ai"), ExtResource("5_yb40n"), ExtResource("6_8e1ch"), ExtResource("7_82rek"), ExtResource("8_h7xw2")])
 lore = "Values class and isolation."
 gender = "Female"
 atmosphere_scale = 1.543
@@ -36,17 +35,17 @@ gradient = SubResource("Gradient_josephine")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.388836, 0.388836)
 animation = &"atmosphere_ice"
-frame_progress = 0.9360959
+frame_progress = 0.57071763
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_senior_neutral"
-frame_progress = 0.69252664
+frame_progress = 0.8540536
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"marguerite_neutral"
-frame_progress = 0.8139004
+frame_progress = 0.5253523
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 animation = &"sparkly_ice_ring"
-frame_progress = 0.8151869
+frame_progress = 0.08437578

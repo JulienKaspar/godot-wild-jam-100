@@ -10,14 +10,9 @@ script = ExtResource("2_aqccm")
 planet_type = 6
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_lrv8v"]
-script = ExtResource("2_aqccm")
-planet_type = 8
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
 [resource]
 script = ExtResource("1_bybgv")
-trait_any = Array[ExtResource("2_aqccm")]([SubResource("Resource_8bpli"), SubResource("Resource_lrv8v")])
+trait_any = Array[ExtResource("2_aqccm")]([SubResource("Resource_8bpli")])
 strength = -1.0
 reaction = 3
 emote = 8

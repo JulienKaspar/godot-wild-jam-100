@@ -17,8 +17,9 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_6ab64")
 trait_any = Array[ExtResource("2_hiv42")]([SubResource("Resource_nddi7"), SubResource("Resource_webba")])
+strength = 0.0
 reaction = 4
 emote = 29
-title = "Animal Lover"
+title = "Moon Gazing"
 description = "Likes moons."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_rfkl5"]
 [ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_busqu"]
 [ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="4_iwxvs"]
-[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_wee3q"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="5_hi0my"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="5_hi0my"]
 [ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="6_xkqi7"]
-[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="7_l3053"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="7_l3053"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="8_sc0vm"]
+[ext_resource type="Resource" uid="uid://ch1vqc6et1cgl" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets.tres" id="9_qx4tk"]
 
 [sub_resource type="Gradient" id="Gradient_josephine"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -19,7 +19,7 @@ color_tint = Color(0.94400007, 0.72, 1, 1)
 body_type = 5
 face_type = 8
 atmosphere_type = 1
-interactions = Array[ExtResource("2_rfkl5")]([ExtResource("3_busqu"), ExtResource("4_wee3q"), ExtResource("4_iwxvs"), ExtResource("5_hi0my"), ExtResource("6_xkqi7"), ExtResource("7_l3053")])
+interactions = Array[ExtResource("2_rfkl5")]([ExtResource("3_busqu"), ExtResource("4_iwxvs"), ExtResource("5_hi0my"), ExtResource("9_qx4tk"), ExtResource("6_xkqi7"), ExtResource("7_l3053")])
 lore = "Happy by herself. Just wants to be far away."
 gender = "Female"
 atmosphere_scale = 1.193
@@ -36,16 +36,16 @@ gradient = SubResource("Gradient_josephine")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.300636, 0.300636)
 animation = &"atmosphere_ice"
-frame_progress = 0.91122717
+frame_progress = 0.0750406
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.94400007, 0.72, 1, 1)
 animation = &"ice_body_adult_neutral"
-frame_progress = 0.19384506
+frame_progress = 0.5903586
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"heloise_neutral"
-frame_progress = 0.60379064
+frame_progress = 0.75982916
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"

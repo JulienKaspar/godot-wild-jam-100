@@ -15,5 +15,5 @@ trait_any = Array[ExtResource("2_7caam")]([SubResource("Resource_hqef1")])
 reaction = 4
 emote = 4
 title = "Play Partners"
-description = "Seeks fellow younglings."
+description = "Enjoys the playful crowd."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

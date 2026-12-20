@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_jr7jh"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_w18t3"]
-[ext_resource type="Resource" uid="uid://bguxr4ooj4tix" path="res://resources/planets/BodyInteractions/likes_seeks_hospitable.tres" id="3_n6yqy"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="5_xff47"]
-[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_radioactivity.tres" id="6_mcdy2"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="5_xff47"]
+[ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="6_mcdy2"]
 [ext_resource type="Resource" uid="uid://c2flc3aqll8k0" path="res://resources/planets/BodyInteractions/likes_seeks_barren_planets.tres" id="7_w18t3"]
 [ext_resource type="Resource" uid="uid://bsmcj444c7235" path="res://resources/planets/BodyInteractions/likes_medium_distance_to_sun.tres" id="8_5xopn"]
+[ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="9_n6yqy"]
 [ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="9_xff47"]
 
 [sub_resource type="Gradient" id="Gradient_jules"]
@@ -14,7 +14,7 @@ offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
 [node name="Guyus" unique_id=1609519883 instance=ExtResource("1_jr7jh")]
-interactions = Array[ExtResource("2_w18t3")]([ExtResource("8_5xopn"), ExtResource("3_n6yqy"), ExtResource("7_w18t3"), ExtResource("5_xff47"), ExtResource("9_xff47"), ExtResource("6_mcdy2")])
+interactions = Array[ExtResource("2_w18t3")]([ExtResource("8_5xopn"), ExtResource("7_w18t3"), ExtResource("5_xff47"), ExtResource("6_mcdy2"), ExtResource("9_xff47"), ExtResource("9_n6yqy")])
 lore = "Ambitious and unsatisfied."
 atmosphere_scale = 0.884
 ring_scale = 1.06
@@ -28,13 +28,13 @@ gradient = SubResource("Gradient_jules")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.22276801, 0.22276801)
-frame_progress = 0.70873404
+frame_progress = 0.017624669
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
-frame_progress = 0.037788153
+frame_progress = 0.608247
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-frame_progress = 0.116455
+frame_progress = 0.4069254
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

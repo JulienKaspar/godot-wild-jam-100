@@ -2,11 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_2k5kc"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_5hjyl"]
-[ext_resource type="Resource" uid="uid://5evbtprya51m" path="res://resources/planets/BodyInteractions/likes_seeks_all_others.tres" id="3_al81t"]
+[ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="3_5hjyl"]
 [ext_resource type="Resource" uid="uid://b1140bjeqwmkl" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive.tres" id="4_keg4i"]
 [ext_resource type="Resource" uid="uid://mhcrvmkljixc" path="res://resources/planets/BodyInteractions/hates_gas_planets.tres" id="5_2k5kc"]
-[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="5_ietil"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="6_5hjyl"]
+[ext_resource type="Resource" uid="uid://vdrf45etv1jf" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets_2.tres" id="5_5hjyl"]
 
 [sub_resource type="Gradient" id="Gradient_jules"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -17,7 +16,7 @@ color_tint = Color(0.68, 0.76533324, 1, 1)
 body_type = 700
 face_type = 2
 atmosphere_type = 0
-interactions = Array[ExtResource("2_5hjyl")]([ExtResource("3_al81t"), ExtResource("4_keg4i"), ExtResource("5_ietil"), ExtResource("5_2k5kc"), ExtResource("6_5hjyl")])
+interactions = Array[ExtResource("2_5hjyl")]([ExtResource("3_5hjyl"), ExtResource("4_keg4i"), ExtResource("5_2k5kc"), ExtResource("5_5hjyl")])
 lore = "Lowly little urchin."
 face_offset = Vector2(0, 5.07)
 atmosphere_scale = 0.884
@@ -28,9 +27,6 @@ light_color = Color(0.55609995, 0.69761497, 0.83, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.55609995, 0.69761497, 0.83, 1)
-
-[node name="DragHighlight" parent="." index="1" unique_id=909347490]
-visible = false
 
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_jules")
@@ -43,12 +39,12 @@ frame_progress = 0.59510785
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.68, 0.76533324, 1, 1)
 animation = &"barren_body_tiny_neutral"
-frame_progress = 0.68817455
+frame_progress = 0.10915813
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, 5.07)
 animation = &"bubu_neutral"
-frame_progress = 0.46562392
+frame_progress = 0.5220768
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 rotation = 2.89
