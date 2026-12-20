@@ -100,6 +100,8 @@ func _update_info_display(planet: CelestialBody):
 	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":
 			continue
+		if interaction.hidden_from_ui:
+			continue
 		var pref_item_ui: UI_Interaction = INTERACTION_UI_SCENE.instantiate()
 		interactions_ui.add_child(pref_item_ui)
 		pref_item_ui.interaction = interaction
