@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://drrebbid7uhak" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0010.png" id="19_8esxb"]
 [ext_resource type="Texture2D" uid="uid://ct85nrifpoxqp" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0011.png" id="20_pwgj7"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
+[ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 shader = ExtResource("2_skqte")
@@ -166,8 +167,17 @@ layout_mode = 1
 offset_left = -86.0
 offset_right = -86.0
 
-[node name="Gustav" type="AnimatedSprite2D" parent="." unique_id=889365061]
-position = Vector2(191.99998, 978)
+[node name="GustavButt" type="TextureButton" parent="." unique_id=1853800553]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 92.0
+offset_top = 891.0
+offset_right = 292.0
+offset_bottom = 1076.0
+mouse_default_cursor_shape = 2
+
+[node name="Gustav" type="AnimatedSprite2D" parent="GustavButt" unique_id=889365061]
+position = Vector2(99.999985, 87)
 scale = Vector2(0.3546845, 0.3546845)
 sprite_frames = SubResource("SpriteFrames_kyjms")
 animation = &"gustave_idle_writing"
@@ -176,3 +186,9 @@ frame_progress = 0.9035039
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/ui/main_menu_art/gustave_animation"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchors_preset = 0

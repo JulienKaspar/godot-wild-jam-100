@@ -49,6 +49,8 @@ func _ready():
 	Game.set_paused(false)
 	Game.ui.pause_menu.resume()
 	
+	Audio.play_sfx_gustav_writes(false)
+	
 	game_speed = game_speed_default
 
 

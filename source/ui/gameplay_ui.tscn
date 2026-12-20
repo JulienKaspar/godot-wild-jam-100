@@ -64,6 +64,7 @@ layout_mode = 1
 
 [node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("20_t6ekg")]
 unique_name_in_owner = true
+visible = false
 z_index = 10
 layout_mode = 0
 anchors_preset = 0

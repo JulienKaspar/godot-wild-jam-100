@@ -7,6 +7,9 @@ const GAME_SCENE := preload("res://source/main/main.tscn")
 @onready var but_credits = %Button_Credits
 @onready var but_quit = %Button_Quit
 
+@onready var but_gustav = %GustavButt
+@onready var help_menu: HelpMenu = %HelpMenu
+
 @onready var curtain_left = %Curtain_Left
 @onready var curtain_right = %Curtain_Right
 var is_curtain_open := false
@@ -15,6 +18,8 @@ func _ready():
 	but_quit.pressed.connect(Game.quit)
 	but_start.pressed.connect(Game.start_game)
 	but_settings.pressed.connect(toggle_curtain_open)
+	Audio.play_sfx_gustav_writes(true)
+	but_gustav.pressed.connect(help_menu.set_enabled.bind(true))
 
 func toggle_curtain_open():
 	if is_curtain_open:
