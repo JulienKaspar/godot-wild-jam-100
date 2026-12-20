@@ -86,19 +86,21 @@ func curtains_close():
 		curtain_left.material.set_shader_parameter("wobble_x", -value)
 		,0.03, 0.0, 0.3
 	).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	await tween_wobble.finished
+	settings_ui.hide()
+	credits_ui.hide()
 
 func toggle_credits() -> void:
-	toggle_curtain_open()
-	
 	if is_curtain_open:
-		credits_ui.show()
-	else:
-		credits_ui.hide()
+		await curtains_close()
+
+	credits_ui.show()
+	toggle_curtain_open()
 
 func toggle_settings() -> void:
-	toggle_curtain_open()
-	
 	if is_curtain_open:
-		settings_ui.show()
-	else:
-		settings_ui.hide()
+		await curtains_close()
+
+	settings_ui.show()
+	toggle_curtain_open()

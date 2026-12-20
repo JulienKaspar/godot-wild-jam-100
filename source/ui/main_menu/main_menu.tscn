@@ -238,7 +238,7 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
 theme_override_font_sizes/font_size = 52
-text = "Fake Physiscs & Programming"
+text = "C Poo Poo Go BRRRRRRRRR"
 
 [node name="Demeter" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=99946739]
 layout_mode = 2
@@ -254,7 +254,7 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
 theme_override_font_sizes/font_size = 52
-text = "UI and Programming"
+text = "UI/UX Janitor"
 
 [node name="Julien" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=406449455]
 layout_mode = 2
