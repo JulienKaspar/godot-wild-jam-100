@@ -3,6 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_5306i"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_loqkw"]
 [ext_resource type="Resource" uid="uid://cviqoryl8i2oh" path="res://resources/sun/body_interactions/sun_slap.tres" id="3_05twe"]
+[ext_resource type="Shader" uid="uid://bj3vvi42cmec4" path="res://assets/effects/drop_shadow.gdshader" id="4_05twe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e5g6p"]
+shader = ExtResource("4_05twe")
+shader_parameter/opacity = 0.5
+shader_parameter/strength = 6.08
+shader_parameter/scale = 1.01
+shader_parameter/offset = Vector2(0.004, -0.008)
 
 [node name="Sun" unique_id=1609519883 instance=ExtResource("1_5306i")]
 body_type = 0
@@ -27,18 +35,19 @@ texture_scale = 50.0
 scale = Vector2(2.326416, 2.326416)
 
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
-modulate = Color(1, 1, 1, 0.8150879)
-scale = Vector2(0.51022464, 0.51022464)
+modulate = Color(1, 1, 1, 0.6668493)
+scale = Vector2(0.4687178, 0.4687178)
 animation = &"atmosphere_sun"
-frame_progress = 0.8175955
+frame_progress = 0.847875
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
+material = SubResource("ShaderMaterial_e5g6p")
 animation = &"sun_neutral"
-frame_progress = 0.36358827
+frame_progress = 0.48751828
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.7325955
+frame_progress = 0.9734982
 
 [node name="Emotes" parent="BodyParts/EmotesPivot" parent_id_path=PackedInt32Array(91464269) index="0" unique_id=1009490546]
 visible = true
