@@ -380,17 +380,12 @@ func update_music() -> void:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
 		if sun_happyness <= -0.6 && sun_happyness > -1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
-	elif main_menu:
+	if main_menu:
 		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
-	elif game_lose:
+	if game_lose:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_LOSE
-	elif game_win:
-		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
-	elif credits:
-		cue_track = MUSIC_TRACKS.EVENT_CREDITS
 
 	if cue_track != current_track:
-		print("Track to cue: " + str(cue_track))
 		cue_music_track(cue_track)
 	else:
 		return
