@@ -56,6 +56,8 @@ var sun_mood_countdown := 2.0
 
 @onready var planet: CelestialBody = owner
 
+# SUper hacky sun face fix 1h before submit
+var _sun_face := ""
 
 ## Careful! Received every tick.
 func receive_body_interaction(interaction: BodyInteraction):
@@ -115,6 +117,7 @@ func _process(delta: float):
 				planet._body_parts.stop_emotes()
 
 		_set_sun_bark()
+		_set_sun_face()
 
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
@@ -134,6 +137,17 @@ func _set_sun_bark():
 			planet.current_bark = early_bark
 		else:
 			planet.current_bark = "Ah, the party is not catastrophic. I am whelmed."
+
+func _set_sun_face():
+	var face := "neutral"
+	if mood_meter > 0.3:
+		face = "good"
+	elif mood_meter < -0.3:
+		face = "bad"
+	
+	if face != _sun_face:
+		_sun_face = face
+		planet._body_parts.play_animation(face)
 
 func _sun_get_early_bark() -> String:
 	var guests: Array[CelestialBody]
