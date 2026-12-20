@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt3nuoioy82x"
-path="res://.godot/imported/m7.png-d7952aef8500fffafc91563731ec3cfb.ctex"
+uid="uid://dxb1dvhnfulsf"
+path="res://.godot/imported/big_chunks_2.png-b62fb9899b01b30d3d823944b2cea750.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/asteroid_belt/medium/m7.png"
-dest_files=["res://.godot/imported/m7.png-d7952aef8500fffafc91563731ec3cfb.ctex"]
+source_file="res://assets/asteroid_belt/big/big_chunks_2.png"
+dest_files=["res://.godot/imported/big_chunks_2.png-b62fb9899b01b30d3d823944b2cea750.ctex"]
 
 [params]
 
