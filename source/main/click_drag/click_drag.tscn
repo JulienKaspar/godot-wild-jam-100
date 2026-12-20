@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bfhs4njkjphs2" path="res://assets/cursor_anims/rocket_glove/rocket_glove_0001.png" id="20_1g234"]
 [ext_resource type="Texture2D" uid="uid://coc38xok0572" path="res://assets/cursor_anims/rocket_glove/rocket_glove_0002.png" id="21_opps6"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="22_7iiuo"]
+[ext_resource type="Texture2D" uid="uid://dl8c301ha36q4" path="res://assets/lighting/PointGradient.tres" id="22_wfaf5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rb6fl"]
 animations = [{
@@ -120,21 +121,29 @@ animations = [{
 }]
 
 [node name="ClickDrag" type="Node2D" unique_id=104409597]
+z_index = 5
 script = ExtResource("1_5hytb")
 
 [node name="Dot" type="Sprite2D" parent="." unique_id=305653509]
 unique_name_in_owner = true
-z_index = 4
+z_index = 11
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_5hytb")
 
 [node name="Arrow" type="AnimatedSprite2D" parent="." unique_id=1544312626]
 unique_name_in_owner = true
-z_index = 11
-scale = Vector2(0.484375, 0.484375)
+z_index = 12
+scale = Vector2(0.60937506, 0.6093751)
 sprite_frames = SubResource("SpriteFrames_rb6fl")
 animation = &"rocket_glove"
 autoplay = "rocket_glove"
+frame_progress = 0.17718469
 script = ExtResource("22_7iiuo")
 frames_folder = "res://assets/cursor_anims/"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="PointLight2D" type="PointLight2D" parent="Arrow" unique_id=2057852767]
+position = Vector2(9.025648, 1.6410253)
+scale = Vector2(3.1538458, 2.205128)
+color = Color(1, 0.9486667, 0.72, 1)
+texture = ExtResource("22_wfaf5")
