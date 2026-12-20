@@ -26,6 +26,8 @@ var bark_alpha_tween: Tween
 var selected_body: CelestialBody = null
 
 func _ready():
+	if Engine.is_editor_hint():
+		return
 	EventBus.planet_selected.connect(show_planet_in_ui)
 	update_bark_label()
 	bark_area.mouse_entered.connect(bark_fade.bind(0.2))
@@ -58,7 +60,6 @@ func show_planet_in_ui(planet: CelestialBody):
 	_update_info_display(planet)
 
 func update_bark_label():
-	# TODO: implement barks on interactions!
 	if not Game.selected_body:
 		bark_label.visible = false
 		return
