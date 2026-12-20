@@ -50,6 +50,7 @@ enum EmoteTypes {
 @onready var rings: ImportableSprite2D = %Rings
 @onready var atmospheres: ImportableSprite2D = %Atmospheres
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var mood_perfect: ImportableSprite2D = $MoodPerfect
 
 @onready var body_prefix: String
 @onready var face_prefix: String
@@ -66,6 +67,7 @@ func _ready() -> void:
 	emotes.hide()
 	sun_slap.hide()
 	kerfuffle.hide()
+	mood_perfect.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
 	clickable_area.mouse_entered.connect(_hover_over_start)
@@ -206,6 +208,13 @@ func play_emote(animation_name: String) -> void:
 		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
 			.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name, true)
+	
+	# Actually player the max mood heart instead
+	if planet.state.mood_meter == 1.0:
+		emotes.hide()
+		mood_perfect.show()
+		if not mood_perfect.is_playing():
+			mood_perfect.play("mood_perfect_heart_2")
 
 func stop_emotes() -> void:
 	if _emote_tween:
@@ -218,6 +227,7 @@ func stop_emotes() -> void:
 		emotes.stop()
 		emotes.hide()
 	)
+	mood_perfect.hide()
 
 static func get_emote_name(emote: EmoteTypes) -> String:
 	return EmoteTypes.find_key(emote).to_lower()

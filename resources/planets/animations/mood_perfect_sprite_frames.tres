@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://by62xgm7a5o26"]
+
+[ext_resource type="Texture2D" uid="uid://dikmkb330mss7" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_1/mood_perfect_heart_1_0000.png" id="1_dk3v6"]
+[ext_resource type="Texture2D" uid="uid://ma4sxduqux7i" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_1/mood_perfect_heart_1_0001.png" id="2_rac6s"]
+[ext_resource type="Texture2D" uid="uid://cmaua8bw8phwx" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_1/mood_perfect_heart_1_0002.png" id="3_mnig0"]
+[ext_resource type="Texture2D" uid="uid://clg1jlnudxdmv" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_1/mood_perfect_heart_1_0003.png" id="4_cbnhi"]
+[ext_resource type="Texture2D" uid="uid://cut8j0st56kf7" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0000.png" id="5_t8o32"]
+[ext_resource type="Texture2D" uid="uid://c26dxavxuehd0" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0001.png" id="6_xk701"]
+[ext_resource type="Texture2D" uid="uid://be3va5ayk16vl" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0002.png" id="7_ltvux"]
+[ext_resource type="Texture2D" uid="uid://bm0bqm2p44syo" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_heart_2/mood_perfect_heart_2_0003.png" id="8_knvb4"]
+[ext_resource type="Texture2D" uid="uid://cedj34y0sf07g" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0000.png" id="9_cd4i1"]
+[ext_resource type="Texture2D" uid="uid://d26kr6emskvca" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0001.png" id="10_xmf7m"]
+[ext_resource type="Texture2D" uid="uid://baqloj2yi3847" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0002.png" id="11_cocbj"]
+[ext_resource type="Texture2D" uid="uid://b8dktutsklnmo" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0003.png" id="12_3b3j3"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dk3v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rac6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mnig0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cbnhi")
+}],
+"loop": 1,
+"name": &"mood_perfect_heart_1",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_t8o32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xk701")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ltvux")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_knvb4")
+}],
+"loop": 1,
+"name": &"mood_perfect_heart_2",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_cd4i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xmf7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cocbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3b3j3")
+}],
+"loop": 1,
+"name": &"mood_perfect_sparkle_1",
+"speed": 4.0
+}]

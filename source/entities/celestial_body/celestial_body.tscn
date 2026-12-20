@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://c3slmw0r0civa" path="res://assets/handdrawn_fx/kerfuffles/kerfuffle_fx_2/kerfuffle_fx_2_0003.png" id="26_lri8v"]
 [ext_resource type="Texture2D" uid="uid://dujdbsxdk4e4u" path="res://assets/handdrawn_fx/kerfuffles/kerfuffle_fx_2/kerfuffle_fx_2_0004.png" id="27_x7856"]
 [ext_resource type="Texture2D" uid="uid://c106026pusprx" path="res://assets/handdrawn_fx/kerfuffles/kerfuffle_fx_2/kerfuffle_fx_2_0005.png" id="28_e5joa"]
+[ext_resource type="SpriteFrames" uid="uid://by62xgm7a5o26" path="res://resources/planets/animations/mood_perfect_sprite_frames.tres" id="32_uhmfg"]
 
 [sub_resource type="Gradient" id="Gradient_wm8xj"]
 resource_local_to_scene = true
@@ -169,7 +170,7 @@ position = Vector2(-1.0000001, 1.0000001)
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("6_5a4we")
 animation = &"atmosphere_water"
-frame_progress = 0.5467259
+frame_progress = 0.53183115
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/atmospheres"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -181,7 +182,7 @@ material = SubResource("ShaderMaterial_43lyl")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_body_adult_neutral"
-frame_progress = 0.30440897
+frame_progress = 0.2863362
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -197,7 +198,7 @@ material = ExtResource("13_m2wam")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.5531464
+frame_progress = 0.4695157
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -206,10 +207,11 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 unique_name_in_owner = true
 visible = false
 visibility_layer = 3
+material = SubResource("ShaderMaterial_ma1nx")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("10_h2mcj")
 animation = &"pink_ring"
-frame_progress = 0.7539142
+frame_progress = 0.0501138
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/rings"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -250,6 +252,16 @@ sprite_frames = SubResource("SpriteFrames_s6h5l")
 animation = &"kerfuffle_fx_1"
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/handdrawn_fx/kerfuffles"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="MoodPerfect" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
+position = Vector2(47.000004, -101.00001)
+scale = Vector2(1.5111718, 1.5111718)
+sprite_frames = ExtResource("32_uhmfg")
+animation = &"mood_perfect_heart_2"
+frame_progress = 0.98965657
+script = ExtResource("4_5glci")
+frames_folder = "res://assets/celestial_bodies/animations/mood_particles"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Moons" type="Node2D" parent="." unique_id=838857290]
