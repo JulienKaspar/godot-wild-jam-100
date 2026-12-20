@@ -85,6 +85,7 @@ func go_main_menu():
 
 func set_paused(paused=false):
 	get_tree().paused = paused
+	Audio.pause_menu_dim(paused)
 	if paused:
 		game_state = GameState.PAUSED
 	else:

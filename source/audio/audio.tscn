@@ -279,7 +279,7 @@ clip_9/name = &"Event Win"
 clip_9/stream = ExtResource("17_fg5er")
 clip_9/auto_advance = 0
 clip_10/name = &"Event Credits"
-clip_10/stream = ExtResource("12_5g0nf")
+clip_10/stream = ExtResource("8_5e477")
 clip_10/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
@@ -297,7 +297,7 @@ Vector2i(-1, 0): {
 Vector2i(-1, 1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 3,
 "to_time": 1
 },
 Vector2i(-1, 2): {
@@ -495,7 +495,7 @@ Vector2i(2, 0): {
 Vector2i(2, 1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(2, 2): {
@@ -561,7 +561,7 @@ Vector2i(3, 0): {
 Vector2i(3, 1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(3, 2): {
@@ -625,9 +625,9 @@ Vector2i(4, 0): {
 "to_time": 1
 },
 Vector2i(4, 1): {
-"fade_beats": 0.3,
+"fade_beats": 0.1,
 "fade_mode": 3,
-"from_time": 1,
+"from_time": 2,
 "to_time": 1
 },
 Vector2i(4, 2): {
@@ -1014,6 +1014,7 @@ Vector2i(9, 9): {
 polyphony = 16
 
 [node name="Audio" type="Node" unique_id=1342918911]
+process_mode = 3
 script = ExtResource("1_f7g1b")
 sfx_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_anc4k"),

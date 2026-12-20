@@ -34,9 +34,14 @@ script = ExtResource("2_aa5r3")
 planet_type = 7
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
+[sub_resource type="Resource" id="Resource_l8ind"]
+script = ExtResource("2_aa5r3")
+planet_type = 9
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
 [resource]
 script = ExtResource("1_k7qex")
-trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_k7qex"), SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_tksvx"), SubResource("Resource_0ofum")])
+trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_k7qex"), SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_tksvx"), SubResource("Resource_0ofum"), SubResource("Resource_l8ind")])
 strength = 20.0
 distance = 100.0
 collision = true

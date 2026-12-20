@@ -2,8 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
-[ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor.gd" id="3_6urwd"]
+[ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor_spinning.gd" id="3_6urwd"]
+[ext_resource type="Texture2D" uid="uid://ran7u23qmq06" path="res://assets/patterns/floor_with_zones/ice_zone.png" id="3_mr547"]
 [ext_resource type="Texture2D" uid="uid://cltgjxvs835b3" path="res://assets/asteroid_belt/m2.png" id="3_mrs7f"]
+[ext_resource type="Texture2D" uid="uid://byes86fjed5n8" path="res://assets/patterns/floor_with_zones/life_zone.png" id="4_jw4jj"]
+[ext_resource type="Texture2D" uid="uid://d2aykes4i4ok8" path="res://assets/patterns/floor_with_zones/fire_zone.png" id="5_wxy64"]
 [ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
 [ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
 
@@ -43,6 +46,38 @@ scale = Vector2(0.365, 0.365)
 texture = ExtResource("1_kr6ly")
 centered = false
 metadata/_edit_lock_ = true
+
+[node name="IceZonePivot" type="Node2D" parent="." unique_id=106637221]
+script = ExtResource("3_6urwd")
+speed = 0.4
+
+[node name="IceZone" type="Sprite2D" parent="IceZonePivot" unique_id=534461710]
+modulate = Color(0.2877465, 0.29063693, 0.31400716, 1)
+scale = Vector2(1.9501536, 1.9501536)
+texture = ExtResource("3_mr547")
+
+[node name="LifeZonePivot" type="Node2D" parent="." unique_id=1455135916]
+script = ExtResource("3_6urwd")
+speed = -1.2
+
+[node name="Life Zone" type="Sprite2D" parent="LifeZonePivot" unique_id=473141213]
+modulate = Color(0.6568865, 0.660593, 0.6897348, 1)
+scale = Vector2(1.4176024, 1.4176024)
+texture = ExtResource("4_jw4jj")
+
+[node name="FireZonePivot" type="Node2D" parent="." unique_id=56089770]
+script = ExtResource("3_6urwd")
+
+[node name="FireZone" type="Sprite2D" parent="FireZonePivot" unique_id=2109919651]
+modulate = Color(0.27022207, 0.27022186, 0.27022186, 1)
+scale = Vector2(0.57753295, 0.57753295)
+texture = ExtResource("5_wxy64")
+
+[node name="FireEndMarker" type="Marker2D" parent="." unique_id=1112832384]
+position = Vector2(400, 0)
+
+[node name="IceStartMarker" type="Marker2D" parent="." unique_id=1728551153]
+position = Vector2(950, 0)
 
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 

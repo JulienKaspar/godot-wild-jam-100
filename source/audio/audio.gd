@@ -267,6 +267,31 @@ func play_planet_emote(planet: CelestialBody) -> void:
 				emote_to_play = EMOTE_SOUNDS.REACT_BABY_POSITIVE
 	play_emote(emote_to_play, planet.global_position)
 	emote_cooldown.start()
+
+func play_planet_reaction(planet: CelestialBody, reaction: PlanetState.Reactions) -> void:
+	var sounds := _get_reaction_sounds(planet)
+	match reaction:
+		PlanetState.Reactions.JOLLIFIED:
+			play_emote(sounds[0], planet.global_position)
+		PlanetState.Reactions.AGGRAVATED:
+			play_emote(sounds[1], planet.global_position)
+		PlanetState.Reactions.KERFUFFLING, PlanetState.Reactions.KERFUFFLED:
+			play_emote(sounds[2], planet.global_position)
+
+func _get_reaction_sounds(planet: CelestialBody) -> Array[EMOTE_SOUNDS]:
+	# Return [positive, negative, kerfuffle] sounds, based on planet age & gender.
+	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
+	var is_female := planet.gender == "Female"
+
+	if "TINY" in body_type:
+		return [EMOTE_SOUNDS.REACT_BABY_POSITIVE, EMOTE_SOUNDS.REACT_BABY_NEGATIVE, EMOTE_SOUNDS.REACT_BABY_KERFUFFLE]
+	if "SENIOR" in body_type:
+		if is_female:
+			return [EMOTE_SOUNDS.REACT_FEM_SENIOR_POSITIVE, EMOTE_SOUNDS.REACT_FEM_SENIOR_NEGATIVE, EMOTE_SOUNDS.REACT_FEM_SENIOR_KERFUFFLE]
+		return [EMOTE_SOUNDS.REACT_MAL_SENIOR_POSITIVE, EMOTE_SOUNDS.REACT_MAL_SENIOR_NEGATIVE, EMOTE_SOUNDS.REACT_MAL_SENIOR_KERFUFFLE]
+	if is_female:
+		return [EMOTE_SOUNDS.REACT_FEM_ADULT_POSITIVE, EMOTE_SOUNDS.REACT_FEM_ADULT_NEGATIVE, EMOTE_SOUNDS.REACT_FEM_ADULT_KERFUFFLE]
+	return [EMOTE_SOUNDS.REACT_MAL_ADULT_POSITIVE, EMOTE_SOUNDS.REACT_MAL_ADULT_NEGATIVE, EMOTE_SOUNDS.REACT_MAL_ADULT_KERFUFFLE]
 #endregion
 
 #region SFX Stuff

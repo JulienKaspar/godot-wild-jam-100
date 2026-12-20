@@ -10,12 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://b7r22fcd3jst8" path="res://assets/celestial_bodies/animations/faces/bubu_good/bubu_good_0002.png" id="4_dhgrj"]
 [ext_resource type="Texture2D" uid="uid://bvrvdnepj85fk" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0000.png" id="5_3yfm8"]
 [ext_resource type="Texture2D" uid="uid://ctxwx1gegp0xu" path="res://assets/celestial_bodies/animations/faces/heloise_neutral/heloise_neutral_0000.png" id="5_ekc72"]
+[ext_resource type="Texture2D" uid="uid://mrbom8101nat" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0000.png" id="5_f64x8"]
 [ext_resource type="Texture2D" uid="uid://b1g68fg5gbya6" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0000.png" id="5_osk7o"]
 [ext_resource type="Texture2D" uid="uid://bd1ccvjisdle8" path="res://assets/celestial_bodies/animations/faces/hugo_bad/hugo_bad_0000.png" id="5_yg4vv"]
 [ext_resource type="Texture2D" uid="uid://ccc0t22hitrda" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0001.png" id="6_0i550"]
+[ext_resource type="Texture2D" uid="uid://cqdxfijruc4r6" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0001.png" id="6_3yfm8"]
 [ext_resource type="Texture2D" uid="uid://rbeu285y06qn" path="res://assets/celestial_bodies/animations/faces/hugo_bad/hugo_bad_0005.png" id="6_04stk"]
 [ext_resource type="Texture2D" uid="uid://cci7vfv15poc5" path="res://assets/celestial_bodies/animations/faces/sun_screaming/sun_screaming_0003.png" id="6_upgs7"]
 [ext_resource type="Texture2D" uid="uid://c1pohgcrxnkq0" path="res://assets/celestial_bodies/animations/faces/bubu_neutral/bubu_neutral_0002.png" id="6_yg4vv"]
+[ext_resource type="Texture2D" uid="uid://uw7q6qw7dtr8" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0002.png" id="7_0i550"]
 [ext_resource type="Texture2D" uid="uid://mi8l0fpo31fc" path="res://assets/celestial_bodies/animations/faces/henri_good/henri_good_0000.png" id="7_04stk"]
 [ext_resource type="Texture2D" uid="uid://cj7ntto2t67jo" path="res://assets/celestial_bodies/animations/faces/hugo_good/hugo_good_0000.png" id="7_aqg40"]
 [ext_resource type="Texture2D" uid="uid://ch4rjqgg0obip" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0002.png" id="7_boi0x"]
@@ -24,11 +27,16 @@
 [ext_resource type="Texture2D" uid="uid://q37kmxcxrwnb" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0003.png" id="8_3dr0v"]
 [ext_resource type="Texture2D" uid="uid://bbbdre3omdeer" path="res://assets/celestial_bodies/animations/faces/hugo_good/hugo_good_0005.png" id="8_alwqf"]
 [ext_resource type="Texture2D" uid="uid://dm46iwv2prop2" path="res://assets/celestial_bodies/animations/faces/henri_neutral/henri_neutral_0000.png" id="8_aqg40"]
+[ext_resource type="Texture2D" uid="uid://cfnlfhcugeexb" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0003.png" id="8_boi0x"]
+[ext_resource type="Texture2D" uid="uid://b27tsga5xt6jl" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0004.png" id="9_3dr0v"]
 [ext_resource type="Texture2D" uid="uid://bkt5r3bqc25o3" path="res://assets/celestial_bodies/animations/faces/hugo_neutral/hugo_neutral_0000.png" id="9_alwqf"]
 [ext_resource type="Texture2D" uid="uid://dfvnuk3d8wben" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0004.png" id="9_o5hsy"]
 [ext_resource type="Texture2D" uid="uid://d4duduc808c16" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0005.png" id="10_8gi1o"]
+[ext_resource type="Texture2D" uid="uid://b6nsg63p85d2j" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0005.png" id="10_o5hsy"]
+[ext_resource type="Texture2D" uid="uid://bmw3t6vn0fqd1" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0006.png" id="11_8gi1o"]
 [ext_resource type="Texture2D" uid="uid://blfjx4nokqaho" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0006.png" id="11_c0mqw"]
 [ext_resource type="Texture2D" uid="uid://dgauysbg767vv" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0007.png" id="12_1iil1"]
+[ext_resource type="Texture2D" uid="uid://duixiyagad4ls" path="res://assets/celestial_bodies/animations/faces/bubu_jollified/bubu_jollified_0007.png" id="12_c0mqw"]
 [ext_resource type="Texture2D" uid="uid://dbrvslghg40ou" path="res://assets/celestial_bodies/animations/faces/josephine_bad/josephine_bad_0000.png" id="13_3yfm8"]
 [ext_resource type="Texture2D" uid="uid://dx12sltmfus1o" path="res://assets/celestial_bodies/animations/faces/josephine_aggravated/josephine_aggravated_0000.png" id="13_ofcti"]
 [ext_resource type="Texture2D" uid="uid://dqvxtn7vl3022" path="res://assets/celestial_bodies/animations/faces/heloise_aggravated/heloise_aggravated_0008.png" id="13_otqr2"]
@@ -60,6 +68,28 @@
 [ext_resource type="Texture2D" uid="uid://62ng4kthi41w" path="res://assets/celestial_bodies/animations/faces/sun_bad/sun_bad_0000.png" id="40_58v2x"]
 [ext_resource type="Texture2D" uid="uid://qe0qd18pqhjp" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0000.png" id="41_57kwr"]
 [ext_resource type="Texture2D" uid="uid://fc1sjleltrn1" path="res://assets/celestial_bodies/animations/faces/sun_neutral/sun_neutral_0005.png" id="41_jk866"]
+[ext_resource type="Texture2D" uid="uid://rabp4bpoji6h" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0000.png" id="55_vkmyw"]
+[ext_resource type="Texture2D" uid="uid://vhl3ywj4hgg7" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0001.png" id="56_mdomu"]
+[ext_resource type="Texture2D" uid="uid://batcujbfs8o3n" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0002.png" id="57_wex5p"]
+[ext_resource type="Texture2D" uid="uid://dxmc3q5il4i8j" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0003.png" id="58_wgjs4"]
+[ext_resource type="Texture2D" uid="uid://cp8rawy1kqd27" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0004.png" id="59_74arq"]
+[ext_resource type="Texture2D" uid="uid://dif1ws3keuj7j" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0005.png" id="60_ysp4t"]
+[ext_resource type="Texture2D" uid="uid://bfgvi3rcuttdb" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0006.png" id="61_vhi6j"]
+[ext_resource type="Texture2D" uid="uid://bcdjb7aiayi5o" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0007.png" id="62_06ldx"]
+[ext_resource type="Texture2D" uid="uid://cjl5otbp1tt7o" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0008.png" id="63_407d0"]
+[ext_resource type="Texture2D" uid="uid://owlgbk4nun2v" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0009.png" id="64_43o3o"]
+[ext_resource type="Texture2D" uid="uid://c8sat6t0yxpdr" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0010.png" id="65_l7u7s"]
+[ext_resource type="Texture2D" uid="uid://cd88ccj2xpivf" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0000.png" id="72_swhpp"]
+[ext_resource type="Texture2D" uid="uid://cjcal5q0ifnj8" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0001.png" id="73_53ogn"]
+[ext_resource type="Texture2D" uid="uid://b584ush3px2p7" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0002.png" id="74_gogn3"]
+[ext_resource type="Texture2D" uid="uid://cny04h1e38tqg" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0003.png" id="75_vpssn"]
+[ext_resource type="Texture2D" uid="uid://fgdg3gr6mvau" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0004.png" id="76_dunps"]
+[ext_resource type="Texture2D" uid="uid://hxjuhibd6squ" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0005.png" id="77_wstub"]
+[ext_resource type="Texture2D" uid="uid://dbgof1hoeks6u" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0006.png" id="78_nchpf"]
+[ext_resource type="Texture2D" uid="uid://cvd7gjgmf2bds" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0007.png" id="79_ikrv2"]
+[ext_resource type="Texture2D" uid="uid://byc3b0q6fhx8d" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0008.png" id="80_a5jl1"]
+[ext_resource type="Texture2D" uid="uid://dkc3fb5dvjcdv" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0009.png" id="81_axd3x"]
+[ext_resource type="Texture2D" uid="uid://cn3wvri3dne2h" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0010.png" id="82_o3l3y"]
 
 [resource]
 resource_local_to_scene = true
@@ -85,6 +115,35 @@ animations = [{
 "loop": 1,
 "name": &"bubu_good",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f64x8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3yfm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0i550")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_boi0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3dr0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_o5hsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_8gi1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_c0mqw")
+}],
+"loop": 1,
+"name": &"bubu_jollified",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 2.0,
@@ -367,6 +426,44 @@ animations = [{
 "speed": 30.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_vkmyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_mdomu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_wex5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_wgjs4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_74arq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ysp4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_vhi6j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_06ldx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_407d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_43o3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_l7u7s")
+}],
+"loop": 1,
+"name": &"sun_jollified",
+"speed": 10.0
+}, {
+"frames": [{
 "duration": 5.0,
 "texture": ExtResource("40_57kwr")
 }, {
@@ -393,4 +490,42 @@ animations = [{
 "loop": 1,
 "name": &"sun_screaming",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("72_swhpp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_53ogn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_gogn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_vpssn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_dunps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_wstub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_nchpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_ikrv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_a5jl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_axd3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_o3l3y")
+}],
+"loop": 0,
+"name": &"sun_yawn",
+"speed": 4.0
 }]

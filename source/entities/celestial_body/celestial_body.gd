@@ -86,7 +86,8 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var bark := "What a lovely day and night cycle!"
+@export var default_bark := "What a lovely day and night cycle!"
+var current_bark: String
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
@@ -242,7 +243,6 @@ func _ready() -> void:
 	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
-	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
@@ -259,6 +259,8 @@ func _ready() -> void:
 	EventBus.zoom_changed.connect(on_zoom_change)
 	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
 
+	current_bark = default_bark
+
 func on_toggle_debug_clickable_areas(enable: bool):
 	clickable_area_debug.visible = enable
 
@@ -267,8 +269,23 @@ func on_zoom_change(new_zoom: float):
 		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
 func on_interaction_triggered(interaction: BodyInteraction):
+	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
+	_body_parts.play_animation(reaction_name)
+	var new_bark: String
+	if interaction.barks:
+		new_bark = interaction.barks.pick_random().line
+	else:
+		new_bark = default_bark
+
+	var interaction_discovered := not interaction.has_triggered
 	interaction.has_triggered = true
-	if Game.selected_body == self:
+
+	var bark_changed = new_bark != current_bark
+	current_bark = new_bark
+
+	if Game.selected_body == self and (bark_changed or interaction_discovered):
+		# If we're selected in the UI and some data has changed that is displayed in the UI,
+		# fire a UI refresh.
 		Game.ui.side_column.show_planet_in_ui(self)
 
 func _exit_tree():
@@ -323,7 +340,10 @@ func _update_orbit_and_position(delta: float) -> void:
 			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * delta)
+		var game_speed_correction := 1.0
+		if Game.level.game_speed < 1.0:
+			game_speed_correction = (1.0 / Game.level.game_speed) * 3.0
+		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * game_speed_correction * delta)
 
 	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)
 
@@ -359,8 +379,6 @@ func interaction_found(body_a:CelestialBody, body_b:CelestialBody, interaction: 
 	if interaction.reaction == PlanetState.Reactions.KERFUFFLING:
 		body_a._body_parts.kerfuffle_contact()
 		body_b._body_parts.kerfuffle_contact()
-	if interaction.emote:
-		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
