@@ -1,3 +1,4 @@
+class_name CuteButt
 extends TextureButton
 
 @export var click_scale := Vector2(1.2, 0.8)

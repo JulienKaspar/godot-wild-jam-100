@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_67p5q"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_wx5yc"]
 [ext_resource type="Resource" uid="uid://b1140bjeqwmkl" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive.tres" id="3_545cg"]
-[ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_old_planets.tres" id="3_rxlio"]
 [ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_jh65d"]
+[ext_resource type="Resource" uid="uid://5aooim1ud67x" path="res://resources/planets/BodyInteractions/likes_seeks_old_planets.tres" id="4_wx5yc"]
 [ext_resource type="Resource" uid="uid://mhcrvmkljixc" path="res://resources/planets/BodyInteractions/hates_gas_planets.tres" id="6_67p5q"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_wx5yc"]
+[ext_resource type="Resource" uid="uid://vdrf45etv1jf" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets_2.tres" id="7_wx5yc"]
 
 [sub_resource type="Gradient" id="Gradient_jules"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -17,7 +17,7 @@ color_tint = Color(0.79097927, 0.7422416, 1, 1)
 body_type = 70
 face_type = 4
 atmosphere_type = 0
-interactions = Array[ExtResource("2_wx5yc")]([ExtResource("3_545cg"), ExtResource("4_jh65d"), ExtResource("3_rxlio"), ExtResource("6_67p5q"), ExtResource("7_wx5yc")])
+interactions = Array[ExtResource("2_wx5yc")]([ExtResource("4_jh65d"), ExtResource("4_wx5yc"), ExtResource("3_545cg"), ExtResource("6_67p5q"), ExtResource("7_wx5yc")])
 lore = "Respectable, veteran and poor."
 atmosphere_scale = 0.884
 ring_scale = 1.06
@@ -37,11 +37,11 @@ frame_progress = 0.59510785
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.79097927, 0.7422416, 1, 1)
 animation = &"barren_body_senior_neutral"
-frame_progress = 0.7401509
+frame_progress = 0.9043238
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.78855294
+frame_progress = 0.8440282
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

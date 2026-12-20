@@ -15,6 +15,7 @@ config/description="A game about dancing planets!"
 run/main_scene="uid://dlmpleigfaofk"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
+boot_splash/image="uid://dnhur6p24g7nk"
 config/icon="uid://clsk1a70mwkue"
 
 [audio]
@@ -38,7 +39,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot-logrr/plugin.cfg", "res://addons/godot_issue_workarounds/plugin.cfg", "res://addons/neverdone-godot-addon/plugin.cfg", "res://addons/yard/plugin.cfg")
 
 [file_customization]
 
@@ -56,7 +57,7 @@ folder_colors={
 common/snap_controls_to_pixels=false
 common/auto_focus_strategy=1
 theme/custom="uid://cp5alliv37g0n"
-theme/custom_font="uid://bqwbmwnkuqg8i"
+theme/custom_font="uid://dmwk14rlfbgqx"
 
 [input]
 

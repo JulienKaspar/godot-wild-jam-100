@@ -5,19 +5,24 @@
 [ext_resource type="Shader" uid="uid://dixl51stvhnau" path="res://source/ui/main_menu/main_menu_curtains.gdshader" id="2_skqte"]
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
-[ext_resource type="Texture2D" uid="uid://2eux1y1ugle8" path="res://assets/ui/main_menu_art/main_menu_buttons/start_neutral.png" id="4_bh56w"]
-[ext_resource type="Texture2D" uid="uid://b6f1s2t2pon6c" path="res://assets/ui/main_menu_art/main_menu_buttons/start_activated.png" id="5_kqss7"]
-[ext_resource type="Texture2D" uid="uid://c1varihy8tbek" path="res://assets/ui/main_menu_art/main_menu_buttons/start_hovered.png" id="6_ribdy"]
-[ext_resource type="Texture2D" uid="uid://bo3oub1gwq4tj" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_neutral.png" id="7_yayqk"]
-[ext_resource type="Texture2D" uid="uid://m6ux8yxf77j8" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_activated.png" id="8_wv2uj"]
-[ext_resource type="Texture2D" uid="uid://cxojy6h7eq14x" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_hovered.png" id="9_skqte"]
-[ext_resource type="Texture2D" uid="uid://5wndrbxj8wnw" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_neutral.png" id="10_1hbnq"]
-[ext_resource type="Texture2D" uid="uid://ch3jo0kdoycux" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_activated.png" id="11_ucn6k"]
-[ext_resource type="Texture2D" uid="uid://hqdioe1202j4" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_hovered.png" id="12_gusoj"]
-[ext_resource type="Texture2D" uid="uid://coedx37bmc6nw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_neutral.png" id="13_w1jib"]
-[ext_resource type="Texture2D" uid="uid://ddwd7guk4cuiw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_activated.png" id="14_e5g6p"]
-[ext_resource type="Texture2D" uid="uid://b752bejydcl3r" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_hovered.png" id="15_kbapc"]
-[ext_resource type="Texture2D" uid="uid://f2i56m1h66p2" path="res://assets/ui/main_menu_art/moon_guy_low_res.png" id="18_1hbnq"]
+[ext_resource type="Script" uid="uid://dher56sk114iq" path="res://source/ui/main_menu/sun_ray.gd" id="5_bh56w"]
+[ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
+[ext_resource type="PackedScene" uid="uid://dexe5ia88a87m" path="res://source/ui/settings/settings_ui.tscn" id="9_bh56w"]
+[ext_resource type="Texture2D" uid="uid://tsabfb1pva2h" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0000.png" id="9_w1jib"]
+[ext_resource type="Texture2D" uid="uid://b1h6wvy1qxi7e" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0001.png" id="10_e5g6p"]
+[ext_resource type="Texture2D" uid="uid://b4sncc2immryo" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0002.png" id="11_kbapc"]
+[ext_resource type="Texture2D" uid="uid://b6wku2tvqtw7o" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0003.png" id="12_qvnab"]
+[ext_resource type="Texture2D" uid="uid://gdracqhrumgf" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0004.png" id="13_dhpof"]
+[ext_resource type="Texture2D" uid="uid://jkv76w25yd2" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0005.png" id="14_tlp16"]
+[ext_resource type="Texture2D" uid="uid://dgng0pua083ah" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0006.png" id="15_2sxat"]
+[ext_resource type="Texture2D" uid="uid://hket6rb0m7y" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0007.png" id="16_lu2ea"]
+[ext_resource type="Texture2D" uid="uid://du6hjvufo1p3p" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0008.png" id="17_45scu"]
+[ext_resource type="Texture2D" uid="uid://cnlrlbff8tlom" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0009.png" id="18_knpja"]
+[ext_resource type="Texture2D" uid="uid://drrebbid7uhak" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0010.png" id="19_8esxb"]
+[ext_resource type="Texture2D" uid="uid://ct85nrifpoxqp" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0011.png" id="20_pwgj7"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
+[ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
+[ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 shader = ExtResource("2_skqte")
@@ -35,6 +40,55 @@ shader_parameter/amplitude = 0.002000000095
 shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_kyjms"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_w1jib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e5g6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kbapc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qvnab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dhpof")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tlp16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2sxat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_lu2ea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_45scu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_knpja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8esxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_pwgj7")
+}],
+"loop": 1,
+"name": &"gustave_idle_writing",
+"speed": 3.0
+}]
+
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
 anchors_preset = 15
@@ -45,6 +99,7 @@ grow_vertical = 2
 script = ExtResource("1_wv2uj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=631600751]
+z_index = -100
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,9 +113,9 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_icbpb")
 layout_mode = 0
 offset_left = -38.0
-offset_top = -120.0
+offset_top = -156.0
 offset_right = 1516.0
-offset_bottom = 1104.0
+offset_bottom = 1068.0
 offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
@@ -71,60 +126,220 @@ offset_top = -185.0
 offset_right = 1648.0
 offset_bottom = 967.0
 texture = ExtResource("2_w5x38")
+script = ExtResource("5_bh56w")
 
 [node name="Curtain_Right" type="TextureRect" parent="." unique_id=396550939]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_sac2w")
 layout_mode = 0
 offset_left = 1441.0
-offset_top = -120.0
+offset_top = -156.0
 offset_right = 1948.0
-offset_bottom = 1104.0
+offset_bottom = 1068.0
 texture = ExtResource("3_k7kgj")
 
-[node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1966107992]
+[node name="MainButtons_VBox" type="VBoxContainer" parent="." unique_id=1966107992]
 layout_mode = 0
-offset_left = 1548.0
+offset_left = 1515.0
 offset_top = 214.0
-offset_right = 2006.0
-offset_bottom = 706.0
+offset_right = 1919.0
+offset_bottom = 623.0
+theme_override_constants/separation = -5
 
-[node name="Button_Start" type="TextureButton" parent="HBoxContainer" unique_id=660878742]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Start" parent="MainButtons_VBox" unique_id=1839206629 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("4_bh56w")
-texture_pressed = ExtResource("5_kqss7")
-texture_hover = ExtResource("6_ribdy")
-stretch_mode = 4
 
-[node name="Button_Settings" type="TextureButton" parent="HBoxContainer" unique_id=297442496]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Settings" parent="MainButtons_VBox" unique_id=119741819 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("7_yayqk")
-texture_pressed = ExtResource("8_wv2uj")
-texture_hover = ExtResource("9_skqte")
-stretch_mode = 4
+text = "Settings"
 
-[node name="Button_Credits" type="TextureButton" parent="HBoxContainer" unique_id=1737043942]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Credits" parent="MainButtons_VBox" unique_id=879500255 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("10_1hbnq")
-texture_pressed = ExtResource("11_ucn6k")
-texture_hover = ExtResource("12_gusoj")
-stretch_mode = 4
+text = "Credits"
 
-[node name="Button_Quit" type="TextureButton" parent="HBoxContainer" unique_id=690423380]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Quit" parent="MainButtons_VBox" unique_id=170298148 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("13_w1jib")
-texture_pressed = ExtResource("14_e5g6p")
-texture_hover = ExtResource("15_kbapc")
-stretch_mode = 4
+text = "Quit"
 
-[node name="MoonGuyLowRes" type="Sprite2D" parent="." unique_id=1803912630]
-position = Vector2(56, 998)
-texture = ExtResource("18_1hbnq")
+[node name="SettingsUI" parent="." unique_id=1411705548 instance=ExtResource("9_bh56w")]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+layout_mode = 1
+offset_left = -86.0
+offset_right = -86.0
+
+[node name="CreditsUI" type="Control" parent="." unique_id=1774165099]
+unique_name_in_owner = true
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 404.0
+offset_right = -520.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsUI" unique_id=1456569719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CreditsUI/VBoxContainer" unique_id=274959637]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 116
+theme_override_constants/margin_bottom = 106
+
+[node name="Title" type="Label" parent="CreditsUI/VBoxContainer/MarginContainer" unique_id=62348419]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 90
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CreditsUI/VBoxContainer" unique_id=797686712]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 3
+columns = 2
+
+[node name="Andy" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=750391296]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Andy Goralczyk"
+horizontal_alignment = 2
+
+[node name="what" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=803380515]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Say what you want!"
+
+[node name="Ben" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=498812110]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Benjamin Santerre"
+horizontal_alignment = 2
+
+[node name="what5" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=1306344501]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Say what you want!"
+
+[node name="Demeter" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=99946739]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Demeter Dzadik"
+horizontal_alignment = 2
+
+[node name="what2" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=750546510]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Say what you want!"
+
+[node name="Julien" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=406449455]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Julien Kaspar"
+horizontal_alignment = 2
+
+[node name="what4" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=716362693]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Art TD and developing"
+
+[node name="Sandra" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=408903781]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Sandra Denningmann"
+horizontal_alignment = 2
+
+[node name="what6" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=490525418]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Writing & red string boarding"
+
+[node name="Vivien" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=1192953429]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Vivien Lulkowski"
+horizontal_alignment = 2
+
+[node name="what3" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=1648549038]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "So much Art, Fonts & Animations"
+
+[node name="GustavButt" type="TextureButton" parent="." unique_id=1853800553]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 88.0
+offset_top = 888.0
+offset_right = 288.0
+offset_bottom = 1073.0
+mouse_default_cursor_shape = 2
+
+[node name="Gustav" type="AnimatedSprite2D" parent="GustavButt" unique_id=889365061]
+position = Vector2(101, 81)
+scale = Vector2(0.3546845, 0.3546845)
+sprite_frames = SubResource("SpriteFrames_kyjms")
+animation = &"gustave_idle_writing"
+autoplay = "gustave_idle_writing"
+frame_progress = 0.9035039
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/ui/main_menu_art/gustave_animation"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="MainMenuFrame" type="TextureRect" parent="." unique_id=491743287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("23_kbapc")

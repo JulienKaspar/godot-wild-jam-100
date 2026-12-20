@@ -22,7 +22,7 @@ func _on_button_4_pressed() -> void:
 	Audio.pause_menu_dim(false)
 
 func _on_button_5_pressed() -> void:
-	Audio.play_emote(Audio.EMOTE_SOUNDS.REACT_CROWD_GASP, control.global_position)
+	Audio.play_emote(Audio.EMOTE_SOUNDS.SUN_EXPLODE, control.global_position)
 
 func _on_button_6_pressed() -> void:
 	Audio.play_sfx(Audio.SFX_SOUNDS.SLAP, control.global_position)

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bdep0m8uv5pyf"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_ftiev"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_xk8vj"]
+
+[sub_resource type="Resource" id="Resource_mvw6r"]
+script = ExtResource("2_xk8vj")
+planet_type = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_ftiev")
+trait_all = null
+trait_any = Array[ExtResource("2_xk8vj")]([SubResource("Resource_mvw6r")])
+planet_name = null
+strength = -4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
+reaction = 3
+emote = 18
+hidden_from_ui = null
+title = "Such Weirdos!"
+description = "Hates beign around radioactivity."
+barks = null
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

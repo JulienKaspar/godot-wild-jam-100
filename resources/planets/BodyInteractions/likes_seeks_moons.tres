@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bjsnnq4p4kqug"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_k3olv"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_f30y0"]
+
+[sub_resource type="Resource" id="Resource_545cg"]
+script = ExtResource("3_f30y0")
+satelite = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_jh65d"]
+script = ExtResource("3_f30y0")
+satelite = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("2_k3olv")
+trait_all = null
+trait_any = Array[ExtResource("3_f30y0")]([SubResource("Resource_545cg"), SubResource("Resource_jh65d")])
+planet_name = null
+strength = 4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
+reaction = 4
+emote = 29
+hidden_from_ui = null
+title = "Moon Lover"
+description = "Seeks planets with moons."
+barks = null
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

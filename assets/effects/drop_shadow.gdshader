@@ -4,6 +4,7 @@ shader_type canvas_item;
 const int M = 16;
 const int N = 2 * M + 1;
 
+uniform float	opacity = 1.0;
 uniform float 	strength = 1.f;
 uniform float 	scale = 1.f;
 uniform vec2 	offset = vec2(0, 0);
@@ -33,6 +34,6 @@ void fragment()
 	vec4 texture = texture(TEXTURE, UV);
 	
 	vec2 base_offset = vec2(1.0 - scale, 1.0 - scale) * 0.5;
-	vec4 shadow = vec4(0.0, 0.0, 0.0, box_blur(TEXTURE, UV * scale + base_offset + offset, TEXTURE_PIXEL_SIZE).a);
+	vec4 shadow = vec4(0.0, 0.0, 0.0, box_blur(TEXTURE, UV * scale + base_offset + offset, TEXTURE_PIXEL_SIZE).a * opacity);
 	COLOR = mix(shadow, texture, texture.a);
 }

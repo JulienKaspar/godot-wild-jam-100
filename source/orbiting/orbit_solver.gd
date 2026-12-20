@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name OrbitSolver
+class_name OrbitSolverGDScript
 
 static var cGravPull:float 							= 10
 static var cStep:float 								= 0.033
@@ -76,7 +76,6 @@ func _ready() -> void:
 	all_interactions.resize(32768)
 	actual_interactions.resize(1024)
 	per_step_interaction_count.resize(ceil(compute_ahead_time / cStep))
-	Game.orbit_solver = self
 
 func does_interaction_reacts_to_body(interaction:InteractionResource, body:SimulatedBody) -> bool:
 	# Make sure we don't interact with self

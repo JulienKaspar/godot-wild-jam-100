@@ -1,10 +1,127 @@
 [gd_scene format=3 uid="uid://bvmh5u5yda4bv"]
 
 [ext_resource type="Script" uid="uid://b2ylacmyky0mh" path="res://source/main/click_drag/click_drag.gd" id="1_5hytb"]
-[ext_resource type="Texture2D" uid="uid://o1hobf453v3f" path="res://assets/ui/pause_and_play_buttons/play_1_neutral.png" id="2_5hytb"]
 [ext_resource type="Texture2D" uid="uid://b7phfs225i1em" path="res://assets/ui/pull_cord_ball.png" id="3_5hytb"]
+[ext_resource type="Texture2D" uid="uid://bopg24yr12ojp" path="res://assets/cursor_anims/above_button/above_button_0000.png" id="4_wfaf5"]
+[ext_resource type="Texture2D" uid="uid://bme3cisycw1vk" path="res://assets/cursor_anims/above_planet/above_planet_0000.png" id="5_g4ti2"]
+[ext_resource type="Texture2D" uid="uid://cdjgxioodixr" path="res://assets/cursor_anims/basic/basic_0000.png" id="6_h4dql"]
+[ext_resource type="Texture2D" uid="uid://dn573ifvi63d3" path="res://assets/cursor_anims/basic/basic_0001.png" id="7_n5l6w"]
+[ext_resource type="Texture2D" uid="uid://bmm6sj4gfa38m" path="res://assets/cursor_anims/basic_idle/basic_idle_0000.png" id="8_lpl5r"]
+[ext_resource type="Texture2D" uid="uid://ccrgvffpuofyl" path="res://assets/cursor_anims/basic_idle/basic_idle_0001.png" id="9_10yai"]
+[ext_resource type="Texture2D" uid="uid://cf0shigyoji50" path="res://assets/cursor_anims/basic_idle/basic_idle_0002.png" id="10_ah4ig"]
+[ext_resource type="Texture2D" uid="uid://brjxth8mmi03w" path="res://assets/cursor_anims/basic_idle/basic_idle_0003.png" id="11_nb2vl"]
+[ext_resource type="Texture2D" uid="uid://dg51txpg75rgu" path="res://assets/cursor_anims/basic_idle/basic_idle_0004.png" id="12_vuh7g"]
+[ext_resource type="Texture2D" uid="uid://i1n6qfp7fkuw" path="res://assets/cursor_anims/basic_idle/basic_idle_0005.png" id="13_c4vmq"]
+[ext_resource type="Texture2D" uid="uid://b487ldsk52kvn" path="res://assets/cursor_anims/basic_idle/basic_idle_0006.png" id="14_70a8c"]
+[ext_resource type="Texture2D" uid="uid://b57ffo0b8yfj7" path="res://assets/cursor_anims/basic_idle/basic_idle_0007.png" id="15_qcukx"]
+[ext_resource type="Texture2D" uid="uid://6ewrrngt1cdh" path="res://assets/cursor_anims/holding_planet/holding_planet_0000.png" id="16_nrju7"]
+[ext_resource type="Texture2D" uid="uid://b7rkqotn0bwg4" path="res://assets/cursor_anims/holding_planet/holding_planet_0001.png" id="17_oa6gj"]
+[ext_resource type="Texture2D" uid="uid://bkmqyq4w2xhi" path="res://assets/cursor_anims/holding_planet/holding_planet_0002.png" id="18_cplqm"]
+[ext_resource type="Texture2D" uid="uid://bw2t585u6oh36" path="res://assets/cursor_anims/rocket_glove/rocket_glove_0000.png" id="19_qhmfo"]
+[ext_resource type="Texture2D" uid="uid://bfhs4njkjphs2" path="res://assets/cursor_anims/rocket_glove/rocket_glove_0001.png" id="20_1g234"]
+[ext_resource type="Texture2D" uid="uid://coc38xok0572" path="res://assets/cursor_anims/rocket_glove/rocket_glove_0002.png" id="21_opps6"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="22_7iiuo"]
+[ext_resource type="Texture2D" uid="uid://dl8c301ha36q4" path="res://assets/lighting/PointGradient.tres" id="22_wfaf5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rb6fl"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("4_wfaf5")
+}],
+"loop": 1,
+"name": &"above_button",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_g4ti2")
+}],
+"loop": 1,
+"name": &"above_planet",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_h4dql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_n5l6w")
+}],
+"loop": 1,
+"name": &"basic",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_lpl5r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_10yai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ah4ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nb2vl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vuh7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_c4vmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_70a8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qcukx")
+}],
+"loop": 1,
+"name": &"basic_idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_nrju7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_oa6gj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cplqm")
+}],
+"loop": 1,
+"name": &"holding_planet",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_qhmfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_1g234")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_opps6")
+}],
+"loop": 1,
+"name": &"rocket_glove",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"source",
+"speed": 30.0
+}]
 
 [node name="ClickDrag" type="Node2D" unique_id=104409597]
+z_index = 5
 script = ExtResource("1_5hytb")
 
 [node name="Dot" type="Sprite2D" parent="." unique_id=305653509]
@@ -13,8 +130,20 @@ z_index = 11
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_5hytb")
 
-[node name="Arrow" type="Sprite2D" parent="." unique_id=686448194]
+[node name="Arrow" type="AnimatedSprite2D" parent="." unique_id=1544312626]
 unique_name_in_owner = true
-z_index = 1001
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("2_5hytb")
+z_index = 12
+scale = Vector2(0.60937506, 0.6093751)
+sprite_frames = SubResource("SpriteFrames_rb6fl")
+animation = &"rocket_glove"
+autoplay = "rocket_glove"
+frame_progress = 0.17718469
+script = ExtResource("22_7iiuo")
+frames_folder = "res://assets/cursor_anims/"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="PointLight2D" type="PointLight2D" parent="Arrow" unique_id=2057852767]
+position = Vector2(9.025648, 1.6410253)
+scale = Vector2(3.1538458, 2.205128)
+color = Color(1, 0.9486667, 0.72, 1)
+texture = ExtResource("22_wfaf5")

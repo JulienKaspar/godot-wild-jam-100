@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://o5fdu87rtfmh"]
+
+[ext_resource type="Script" uid="uid://cn8febli364bw" path="res://source/ui/settings/labelled_slider.gd" id="1_ve2n3"]
+
+[node name="LabelledSlider" type="VBoxContainer" unique_id=503012208]
+offset_right = 417.0
+offset_bottom = 156.0
+script = ExtResource("1_ve2n3")
+
+[node name="Label" type="Label" parent="." unique_id=625688251]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+theme_override_font_sizes/font_size = 70
+text = "Slider"
+horizontal_alignment = 1
+
+[node name="Slider" type="HSlider" parent="." unique_id=636015147]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0

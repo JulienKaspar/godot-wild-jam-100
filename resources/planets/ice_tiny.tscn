@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_iks01"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_fucmv"]
 [ext_resource type="Resource" uid="uid://chn7v2kmlmkks" path="res://resources/planets/BodyInteractions/likes_far_distance_to_sun.tres" id="3_fdk5g"]
-[ext_resource type="Resource" uid="uid://b1881qylnvvi2" path="res://resources/planets/BodyInteractions/likes_babies.tres" id="3_iks01"]
+[ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="4_fucmv"]
 [ext_resource type="Resource" uid="uid://cayxnvvl14rsg" path="res://resources/planets/BodyInteractions/hates_close_distance_to_sun.tres" id="5_8m7so"]
-[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire_and_sun.tres" id="6_i15ub"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_k81yl"]
+[ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="6_i15ub"]
+[ext_resource type="Resource" uid="uid://ch1vqc6et1cgl" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets.tres" id="7_fucmv"]
 
 [sub_resource type="Gradient" id="Gradient_e2b4n"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -18,7 +18,7 @@ color_tint = Color(0.81, 1, 0.83849996, 1)
 body_type = 500
 face_type = 2
 atmosphere_type = 1
-interactions = Array[ExtResource("2_fucmv")]([ExtResource("3_iks01"), ExtResource("3_fdk5g"), ExtResource("5_8m7so"), ExtResource("6_i15ub"), ExtResource("7_k81yl")])
+interactions = Array[ExtResource("2_fucmv")]([ExtResource("3_fdk5g"), ExtResource("4_fucmv"), ExtResource("6_i15ub"), ExtResource("7_fucmv"), ExtResource("5_8m7so")])
 lore = "Likes all the shiny things. Wants more things!"
 atmosphere_scale = 0.902
 light_color = Color(0.83, 0.65072, 0.5312, 1)
@@ -32,16 +32,16 @@ gradient = SubResource("Gradient_e2b4n")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.22730401, 0.22730401)
 animation = &"atmosphere_ice"
-frame_progress = 0.2325166
+frame_progress = 0.046025082
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.81, 1, 0.83849996, 1)
 animation = &"ice_body_tiny_neutral"
-frame_progress = 0.13493352
+frame_progress = 0.31108323
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.52821904
+frame_progress = 0.16043179
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"

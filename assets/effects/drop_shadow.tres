@@ -4,6 +4,7 @@
 
 [resource]
 shader = ExtResource("1_f3nnu")
+shader_parameter/opacity = 1.0
 shader_parameter/strength = 1.85
 shader_parameter/scale = 1.01
 shader_parameter/offset = Vector2(-0.005, -0.005)

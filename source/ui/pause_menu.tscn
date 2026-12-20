@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://djw8uwc6d81dj"]
+
+[ext_resource type="Script" uid="uid://dyesogcfk1dc4" path="res://source/ui/pause_menu.gd" id="1_e8n8r"]
+[ext_resource type="Texture2D" uid="uid://cj5cg0vd131w8" path="res://assets/ui/pause_menu/pause_menu_backdrop.png" id="1_tvwiv"]
+[ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="2_t1bdv"]
+[ext_resource type="Texture2D" uid="uid://c4aq6k3c35go5" path="res://assets/ui/pause_menu/restart_party.png" id="3_p16aq"]
+[ext_resource type="Texture2D" uid="uid://d3ry4o57lfm6t" path="res://assets/ui/pause_menu/help.png" id="5_lg0vo"]
+[ext_resource type="Texture2D" uid="uid://dhyfonatldi6a" path="res://assets/ui/pause_menu/main_menu.png" id="6_4fsbb"]
+[ext_resource type="PackedScene" uid="uid://vwojwjl30bcj" path="res://source/ui/settings/audio_sliders.tscn" id="7_lg0vo"]
+
+[node name="PauseMenu" type="Control" unique_id=998381228]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e8n8r")
+metadata/_edit_lock_ = true
+
+[node name="PauseTexRect" type="TextureRect" parent="." unique_id=192075452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+texture = ExtResource("1_tvwiv")
+expand_mode = 1
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseTexRect" unique_id=1877769188]
+layout_mode = 0
+offset_left = 1042.0
+offset_top = 319.0
+offset_right = 1610.0
+offset_bottom = 691.0
+theme_override_constants/separation = 29
+alignment = 1
+
+[node name="Retry" parent="PauseTexRect/VBoxContainer" unique_id=1442871199 instance=ExtResource("2_t1bdv")]
+layout_mode = 2
+texture_normal = ExtResource("3_p16aq")
+metadata/ButtonName = &"Retry"
+
+[node name="HelpBut" parent="PauseTexRect/VBoxContainer" unique_id=1750461257 instance=ExtResource("2_t1bdv")]
+layout_mode = 2
+texture_normal = ExtResource("5_lg0vo")
+metadata/ButtonName = &"HelpMenu"
+
+[node name="MainMenuBut" parent="PauseTexRect/VBoxContainer" unique_id=1440038356 instance=ExtResource("2_t1bdv")]
+layout_mode = 2
+texture_normal = ExtResource("6_4fsbb")
+metadata/ButtonName = &"MainMenu"
+
+[node name="AudioSliders_VBox" parent="." unique_id=2112505510 instance=ExtResource("7_lg0vo")]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 1
+offset_left = -605.0
+offset_top = -182.0
+offset_right = -5.0
+offset_bottom = 294.0

@@ -8,6 +8,8 @@ const IDLE_TRIGGER_TIME = 3
 var last_switch: float
 
 func _ready():
+	if Engine.is_editor_hint():
+		return
 	super()
 	set_anim("basic")
 

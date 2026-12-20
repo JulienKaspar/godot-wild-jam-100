@@ -6,7 +6,7 @@ var end_pos: Vector2
 var dots: Array[Sprite2D]
 
 @onready var dot: Sprite2D = %Dot
-@onready var arrow: Sprite2D = %Arrow
+@onready var arrow: AnimatedSprite2D = %Arrow
 const MAX_DOTS = 17
 const DOTS_DISTANCE = 40.0
 

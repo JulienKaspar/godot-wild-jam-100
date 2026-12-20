@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://dwnrx6s43t8eo"]
+
+[ext_resource type="Texture2D" uid="uid://bqt3y3w2fcvlw" path="res://assets/ui/help_screen/help_screen_backdrop.png" id="1_w3l4r"]
+[ext_resource type="Texture2D" uid="uid://cn0denl5dxpdi" path="res://assets/ui/help_screen/help_screen_sheet.png" id="2_8g7ab"]
+[ext_resource type="Script" uid="uid://dv0a7htlj3hw7" path="res://source/ui/help_menu/help_menu.gd" id="2_p4y3w"]
+[ext_resource type="Texture2D" uid="uid://c5rby728ej0xj" path="res://assets/ui/help_screen/how_to_party_neutral.png" id="3_a2n8y"]
+[ext_resource type="ButtonGroup" uid="uid://b6cuj6wlqm3cx" path="res://source/ui/help_menu/help_butt_group.tres" id="3_cq44w"]
+[ext_resource type="Texture2D" uid="uid://wmh0ik8orasm" path="res://assets/ui/help_screen/help_screen_how_to_party_scribble.png" id="3_uc7b3"]
+[ext_resource type="Texture2D" uid="uid://2jkacqhpqeum" path="res://assets/ui/help_screen/how_to_party_active.png" id="4_cq44w"]
+[ext_resource type="Texture2D" uid="uid://4p15frxpa000" path="res://assets/ui/help_screen/close_button.png" id="4_yy3jb"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="5_q8285"]
+[ext_resource type="Texture2D" uid="uid://bdoa72pt80r8e" path="res://assets/ui/help_screen/orbital_controls_neutral.png" id="6_p4y3w"]
+[ext_resource type="Texture2D" uid="uid://chna0etapuqd6" path="res://assets/ui/help_screen/orbital_controls_active.png" id="7_ghjff"]
+[ext_resource type="Texture2D" uid="uid://oo63gbhnumqw" path="res://assets/ui/help_screen/close_button_hovered.png" id="10_jda15"]
+[ext_resource type="Texture2D" uid="uid://bgjqib7t40t55" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0000.png" id="13_krsho"]
+[ext_resource type="Texture2D" uid="uid://bcakjamfs4ir4" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0002.png" id="14_k28wu"]
+[ext_resource type="Texture2D" uid="uid://dsykueumen234" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0003.png" id="15_erkq7"]
+[ext_resource type="Texture2D" uid="uid://cnyr0mxk5vkil" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0004.png" id="16_etadr"]
+[ext_resource type="Texture2D" uid="uid://c2887gvli8ysh" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0005.png" id="17_13a24"]
+[ext_resource type="Texture2D" uid="uid://be55bil1hqp6g" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0006.png" id="18_t61la"]
+[ext_resource type="Texture2D" uid="uid://831me1roaaph" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0007.png" id="19_jrtqx"]
+[ext_resource type="Texture2D" uid="uid://cmv3nkc2gpf4h" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0008.png" id="20_wkldt"]
+[ext_resource type="Texture2D" uid="uid://cex2q7f23l4jt" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0009.png" id="21_k8n17"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="22_8jlba"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gnydr"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("13_krsho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_k28wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_erkq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_etadr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_13a24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_t61la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_jrtqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_wkldt")
+}, {
+"duration": 2.0,
+"texture": ExtResource("21_k8n17")
+}],
+"loop": 1,
+"name": &"orbital_controls_animations",
+"speed": 2.0
+}]
+
+[node name="HelpMenu" type="TextureRect" unique_id=791882968]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_w3l4r")
+script = ExtResource("2_p4y3w")
+metadata/_edit_lock_ = true
+
+[node name="Sheet" type="TextureRect" parent="." unique_id=1634804180]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 183.11108
+offset_top = 22.0
+offset_right = 104.888916
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("2_8g7ab")
+expand_mode = 1
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="CloseButt" type="TextureButton" parent="Sheet" unique_id=388154936]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 220.88892
+offset_top = 37.0
+offset_right = 324.88892
+offset_bottom = 138.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_yy3jb")
+texture_hover = ExtResource("10_jda15")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_q8285")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="HowToPartyButt" type="TextureButton" parent="Sheet" unique_id=1650643251]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 450.88892
+offset_top = 91.0
+offset_right = 769.8889
+offset_bottom = 300.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("3_cq44w")
+texture_normal = ExtResource("3_a2n8y")
+texture_pressed = ExtResource("4_cq44w")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_q8285")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="ControlButt" type="TextureButton" parent="Sheet" unique_id=543323555]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 897.8889
+offset_top = 91.0
+offset_right = 1216.8889
+offset_bottom = 300.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+toggle_mode = true
+button_mask = 3
+button_group = ExtResource("3_cq44w")
+texture_normal = ExtResource("6_p4y3w")
+texture_pressed = ExtResource("7_ghjff")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_q8285")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="HowToParty" type="TextureRect" parent="Sheet" unique_id=1470153065]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 280.88892
+offset_top = 361.0
+offset_right = -514.8889
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_uc7b3")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="HowToControl" type="AnimatedSprite2D" parent="Sheet" unique_id=2078590715]
+unique_name_in_owner = true
+visible = false
+position = Vector2(837.8889, 619)
+scale = Vector2(0.88723403, 0.88723403)
+sprite_frames = SubResource("SpriteFrames_gnydr")
+animation = &"orbital_controls_animations"
+autoplay = "orbital_controls_animations"
+frame_progress = 0.0031339792
+script = ExtResource("22_8jlba")
+frames_folder = "res://assets/ui/help_screen/"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"

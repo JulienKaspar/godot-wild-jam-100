@@ -6,6 +6,7 @@ enum SFX_SOUNDS {
 	SPAWNER_SPAWN = 1,
 	SWISH = 2, 
 	SLAP = 3,
+	GUSTAV_WRITES = 4
 }
 @export var sfx_sound_selector: Dictionary[SFX_SOUNDS, AudioStream]
 
@@ -39,7 +40,8 @@ enum EMOTE_SOUNDS {
 	
 	REACT_BABY_POSITIVE = 19, 
 	REACT_BABY_NEGATIVE = 20,
-	REACT_BABY_KERFUFFLE = 21
+	REACT_BABY_KERFUFFLE = 21,
+	SUN_EXPLODE = 22
 }
 @export var emote_sound_selector: Dictionary[EMOTE_SOUNDS, AudioStream]
 
@@ -53,13 +55,18 @@ enum UI_SOUNDS {
 	SPEED_INCREASE,
 	SPEED_DECREASE, 
 	SPEED_PAUSE, 
-	SPEED_UNPAUSE
+	SPEED_UNPAUSE,
+	CURTAIN_OPEN, 
+	CURTAIN_CLOSE,
+	HELP_OPEN,
+	HELP_CLOSE
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 
 @export_group("Music")
 enum MUSIC_TRACKS {
-	LOOP_MENU_MAIN = 0,
+	EVENT_LOGO_INTRO = 0,
+	LOOP_MENU_MAIN,
 	LOOP_NEUTRAL, 
 	LOOP_MOOD_PLUS,
 	LOOP_MOOD_PLUSPLUS,
@@ -77,6 +84,7 @@ enum MUSIC_TRACKS {
 @onready var ui: AudioStreamPlayer = $UI
 @onready var sfx: AudioStreamPlayer = $SFX
 @onready var music: AudioStreamPlayer = $Music
+@onready var gustav: AudioStreamPlayer = $Gustav
 
 @onready var BUS_SFX = AudioServer.get_bus_index("SFX")
 @onready var BUS_MUSIC = AudioServer.get_bus_index("Music")
@@ -85,7 +93,7 @@ enum MUSIC_TRACKS {
 @onready var ui_audio_player: AudioStreamPlaybackPolyphonic
 @onready var music_player: AudioStreamPlaybackInteractive
 
-@onready var current_track: MUSIC_TRACKS
+@onready var current_track: MUSIC_TRACKS = MUSIC_TRACKS.LOOP_NEUTRAL
 
 @onready var emote_cooldown: Timer = $EmoteCooldown
 
@@ -103,6 +111,7 @@ func _ready() -> void:
 	EventBus.button_clicked.connect(ui_button_sounds)
 	
 	emote_cooldown.start()
+	
 	
 func _process(delta: float) -> void:
 	if Game.grabbed_body:
@@ -131,18 +140,20 @@ func end_planet_drag(planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
 	
 func ui_button_sounds(button: TextureButton):
+	if not Game.level:
+		return
 	var is_pause_button: bool = (button.name == 'Pause')
 	var is_play_button: bool = (button.name == 'Speed1')
 	var is_faster_button: bool = (button.name == 'Speed2')
 	var is_fastest_button: bool = (button.name == 'Speed3')
 
-	var game_speed = Game.level.game_speed
 	var paused: float = 0.0
-	var normal: float = 0.4
-	var faster: float = 1.5
-	var fastest: float = 8.0
+	var normal: float = Game.level.game_speed_default
+	var faster: float = Game.level.game_speed_fast
+	var fastest: float = Game.level.game_speed_max
 
 	# Pause State
+	var game_speed = Game.level.game_speed
 	if game_speed <= paused:
 		if is_pause_button:
 			#print("No sound")
@@ -266,6 +277,31 @@ func play_planet_emote(planet: CelestialBody) -> void:
 				emote_to_play = EMOTE_SOUNDS.REACT_BABY_POSITIVE
 	play_emote(emote_to_play, planet.global_position)
 	emote_cooldown.start()
+
+func play_planet_reaction(planet: CelestialBody, reaction: PlanetState.Reactions) -> void:
+	var sounds := _get_reaction_sounds(planet)
+	match reaction:
+		PlanetState.Reactions.JOLLIFIED:
+			play_emote(sounds[0], planet.global_position)
+		PlanetState.Reactions.AGGRAVATED:
+			play_emote(sounds[1], planet.global_position)
+		PlanetState.Reactions.KERFUFFLING, PlanetState.Reactions.KERFUFFLED:
+			play_emote(sounds[2], planet.global_position)
+
+func _get_reaction_sounds(planet: CelestialBody) -> Array[EMOTE_SOUNDS]:
+	# Return [positive, negative, kerfuffle] sounds, based on planet age & gender.
+	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
+	var is_female := planet.gender == "Female"
+
+	if "TINY" in body_type:
+		return [EMOTE_SOUNDS.REACT_BABY_POSITIVE, EMOTE_SOUNDS.REACT_BABY_NEGATIVE, EMOTE_SOUNDS.REACT_BABY_KERFUFFLE]
+	if "SENIOR" in body_type:
+		if is_female:
+			return [EMOTE_SOUNDS.REACT_FEM_SENIOR_POSITIVE, EMOTE_SOUNDS.REACT_FEM_SENIOR_NEGATIVE, EMOTE_SOUNDS.REACT_FEM_SENIOR_KERFUFFLE]
+		return [EMOTE_SOUNDS.REACT_MAL_SENIOR_POSITIVE, EMOTE_SOUNDS.REACT_MAL_SENIOR_NEGATIVE, EMOTE_SOUNDS.REACT_MAL_SENIOR_KERFUFFLE]
+	if is_female:
+		return [EMOTE_SOUNDS.REACT_FEM_ADULT_POSITIVE, EMOTE_SOUNDS.REACT_FEM_ADULT_NEGATIVE, EMOTE_SOUNDS.REACT_FEM_ADULT_KERFUFFLE]
+	return [EMOTE_SOUNDS.REACT_MAL_ADULT_POSITIVE, EMOTE_SOUNDS.REACT_MAL_ADULT_NEGATIVE, EMOTE_SOUNDS.REACT_MAL_ADULT_KERFUFFLE]
 #endregion
 
 #region SFX Stuff
@@ -288,6 +324,9 @@ func play_sfx_spawner_appear(spawner: PlanetSpawner) -> void:
 func play_sfx_spawner_activate(spawner: PlanetSpawner, _spawned_planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SPAWNER_SPAWN, spawner.global_position)
 
+func play_sfx_gustav_writes(enabled: bool) -> void:
+	gustav.playing = enabled
+		
 #endregion
 	
 #region Music Track Management
@@ -312,23 +351,29 @@ func update_music() -> void:
 	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
 	var credits: bool = true
 	
-	var sun_happyness: float = Game.level.sun.state.mood_meter
+	var sun_happyness: float
+	
+	if Game.level:
+		sun_happyness = Game.level.sun.state.mood_meter
+	else:
+		sun_happyness = 0.0
+	 
 	var cue_track: MUSIC_TRACKS = current_track
 
 	if game_playing:
-		if sun_happyness <= 0.25 && sun_happyness >= -0.25:
+		if sun_happyness <= 0.25 && sun_happyness > -0.25:
 			cue_track = MUSIC_TRACKS.LOOP_NEUTRAL
-		if sun_happyness >= 0.25 && sun_happyness <= 0.5:
+		if sun_happyness >= 0.25 && sun_happyness < 0.4:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUS
-		if sun_happyness >= 0.5 && sun_happyness <= 0.75:
+		if sun_happyness >= 0.4 && sun_happyness < 0.6:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUS
-		if sun_happyness >= 0.75 && sun_happyness <= 1:
+		if sun_happyness >= 0.6 && sun_happyness < 1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_PLUSPLUSPLUS
-		if sun_happyness <= -0.25 && sun_happyness >= -0.5:
+		if sun_happyness <= -0.1 && sun_happyness > -0.3:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUS
-		if sun_happyness <= -0.5 && sun_happyness >= -0.75:
+		if sun_happyness <= -0.3 && sun_happyness > -0.6:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
-		if sun_happyness <= -0.75 && sun_happyness >= -1:
+		if sun_happyness <= -0.6 && sun_happyness > -1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
 	elif main_menu:
 		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
@@ -338,7 +383,12 @@ func update_music() -> void:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
 	elif credits:
 		cue_track = MUSIC_TRACKS.EVENT_CREDITS
-	cue_music_track(cue_track)
+
+	if cue_track != current_track:
+		print("Track to cue: " + str(cue_track))
+		cue_music_track(cue_track)
+	else:
+		return
 
 #endregion
 
@@ -361,4 +411,7 @@ func set_ui_volume(value: float) -> void:
 func set_sfx_volume(value: float) -> void:
 	AudioServer.set_bus_volume_db(BUS_SFX, linear_to_db(value))
 	AudioServer.set_bus_mute(BUS_SFX, value < 0.05)
+	
+func get_volume(bus_name: StringName) -> float:
+	return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(bus_name))
 #endregion

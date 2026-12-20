@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d0gwkelcb2p23"]
+
+[ext_resource type="Script" uid="uid://dkj40o6sh2f5l" path="res://source/ui/main_menu/main_menu_but.gd" id="1_eortc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yayqk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_skqte"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wv2uj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hbnq"]
+
+[node name="MainMenuBut" type="Button" unique_id=1839206629]
+unique_name_in_owner = true
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_colors/font_pressed_color = Color(0.9490196, 0.98039216, 1, 1)
+theme_override_colors/font_hover_color = Color(0.6392157, 0.827451, 0.93333334, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9490196, 0.98039216, 1, 1)
+theme_override_font_sizes/font_size = 88
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yayqk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_skqte")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wv2uj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1hbnq")
+text = "Start"
+script = ExtResource("1_eortc")

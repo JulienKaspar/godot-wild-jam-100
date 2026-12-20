@@ -15,10 +15,11 @@ class_name BodyInteraction
 
 @export var reaction: PlanetState.Reactions 				## The mood effect and animation this interaction causes.
 @export var emote: BodyParts.EmoteTypes 					## An emote icon that is spawned when the interaction triggers.
+@export var hidden_from_ui := false							## Skip it from the list of items in the player facing UI.
 @export var title: String
 @export var description: String
 @export var barks: Array[Bark]
-var has_triggered = false
+var has_triggered := false
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 	var res:int = 0
@@ -27,8 +28,8 @@ func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 		
 	return res
 
-func to_solver_resource(body:CelestialBody) -> OrbitSolver.InteractionResource:
-	var solver_iteraction:OrbitSolver.InteractionResource = OrbitSolver.InteractionResource.new()
+func to_solver_resource(body:CelestialBody) -> OrbitalInteractionResource:
+	var solver_iteraction:OrbitalInteractionResource = OrbitalInteractionResource.new()
 	solver_iteraction.interaction_mask_req = trait_list_to_mask(trait_all)
 	solver_iteraction.interaction_mask_opt = trait_list_to_mask(trait_any)
 	solver_iteraction.on_interaction.connect(body.interaction_found.bind(self))

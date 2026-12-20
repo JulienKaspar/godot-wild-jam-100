@@ -2,12 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_eq01u"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_jpx5i"]
-[ext_resource type="Resource" uid="uid://b1140bjeqwmkl" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive.tres" id="3_scjvr"]
-[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="4_grjwj"]
-[ext_resource type="Resource" uid="uid://beene6hy8vdrd" path="res://resources/planets/BodyInteractions/likes_moons.tres" id="4_qsyax"]
+[ext_resource type="Resource" uid="uid://bjsnnq4p4kqug" path="res://resources/planets/BodyInteractions/likes_seeks_moons.tres" id="3_eq01u"]
+[ext_resource type="Resource" uid="uid://vdrf45etv1jf" path="res://resources/planets/BodyInteractions/hates_flees_ice_planets_2.tres" id="3_scjvr"]
+[ext_resource type="Resource" uid="uid://b1140bjeqwmkl" path="res://resources/planets/BodyInteractions/likes_seeks_radioactive.tres" id="5_bmph8"]
 [ext_resource type="Resource" uid="uid://mhcrvmkljixc" path="res://resources/planets/BodyInteractions/hates_gas_planets.tres" id="6_eq01u"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="7_i4nn1"]
-[ext_resource type="Resource" uid="uid://k28fhas8pxjd" path="res://resources/planets/BodyInteractions/hates_flees_hospitable.tres" id="7_jpx5i"]
 
 [sub_resource type="Gradient" id="Gradient_jules"]
 offsets = PackedFloat32Array(0, 0.8, 1)
@@ -17,7 +16,7 @@ colors = PackedColorArray(0.58, 0.45162666, 0.09860001, 1, 0.38, 0.31286666, 0.3
 body_type = 7
 face_type = 6
 atmosphere_type = 0
-interactions = Array[ExtResource("2_jpx5i")]([ExtResource("3_scjvr"), ExtResource("4_grjwj"), ExtResource("4_qsyax"), ExtResource("6_eq01u"), ExtResource("7_jpx5i")])
+interactions = Array[ExtResource("2_jpx5i")]([ExtResource("3_eq01u"), ExtResource("5_bmph8"), ExtResource("6_eq01u"), ExtResource("3_scjvr")])
 lore = "A charlatan and trickter, seeking riches."
 atmosphere_scale = 0.884
 ring_scale = 1.06
@@ -25,9 +24,6 @@ light_color = Color(0.55609995, 0.69761497, 0.83, 1)
 
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.55609995, 0.69761497, 0.83, 1)
-
-[node name="DragHighlight" parent="." index="1" unique_id=909347490]
-visible = false
 
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_jules")
@@ -39,11 +35,11 @@ frame_progress = 0.75285685
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"barren_body_adult_neutral"
-frame_progress = 0.33499688
+frame_progress = 0.25649744
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"louis_neutral"
-frame_progress = 0.027060812
+frame_progress = 0.33034363
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

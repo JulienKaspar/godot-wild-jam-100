@@ -50,6 +50,7 @@ enum EmoteTypes {
 @onready var rings: ImportableSprite2D = %Rings
 @onready var atmospheres: ImportableSprite2D = %Atmospheres
 @onready var clickable_area: Area2D = %ClickableArea
+@onready var mood_perfect: ImportableSprite2D = $MoodPerfect
 
 @onready var body_prefix: String
 @onready var face_prefix: String
@@ -66,6 +67,7 @@ func _ready() -> void:
 	emotes.hide()
 	sun_slap.hide()
 	kerfuffle.hide()
+	mood_perfect.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
 	clickable_area.mouse_entered.connect(_hover_over_start)
@@ -165,13 +167,23 @@ func kerfuffle_contact() -> void:
 		play_kerfuffle_smoke()
 
 func _process(delta: float) -> void:
+	
+	if planet.body_type == CelestialBody.BodyTypes.SUN:
+		var time := Time.get_ticks_msec() * 0.001
+		var size := 0.5
+		var sine := sin(size + time)
+		var scale_sine := remap(sine, -1.0, 1.0, 0.45, 0.52)
+		var alpha_sime := remap(sine, -1.0, 1.0, 0.6, 0.85)
+		atmospheres.scale = (Vector2.ONE * scale_sine)
+		atmospheres.modulate.a = alpha_sime
+		
+	
 	if Engine.is_editor_hint() or _kerfuffle_time_left <= 0.0:
 		return
 
 	_kerfuffle_time_left -= delta * Game.level.game_speed
 	if _kerfuffle_time_left <= 0.0:
 		kerfuffle.hide()
-
 
 func play_kerfuffle_smoke() -> void:
 	var kerfuffle_animations := ["kerfuffle_fx_1", "kerfuffle_fx_2"]
@@ -184,24 +196,27 @@ func play_kerfuffle_smoke() -> void:
 func play_emote(animation_name: String) -> void:
 	if _emote_tween:
 		_emote_tween.kill()
-	_emote_tween = create_tween()
-	emotes.show()
-	emotes_pivot.scale = Vector2.ZERO
-	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.2, 1.2), 0.1)\
-		.set_ease(Tween.EASE_IN)
-	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
-		.set_ease(Tween.EASE_OUT)
+
+	if emotes.visible and emotes.animation == animation_name:
+		emotes_pivot.scale = Vector2.ONE
+	else:
+		_emote_tween = create_tween()
+		emotes.show()
+		emotes_pivot.scale = Vector2.ZERO
+		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.2, 1.2), 0.1)\
+			.set_ease(Tween.EASE_IN)
+		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
+			.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name, true)
-
-static func get_emote_name(emote: EmoteTypes) -> String:
-	return EmoteTypes.find_key(emote).to_lower()
-
-func play_sun_slap() -> void:
-	Audio.play_sfx_sun_slap(get_parent())
-	sun_slap.show()
-	sun_slap.play("slap_anim")
-	await sun_slap.animation_finished
-	sun_slap.hide()
+	
+	# Actually player the max mood heart instead
+	if planet.state.mood_meter == 1.0:
+		emotes.hide()
+		mood_perfect.show()
+		if not mood_perfect.is_playing():
+			mood_perfect.play("mood_perfect_heart_2")
+	else:
+		mood_perfect.hide()
 
 func stop_emotes() -> void:
 	if _emote_tween:
@@ -213,8 +228,18 @@ func stop_emotes() -> void:
 	_emote_tween.tween_callback(func():
 		emotes.stop()
 		emotes.hide()
-		sun_slap.hide()
 	)
+	mood_perfect.hide()
+
+static func get_emote_name(emote: EmoteTypes) -> String:
+	return EmoteTypes.find_key(emote).to_lower()
+
+func play_sun_slap() -> void:
+	Audio.play_sfx_sun_slap(get_parent())
+	sun_slap.show()
+	sun_slap.play("slap_anim")
+	await sun_slap.animation_finished
+	sun_slap.hide()
 
 func _hover_over_start() -> void:
 	if planet.state._is_sun(): return

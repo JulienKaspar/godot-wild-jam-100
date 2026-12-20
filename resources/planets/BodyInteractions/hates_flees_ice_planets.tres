@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://ch1vqc6et1cgl"]
+
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_7w54c"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_ccvad"]
+
+[sub_resource type="Resource" id="Resource_sybam"]
+script = ExtResource("3_ccvad")
+planet_type = 7
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("2_7w54c")
+trait_all = null
+trait_any = Array[ExtResource("3_ccvad")]([SubResource("Resource_sybam")])
+planet_name = null
+strength = -4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
+reaction = 3
+emote = 16
+hidden_from_ui = null
+title = "Once of a Kind"
+description = "Only one can sparkel in this crowd."
+barks = null
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

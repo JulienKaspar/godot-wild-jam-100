@@ -1,0 +1,409 @@
+[gd_scene format=3 uid="uid://fv2xu17ebq65"]
+
+[ext_resource type="Script" uid="uid://dlbabe32x5of7" path="res://source/ui/side_column/interaction_ui.gd" id="1_aqfdy"]
+[ext_resource type="Texture2D" uid="uid://c0a3vp3lrvhvw" path="res://assets/handdrawn_fx/emotes/arrow/emote_arrow_0000.png" id="2_wk8m1"]
+[ext_resource type="Texture2D" uid="uid://qxvhvj6mao5b" path="res://assets/handdrawn_fx/emotes/babies_are_cute/babies_are_cute_0000.png" id="3_hgu7n"]
+[ext_resource type="Texture2D" uid="uid://48wdmgnbf5sw" path="res://assets/handdrawn_fx/emotes/babies_are_the_devil/babies_are_the_devil_0000.png" id="4_7oooa"]
+[ext_resource type="Texture2D" uid="uid://b8t3wr6i5k6rq" path="res://assets/handdrawn_fx/emotes/cold_is_bad/cold_is_bad_0000.png" id="5_2mqab"]
+[ext_resource type="Texture2D" uid="uid://cc6aop6ch2eyw" path="res://assets/handdrawn_fx/emotes/cold_is_good/cold_is_good_0000.png" id="6_ykybe"]
+[ext_resource type="Texture2D" uid="uid://c1d00t0ua43pl" path="res://assets/handdrawn_fx/emotes/darkness/emote_darkness_0000.png" id="7_wyaxf"]
+[ext_resource type="Texture2D" uid="uid://de68hsmjtjn87" path="res://assets/handdrawn_fx/emotes/dislike_unknown/dislike_unknown.png" id="8_73f2b"]
+[ext_resource type="Texture2D" uid="uid://edlhhlcusfpn" path="res://assets/handdrawn_fx/emotes/exclamation/emote_exclamation_0000.png" id="9_3wjg8"]
+[ext_resource type="Texture2D" uid="uid://d2hpn7fen68mm" path="res://assets/handdrawn_fx/emotes/fight/emote_fight_0000.png" id="10_ythwc"]
+[ext_resource type="Texture2D" uid="uid://dxsxuwdsr81im" path="res://assets/handdrawn_fx/emotes/fire_is_bad/fire_is_bad_0000.png" id="11_5r2ye"]
+[ext_resource type="Texture2D" uid="uid://8tr85waio1ru" path="res://assets/handdrawn_fx/emotes/fire_is_good/fire_is_good_0000.png" id="12_ubblb"]
+[ext_resource type="Texture2D" uid="uid://bf4x5pe2afhlj" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0000.png" id="13_xi6ep"]
+[ext_resource type="Texture2D" uid="uid://bsmj3q6eg4ibx" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0002.png" id="14_isx35"]
+[ext_resource type="Texture2D" uid="uid://den7udj0ssans" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0004.png" id="15_20pd1"]
+[ext_resource type="Texture2D" uid="uid://dyggig1hke5c2" path="res://assets/handdrawn_fx/emotes/gas_planets_are_bad/gas_planets_are_bad_0006.png" id="16_x0le1"]
+[ext_resource type="Texture2D" uid="uid://b5ue66s4qw87f" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0000.png" id="17_4hq6x"]
+[ext_resource type="Texture2D" uid="uid://08rcyxdgl0oi" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0002.png" id="18_lgjw5"]
+[ext_resource type="Texture2D" uid="uid://d1ghtsb5ud3g" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0004.png" id="19_6bcdg"]
+[ext_resource type="Texture2D" uid="uid://d3v8rf2nj66ri" path="res://assets/handdrawn_fx/emotes/gas_planets_are_sexy_af/gas_planets_are_sexy_af_0006.png" id="20_bxv7d"]
+[ext_resource type="Texture2D" uid="uid://nry4xryyuxmd" path="res://assets/handdrawn_fx/emotes/heart_down/heart_down_0000.png" id="21_fmqui"]
+[ext_resource type="Texture2D" uid="uid://331xhdfx7hao" path="res://assets/handdrawn_fx/emotes/heart_up/heart_up_0000.png" id="22_g67lq"]
+[ext_resource type="Texture2D" uid="uid://bprgbkuuss30h" path="res://assets/handdrawn_fx/emotes/life_is_bad/life_is_bad_0000.png" id="23_xvr8k"]
+[ext_resource type="Texture2D" uid="uid://bnevhtsptpu6k" path="res://assets/handdrawn_fx/emotes/life_is_good/life_is_good_0000.png" id="24_vh7ww"]
+[ext_resource type="Texture2D" uid="uid://lntpgj2vnj2r" path="res://assets/handdrawn_fx/emotes/like_unknown/like_unknown.png" id="25_f4ow6"]
+[ext_resource type="Texture2D" uid="uid://bjy0vtr15x8ag" path="res://assets/handdrawn_fx/emotes/moon_hater/moon_hater_0000.png" id="26_31aie"]
+[ext_resource type="Texture2D" uid="uid://di4kn4b87o13n" path="res://assets/handdrawn_fx/emotes/moon_lover/moon_lover_0000.png" id="27_xhobe"]
+[ext_resource type="Texture2D" uid="uid://gwlj2x4on8lh" path="res://assets/handdrawn_fx/emotes/radioactive_bad/radioactive_bad_0000.png" id="28_mtr24"]
+[ext_resource type="Texture2D" uid="uid://bn2othf3je432" path="res://assets/handdrawn_fx/emotes/radioactive_good/radioactive_good_0000.png" id="29_7hj8s"]
+[ext_resource type="Texture2D" uid="uid://53uk74pqu836" path="res://assets/handdrawn_fx/emotes/rings_cool/rings_cool_0000.png" id="30_ynhd0"]
+[ext_resource type="Texture2D" uid="uid://bc7pdotbai6v7" path="res://assets/handdrawn_fx/emotes/rings_not_cool/rings_not_cool_0000.png" id="31_337tv"]
+[ext_resource type="Texture2D" uid="uid://bkf081od7x4tr" path="res://assets/handdrawn_fx/emotes/seniors_are_cool/seniors_are_cool_0000.png" id="32_idqrt"]
+[ext_resource type="Texture2D" uid="uid://s84lscqfdnvj" path="res://assets/handdrawn_fx/emotes/seniors_are_the_devil/seniors_are_the_devil_0000.png" id="33_xpijq"]
+[ext_resource type="Texture2D" uid="uid://bsfscmiaxfbti" path="res://assets/handdrawn_fx/emotes/seniors_are_the_devil/seniors_are_the_devil_0002.png" id="34_u8jvo"]
+[ext_resource type="Texture2D" uid="uid://cascaine5sxkh" path="res://assets/handdrawn_fx/emotes/social_distance_is_bad/social_distance_is_bad_0000.png" id="35_wwfjf"]
+[ext_resource type="Texture2D" uid="uid://diyg3na5rjra2" path="res://assets/handdrawn_fx/emotes/social_distance_is_good/social_distance_is_good_0000.png" id="36_nj2ta"]
+[ext_resource type="Texture2D" uid="uid://c8ruwr0ljut75" path="res://assets/handdrawn_fx/emotes/sun_is_bad_alt/sun_is_bad_alt_0000.png" id="37_o5efl"]
+[ext_resource type="Texture2D" uid="uid://d3jftkkobjiou" path="res://assets/handdrawn_fx/emotes/sun_is_good/sun_is_good_0000.png" id="38_cn1lo"]
+[ext_resource type="Texture2D" uid="uid://yb04dkwrmchk" path="res://assets/handdrawn_fx/emotes/sun_is_good_alt/sun_is_good_alt_0000.png" id="39_2ia5f"]
+[ext_resource type="Texture2D" uid="uid://bqx1gomblm16b" path="res://assets/handdrawn_fx/emotes/sun_is_the_devil/sun_is_the_devil_0000.png" id="40_pyjds"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="41_wsumk"]
+[ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="42_8hn8v"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c7urx"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_wk8m1")
+}],
+"loop": 1,
+"name": &"arrow",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("3_hgu7n")
+}],
+"loop": 1,
+"name": &"babies_are_cute",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("4_7oooa")
+}],
+"loop": 1,
+"name": &"babies_are_the_devil",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_2mqab")
+}],
+"loop": 1,
+"name": &"cold_is_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("6_ykybe")
+}],
+"loop": 1,
+"name": &"cold_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("7_wyaxf")
+}],
+"loop": 1,
+"name": &"darkness",
+"speed": 30.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("8_73f2b")
+}],
+"loop": 1,
+"name": &"dislike_unknown",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("9_3wjg8")
+}],
+"loop": 1,
+"name": &"exclamation",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("10_ythwc")
+}],
+"loop": 1,
+"name": &"fight",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("11_5r2ye")
+}],
+"loop": 1,
+"name": &"fire_is_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("12_ubblb")
+}],
+"loop": 1,
+"name": &"fire_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("13_xi6ep")
+}, {
+"duration": 2.0,
+"texture": ExtResource("14_isx35")
+}, {
+"duration": 2.0,
+"texture": ExtResource("15_20pd1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("16_x0le1")
+}],
+"loop": 1,
+"name": &"gas_planets_are_bad",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("17_4hq6x")
+}, {
+"duration": 2.0,
+"texture": ExtResource("18_lgjw5")
+}, {
+"duration": 2.0,
+"texture": ExtResource("19_6bcdg")
+}, {
+"duration": 2.0,
+"texture": ExtResource("20_bxv7d")
+}],
+"loop": 1,
+"name": &"gas_planets_are_sexy_af",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("21_fmqui")
+}],
+"loop": 1,
+"name": &"heart_down",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("22_g67lq")
+}],
+"loop": 1,
+"name": &"heart_up",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("23_xvr8k")
+}],
+"loop": 1,
+"name": &"life_is_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("24_vh7ww")
+}],
+"loop": 1,
+"name": &"life_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("25_f4ow6")
+}],
+"loop": 1,
+"name": &"like_unknown",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("26_31aie")
+}],
+"loop": 1,
+"name": &"moon_hater",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("27_xhobe")
+}],
+"loop": 1,
+"name": &"moon_lover",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("28_mtr24")
+}],
+"loop": 1,
+"name": &"radioactive_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("29_7hj8s")
+}],
+"loop": 1,
+"name": &"radioactive_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("30_ynhd0")
+}],
+"loop": 1,
+"name": &"rings_cool",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("31_337tv")
+}],
+"loop": 1,
+"name": &"rings_not_cool",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("32_idqrt")
+}],
+"loop": 1,
+"name": &"seniors_are_cool",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("33_xpijq")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_u8jvo")
+}],
+"loop": 1,
+"name": &"seniors_are_the_devil",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("35_wwfjf")
+}],
+"loop": 1,
+"name": &"social_distance_is_bad",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("36_nj2ta")
+}],
+"loop": 1,
+"name": &"social_distance_is_good",
+"speed": 30.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"source",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("37_o5efl")
+}],
+"loop": 1,
+"name": &"sun_is_bad_alt",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("38_cn1lo")
+}],
+"loop": 1,
+"name": &"sun_is_good",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("39_2ia5f")
+}],
+"loop": 1,
+"name": &"sun_is_good_alt",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("40_pyjds")
+}],
+"loop": 1,
+"name": &"sun_is_the_devil",
+"speed": 30.0
+}]
+
+[node name="PreferenceItem" type="HBoxContainer" unique_id=1287929863]
+custom_minimum_size = Vector2(350, 79)
+offset_right = 350.0
+offset_bottom = 64.0
+script = ExtResource("1_aqfdy")
+title = "Seniors are the devil"
+is_positive = true
+preference_text = "We can't afford rent!"
+emote = 1
+
+[node name="Highlight" type="ReferenceRect" parent="." unique_id=726117536]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+editor_only = false
+
+[node name="BoxContainer" type="BoxContainer" parent="Highlight" unique_id=2017524883]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 84.0
+offset_bottom = 80.0
+alignment = 1
+
+[node name="Exclamation" type="BoxContainer" parent="Highlight/BoxContainer" unique_id=1777311634]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Emote" type="AnimatedSprite2D" parent="Highlight/BoxContainer/Exclamation" unique_id=1487949644]
+unique_name_in_owner = true
+position = Vector2(42, 31)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_c7urx")
+animation = &"like_unknown"
+autoplay = "darkness"
+script = ExtResource("41_wsumk")
+frames_folder = "res://assets/handdrawn_fx/emotes"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="BoxContainer" type="BoxContainer" parent="Highlight/BoxContainer/Exclamation" unique_id=796467207]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Highlight" unique_id=71296430]
+layout_mode = 0
+offset_left = 88.0
+offset_right = 350.0
+offset_bottom = 80.0
+size_flags_horizontal = 3
+theme_override_constants/separation = -2
+
+[node name="Title" type="RichTextLabel" parent="Highlight/VBoxContainer" unique_id=378083132]
+unique_name_in_owner = true
+modulate = Color(0.0627451, 0.6392157, 0.09803922, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("42_8hn8v")
+bbcode_enabled = true
+text = "Seniors are the devil"
+scroll_active = false
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 32
+
+[node name="Description" type="RichTextLabel" parent="Highlight/VBoxContainer" unique_id=1574333585]
+unique_name_in_owner = true
+modulate = Color(0.6283151, 0.62831503, 0.62831503, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("42_8hn8v")
+bbcode_enabled = true
+text = "We can't afford rent!"
+scroll_active = false
+resize_font_to_fit = true
+maximum_font_size = 26

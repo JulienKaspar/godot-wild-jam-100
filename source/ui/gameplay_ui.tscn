@@ -8,13 +8,18 @@
 [ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column/side_column.gd" id="5_g8w03"]
 [ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="6_g8w03"]
 [ext_resource type="Texture2D" uid="uid://cf22kirjahj5p" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_portrait_backdrop.png" id="7_c5ej2"]
-[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/preference_item.tscn" id="7_t6ekg"]
+[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/interaction_ui.tscn" id="7_t6ekg"]
 [ext_resource type="Texture2D" uid="uid://d33tafm4bug2e" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodbar_backdrop.png" id="8_7anja"]
 [ext_resource type="Texture2D" uid="uid://cx6cq15s4bf5t" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodsoup_fill.png" id="9_sac2w"]
 [ext_resource type="Texture2D" uid="uid://l5xjlji5gyo4" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_text_backdrop.png" id="10_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://cmgn6ymtwl53q" path="res://assets/ui/cleaned_up_gameplay_ui_bits/magenta_broken_heart.png" id="10_sac2w"]
 [ext_resource type="Texture2D" uid="uid://cleoswqqdsiiv" path="res://assets/ui/cleaned_up_gameplay_ui_bits/green_happy_heart.png" id="11_0ekrk"]
+[ext_resource type="PackedScene" uid="uid://djw8uwc6d81dj" path="res://source/ui/pause_menu.tscn" id="16_0ekrk"]
+[ext_resource type="Texture2D" uid="uid://diu6jpxmj13vm" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_neutral.png" id="17_g8w03"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_lqemp"]
 [ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="18_3ldab"]
+[ext_resource type="Texture2D" uid="uid://c53yu5g4c8mti" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_hovered.png" id="18_t6ekg"]
+[ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="20_t6ekg"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
 
@@ -50,6 +55,25 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 metadata/_edit_lock_ = true
+
+[node name="PauseMenu" parent="." unique_id=998381228 instance=ExtResource("16_0ekrk")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 1
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("20_t6ekg")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="SideColumn" type="TextureRect" parent="." unique_id=1090117535]
 unique_name_in_owner = true
@@ -169,38 +193,38 @@ text = "[i]Youthful look yet emotionally mature, no one's sure if she's 16 or 16
 fit_content = true
 horizontal_alignment = 1
 
-[node name="Preferences" type="VBoxContainer" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer" unique_id=1156509874]
+[node name="Interactions" type="VBoxContainer" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer" unique_id=1156509874]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PreferenceItem" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1287929863 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1287929863 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 
-[node name="PreferenceItem2" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=699551561 instance=ExtResource("7_t6ekg")]
-layout_mode = 2
-title = "Hates ice planets"
-is_positive = false
-preference_text = "It's fucking COLD!"
-
-[node name="PreferenceItem3" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=2027201175 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem2" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=699551561 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem4" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=641228337 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem3" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=2027201175 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem5" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1916416418 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem4" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=641228337 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem6" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1464515387 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem5" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1916416418 instance=ExtResource("7_t6ekg")]
+layout_mode = 2
+title = "Hates ice planets"
+is_positive = false
+preference_text = "It's fucking COLD!"
+
+[node name="PreferenceItem6" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1464515387 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
@@ -222,6 +246,7 @@ offset_right = -130.0
 offset_bottom = 396.0
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("6_g8w03")
+bbcode_enabled = true
 text = "Sandra was saying between 40 and 80 but I didn't check."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -237,3 +262,16 @@ unique_name_in_owner = true
 position = Vector2(-424, 242.33746)
 scale = Vector2(8.535, 8.535)
 shape = SubResource("RectangleShape2D_sac2w")
+
+[node name="HelpButt" type="TextureButton" parent="." unique_id=1088905733]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 88.0
+offset_right = 49.0
+offset_bottom = 257.0
+texture_normal = ExtResource("17_g8w03")
+texture_hover = ExtResource("18_t6ekg")
+script = ExtResource("17_lqemp")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"

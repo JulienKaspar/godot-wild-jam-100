@@ -86,7 +86,13 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var bark := "What a lovely day and night cycle!"
+@export var default_bark := "What a lovely day and night cycle!"
+var current_bark: String:
+	set(value):
+		var changed = value != current_bark
+		current_bark = value
+		if changed:
+			EventBus.bark_changed.emit(self)
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
@@ -147,6 +153,7 @@ enum Atmospheres {
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
+@export var planet_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -184,7 +191,7 @@ var selected :bool:
 	get:
 		return Game.selected_body == self
 var hovered := false
-var solver_interactions:Array[OrbitSolver.InteractionResource]
+var solver_interactions:Array[OrbitalInteractionResource]
 
 # Position on previous frame. Used to accumulate total distance travelled.
 # (Which is used to keep the trail looking sexy.)
@@ -206,11 +213,11 @@ func _draw():
 		if i >= solver_interactions.size():
 			push_warning("An interaction is being ignored, likely because it was added AFTER registering to the physics system!")
 			continue
-		var reacting_bodies:Array[OrbitSolver.SimulatedBody] = Game.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
-		for body:OrbitSolver.SimulatedBody in reacting_bodies:
-			draw_line(Vector2.ZERO, to_local(body.body.global_position), Color.AQUAMARINE, 2)
+		var reacting_bodies:Array[Node2D] = Game.level.orbit_solver.get_all_reacting_bodies(solver_interactions[i])
+		for body:Node2D in reacting_bodies:
+			draw_line(Vector2.ZERO, to_local(body.global_position), Color.AQUAMARINE, 2)
 			
-			var dir:Vector2 = global_position.direction_to(body.body.global_position)
+			var dir:Vector2 = global_position.direction_to(body.global_position)
 			var angle 	:= dir.angle()
 			var arc_half_radius 	:= interaction_arc_radius / 2.0
 			draw_arc(Vector2.ZERO, interactions[i].distance, 
@@ -242,13 +249,13 @@ func _ready() -> void:
 	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
-	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
 
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
+		interactions.append(planet_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
@@ -259,6 +266,8 @@ func _ready() -> void:
 	EventBus.zoom_changed.connect(on_zoom_change)
 	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
 
+	current_bark = default_bark
+
 func on_toggle_debug_clickable_areas(enable: bool):
 	clickable_area_debug.visible = enable
 
@@ -267,21 +276,31 @@ func on_zoom_change(new_zoom: float):
 		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
 func on_interaction_triggered(interaction: BodyInteraction):
+	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
+	_body_parts.play_animation(reaction_name)
+
+	if interaction.barks:
+		current_bark = interaction.barks.pick_random().line
+	elif name != "Sun":
+		current_bark = default_bark
+
+	var interaction_discovered = not interaction.has_triggered
 	interaction.has_triggered = true
-	if Game.selected_body == self:
-		Game.ui.side_column.show_planet_in_ui(self)
+	if interaction_discovered:
+		EventBus.interaction_discovered.emit(self, interaction)
+
 
 func _exit_tree():
 	if is_physics_registered:
-		Game.orbit_solver.remove_child(self)
+		Game.level.orbit_solver.remove_child(self)
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
-	if not Game.orbit_solver:
+	if not Game.level.orbit_solver:
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
-	
-	var solver_iteractions:Array[OrbitSolver.InteractionResource]
+		
+	var solver_iteractions:Array[OrbitalInteractionResource]
 	for interaction in interactions:
 		solver_iteractions.append(interaction.to_solver_resource(self))
 	
@@ -292,7 +311,7 @@ func _register_in_orbit_solver() -> void:
 	if traits:
 		trait_mask = traits.trait_to_mask()
 
-	Game.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
+	Game.level.orbit_solver.register_body(self, initial_velocity, unique_id, trait_mask, solver_iteractions)
 	solver_interactions.append_array(solver_iteractions)
 	is_physics_registered = true
 
@@ -313,7 +332,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _update_orbit_and_position(delta: float) -> void:
-	if not Game.orbit_solver: return
+	if not Game.level.orbit_solver: return
 
 	if draggable and is_dragged:
 		var direction = drag_offset_accumulate.normalized()
@@ -323,9 +342,12 @@ func _update_orbit_and_position(delta: float) -> void:
 			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * delta)
+		var game_speed_correction := 1.0
+		if Game.level.game_speed < 1.0:
+			game_speed_correction = (1.0 / Game.level.game_speed) * 3.0
+		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
-	var future_pos:Array[Vector2] = Game.orbit_solver.get_body_future_state_range(self, 0, Game.orbit_solver.compute_ahead_time)
+	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)
 
 	### Set up the orbit prediction line
 	line.clear_points()
@@ -343,9 +365,10 @@ func _update_orbit_and_position(delta: float) -> void:
 
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
-	Game.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
+	Game.level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
 
 func explode():
+	Audio.play_emote(Audio.EMOTE_SOUNDS.SUN_EXPLODE, global_position)
 	_body_parts.play_animation("screaming", 1000)
 	await _body_parts.play_animation("exploding_1", 1000)
 	await get_tree().create_timer(3).timeout
@@ -358,15 +381,15 @@ func interaction_found(body_a:CelestialBody, body_b:CelestialBody, interaction: 
 	if interaction.reaction == PlanetState.Reactions.KERFUFFLING:
 		body_a._body_parts.kerfuffle_contact()
 		body_b._body_parts.kerfuffle_contact()
-	if interaction.emote:
-		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
 		return
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		EventBus.planet_selected.emit(self)
+		Audio.play_ui_audio(Audio.UI_SOUNDS.PLANET_PICKUP, 1.0)
+		if Game.selected_body != self:
+			EventBus.planet_selected.emit(self)
 
 
 func _on_hovered() -> void:
