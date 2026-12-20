@@ -15,6 +15,7 @@ class_name BodyInteraction
 
 @export var reaction: PlanetState.Reactions 				## The mood effect and animation this interaction causes.
 @export var emote: BodyParts.EmoteTypes 					## An emote icon that is spawned when the interaction triggers.
+@export var hidden_from_ui := false							## Skip it from the list of items in the player facing UI.
 @export var title: String
 @export var description: String
 @export var barks: Array[Bark]

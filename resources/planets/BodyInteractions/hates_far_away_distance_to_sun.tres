@@ -17,6 +17,7 @@ distance = 950.0
 outside_trigger = true
 reaction = 3
 emote = 22
+hidden_from_ui = true
 title = "Too Cold!"
 description = "Can't be far away from the sun."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
