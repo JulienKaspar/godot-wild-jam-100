@@ -166,8 +166,12 @@ func _trigger_one_off_bad(interaction: BodyInteraction):
 	_reaction_with_emote(interaction)
 
 func _trigger_one_off_good(interaction: BodyInteraction):
+	var was_already_full := mood_meter > 0.9
 	mood_meter += 0.4
-	_reaction_with_emote(interaction)
+	if was_already_full and interaction.has_triggered:
+		planet._body_parts.stop_emotes()
+	else:
+		_reaction_with_emote(interaction)
 
 func _trigger_sun_slap(interaction: BodyInteraction):
 	mood_meter -= 0.1
