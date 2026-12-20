@@ -6,8 +6,8 @@ reloadable = true
 
 [libraries]
 
-web.debug.wasm32 = "res://bin/orbit_solver.web.template_release.wasm32.wasm"
-web.release.wasm32 = "res://bin/orbit_solver.web.template_release.wasm32.wasm"
+web.debug.wasm32 = "res://bin/orbit_solver.web.template_debug.wasm32.wasm"
+web.release.wasm32 = "res://bin/orbit_solver.web.template_debug.wasm32.wasm"
 macos.debug = "res://bin/orbit_solver.macos.template_debug.framework/liborbit_solver.macos.template_debug"
 macos.release = "res://bin/orbit_solver.macos.template_release.framework/liborbit_solver.macos.template_release"
 ios.debug = "res://bin/orbit_solver.ios.template_debug.xcframework"
