@@ -8,7 +8,7 @@ extends TextureRect
 @onready var butt_close: CuteButt = %CloseButt
 
 @onready var how_to_party: TextureRect = %HowToParty
-@onready var how_to_control: TextureRect = %HowToControl
+@onready var how_to_control: AnimatedSprite2D = %HowToControl
 
 const HIDE_POS := Vector2(0, 1080)
 
