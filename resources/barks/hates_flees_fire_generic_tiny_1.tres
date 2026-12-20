@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://b650dhyjivph3"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_lkkww"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_4hhw2"]
+
+[sub_resource type="Resource" id="Resource_66pqe"]
+script = ExtResource("2_4hhw2")
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_lkkww")
+line = "Me BURN!"
+trait_any = Array[ExtResource("2_4hhw2")]([SubResource("Resource_66pqe")])
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

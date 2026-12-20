@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_2q2m2"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_8f3qg"]
+[ext_resource type="Resource" uid="uid://ci2edtr6jyo5c" path="res://resources/barks/hates_close_distance_to_sun_generic_1.tres" id="2_3nrlr"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_8f3qg"]
+[ext_resource type="Resource" uid="uid://d3kknvivtof6x" path="res://resources/barks/hates_close_distance_to_sun_generic_tiny_1.tres" id="3_m6dod"]
 
 [sub_resource type="Resource" id="Resource_v0mym"]
 script = ExtResource("2_8f3qg")
@@ -18,4 +20,5 @@ emote = 25
 hidden_from_ui = true
 title = "Too Hot!"
 description = "Afraid of being to close to the sun."
+barks = Array[ExtResource("1_8f3qg")]([ExtResource("2_3nrlr"), ExtResource("3_m6dod")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

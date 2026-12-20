@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://ci2edtr6jyo5c"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_hbu3s"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_qq8hi"]
+
+[resource]
+script = ExtResource("1_hbu3s")
+line = "I will admire the star of the party from a distance."
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
