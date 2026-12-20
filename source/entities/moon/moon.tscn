@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://b54b1xv1kjp4s"]
 
 [ext_resource type="Script" uid="uid://bpio1bkui5w7q" path="res://source/entities/moon/moon.gd" id="1_jjo2c"]
+[ext_resource type="Shader" uid="uid://bj3vvi42cmec4" path="res://assets/effects/drop_shadow.gdshader" id="2_dhdik"]
 [ext_resource type="SpriteFrames" uid="uid://dorlhjfyu576r" path="res://resources/planets/animations/moon_sprite_frames.tres" id="2_htk73"]
 [ext_resource type="Script" uid="uid://lxna2fkdamkd" path="res://source/entities/moon/moon_pivot.gd" id="2_jjo2c"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="7_3xemp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_htk73"]
+shader = ExtResource("2_dhdik")
+shader_parameter/opacity = 0.5
+shader_parameter/strength = 7.89
+shader_parameter/scale = 1.01
+shader_parameter/offset = Vector2(-0.005, -0.021)
 
 [node name="Moon" type="Node2D" unique_id=454407711]
 script = ExtResource("1_jjo2c")
@@ -11,17 +19,18 @@ size = 0.25
 
 [node name="MoonSprite" type="AnimatedSprite2D" parent="." unique_id=792251697]
 unique_name_in_owner = true
-position = Vector2(27.537695, 96.13363)
+material = SubResource("ShaderMaterial_htk73")
+position = Vector2(5.4547286, -99.85111)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("2_htk73")
 animation = &"moon_grey_medium"
-frame_progress = 0.50510955
+frame_progress = 0.5493236
 script = ExtResource("7_3xemp")
 frames_folder = "res://assets/celestial_bodies/animations/moons"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MoonPivot" type="Node2D" parent="." unique_id=641479534]
-rotation = 7.575
+rotation = 17.333334
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("2_jjo2c")
 metadata/_custom_type_script = "uid://lxna2fkdamkd"
