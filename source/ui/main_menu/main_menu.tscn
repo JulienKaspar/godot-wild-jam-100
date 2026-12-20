@@ -5,18 +5,7 @@
 [ext_resource type="Shader" uid="uid://dixl51stvhnau" path="res://source/ui/main_menu/main_menu_curtains.gdshader" id="2_skqte"]
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
-[ext_resource type="Texture2D" uid="uid://2eux1y1ugle8" path="res://assets/ui/main_menu_art/main_menu_buttons/start_neutral.png" id="4_bh56w"]
-[ext_resource type="Texture2D" uid="uid://b6f1s2t2pon6c" path="res://assets/ui/main_menu_art/main_menu_buttons/start_activated.png" id="5_kqss7"]
-[ext_resource type="Texture2D" uid="uid://c1varihy8tbek" path="res://assets/ui/main_menu_art/main_menu_buttons/start_hovered.png" id="6_ribdy"]
-[ext_resource type="Texture2D" uid="uid://bo3oub1gwq4tj" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_neutral.png" id="7_yayqk"]
-[ext_resource type="Texture2D" uid="uid://m6ux8yxf77j8" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_activated.png" id="8_wv2uj"]
-[ext_resource type="Texture2D" uid="uid://cxojy6h7eq14x" path="res://assets/ui/main_menu_art/main_menu_buttons/settings_hovered.png" id="9_skqte"]
-[ext_resource type="Texture2D" uid="uid://5wndrbxj8wnw" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_neutral.png" id="10_1hbnq"]
-[ext_resource type="Texture2D" uid="uid://ch3jo0kdoycux" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_activated.png" id="11_ucn6k"]
-[ext_resource type="Texture2D" uid="uid://hqdioe1202j4" path="res://assets/ui/main_menu_art/main_menu_buttons/credits_hovered.png" id="12_gusoj"]
-[ext_resource type="Texture2D" uid="uid://coedx37bmc6nw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_neutral.png" id="13_w1jib"]
-[ext_resource type="Texture2D" uid="uid://ddwd7guk4cuiw" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_activated.png" id="14_e5g6p"]
-[ext_resource type="Texture2D" uid="uid://b752bejydcl3r" path="res://assets/ui/main_menu_art/main_menu_buttons/quit_hovered.png" id="15_kbapc"]
+[ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
 [ext_resource type="Texture2D" uid="uid://f2i56m1h66p2" path="res://assets/ui/main_menu_art/moon_guy_low_res.png" id="18_1hbnq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
@@ -84,46 +73,26 @@ texture = ExtResource("3_k7kgj")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1966107992]
 layout_mode = 0
-offset_left = 1548.0
+offset_left = 1515.0
 offset_top = 214.0
-offset_right = 2006.0
-offset_bottom = 706.0
+offset_right = 1919.0
+offset_bottom = 767.0
+theme_override_constants/separation = 27
 
-[node name="Button_Start" type="TextureButton" parent="HBoxContainer" unique_id=660878742]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Start" parent="HBoxContainer" unique_id=1839206629 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("4_bh56w")
-texture_pressed = ExtResource("5_kqss7")
-texture_hover = ExtResource("6_ribdy")
-stretch_mode = 4
 
-[node name="Button_Settings" type="TextureButton" parent="HBoxContainer" unique_id=297442496]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Settings" parent="HBoxContainer" unique_id=119741819 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("7_yayqk")
-texture_pressed = ExtResource("8_wv2uj")
-texture_hover = ExtResource("9_skqte")
-stretch_mode = 4
+text = "Settings"
 
-[node name="Button_Credits" type="TextureButton" parent="HBoxContainer" unique_id=1737043942]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Credits" parent="HBoxContainer" unique_id=879500255 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("10_1hbnq")
-texture_pressed = ExtResource("11_ucn6k")
-texture_hover = ExtResource("12_gusoj")
-stretch_mode = 4
+text = "Credits"
 
-[node name="Button_Quit" type="TextureButton" parent="HBoxContainer" unique_id=690423380]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(300, 120)
+[node name="Button_Quit" parent="HBoxContainer" unique_id=170298148 instance=ExtResource("6_w5x38")]
 layout_mode = 2
-texture_normal = ExtResource("13_w1jib")
-texture_pressed = ExtResource("14_e5g6p")
-texture_hover = ExtResource("15_kbapc")
-stretch_mode = 4
+text = "Quit"
 
 [node name="MoonGuyLowRes" type="Sprite2D" parent="." unique_id=1803912630]
 position = Vector2(56, 998)
