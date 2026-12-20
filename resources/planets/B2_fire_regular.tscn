@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_bpr3v"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_okbdl"]
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="3_s3c4f"]
+[ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="6_8w0fj"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="6_etbct"]
 [ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="8_okbdl"]
 
@@ -41,3 +42,8 @@ frame_progress = 0.44148475
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"hugo_neutral"
 frame_progress = 0.14851701
+[node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("6_8w0fj")]
+tint = Color(1, 0.62, 0.62, 1)
+size = 0.175
+speed_multiplier = 0.52
+distance = 67.01

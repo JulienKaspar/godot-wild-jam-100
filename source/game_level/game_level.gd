@@ -47,6 +47,7 @@ func _enter_tree() -> void:
 func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
 	Game.game_state = Game.GameState.PLAYING
+	Game.selected_body = sun
 	Game.ui.side_column.show_planet_in_ui(sun)
 	Game.set_paused(false)
 	Game.ui.pause_menu.resume()
@@ -67,12 +68,7 @@ func _process(_delta: float) -> void:
 	if not planet_spawner: return
 	
 	var sun_happiness := sun.state.mood_meter
-	
-	if sun_happiness == 1.0 and planet_spawner.visible:
-		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
-		planet_spawner.spawn_planet(Vector2(50, 50))
-	elif sun_happiness == 1.0:
-		sun.state.mood_meter = 0.0 # Reset suns mood and music. 
+	if sun_happiness == 1.0 and not planet_spawner.visible:
 		planet_spawner.prepare_next_spawn()
 		
 	if !game_over_playing and is_equal_approx(sun_happiness, -1.0) and Game.game_state == Game.GameState.PLAYING:

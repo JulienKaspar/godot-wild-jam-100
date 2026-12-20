@@ -12,6 +12,56 @@
 [ext_resource type="Texture2D" uid="uid://bdoa72pt80r8e" path="res://assets/ui/help_screen/orbital_controls_neutral.png" id="6_p4y3w"]
 [ext_resource type="Texture2D" uid="uid://chna0etapuqd6" path="res://assets/ui/help_screen/orbital_controls_active.png" id="7_ghjff"]
 [ext_resource type="Texture2D" uid="uid://oo63gbhnumqw" path="res://assets/ui/help_screen/close_button_hovered.png" id="10_jda15"]
+[ext_resource type="Texture2D" uid="uid://bgjqib7t40t55" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0000.png" id="13_krsho"]
+[ext_resource type="Texture2D" uid="uid://bcakjamfs4ir4" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0002.png" id="14_k28wu"]
+[ext_resource type="Texture2D" uid="uid://dsykueumen234" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0003.png" id="15_erkq7"]
+[ext_resource type="Texture2D" uid="uid://cnyr0mxk5vkil" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0004.png" id="16_etadr"]
+[ext_resource type="Texture2D" uid="uid://c2887gvli8ysh" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0005.png" id="17_13a24"]
+[ext_resource type="Texture2D" uid="uid://be55bil1hqp6g" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0006.png" id="18_t61la"]
+[ext_resource type="Texture2D" uid="uid://831me1roaaph" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0007.png" id="19_jrtqx"]
+[ext_resource type="Texture2D" uid="uid://cmv3nkc2gpf4h" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0008.png" id="20_wkldt"]
+[ext_resource type="Texture2D" uid="uid://cex2q7f23l4jt" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0009.png" id="21_k8n17"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="22_8jlba"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gnydr"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("13_krsho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_k28wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_erkq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_etadr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_13a24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_t61la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_jrtqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_wkldt")
+}, {
+"duration": 2.0,
+"texture": ExtResource("21_k8n17")
+}],
+"loop": 1,
+"name": &"orbital_controls_animations",
+"speed": 2.0
+}]
 
 [node name="HelpMenu" type="TextureRect" unique_id=791882968]
 process_mode = 3
@@ -113,19 +163,15 @@ texture = ExtResource("3_uc7b3")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="HowToControl" type="TextureRect" parent="Sheet" unique_id=1870435961]
+[node name="HowToControl" type="AnimatedSprite2D" parent="Sheet" unique_id=2078590715]
 unique_name_in_owner = true
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 294.88892
-offset_top = 357.0
-offset_right = -500.88892
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_uc7b3")
-expand_mode = 1
-stretch_mode = 4
+position = Vector2(837.8889, 619)
+scale = Vector2(0.88723403, 0.88723403)
+sprite_frames = SubResource("SpriteFrames_gnydr")
+animation = &"orbital_controls_animations"
+autoplay = "orbital_controls_animations"
+frame_progress = 0.0031339792
+script = ExtResource("22_8jlba")
+frames_folder = "res://assets/ui/help_screen/"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"

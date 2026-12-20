@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://dl0caowb56gk4"]
 
-[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_44154"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_icbpb"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_44154"]
 
@@ -11,10 +10,19 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_icbpb")
+trait_all = null
 trait_any = Array[ExtResource("2_44154")]([SubResource("Resource_bwh7l")])
-strength = -1.0
+planet_name = null
+strength = -4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
 reaction = 3
 emote = 6
+hidden_from_ui = null
 title = "Freezing!"
 description = "Doesn't like ice planets."
+barks = null
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

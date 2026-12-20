@@ -10,6 +10,9 @@ signal planet_selected(CelestialBody)
 signal body_grab_start(CelestialBody)
 signal body_grab_end(CelestialBody)
 
+signal bark_changed(CelestialBody)
+signal interaction_discovered(CelestialBody, BodyInteraction)
+
 signal pressed_escape
 
 signal hide_cursor_request(MouseMode)

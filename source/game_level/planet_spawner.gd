@@ -93,6 +93,8 @@ func spawn_planet(initial_vel: Vector2) -> void:
 	last_spawn = Time.get_ticks_msec()
 
 	curtains.animation = "curtain_anim"
+	
+	game_level.sun.state.mood_meter = 0.0
 
 	visible = false
 	planet_to_spawn = null

@@ -27,9 +27,23 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 	EventBus.planet_selected.connect(show_planet_in_ui)
+	EventBus.bark_changed.connect(on_planet_bark_updated)
+	EventBus.interaction_discovered.connect(on_interaction_discovered)
 	update_bark_label()
 	bark_area.mouse_entered.connect(bark_fade.bind(0.2))
 	bark_area.mouse_exited.connect(bark_fade.bind(0.8))
+
+func on_interaction_discovered(planet: CelestialBody, _interaction: BodyInteraction):
+	if planet != Game.selected_body:
+		return
+
+	update_interactions(planet)
+
+func on_planet_bark_updated(planet: CelestialBody):
+	if planet != Game.selected_body:
+		return
+
+	update_bark_label()
 
 func _process(_delta: float):
 	update_mood_bar()
@@ -88,12 +102,14 @@ func _update_info_display(planet: CelestialBody):
 	else:
 		description_ui.text = "I NEED A DESCRIPTION"
 
+	update_bark_label()
+	update_interactions(planet)
+
+func update_interactions(planet: CelestialBody):
 	# Update Interactions display
 	for child in interactions_ui.get_children():
 		interactions_ui.remove_child(child)
 		child.queue_free()
-
-	update_bark_label()
 
 	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":

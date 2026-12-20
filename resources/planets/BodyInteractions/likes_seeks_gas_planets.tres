@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://dpcpyiivhg7xv"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_1myuc"]
-[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_8lghh"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_puw5t"]
 
 [sub_resource type="Resource" id="Resource_eiswq"]
@@ -11,9 +10,19 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_1myuc")
+trait_all = null
 trait_any = Array[ExtResource("2_puw5t")]([SubResource("Resource_eiswq")])
+planet_name = null
+strength = 4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
 reaction = 4
 emote = 27
+hidden_from_ui = null
 title = "Firestarter"
 description = "Seeks gas planets."
+barks = null
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

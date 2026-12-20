@@ -93,7 +93,7 @@ enum MUSIC_TRACKS {
 @onready var ui_audio_player: AudioStreamPlaybackPolyphonic
 @onready var music_player: AudioStreamPlaybackInteractive
 
-@onready var current_track: MUSIC_TRACKS
+@onready var current_track: MUSIC_TRACKS = MUSIC_TRACKS.LOOP_NEUTRAL
 
 @onready var emote_cooldown: Timer = $EmoteCooldown
 
@@ -148,9 +148,9 @@ func ui_button_sounds(button: TextureButton):
 	var is_fastest_button: bool = (button.name == 'Speed3')
 
 	var paused: float = 0.0
-	var normal: float = 0.4
-	var faster: float = 1.5
-	var fastest: float = 8.0
+	var normal: float = Game.level.game_speed_default
+	var faster: float = Game.level.game_speed_fast
+	var fastest: float = Game.level.game_speed_max
 
 	# Pause State
 	var game_speed = Game.level.game_speed
@@ -217,6 +217,8 @@ func ui_button_sounds(button: TextureButton):
 
 #region Emotes
 func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
+	if !emote_cooldown.is_stopped():
+		return
 	var audio_player = AudioStreamPlayer2D.new()
 	add_child(audio_player)
 	audio_player.bus = "SFX"
@@ -224,6 +226,7 @@ func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = emote_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	emote_cooldown.start()
 
 
 func play_planet_emote(planet: CelestialBody) -> void:
@@ -280,6 +283,7 @@ func play_planet_emote(planet: CelestialBody) -> void:
 
 func play_planet_reaction(planet: CelestialBody, reaction: PlanetState.Reactions) -> void:
 	var sounds := _get_reaction_sounds(planet)
+
 	match reaction:
 		PlanetState.Reactions.JOLLIFIED:
 			play_emote(sounds[0], planet.global_position)
@@ -293,6 +297,7 @@ func _get_reaction_sounds(planet: CelestialBody) -> Array[EMOTE_SOUNDS]:
 	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
 	var is_female := planet.gender == "Female"
 
+		
 	if "TINY" in body_type:
 		return [EMOTE_SOUNDS.REACT_BABY_POSITIVE, EMOTE_SOUNDS.REACT_BABY_NEGATIVE, EMOTE_SOUNDS.REACT_BABY_KERFUFFLE]
 	if "SENIOR" in body_type:
@@ -351,7 +356,13 @@ func update_music() -> void:
 	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
 	var credits: bool = true
 	
-	var sun_happyness: float = Game.level.sun.state.mood_meter
+	var sun_happyness: float
+	
+	if Game.level:
+		sun_happyness = Game.level.sun.state.mood_meter
+	else:
+		sun_happyness = 0.0
+	 
 	var cue_track: MUSIC_TRACKS = current_track
 
 	if game_playing:
@@ -369,15 +380,15 @@ func update_music() -> void:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
 		if sun_happyness <= -0.6 && sun_happyness > -1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
-	elif main_menu:
+	if main_menu:
 		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
-	elif game_lose:
+	if game_lose:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_LOSE
-	elif game_win:
-		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
-	elif credits:
-		cue_track = MUSIC_TRACKS.EVENT_CREDITS
-	cue_music_track(cue_track)
+
+	if cue_track != current_track:
+		cue_music_track(cue_track)
+	else:
+		return
 
 #endregion
 

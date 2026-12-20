@@ -87,7 +87,12 @@ enum Atmospheres {
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
 @export var default_bark := "What a lovely day and night cycle!"
-var current_bark: String
+var current_bark: String:
+	set(value):
+		var changed = value != current_bark
+		current_bark = value
+		if changed:
+			EventBus.bark_changed.emit(self)
 
 @export_group("Element Transforms")
 @export_range(0.5, 1.5) var body_scale := 1.0:
@@ -273,22 +278,38 @@ func on_zoom_change(new_zoom: float):
 func on_interaction_triggered(interaction: BodyInteraction):
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
 	_body_parts.play_animation(reaction_name)
-	var new_bark: String
-	if interaction.barks:
-		new_bark = interaction.barks.pick_random().line
-	else:
-		new_bark = default_bark
 
-	var interaction_discovered := not interaction.has_triggered
+	if interaction.barks and not state.interaction_has_barked:
+		var eligible_barks: Array[Bark]
+		for bark in interaction.barks:
+			if bark.planet_name == name:
+				eligible_barks.append(bark)
+				continue
+			if bark.trait_any:
+				for bark_trait: BodyTraits in bark.trait_any:
+					if (
+						bark_trait.planet_type in [traits.PlanetTypes.NONE, traits.planet_type] or
+						bark_trait.satelite in [traits.PlanetTypes.NONE, traits.satelite] or 
+						bark_trait.size in [traits.PlanetTypes.NONE, traits.size]
+					):
+						eligible_barks.append(bark)
+						break
+
+		if eligible_barks:
+			var planets: Array[Node]
+			planets.assign(Game.level.planets.get_children())
+			if planets.size() < 3:
+				current_bark = eligible_barks[0].line
+			else:
+				current_bark = eligible_barks.pick_random().line
+	elif name != "Sun":
+		current_bark = default_bark
+
+	var interaction_discovered = not interaction.has_triggered
 	interaction.has_triggered = true
+	if interaction_discovered:
+		EventBus.interaction_discovered.emit(self, interaction)
 
-	var bark_changed = new_bark != current_bark
-	current_bark = new_bark
-
-	if Game.selected_body == self and (bark_changed or interaction_discovered):
-		# If we're selected in the UI and some data has changed that is displayed in the UI,
-		# fire a UI refresh.
-		Game.ui.side_column.show_planet_in_ui(self)
 
 func _exit_tree():
 	if is_physics_registered:
