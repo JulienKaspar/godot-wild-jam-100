@@ -32,32 +32,29 @@ light_color = Color(1, 0.31, 0.31, 1)
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(1, 0.31, 0.31, 1)
 
-[node name="DragHighlight" parent="." index="1" unique_id=909347490]
-visible = false
-
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.37926, 0.37926)
 animation = &"atmosphere_fire"
-frame_progress = 0.9493155
+frame_progress = 0.20001346
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.65, 1, 0.83666664, 1)
 animation = &"fire_body_senior_neutral"
-frame_progress = 0.0375919
+frame_progress = 0.28829813
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 position = Vector2(0, -6.295)
 scale = Vector2(0.241416, 0.241416)
 animation = &"henri_neutral"
-frame_progress = 0.18870135
+frame_progress = 0.9431016
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 rotation = 0.175
 scale = Vector2(0.2394, 0.2394)
 animation = &"sparkly_military_space_potato_ring"
-frame_progress = 0.6424774
+frame_progress = 0.8457983
 flip_h = true

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://dgxe3vjys8vl1"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_s8pjn"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_0qpx7"]
+
+[resource]
+script = ExtResource("1_s8pjn")
+line = "Take your scorching presence elsewhere!"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
