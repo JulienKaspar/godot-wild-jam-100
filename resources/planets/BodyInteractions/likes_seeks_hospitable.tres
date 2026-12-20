@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_0st04"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_8hmso"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_8hmso"]
+[ext_resource type="Resource" uid="uid://dw6ogbeayi47i" path="res://resources/barks/bark_likes_seeks_hospitable_generic_tiny_1.tres" id="2_dbid6"]
 
 [sub_resource type="Resource" id="Resource_0st04"]
 script = ExtResource("2_8hmso")
@@ -17,4 +18,5 @@ reaction = 4
 emote = 13
 title = "ALIENS!?"
 description = "Fascinated with life."
+barks = Array[ExtResource("1_8hmso")]([ExtResource("2_dbid6")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
