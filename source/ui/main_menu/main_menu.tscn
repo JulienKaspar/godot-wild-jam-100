@@ -343,3 +343,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("23_kbapc")
+metadata/_edit_lock_ = true

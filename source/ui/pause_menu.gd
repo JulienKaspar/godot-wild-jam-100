@@ -1,19 +1,24 @@
 class_name PauseMenu
 extends Control
 
-func button_click(button: TextureButton):
-	if not button.has_meta("ButtonName"):
-		return
-	match button.get_meta("ButtonName"):
+@onready var retry_but = %Retry
+@onready var help_but = %HelpBut
+@onready var menu_but = %MainMenuBut
+@onready var help_menu: HelpMenu = %HelpMenu
+
+func button_click(button: Control):
+	match button.name:
 		"Retry":
 			Game.start_game()
-		"HelpMenu":
-			pass
-		"MainMenu":
+		"HelpBut":
+			help_menu.set_enabled(true)
+		"MainMenuBut":
 			Game.go_main_menu()
 
 func _ready():
-	EventBus.button_clicked.connect(button_click)
+	retry_but.pressed.connect(button_click.bind(retry_but))
+	help_but.pressed.connect(button_click.bind(help_but))
+	menu_but.pressed.connect(button_click.bind(menu_but))
 
 func resume():
 	visible = false
