@@ -217,6 +217,8 @@ func ui_button_sounds(button: TextureButton):
 
 #region Emotes
 func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
+	if !emote_cooldown.is_stopped():
+		return
 	var audio_player = AudioStreamPlayer2D.new()
 	add_child(audio_player)
 	audio_player.bus = "SFX"
@@ -224,6 +226,7 @@ func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = emote_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	emote_cooldown.start()
 
 
 func play_planet_emote(planet: CelestialBody) -> void:
@@ -280,6 +283,7 @@ func play_planet_emote(planet: CelestialBody) -> void:
 
 func play_planet_reaction(planet: CelestialBody, reaction: PlanetState.Reactions) -> void:
 	var sounds := _get_reaction_sounds(planet)
+
 	match reaction:
 		PlanetState.Reactions.JOLLIFIED:
 			play_emote(sounds[0], planet.global_position)
@@ -293,6 +297,7 @@ func _get_reaction_sounds(planet: CelestialBody) -> Array[EMOTE_SOUNDS]:
 	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
 	var is_female := planet.gender == "Female"
 
+		
 	if "TINY" in body_type:
 		return [EMOTE_SOUNDS.REACT_BABY_POSITIVE, EMOTE_SOUNDS.REACT_BABY_NEGATIVE, EMOTE_SOUNDS.REACT_BABY_KERFUFFLE]
 	if "SENIOR" in body_type:
