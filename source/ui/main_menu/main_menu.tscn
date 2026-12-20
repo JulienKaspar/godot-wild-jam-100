@@ -8,7 +8,20 @@
 [ext_resource type="Script" uid="uid://dher56sk114iq" path="res://source/ui/main_menu/sun_ray.gd" id="5_bh56w"]
 [ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
 [ext_resource type="PackedScene" uid="uid://dexe5ia88a87m" path="res://source/ui/settings/settings_ui.tscn" id="9_bh56w"]
-[ext_resource type="Texture2D" uid="uid://f2i56m1h66p2" path="res://assets/ui/main_menu_art/moon_guy_low_res.png" id="18_1hbnq"]
+[ext_resource type="Texture2D" uid="uid://tsabfb1pva2h" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0000.png" id="9_w1jib"]
+[ext_resource type="Texture2D" uid="uid://b1h6wvy1qxi7e" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0001.png" id="10_e5g6p"]
+[ext_resource type="Texture2D" uid="uid://b4sncc2immryo" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0002.png" id="11_kbapc"]
+[ext_resource type="Texture2D" uid="uid://b6wku2tvqtw7o" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0003.png" id="12_qvnab"]
+[ext_resource type="Texture2D" uid="uid://gdracqhrumgf" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0004.png" id="13_dhpof"]
+[ext_resource type="Texture2D" uid="uid://jkv76w25yd2" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0005.png" id="14_tlp16"]
+[ext_resource type="Texture2D" uid="uid://dgng0pua083ah" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0006.png" id="15_2sxat"]
+[ext_resource type="Texture2D" uid="uid://hket6rb0m7y" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0007.png" id="16_lu2ea"]
+[ext_resource type="Texture2D" uid="uid://du6hjvufo1p3p" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0008.png" id="17_45scu"]
+[ext_resource type="Texture2D" uid="uid://cnlrlbff8tlom" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0009.png" id="18_knpja"]
+[ext_resource type="Texture2D" uid="uid://drrebbid7uhak" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0010.png" id="19_8esxb"]
+[ext_resource type="Texture2D" uid="uid://ct85nrifpoxqp" path="res://assets/ui/main_menu_art/gustave_animation/gustave_idle_writing/gustave_idle_writing_0011.png" id="20_pwgj7"]
+[ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
+[ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 shader = ExtResource("2_skqte")
@@ -25,6 +38,55 @@ shader_parameter/frequency = 5.0000002375
 shader_parameter/amplitude = 0.002000000095
 shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kyjms"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_w1jib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e5g6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kbapc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qvnab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dhpof")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tlp16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2sxat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_lu2ea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_45scu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_knpja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8esxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_pwgj7")
+}],
+"loop": 1,
+"name": &"gustave_idle_writing",
+"speed": 3.0
+}]
 
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
@@ -50,9 +112,9 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_icbpb")
 layout_mode = 0
 offset_left = -38.0
-offset_top = -120.0
+offset_top = -144.0
 offset_right = 1516.0
-offset_bottom = 1104.0
+offset_bottom = 1080.0
 offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
@@ -70,9 +132,9 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_sac2w")
 layout_mode = 0
 offset_left = 1441.0
-offset_top = -120.0
+offset_top = -144.0
 offset_right = 1948.0
-offset_bottom = 1104.0
+offset_bottom = 1080.0
 texture = ExtResource("3_k7kgj")
 
 [node name="MainButtons_VBox" type="VBoxContainer" parent="." unique_id=1966107992]
@@ -80,8 +142,8 @@ layout_mode = 0
 offset_left = 1515.0
 offset_top = 214.0
 offset_right = 1919.0
-offset_bottom = 767.0
-theme_override_constants/separation = 27
+offset_bottom = 623.0
+theme_override_constants/separation = -5
 
 [node name="Button_Start" parent="MainButtons_VBox" unique_id=1839206629 instance=ExtResource("6_w5x38")]
 layout_mode = 2
@@ -98,11 +160,35 @@ text = "Credits"
 layout_mode = 2
 text = "Quit"
 
-[node name="MoonGuyLowRes" type="Sprite2D" parent="." unique_id=1803912630]
-position = Vector2(56, 998)
-texture = ExtResource("18_1hbnq")
-
 [node name="SettingsUI" parent="." unique_id=1411705548 instance=ExtResource("9_bh56w")]
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 1
+offset_left = -86.0
+offset_right = -86.0
+
+[node name="GustavButt" type="TextureButton" parent="." unique_id=1853800553]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 92.0
+offset_top = 891.0
+offset_right = 292.0
+offset_bottom = 1076.0
+mouse_default_cursor_shape = 2
+
+[node name="Gustav" type="AnimatedSprite2D" parent="GustavButt" unique_id=889365061]
+position = Vector2(99.999985, 87)
+scale = Vector2(0.3546845, 0.3546845)
+sprite_frames = SubResource("SpriteFrames_kyjms")
+animation = &"gustave_idle_writing"
+autoplay = "gustave_idle_writing"
+frame_progress = 0.9035039
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/ui/main_menu_art/gustave_animation"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchors_preset = 0

@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://c1481vj1ic5b5"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_sqxix"]
+
+[resource]
+script = ExtResource("1_sqxix")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([]),
+&"class_restrictions": Array[StringName]([&"BodyInteraction"]),
+&"recursive_scan": true,
+&"scan_directories": Array[String](["res://resources/planets/BodyInteractions"]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])
+_uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://5aooim1ud67x": &"likes_seeks_old_planets",
+&"uid://5evbtprya51m": &"likes_seeks_all_others",
+&"uid://b1140bjeqwmkl": &"likes_seeks_radioactive",
+&"uid://b1881qylnvvi2": &"likes_babies",
+&"uid://bd2weq6tukngd": &"likes_fighting_others",
+&"uid://bdep0m8uv5pyf": &"hates_flees_radioactivity",
+&"uid://beene6hy8vdrd": &"likes_moons",
+&"uid://bguxr4ooj4tix": &"likes_seeks_hospitable",
+&"uid://bjsnnq4p4kqug": &"likes_seeks_moons",
+&"uid://brb7uqlrpp7kp": &"likes_rings",
+&"uid://bsmcj444c7235": &"likes_medium_distance_to_sun",
+&"uid://bv5xn032bjfk5": &"likes_old_planets",
+&"uid://bvi7od840y2ud": &"likes_close_to_sun",
+&"uid://byg13b542rpnj": &"likes_seeks_ice_planets",
+&"uid://c2flc3aqll8k0": &"likes_seeks_barren_planets",
+&"uid://c3ho0oltmsk7s": &"hate_barren_planets",
+&"uid://c3o1fis0nxh53": &"sun_gravity",
+&"uid://c6yxm6hvxj8mb": &"flees_all_others",
+&"uid://cayxnvvl14rsg": &"hates_close_distance_to_sun",
+&"uid://cc2u5b74q3jvq": &"hates_flees_fire",
+&"uid://cglm0vrelw72k": &"likes_all_others",
+&"uid://ch1vqc6et1cgl": &"hates_flees_ice_planets",
+&"uid://chn7v2kmlmkks": &"likes_far_distance_to_sun",
+&"uid://chtuuawugrinl": &"likes_fire_and_sun",
+&"uid://det2vvwl8jrln": &"hates_babies",
+&"uid://dl0caowb56gk4": &"hates_ice_planets",
+&"uid://dpcpyiivhg7xv": &"likes_seeks_gas_planets",
+&"uid://dw2uhg4x12vcv": &"likes_seeks_babies",
+&"uid://k28fhas8pxjd": &"hates_flees_hospitable",
+&"uid://kvp23bvokm51": &"hates_far_away_distance_to_sun",
+&"uid://mhcrvmkljixc": &"hates_gas_planets",
+&"uid://vdrf45etv1jf": &"hates_flees_ice_planets_2"
+})
+_string_ids_to_uids = Dictionary[StringName, StringName]({
+&"flees_all_others": &"uid://c6yxm6hvxj8mb",
+&"hate_barren_planets": &"uid://c3ho0oltmsk7s",
+&"hates_babies": &"uid://det2vvwl8jrln",
+&"hates_close_distance_to_sun": &"uid://cayxnvvl14rsg",
+&"hates_far_away_distance_to_sun": &"uid://kvp23bvokm51",
+&"hates_flees_fire": &"uid://cc2u5b74q3jvq",
+&"hates_flees_hospitable": &"uid://k28fhas8pxjd",
+&"hates_flees_ice_planets": &"uid://ch1vqc6et1cgl",
+&"hates_flees_ice_planets_2": &"uid://vdrf45etv1jf",
+&"hates_flees_radioactivity": &"uid://bdep0m8uv5pyf",
+&"hates_gas_planets": &"uid://mhcrvmkljixc",
+&"hates_ice_planets": &"uid://dl0caowb56gk4",
+&"likes_all_others": &"uid://cglm0vrelw72k",
+&"likes_babies": &"uid://b1881qylnvvi2",
+&"likes_close_to_sun": &"uid://bvi7od840y2ud",
+&"likes_far_distance_to_sun": &"uid://chn7v2kmlmkks",
+&"likes_fighting_others": &"uid://bd2weq6tukngd",
+&"likes_fire_and_sun": &"uid://chtuuawugrinl",
+&"likes_medium_distance_to_sun": &"uid://bsmcj444c7235",
+&"likes_moons": &"uid://beene6hy8vdrd",
+&"likes_old_planets": &"uid://bv5xn032bjfk5",
+&"likes_rings": &"uid://brb7uqlrpp7kp",
+&"likes_seeks_all_others": &"uid://5evbtprya51m",
+&"likes_seeks_babies": &"uid://dw2uhg4x12vcv",
+&"likes_seeks_barren_planets": &"uid://c2flc3aqll8k0",
+&"likes_seeks_gas_planets": &"uid://dpcpyiivhg7xv",
+&"likes_seeks_hospitable": &"uid://bguxr4ooj4tix",
+&"likes_seeks_ice_planets": &"uid://byg13b542rpnj",
+&"likes_seeks_moons": &"uid://bjsnnq4p4kqug",
+&"likes_seeks_old_planets": &"uid://5aooim1ud67x",
+&"likes_seeks_radioactive": &"uid://b1140bjeqwmkl",
+&"sun_gravity": &"uid://c3o1fis0nxh53"
+})

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://vdrf45etv1jf"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_5u32k"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_pei86"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_i0uqj"]
+
+[sub_resource type="Resource" id="Resource_bmph8"]
+script = ExtResource("3_i0uqj")
+planet_type = 7
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("2_pei86")
+trait_any = Array[ExtResource("3_i0uqj")]([SubResource("Resource_bmph8")])
+strength = -1.0
+reaction = 3
+emote = 6
+title = "Hate Snobs!"
+description = "Hates coldhearted rich people."
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

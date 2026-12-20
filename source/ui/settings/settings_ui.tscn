@@ -1,7 +1,21 @@
 [gd_scene format=3 uid="uid://dexe5ia88a87m"]
 
 [ext_resource type="Script" uid="uid://xgybtoymdl3g" path="res://source/ui/settings/settings_ui.gd" id="1_2qf72"]
-[ext_resource type="PackedScene" uid="uid://o5fdu87rtfmh" path="res://source/ui/settings/labelled_slider.tscn" id="1_loxjp"]
+[ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="3_un7gs"]
+[ext_resource type="ButtonGroup" uid="uid://8t6tl0bep1dq" path="res://source/ui/settings/settings_button_group.tres" id="4_4ir3f"]
+[ext_resource type="Texture2D" uid="uid://2232orx6e4g5" path="res://assets/ui/main_menu_art/settings_menu_art/audio_neutral.png" id="4_fvuqv"]
+[ext_resource type="Texture2D" uid="uid://cy38snq743m5a" path="res://assets/ui/main_menu_art/settings_menu_art/audio_activated.png" id="5_4ir3f"]
+[ext_resource type="Texture2D" uid="uid://cuav6v4ftmxeo" path="res://assets/ui/main_menu_art/settings_menu_art/audio_hovered.png" id="6_rm65a"]
+[ext_resource type="Texture2D" uid="uid://54ltqhqvajcm" path="res://assets/ui/main_menu_art/settings_menu_art/controls_neutral.png" id="7_ue07v"]
+[ext_resource type="Texture2D" uid="uid://bsjg32ecky8hs" path="res://assets/ui/main_menu_art/settings_menu_art/visuals_activated.png" id="8_0o52g"]
+[ext_resource type="Texture2D" uid="uid://budb5lnhhj6hc" path="res://assets/ui/main_menu_art/settings_menu_art/controls_hovered.png" id="9_n68d8"]
+[ext_resource type="Texture2D" uid="uid://bt4e2mwrms1j4" path="res://assets/ui/main_menu_art/settings_menu_art/controls_activated.png" id="9_rm65a"]
+[ext_resource type="Texture2D" uid="uid://1u45lvm8dt7y" path="res://assets/ui/main_menu_art/settings_menu_art/visuals_hovered.png" id="10_4gwj5"]
+[ext_resource type="Texture2D" uid="uid://bp81fv6ivubfn" path="res://assets/ui/main_menu_art/settings_menu_art/accessibility_neutral.png" id="11_p6eee"]
+[ext_resource type="Texture2D" uid="uid://dutxpamqqd5rp" path="res://assets/ui/main_menu_art/settings_menu_art/visuals_neutral.png" id="11_ue07v"]
+[ext_resource type="Texture2D" uid="uid://bug4uuce1ci30" path="res://assets/ui/main_menu_art/settings_menu_art/accessibility_activated.png" id="12_w3dfr"]
+[ext_resource type="Texture2D" uid="uid://73r8uhd2xgpt" path="res://assets/ui/main_menu_art/settings_menu_art/accessibility_hovered.png" id="13_p5am8"]
+[ext_resource type="PackedScene" uid="uid://vwojwjl30bcj" path="res://source/ui/settings/audio_sliders.tscn" id="16_rm65a"]
 
 [node name="SettingsUI" type="Control" unique_id=1411705548]
 layout_mode = 3
@@ -12,33 +26,58 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_2qf72")
+metadata/_edit_lock_ = true
 
-[node name="AudioSliders_VBox" type="VBoxContainer" parent="." unique_id=1439876623]
+[node name="Submenus_HBox" type="HBoxContainer" parent="." unique_id=158804391]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -370.0
-offset_top = -22.0
-offset_right = 370.0
-offset_bottom = 454.0
+offset_left = -629.5
+offset_top = -157.0
+offset_right = 629.5
+offset_bottom = 248.0
 grow_horizontal = 2
-grow_vertical = 2
+theme_override_constants/separation = 46
+alignment = 1
 
-[node name="Slider_Music" parent="AudioSliders_VBox" unique_id=503012208 instance=ExtResource("1_loxjp")]
+[node name="Button_Audio" parent="Submenus_HBox" unique_id=1442871199 instance=ExtResource("3_un7gs")]
+custom_minimum_size = Vector2(250, 75)
 layout_mode = 2
-text = "Music"
-metadata/AudioSlider = &"Music"
+button_pressed = true
+button_group = ExtResource("4_4ir3f")
+texture_normal = ExtResource("4_fvuqv")
+texture_pressed = ExtResource("5_4ir3f")
+texture_hover = ExtResource("6_rm65a")
 
-[node name="Slider_SFX" parent="AudioSliders_VBox" unique_id=1707788017 instance=ExtResource("1_loxjp")]
+[node name="Button_Controls" parent="Submenus_HBox" unique_id=1652216072 instance=ExtResource("3_un7gs")]
+custom_minimum_size = Vector2(250, 75)
 layout_mode = 2
-text = "SFX"
-metadata/AudioSlider = &"SFX"
+button_group = ExtResource("4_4ir3f")
+texture_normal = ExtResource("7_ue07v")
+texture_pressed = ExtResource("9_rm65a")
+texture_hover = ExtResource("9_n68d8")
 
-[node name="Slider_UI" parent="AudioSliders_VBox" unique_id=1913856582 instance=ExtResource("1_loxjp")]
+[node name="Button_Visuals" parent="Submenus_HBox" unique_id=1269893608 instance=ExtResource("3_un7gs")]
+custom_minimum_size = Vector2(250, 75)
 layout_mode = 2
-text = "UI"
-metadata/AudioSlider = &"UI"
+button_group = ExtResource("4_4ir3f")
+texture_normal = ExtResource("11_ue07v")
+texture_pressed = ExtResource("8_0o52g")
+texture_hover = ExtResource("10_4gwj5")
+
+[node name="Button_Accessibility" parent="Submenus_HBox" unique_id=1645914968 instance=ExtResource("3_un7gs")]
+custom_minimum_size = Vector2(250, 75)
+layout_mode = 2
+button_group = ExtResource("4_4ir3f")
+texture_normal = ExtResource("11_p6eee")
+texture_pressed = ExtResource("12_w3dfr")
+texture_hover = ExtResource("13_p5am8")
+
+[node name="AudioSliders_VBox" parent="." unique_id=2112505510 instance=ExtResource("16_rm65a")]
+layout_mode = 1
+offset_left = -398.0
+offset_top = -7.0
+offset_right = 342.0
+offset_bottom = 469.0

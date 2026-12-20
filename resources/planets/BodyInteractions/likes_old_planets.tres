@@ -15,5 +15,6 @@ trait_any = Array[ExtResource("2_xw06y")]([SubResource("Resource_22hta")])
 strength = 0.0
 reaction = 4
 emote = 20
+title = "Going way back."
 description = "Likes old company."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

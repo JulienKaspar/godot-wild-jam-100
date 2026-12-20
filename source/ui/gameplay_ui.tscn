@@ -15,7 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://cmgn6ymtwl53q" path="res://assets/ui/cleaned_up_gameplay_ui_bits/magenta_broken_heart.png" id="10_sac2w"]
 [ext_resource type="Texture2D" uid="uid://cleoswqqdsiiv" path="res://assets/ui/cleaned_up_gameplay_ui_bits/green_happy_heart.png" id="11_0ekrk"]
 [ext_resource type="PackedScene" uid="uid://djw8uwc6d81dj" path="res://source/ui/pause_menu.tscn" id="16_0ekrk"]
+[ext_resource type="Texture2D" uid="uid://diu6jpxmj13vm" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_neutral.png" id="17_g8w03"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_lqemp"]
 [ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="18_3ldab"]
+[ext_resource type="Texture2D" uid="uid://c53yu5g4c8mti" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_hovered.png" id="18_t6ekg"]
+[ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="20_t6ekg"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
 
@@ -57,6 +61,19 @@ unique_name_in_owner = true
 visible = false
 z_index = 10
 layout_mode = 1
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("20_t6ekg")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="SideColumn" type="TextureRect" parent="." unique_id=1090117535]
 unique_name_in_owner = true
@@ -244,3 +261,16 @@ unique_name_in_owner = true
 position = Vector2(-424, 242.33746)
 scale = Vector2(8.535, 8.535)
 shape = SubResource("RectangleShape2D_sac2w")
+
+[node name="HelpButt" type="TextureButton" parent="." unique_id=1088905733]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 88.0
+offset_right = 53.0
+offset_bottom = 257.0
+texture_normal = ExtResource("17_g8w03")
+texture_hover = ExtResource("18_t6ekg")
+script = ExtResource("17_lqemp")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"

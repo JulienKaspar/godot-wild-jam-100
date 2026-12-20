@@ -23,8 +23,6 @@ const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
 @onready var bark_area = %BarkBubbleArea
 var bark_alpha_tween: Tween
 
-var selected_body: CelestialBody = null
-
 func _ready():
 	if Engine.is_editor_hint():
 		return
@@ -99,6 +97,8 @@ func _update_info_display(planet: CelestialBody):
 
 	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":
+			continue
+		if interaction.hidden_from_ui:
 			continue
 		var pref_item_ui: UI_Interaction = INTERACTION_UI_SCENE.instantiate()
 		interactions_ui.add_child(pref_item_ui)

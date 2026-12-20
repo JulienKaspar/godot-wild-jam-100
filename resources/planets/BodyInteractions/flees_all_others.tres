@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_byyau")
 trait_any = Array[ExtResource("2_p25y1")]([SubResource("Resource_khv18")])
-strength = -1.0
+strength = -2.0
 emote = 16
 title = "Anti-Social"
 description = "Keeps distance to others."

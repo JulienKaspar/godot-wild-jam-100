@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://6xrsipy6784g"]
+
+[ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_40hb3"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_w2qcs"]
+[ext_resource type="Resource" uid="uid://c6yxm6hvxj8mb" path="res://resources/planets/BodyInteractions/flees_all_others.tres" id="3_c5qbj"]
+[ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="3_w2qcs"]
+[ext_resource type="Resource" uid="uid://bjsnnq4p4kqug" path="res://resources/planets/BodyInteractions/likes_seeks_moons.tres" id="4_c5qbj"]
+
+[sub_resource type="Gradient" id="Gradient_josephine"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.69092005, 0.92, 0.15640002, 1, 0.1502417, 0.55, 0.06050001, 1, 0.55, 0.068658344, 0.06050001, 0)
+
+[node name="Antoinette" unique_id=1609519883 instance=ExtResource("1_40hb3")]
+color_tint = Color(0.83, 1, 0.9461667, 1)
+body_type = 60
+face_type = 7
+ring_type = 3
+atmosphere_type = 3
+interactions = Array[ExtResource("2_w2qcs")]([ExtResource("3_w2qcs"), ExtResource("4_c5qbj"), ExtResource("3_c5qbj")])
+lore = "A conflicted teenager."
+gender = "Female"
+face_offset = Vector2(0, 10.085)
+atmosphere_scale = 1.345
+ring_rotation = -3.585
+ring_scale = 0.985
+ring_flip = true
+light_radius = 5.0
+light_energy = 0.8
+light_color = Color(0.74239665, 0.9033637, 0.46989626, 1)
+
+[node name="CelestialLight" parent="." index="0" unique_id=1315607134]
+color = Color(0.74239665, 0.9033637, 0.46989626, 1)
+energy = 0.8
+texture_scale = 5.0
+
+[node name="OrbitLine" parent="." index="3" unique_id=686229439]
+gradient = SubResource("Gradient_josephine")
+
+[node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
+scale = Vector2(0.33894002, 0.33894002)
+animation = &"atmosphere_radioactive_glow"
+frame_progress = 0.17830558
+
+[node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
+modulate = Color(0.83, 1, 0.9461667, 1)
+animation = &"radioactive_body_senior_neutral"
+frame_progress = 0.71319294
+
+[node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
+position = Vector2(0, 10.085)
+animation = &"marguerite_neutral"
+frame_progress = 0.9133851
+
+[node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
+visible = true
+rotation = -3.585
+scale = Vector2(0.24822001, 0.24822001)
+animation = &"sparkly_military_space_potato_ring"
+frame_progress = 0.89425415
+flip_h = true

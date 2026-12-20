@@ -12,7 +12,6 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_jkdee")
 trait_any = Array[ExtResource("2_ew1xi")]([SubResource("Resource_5547o")])
-strength = 0.0
 reaction = 4
 emote = 4
 title = "So Cute!"

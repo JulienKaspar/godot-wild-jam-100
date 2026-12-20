@@ -52,7 +52,6 @@ script = ExtResource("3_6urwd")
 speed = 0.4
 
 [node name="IceZone" type="Sprite2D" parent="IceZonePivot" unique_id=534461710]
-modulate = Color(0.2877465, 0.29063693, 0.31400716, 1)
 scale = Vector2(1.9501536, 1.9501536)
 texture = ExtResource("3_mr547")
 
@@ -61,7 +60,6 @@ script = ExtResource("3_6urwd")
 speed = -1.2
 
 [node name="Life Zone" type="Sprite2D" parent="LifeZonePivot" unique_id=473141213]
-modulate = Color(0.6568865, 0.660593, 0.6897348, 1)
 scale = Vector2(1.4176024, 1.4176024)
 texture = ExtResource("4_jw4jj")
 
@@ -69,7 +67,6 @@ texture = ExtResource("4_jw4jj")
 script = ExtResource("3_6urwd")
 
 [node name="FireZone" type="Sprite2D" parent="FireZonePivot" unique_id=2109919651]
-modulate = Color(0.27022207, 0.27022186, 0.27022186, 1)
 scale = Vector2(0.57753295, 0.57753295)
 texture = ExtResource("5_wxy64")
 
