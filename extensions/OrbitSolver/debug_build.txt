@@ -1,0 +1,1 @@
+scons platform=windows target=template_debug dev_build=yes debug_symbols=yes compiledb=true
