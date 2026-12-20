@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cc2u5b74q3jvq"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_bybgv"]
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_l0ptf"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aqccm"]
+[ext_resource type="Resource" uid="uid://dgxe3vjys8vl1" path="res://resources/barks/hates_flees_fire_generic_1.tres" id="2_fmaif"]
+[ext_resource type="Resource" uid="uid://b650dhyjivph3" path="res://resources/barks/hates_flees_fire_generic_tiny_1.tres" id="3_gik7u"]
 
 [sub_resource type="Resource" id="Resource_8bpli"]
 resource_local_to_scene = true
@@ -11,7 +14,6 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_bybgv")
-trait_all = null
 trait_any = Array[ExtResource("2_aqccm")]([SubResource("Resource_8bpli")])
 planet_name = null
 strength = -4.0
@@ -25,5 +27,5 @@ emote = 8
 hidden_from_ui = null
 title = "Pyrophobia"
 description = "Afraid of catching fire."
-barks = null
+barks = Array[ExtResource("1_l0ptf")]([ExtResource("2_fmaif"), ExtResource("3_gik7u")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
