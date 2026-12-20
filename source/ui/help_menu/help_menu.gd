@@ -30,9 +30,11 @@ func set_enabled(enabled: bool):
 	is_enabled = enabled
 	if enabled:
 		Game.set_paused(true)
+		Audio.play_ui_audio(Audio.UI_SOUNDS.HELP_OPEN, 1.0)
 		_animate_appearing()
 	else:
 		Game.set_paused(false)
+		Audio.play_ui_audio(Audio.UI_SOUNDS.HELP_CLOSE, 1.0)
 		_animate_disappearing()
 
 func _animate_appearing():
