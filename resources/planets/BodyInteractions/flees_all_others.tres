@@ -12,9 +12,18 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_byyau")
+trait_all = null
 trait_any = Array[ExtResource("2_p25y1")]([SubResource("Resource_khv18")])
-strength = -2.0
+planet_name = null
+strength = -4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
+reaction = null
 emote = 16
+hidden_from_ui = null
 title = "Anti-Social"
 description = "Keeps distance to others."
 barks = Array[ExtResource("1_p25y1")]([ExtResource("2_khv18"), ExtResource("3_vkhyp")])

@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cc2u5b74q3jvq"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_bybgv"]
-[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_sj4sw"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aqccm"]
 
 [sub_resource type="Resource" id="Resource_8bpli"]
@@ -12,10 +11,19 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_bybgv")
+trait_all = null
 trait_any = Array[ExtResource("2_aqccm")]([SubResource("Resource_8bpli")])
-strength = -1.0
+planet_name = null
+strength = -4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
 reaction = 3
 emote = 8
+hidden_from_ui = null
 title = "Pyrophobia"
 description = "Afraid of catching fire."
+barks = null
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

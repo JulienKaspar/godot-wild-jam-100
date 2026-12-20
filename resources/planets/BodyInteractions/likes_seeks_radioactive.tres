@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://b1140bjeqwmkl"]
 
-[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_wp4dx"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_re1qy"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_xrujp"]
 
@@ -11,9 +10,19 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_re1qy")
+trait_all = null
 trait_any = Array[ExtResource("3_xrujp")]([SubResource("Resource_scjvr")])
+planet_name = null
+strength = 4.0
+distance = null
+outside_trigger = null
+collision = null
+bounce_percent = null
+collision_distance_percent = null
 reaction = 4
 emote = 19
+hidden_from_ui = null
 title = "Make me Glow!"
 description = "Seeks radioactive planets."
+barks = null
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
