@@ -13,7 +13,7 @@
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(0.09860001, 0.51581335, 0.58, 1, 0.20519999, 0.3363, 0.38, 1, 0.20519999, 0.3363, 0.38, 0)
 
-[node name="Guybrush" unique_id=1609519883 instance=ExtResource("1_jr7jh")]
+[node name="Guyus" unique_id=1609519883 instance=ExtResource("1_jr7jh")]
 interactions = Array[ExtResource("2_w18t3")]([ExtResource("3_n6yqy"), ExtResource("4_5xopn"), ExtResource("7_w18t3"), ExtResource("5_xff47"), ExtResource("6_mcdy2")])
 lore = "Ambitious and unsatisfied."
 atmosphere_scale = 0.884
