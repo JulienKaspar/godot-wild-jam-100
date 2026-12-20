@@ -7,22 +7,23 @@ func button_click(button: TextureButton):
 	match button.get_meta("ButtonName"):
 		"Retry":
 			Game.start_game()
-		"Help":
+		"HelpMenu":
 			pass
 		"MainMenu":
 			Game.go_main_menu()
 
 func _ready():
 	EventBus.button_clicked.connect(button_click)
-	EventBus.pressed_escape.connect(toggle)
 
 func resume():
 	visible = false
 	Game.set_paused(false)
 
 func toggle():
+	if Game.game_state == Game.GameState.GAME_OVER:
+		return
 	visible = not visible
-	Game.set_paused(not visible)
+	Game.set_paused(visible)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape") and not event.is_echo():

@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dher56sk114iq" path="res://source/ui/main_menu/sun_ray.gd" id="5_bh56w"]
 [ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
 [ext_resource type="Texture2D" uid="uid://f2i56m1h66p2" path="res://assets/ui/main_menu_art/moon_guy_low_res.png" id="18_1hbnq"]
-[ext_resource type="PackedScene" uid="uid://dlmpleigfaofk" path="res://source/ui/splash_screen/splash_screen.tscn" id="19_ucn6k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 shader = ExtResource("2_skqte")
@@ -100,7 +99,3 @@ text = "Quit"
 [node name="MoonGuyLowRes" type="Sprite2D" parent="." unique_id=1803912630]
 position = Vector2(56, 998)
 texture = ExtResource("18_1hbnq")
-
-[node name="SplashScreen" parent="." unique_id=1505629040 instance=ExtResource("19_ucn6k")]
-visible = false
-layout_mode = 1

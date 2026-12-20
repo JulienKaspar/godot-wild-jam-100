@@ -1014,6 +1014,7 @@ Vector2i(9, 9): {
 polyphony = 16
 
 [node name="Audio" type="Node" unique_id=1342918911]
+process_mode = 3
 script = ExtResource("1_f7g1b")
 sfx_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_anc4k"),
