@@ -71,6 +71,17 @@
 [ext_resource type="Texture2D" uid="uid://cjl5otbp1tt7o" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0008.png" id="63_407d0"]
 [ext_resource type="Texture2D" uid="uid://owlgbk4nun2v" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0009.png" id="64_43o3o"]
 [ext_resource type="Texture2D" uid="uid://c8sat6t0yxpdr" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0010.png" id="65_l7u7s"]
+[ext_resource type="Texture2D" uid="uid://cd88ccj2xpivf" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0000.png" id="72_swhpp"]
+[ext_resource type="Texture2D" uid="uid://cjcal5q0ifnj8" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0001.png" id="73_53ogn"]
+[ext_resource type="Texture2D" uid="uid://b584ush3px2p7" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0002.png" id="74_gogn3"]
+[ext_resource type="Texture2D" uid="uid://cny04h1e38tqg" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0003.png" id="75_vpssn"]
+[ext_resource type="Texture2D" uid="uid://fgdg3gr6mvau" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0004.png" id="76_dunps"]
+[ext_resource type="Texture2D" uid="uid://hxjuhibd6squ" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0005.png" id="77_wstub"]
+[ext_resource type="Texture2D" uid="uid://dbgof1hoeks6u" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0006.png" id="78_nchpf"]
+[ext_resource type="Texture2D" uid="uid://cvd7gjgmf2bds" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0007.png" id="79_ikrv2"]
+[ext_resource type="Texture2D" uid="uid://byc3b0q6fhx8d" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0008.png" id="80_a5jl1"]
+[ext_resource type="Texture2D" uid="uid://dkc3fb5dvjcdv" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0009.png" id="81_axd3x"]
+[ext_resource type="Texture2D" uid="uid://cn3wvri3dne2h" path="res://assets/celestial_bodies/animations/faces/sun_yawn/sun_yawn_0010.png" id="82_o3l3y"]
 
 [resource]
 resource_local_to_scene = true
@@ -442,4 +453,42 @@ animations = [{
 "loop": 1,
 "name": &"sun_screaming",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("72_swhpp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_53ogn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_gogn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_vpssn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_dunps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_wstub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_nchpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_ikrv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_a5jl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_axd3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_o3l3y")
+}],
+"loop": 0,
+"name": &"sun_yawn",
+"speed": 4.0
 }]
