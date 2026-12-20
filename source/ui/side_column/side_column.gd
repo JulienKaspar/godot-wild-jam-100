@@ -23,8 +23,6 @@ const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
 @onready var bark_area = %BarkBubbleArea
 var bark_alpha_tween: Tween
 
-var selected_body: CelestialBody = null
-
 func _ready():
 	if Engine.is_editor_hint():
 		return

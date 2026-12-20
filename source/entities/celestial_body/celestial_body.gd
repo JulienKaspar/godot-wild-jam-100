@@ -386,7 +386,9 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 		return
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		EventBus.planet_selected.emit(self)
+		Audio.play_ui_audio(Audio.UI_SOUNDS.PLANET_PICKUP, 1.0)
+		if Game.selected_body != self:
+			EventBus.planet_selected.emit(self)
 
 
 func _on_hovered() -> void:
