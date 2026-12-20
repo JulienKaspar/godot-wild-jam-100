@@ -286,9 +286,9 @@ func on_interaction_triggered(interaction: BodyInteraction):
 			if bark.trait_any:
 				for bark_trait: BodyTraits in bark.trait_any:
 					if (
-						bark_trait.planet_type in [traits.PlanetTypes.NONE, traits.planet_type] or
-						bark_trait.satelite in [traits.PlanetTypes.NONE, traits.satelite] or 
-						bark_trait.size in [traits.PlanetTypes.NONE, traits.size]
+						(bark_trait.planet_type != traits.PlanetTypes.NONE and bark_trait.planet_type == traits.planet_type) or
+						(bark_trait.satelite != traits.Satelites.NONE and bark_trait.satelite == traits.satelite) or 
+						(bark_trait.size != traits.Sizes.NONE and bark_trait.size == traits.size)
 					):
 						eligible_barks.append(bark)
 						break
@@ -300,6 +300,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 				current_bark = eligible_barks[0].line
 			else:
 				current_bark = eligible_barks.pick_random().line
+			state.interaction_has_barked = true
 	elif name != "Sun":
 		current_bark = default_bark
 
