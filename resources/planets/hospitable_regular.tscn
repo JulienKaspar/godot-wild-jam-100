@@ -28,13 +28,13 @@ gradient = SubResource("Gradient_jules")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.22276801, 0.22276801)
-frame_progress = 0.017624669
+frame_progress = 0.4377941
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
-frame_progress = 0.608247
+frame_progress = 0.112407506
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
-frame_progress = 0.4069254
+frame_progress = 0.50330675
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 scale = Vector2(0.26712, 0.26712)

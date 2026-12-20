@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://pwec724eu6sc"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_yoyyt"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_jsowd"]
+
+[resource]
+script = ExtResource("1_yoyyt")
+line = "All that bare rock has such potential!"
+planet_name = "Guyus"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
