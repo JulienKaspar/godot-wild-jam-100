@@ -343,15 +343,24 @@ is_positive = true
 preference_text = "We can't afford rent!"
 emote = 1
 
-[node name="BoxContainer" type="BoxContainer" parent="." unique_id=2017524883]
+[node name="Highlight" type="ReferenceRect" parent="." unique_id=726117536]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
+editor_only = false
+
+[node name="BoxContainer" type="BoxContainer" parent="Highlight" unique_id=2017524883]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 84.0
+offset_bottom = 80.0
 alignment = 1
 
-[node name="Exclamation" type="BoxContainer" parent="BoxContainer" unique_id=1777311634]
+[node name="Exclamation" type="BoxContainer" parent="Highlight/BoxContainer" unique_id=1777311634]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Emote" type="AnimatedSprite2D" parent="BoxContainer/Exclamation" unique_id=1487949644]
+[node name="Emote" type="AnimatedSprite2D" parent="Highlight/BoxContainer/Exclamation" unique_id=1487949644]
 unique_name_in_owner = true
 position = Vector2(42, 31)
 scale = Vector2(0.3, 0.3)
@@ -362,16 +371,19 @@ script = ExtResource("41_wsumk")
 frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="BoxContainer" type="BoxContainer" parent="BoxContainer/Exclamation" unique_id=796467207]
+[node name="BoxContainer" type="BoxContainer" parent="Highlight/BoxContainer/Exclamation" unique_id=796467207]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=71296430]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Highlight" unique_id=71296430]
+layout_mode = 0
+offset_left = 88.0
+offset_right = 350.0
+offset_bottom = 80.0
 size_flags_horizontal = 3
 theme_override_constants/separation = -2
 
-[node name="Title" type="RichTextLabel" parent="VBoxContainer" unique_id=378083132]
+[node name="Title" type="RichTextLabel" parent="Highlight/VBoxContainer" unique_id=378083132]
 unique_name_in_owner = true
 modulate = Color(0.0627451, 0.6392157, 0.09803922, 1)
 layout_mode = 2
@@ -384,7 +396,7 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 32
 
-[node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=1574333585]
+[node name="Description" type="RichTextLabel" parent="Highlight/VBoxContainer" unique_id=1574333585]
 unique_name_in_owner = true
 modulate = Color(0.6283151, 0.62831503, 0.62831503, 1)
 layout_mode = 2

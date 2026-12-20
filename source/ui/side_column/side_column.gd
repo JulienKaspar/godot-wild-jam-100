@@ -9,24 +9,19 @@ enum ColumnMode {
 
 const INTERACTION_UI_SCENE: PackedScene = preload("res://source/ui/side_column/interaction_ui.tscn")
 
-@onready var interactions_ui = %Interactions
-@onready var description_ui = %Description
 @onready var name_ui = %Name
-@onready var but_info = %InfoButton
-@onready var but_prefs = %PreferencesButton
+@onready var description_ui = %Description
+@onready var interactions_ui = %Interactions
+
 @onready var portrait_cam = %PortraitCamera
 @onready var mood_bar = %MoodBar
+const COLOR_MOOD_BAD = Color(0.931, 0.258, 0.774, 1.0)
+const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
 
 @onready var bark_bubble = %BarkBubble
 @onready var bark_label = %BarkLabel
 @onready var bark_area = %BarkBubbleArea
 var bark_alpha_tween: Tween
-
-const COLOR_MOOD_BAD = Color(0.931, 0.258, 0.774, 1.0)
-const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
-
-@export var column_mode: ColumnMode:
-	set = set_column_mode
 
 var selected_body: CelestialBody = null
 
@@ -38,6 +33,7 @@ func _ready():
 
 func _process(_delta: float):
 	update_mood_bar()
+	update_highlight()
 
 func update_mood_bar():
 	if Engine.is_editor_hint() or not Game.selected_body:
@@ -46,17 +42,16 @@ func update_mood_bar():
 	mood_bar.position.x = lerp(-420.0, 0.0, mood_as_factor)
 	mood_bar.modulate = COLOR_MOOD_BAD.lerp(COLOR_MOOD_GOOD, mood_as_factor)
 
-func set_column_mode(mode: ColumnMode):
-	column_mode = mode
-	if not (interactions_ui and description_ui):
+func update_highlight():
+	if Engine.is_editor_hint() or not Game.selected_body:
 		return
-	match mode:
-		ColumnMode.LORE:
-			interactions_ui.visible = false
-			description_ui.visible = true
-		ColumnMode.PREFERENCES:
-			interactions_ui.visible = true
-			description_ui.visible = false
+	var body: CelestialBody = Game.selected_body
+	var active_inter: BodyInteraction = body.state.active_interaction
+	if active_inter and active_inter.emote and not body._body_parts.emotes.visible:
+		# The emote is hidden (e.g. mood already full), so don't highlight it either.
+		active_inter = null
+	for item: UI_Interaction in interactions_ui.get_children():
+		item.is_highlighted = item.interaction == active_inter
 
 func show_planet_in_ui(planet: CelestialBody):
 	portrait_cam.set_planet_in_portrait(planet)
@@ -106,6 +101,7 @@ func _update_info_display(planet: CelestialBody):
 			continue
 		var pref_item_ui: UI_Interaction = INTERACTION_UI_SCENE.instantiate()
 		interactions_ui.add_child(pref_item_ui)
+		pref_item_ui.interaction = interaction
 		pref_item_ui.is_positive = interaction.resource_path.rsplit("/")[-1].begins_with("likes")
 		if not interaction.has_triggered:
 			pref_item_ui.title = "Undiscovered"

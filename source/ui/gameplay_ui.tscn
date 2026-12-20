@@ -54,6 +54,7 @@ metadata/_edit_lock_ = true
 
 [node name="PauseMenu" parent="." unique_id=998381228 instance=ExtResource("16_0ekrk")]
 unique_name_in_owner = true
+visible = false
 z_index = 10
 layout_mode = 1
 

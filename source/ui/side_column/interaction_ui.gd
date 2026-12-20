@@ -6,6 +6,15 @@ extends HBoxContainer
 @onready var emote_sprite: AnimatedSprite2D = %Emote
 @onready var title_label = %Title
 @onready var description_label = %Description
+@onready var highlight = %Highlight
+var is_highlighted:bool:
+	set(value):
+		is_highlighted = value
+		if is_highlighted:
+			highlight.border_color.a = 1.0
+		else:
+			highlight.border_color.a = 0.0
+var interaction: BodyInteraction
 
 @export var title: String:
 	set(value):
