@@ -3,32 +3,11 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_av5c5"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_ucijv"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_ucijv"]
-
-[sub_resource type="Resource" id="Resource_5eg8l"]
-script = ExtResource("1_ucijv")
-line = "They trail dust everywhere."
-metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
-
-[sub_resource type="Resource" id="Resource_8kxm5"]
-script = ExtResource("1_ucijv")
-line = "Zoomy little tripping hazards."
-metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
-
-[sub_resource type="Resource" id="Resource_2ovqp"]
-script = ExtResource("1_ucijv")
-line = "Shrouded in dust the little devils."
-metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
-
-[sub_resource type="Resource" id="Resource_kg76i"]
-script = ExtResource("1_ucijv")
-line = "Can someone swipe the little puffs off the dancefloor?"
-metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
-
-[sub_resource type="Resource" id="Resource_1w8pn"]
-script = ExtResource("1_ucijv")
-line = "Ankle-biters cramp my style."
-planet_name = "Corentin"
-metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
+[ext_resource type="Resource" uid="uid://d343juldwftgi" path="res://resources/barks/bark_hates_babies_generic_1.tres" id="2_wssdt"]
+[ext_resource type="Resource" uid="uid://bxycxbsa13ltr" path="res://resources/barks/bark_hates_babies_general_pierick_1.tres" id="3_2isa3"]
+[ext_resource type="Resource" uid="uid://1u8po1pjdtpe" path="res://resources/barks/bark_hates_babies_general_pierick_2.tres" id="4_436tf"]
+[ext_resource type="Resource" uid="uid://bjkh05hr01l1q" path="res://resources/barks/bark_hates_babies_general_pierick_3.tres" id="5_xuife"]
+[ext_resource type="Resource" uid="uid://cbynaxtv8m6k8" path="res://resources/barks/bark_hates_babies_general_pierick_4.tres" id="6_86kfy"]
 
 [sub_resource type="Resource" id="Resource_35jw7"]
 script = ExtResource("1_ucijv")
@@ -49,5 +28,5 @@ reaction = 3
 emote = 5
 title = "Tiny Devils"
 description = "Annoyed by offspring."
-barks = Array[ExtResource("1_ucijv")]([SubResource("Resource_5eg8l"), SubResource("Resource_8kxm5"), SubResource("Resource_2ovqp"), SubResource("Resource_kg76i"), SubResource("Resource_1w8pn"), SubResource("Resource_35jw7")])
+barks = Array[ExtResource("1_ucijv")]([ExtResource("2_wssdt"), ExtResource("3_2isa3"), ExtResource("4_436tf"), ExtResource("5_xuife"), ExtResource("6_86kfy"), SubResource("Resource_35jw7")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

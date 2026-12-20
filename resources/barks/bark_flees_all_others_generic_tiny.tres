@@ -10,6 +10,6 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_t07n3")
-line = "gerneric baby bark"
+line = "BYE!"
 trait_any = Array[ExtResource("2_h1hka")]([SubResource("Resource_w877g")])
 metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
