@@ -343,7 +343,7 @@ func _update_orbit_and_position(delta: float) -> void:
 		var game_speed_correction := 1.0
 		if Game.level.game_speed < 1.0:
 			game_speed_correction = (1.0 / Game.level.game_speed) * 3.0
-		Game.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.orbit_solver.dt_mult * game_speed_correction * delta)
+		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
 	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)
 
