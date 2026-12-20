@@ -390,4 +390,7 @@ func set_ui_volume(value: float) -> void:
 func set_sfx_volume(value: float) -> void:
 	AudioServer.set_bus_volume_db(BUS_SFX, linear_to_db(value))
 	AudioServer.set_bus_mute(BUS_SFX, value < 0.05)
+	
+func get_volume(bus_name: StringName) -> float:
+	return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(bus_name))
 #endregion

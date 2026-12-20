@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c4aq6k3c35go5" path="res://assets/ui/pause_menu/restart_party.png" id="3_p16aq"]
 [ext_resource type="Texture2D" uid="uid://d3ry4o57lfm6t" path="res://assets/ui/pause_menu/help.png" id="5_lg0vo"]
 [ext_resource type="Texture2D" uid="uid://dhyfonatldi6a" path="res://assets/ui/pause_menu/main_menu.png" id="6_4fsbb"]
+[ext_resource type="PackedScene" uid="uid://vwojwjl30bcj" path="res://source/ui/settings/audio_sliders.tscn" id="7_lg0vo"]
 
 [node name="PauseMenu" type="Control" unique_id=998381228]
 process_mode = 3
@@ -55,3 +56,11 @@ metadata/ButtonName = &"HelpMenu"
 layout_mode = 2
 texture_normal = ExtResource("6_4fsbb")
 metadata/ButtonName = &"MainMenu"
+
+[node name="AudioSliders_VBox" parent="." unique_id=2112505510 instance=ExtResource("7_lg0vo")]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 1
+offset_left = -605.0
+offset_top = -182.0
+offset_right = -5.0
+offset_bottom = 294.0
