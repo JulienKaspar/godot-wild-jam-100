@@ -63,11 +63,19 @@ func receive_body_interaction(interaction: BodyInteraction):
 
 func _process(delta: float):
 	var physics_delta = delta * Game.level.game_speed
-	_handle_reactions_by_priority()
+	
+	var old_active_interaction = active_interaction
+
 	if active_interaction:
 		interaction_countdown -= physics_delta
 		if interaction_countdown <= 0.0:
 			_reset_reaction()
+
+	_handle_reactions_by_priority()
+
+	if old_active_interaction and not active_interaction:
+		# The reaction ended and nothing replaced it, so we can shrink the emote.
+		stopped_reacting.emit()
 
 	# Gradual shift or resetting of the mood
 	if _is_sun():
@@ -101,8 +109,8 @@ func _process(delta: float):
 				planet._body_parts.play_emote("heart_up")
 			elif mood_meter < original_mood:
 				planet._body_parts.play_emote("heart_down")
-		elif mood_meter == original_mood:
-			planet._body_parts.stop_emotes()
+			else:
+				planet._body_parts.stop_emotes()
 
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
@@ -145,7 +153,6 @@ func filter_interactions_by_reaction(interactions: Array[BodyInteraction], react
 	return ret
 
 func _reset_reaction():
-	stopped_reacting.emit()
 	if mood_meter > 0.3:
 		returned_to_happy.emit()
 	elif mood_meter < -0.3:

@@ -183,13 +183,17 @@ func play_kerfuffle_smoke() -> void:
 func play_emote(animation_name: String) -> void:
 	if _emote_tween:
 		_emote_tween.kill()
-	_emote_tween = create_tween()
-	emotes.show()
-	emotes_pivot.scale = Vector2.ZERO
-	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.2, 1.2), 0.1)\
-		.set_ease(Tween.EASE_IN)
-	_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
-		.set_ease(Tween.EASE_OUT)
+
+	if emotes.visible and emotes.animation == animation_name:
+		emotes_pivot.scale = Vector2.ONE
+	else:
+		_emote_tween = create_tween()
+		emotes.show()
+		emotes_pivot.scale = Vector2.ZERO
+		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.2, 1.2), 0.1)\
+			.set_ease(Tween.EASE_IN)
+		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
+			.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name, true)
 
 func stop_emotes() -> void:
@@ -202,7 +206,6 @@ func stop_emotes() -> void:
 	_emote_tween.tween_callback(func():
 		emotes.stop()
 		emotes.hide()
-		sun_slap.hide()
 	)
 
 static func get_emote_name(emote: EmoteTypes) -> String:

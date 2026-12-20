@@ -18,7 +18,7 @@ class_name BodyInteraction
 @export var title: String
 @export var description: String
 @export var barks: Array[Bark]
-var has_triggered = false
+var has_triggered := false
 
 func trait_list_to_mask(traits:Array[BodyTraits]) -> int:
 	var res:int = 0

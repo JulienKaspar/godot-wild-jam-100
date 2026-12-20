@@ -269,16 +269,23 @@ func on_zoom_change(new_zoom: float):
 		clickable_area.scale = Vector2(1.0/new_zoom, 1.0/new_zoom)
 
 func on_interaction_triggered(interaction: BodyInteraction):
-	interaction.has_triggered = true
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
 	_body_parts.play_animation(reaction_name)
+	var new_bark: String
 	if interaction.barks:
-		current_bark = interaction.barks.pick_random().line
+		new_bark = interaction.barks.pick_random().line
 	else:
-		current_bark = default_bark
-	if Game.selected_body == self:
-		# If we're selected in the UI, refresh it, so that any potentially just now discovered
-		# interactions get their description displayed properly. Also the bark.
+		new_bark = default_bark
+
+	var interaction_discovered := not interaction.has_triggered
+	interaction.has_triggered = true
+
+	var bark_changed = new_bark != current_bark
+	current_bark = new_bark
+
+	if Game.selected_body == self and (bark_changed or interaction_discovered):
+		# If we're selected in the UI and some data has changed that is displayed in the UI,
+		# fire a UI refresh.
 		Game.ui.side_column.show_planet_in_ui(self)
 
 func _exit_tree():
