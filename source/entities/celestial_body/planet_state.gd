@@ -193,7 +193,13 @@ func _reaction_with_emote(interaction: BodyInteraction):
 	assert(interaction.emote != BodyParts.EmoteTypes.NONE, "Emote reaction missing emote: " + planet.name)
 
 	var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
+
+	var emotes := planet._body_parts.emotes
+	var is_new_emote := not (emotes.visible and emotes.animation == emote_name)
 	planet._body_parts.play_emote(emote_name)
+	if is_new_emote:
+		# Play sound for new emotes.
+		Audio.play_planet_reaction(planet, interaction.reaction)
 
 func _is_sun() -> bool:
 	return planet.body_type == CelestialBody.BodyTypes.SUN
