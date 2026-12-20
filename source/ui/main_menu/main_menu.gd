@@ -9,6 +9,8 @@ const GAME_SCENE := preload("res://source/main/main.tscn")
 
 @onready var but_gustav = %GustavButt
 @onready var help_menu: HelpMenu = %HelpMenu
+@onready var settings_ui: Control = %SettingsUI
+@onready var credits_ui: Control = %CreditsUI
 
 @onready var curtain_left = %Curtain_Left
 @onready var curtain_right = %Curtain_Right
@@ -17,9 +19,13 @@ var is_curtain_open := false
 func _ready():
 	but_quit.pressed.connect(Game.quit)
 	but_start.pressed.connect(Game.start_game)
-	but_settings.pressed.connect(toggle_curtain_open)
+	but_settings.pressed.connect(toggle_settings)
+	but_credits.pressed.connect(toggle_credits)
 	Audio.play_sfx_gustav_writes(true)
 	but_gustav.pressed.connect(help_menu.set_enabled.bind(true))
+	
+	settings_ui.hide()
+	credits_ui.hide()
 
 func toggle_curtain_open():
 	if is_curtain_open:
@@ -80,3 +86,19 @@ func curtains_close():
 		curtain_left.material.set_shader_parameter("wobble_x", -value)
 		,0.03, 0.0, 0.3
 	).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+
+func toggle_credits() -> void:
+	toggle_curtain_open()
+	
+	if is_curtain_open:
+		credits_ui.show()
+	else:
+		credits_ui.hide()
+
+func toggle_settings() -> void:
+	toggle_curtain_open()
+	
+	if is_curtain_open:
+		settings_ui.show()
+	else:
+		settings_ui.hide()
