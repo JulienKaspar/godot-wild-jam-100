@@ -333,7 +333,7 @@ func play_sfx_gustav_writes(enabled: bool) -> void:
 func cue_music_track(track: MUSIC_TRACKS) -> void:
 	if music_player:
 		if track != current_track:
-			print("Cue Track: " + str(track))
+			#print("Cue Track: " + str(track))
 			music_player.switch_to_clip(track)
 			current_track = track
 		
