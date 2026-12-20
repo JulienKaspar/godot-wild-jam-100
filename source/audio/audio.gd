@@ -54,7 +54,9 @@ enum UI_SOUNDS {
 	SPEED_INCREASE,
 	SPEED_DECREASE, 
 	SPEED_PAUSE, 
-	SPEED_UNPAUSE
+	SPEED_UNPAUSE,
+	CURTAIN_OPEN, 
+	CURTAIN_CLOSE
 }
 @export var ui_sound_selector: Dictionary[UI_SOUNDS, AudioStream]
 

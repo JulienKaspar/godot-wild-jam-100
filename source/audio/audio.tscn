@@ -101,6 +101,8 @@
 [ext_resource type="AudioStream" uid="uid://b14qfpsg0xr6p" path="res://assets/audio/emote/emote_baby_kerfuffle2.ogg" id="83_htlhy"]
 [ext_resource type="AudioStream" uid="uid://2tmp2rng27w8" path="res://assets/audio/emote/emote_baby_kerfuffle3.ogg" id="84_e4m1i"]
 [ext_resource type="AudioStream" uid="uid://e3gfnne5wv15" path="res://assets/audio/music/event_logo_intro.ogg" id="91_hon74"]
+[ext_resource type="AudioStream" uid="uid://c5iur4exyp1fv" path="res://assets/audio/ui/ui_curtain_open.ogg" id="91_htlhy"]
+[ext_resource type="AudioStream" uid="uid://7xrc6lv8ej7q" path="res://assets/audio/ui/ui_curtain_close.ogg" id="92_e4m1i"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_go4tc"]
 random_pitch = 1.0651697
@@ -1065,7 +1067,9 @@ ui_sound_selector = Dictionary[int, AudioStream]({
 5: ExtResource("12_fg5er"),
 6: ExtResource("13_f2mpq"),
 7: ExtResource("14_wv236"),
-8: ExtResource("15_ehar2")
+8: ExtResource("15_ehar2"),
+9: ExtResource("91_htlhy"),
+10: ExtResource("92_e4m1i")
 })
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1653701577]

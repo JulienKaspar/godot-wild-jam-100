@@ -26,7 +26,9 @@ func open_curtain_a_bit():
 	if is_curtain_open:
 		return
 	is_curtain_open = true
-
+	
+	Audio.play_ui_audio(Audio.UI_SOUNDS.CURTAIN_OPEN, 1.0)
+	
 	var tween = create_tween()
 	tween.tween_method(func(value):
 		curtain_left.material.set_shader_parameter("offset_x", value)
@@ -52,6 +54,8 @@ func curtains_close():
 		return
 	is_curtain_open = false
 
+	Audio.play_ui_audio(Audio.UI_SOUNDS.CURTAIN_CLOSE, 1.0)
+	
 	var tween = create_tween()
 	tween.tween_method(func(value):
 		curtain_left.material.set_shader_parameter("offset_x", value)
