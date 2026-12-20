@@ -4,8 +4,44 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_wqfiu"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_2qs1q"]
 
+[sub_resource type="Resource" id="Resource_kbapc"]
+script = ExtResource("3_2qs1q")
+planet_type = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_qvnab"]
+script = ExtResource("3_2qs1q")
+planet_type = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_dhpof"]
+script = ExtResource("3_2qs1q")
+planet_type = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_tlp16"]
+script = ExtResource("3_2qs1q")
+planet_type = 4
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_2sxat"]
+script = ExtResource("3_2qs1q")
+planet_type = 6
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_lu2ea"]
+script = ExtResource("3_2qs1q")
+planet_type = 7
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_45scu"]
+script = ExtResource("3_2qs1q")
+planet_type = 9
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
 [resource]
 script = ExtResource("2_wqfiu")
+trait_any = Array[ExtResource("3_2qs1q")]([SubResource("Resource_kbapc"), SubResource("Resource_qvnab"), SubResource("Resource_dhpof"), SubResource("Resource_tlp16"), SubResource("Resource_2sxat"), SubResource("Resource_lu2ea"), SubResource("Resource_45scu")])
 strength = 0.0
 distance = 100.0
 collision = true
