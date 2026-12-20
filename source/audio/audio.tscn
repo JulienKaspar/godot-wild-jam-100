@@ -625,7 +625,7 @@ Vector2i(4, 0): {
 "to_time": 1
 },
 Vector2i(4, 1): {
-"fade_beats": 0.3,
+"fade_beats": 0.1,
 "fade_mode": 3,
 "from_time": 2,
 "to_time": 1
