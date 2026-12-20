@@ -72,7 +72,6 @@ func _process(delta: float):
 	# Gradual shift or resetting of the mood
 	if _is_sun():
 		#average_mood_meter()
-		sun_mood_countdown -= physics_delta
 		var original_mood := mood_meter
 		var drain_speed := 0.02
 		var planets : Array[Node] = Game.level.planets.get_children()
@@ -93,8 +92,9 @@ func _process(delta: float):
 		elif mood_weight == planet_count:
 			mood_meter += (drain_speed * 3.0) * physics_delta
 
-		# Hacky re-implementatino of the reaction system, 
-		# since the sun's mood changes are not a BodyInteraction, but they display emotes similarly.
+		# Since the sun's mood changes are not a BodyInteraction, but they display emotes similarly,
+		# it just gets its own countdown.
+		sun_mood_countdown -= physics_delta
 		if sun_mood_countdown <= 0:
 			sun_mood_countdown = 2.0
 			if mood_meter > original_mood:

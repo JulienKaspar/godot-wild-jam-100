@@ -369,8 +369,6 @@ func interaction_found(body_a:CelestialBody, body_b:CelestialBody, interaction: 
 	if interaction.reaction == PlanetState.Reactions.KERFUFFLING:
 		body_a._body_parts.kerfuffle_contact()
 		body_b._body_parts.kerfuffle_contact()
-	if interaction.emote:
-		if interaction.emote == _body_parts.EmoteTypes.NONE: return
 
 func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:

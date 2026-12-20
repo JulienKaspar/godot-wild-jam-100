@@ -172,7 +172,6 @@ func _process(delta: float) -> void:
 	if _kerfuffle_time_left <= 0.0:
 		kerfuffle.hide()
 
-
 func play_kerfuffle_smoke() -> void:
 	var kerfuffle_animations := ["kerfuffle_fx_1", "kerfuffle_fx_2"]
 
@@ -193,16 +192,6 @@ func play_emote(animation_name: String) -> void:
 		.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name, true)
 
-static func get_emote_name(emote: EmoteTypes) -> String:
-	return EmoteTypes.find_key(emote).to_lower()
-
-func play_sun_slap() -> void:
-	Audio.play_sfx_sun_slap(get_parent())
-	sun_slap.show()
-	sun_slap.play("slap_anim")
-	await sun_slap.animation_finished
-	sun_slap.hide()
-
 func stop_emotes() -> void:
 	if _emote_tween:
 		_emote_tween.kill()
@@ -215,6 +204,16 @@ func stop_emotes() -> void:
 		emotes.hide()
 		sun_slap.hide()
 	)
+
+static func get_emote_name(emote: EmoteTypes) -> String:
+	return EmoteTypes.find_key(emote).to_lower()
+
+func play_sun_slap() -> void:
+	Audio.play_sfx_sun_slap(get_parent())
+	sun_slap.show()
+	sun_slap.play("slap_anim")
+	await sun_slap.animation_finished
+	sun_slap.hide()
 
 func _hover_over_start() -> void:
 	if planet.state._is_sun(): return
