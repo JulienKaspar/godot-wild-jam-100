@@ -1,11 +1,11 @@
 @tool
-class_name UI_PreferenceItem
+class_name UI_Interaction
 extends HBoxContainer
 
 @onready var exclamation = %Exclamation
 @onready var emote_sprite: AnimatedSprite2D = %Emote
 @onready var title_label = %Title
-@onready var preference_label = %Complaint
+@onready var description_label = %Description
 
 @export var title: String:
 	set(value):
@@ -27,11 +27,6 @@ extends HBoxContainer
 		preference_text = value
 		update()
 
-@export var preference_active: bool:
-	set(value):
-		preference_active = value
-		update()
-
 @export var emote: BodyParts.EmoteTypes:
 	set(value):
 		emote = value
@@ -47,6 +42,4 @@ func update():
 	if not is_node_ready():
 		return
 	title_label.text = title
-	preference_label.text = preference_text
-	preference_label.visible = preference_active
-	exclamation.modulate.a = float(preference_active)
+	description_label.text = preference_text

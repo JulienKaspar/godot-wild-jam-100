@@ -7,9 +7,9 @@ enum ColumnMode {
 	PREFERENCES,
 }
 
-const PREF_ITEM_UI: PackedScene = preload("res://source/ui/side_column/preference_item.tscn")
+const INTERACTION_UI_SCENE: PackedScene = preload("res://source/ui/side_column/interaction_ui.tscn")
 
-@onready var preferences_ui = %Preferences
+@onready var interactions_ui = %Interactions
 @onready var description_ui = %Description
 @onready var name_ui = %Name
 @onready var but_info = %InfoButton
@@ -48,14 +48,14 @@ func update_mood_bar():
 
 func set_column_mode(mode: ColumnMode):
 	column_mode = mode
-	if not (preferences_ui and description_ui):
+	if not (interactions_ui and description_ui):
 		return
 	match mode:
 		ColumnMode.LORE:
-			preferences_ui.visible = false
+			interactions_ui.visible = false
 			description_ui.visible = true
 		ColumnMode.PREFERENCES:
-			preferences_ui.visible = true
+			interactions_ui.visible = true
 			description_ui.visible = false
 
 func show_planet_in_ui(planet: CelestialBody):
@@ -94,9 +94,9 @@ func _update_info_display(planet: CelestialBody):
 	else:
 		description_ui.text = "I NEED A DESCRIPTION"
 
-	# Update Preferences display
-	for child in preferences_ui.get_children():
-		preferences_ui.remove_child(child)
+	# Update Interactions display
+	for child in interactions_ui.get_children():
+		interactions_ui.remove_child(child)
 		child.queue_free()
 
 	update_bark_label()
@@ -104,8 +104,8 @@ func _update_info_display(planet: CelestialBody):
 	for interaction: BodyInteraction in planet.interactions:
 		if interaction.planet_name == "Sun":
 			continue
-		var pref_item_ui: UI_PreferenceItem = PREF_ITEM_UI.instantiate()
-		preferences_ui.add_child(pref_item_ui)
+		var pref_item_ui: UI_Interaction = INTERACTION_UI_SCENE.instantiate()
+		interactions_ui.add_child(pref_item_ui)
 		pref_item_ui.is_positive = interaction.resource_path.rsplit("/")[-1].begins_with("likes")
 		if not interaction.has_triggered:
 			pref_item_ui.title = "Undiscovered"
@@ -113,10 +113,10 @@ func _update_info_display(planet: CelestialBody):
 				pref_item_ui.emote = BodyParts.EmoteTypes.LIKE_UNKNOWN
 			else:
 				pref_item_ui.emote = BodyParts.EmoteTypes.DISLIKE_UNKNOWN
-			pref_item_ui.preference_label.visible = false
+			pref_item_ui.description_label.visible = false
 			continue
 
-		pref_item_ui.preference_label.visible = true
+		pref_item_ui.description_label.visible = true
 		if interaction.title:
 			pref_item_ui.title = interaction.title
 		else:

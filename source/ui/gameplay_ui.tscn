@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bsp5jtic0wfi1" path="res://source/ui/side_column/side_column.gd" id="5_g8w03"]
 [ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="6_g8w03"]
 [ext_resource type="Texture2D" uid="uid://cf22kirjahj5p" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_portrait_backdrop.png" id="7_c5ej2"]
-[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/preference_item.tscn" id="7_t6ekg"]
+[ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/interaction_ui.tscn" id="7_t6ekg"]
 [ext_resource type="Texture2D" uid="uid://d33tafm4bug2e" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodbar_backdrop.png" id="8_7anja"]
 [ext_resource type="Texture2D" uid="uid://cx6cq15s4bf5t" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodsoup_fill.png" id="9_sac2w"]
 [ext_resource type="Texture2D" uid="uid://l5xjlji5gyo4" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_text_backdrop.png" id="10_0ekrk"]
@@ -175,38 +175,38 @@ text = "[i]Youthful look yet emotionally mature, no one's sure if she's 16 or 16
 fit_content = true
 horizontal_alignment = 1
 
-[node name="Preferences" type="VBoxContainer" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer" unique_id=1156509874]
+[node name="Interactions" type="VBoxContainer" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer" unique_id=1156509874]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PreferenceItem" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1287929863 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1287929863 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 
-[node name="PreferenceItem2" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=699551561 instance=ExtResource("7_t6ekg")]
-layout_mode = 2
-title = "Hates ice planets"
-is_positive = false
-preference_text = "It's fucking COLD!"
-
-[node name="PreferenceItem3" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=2027201175 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem2" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=699551561 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem4" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=641228337 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem3" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=2027201175 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem5" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1916416418 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem4" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=641228337 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="PreferenceItem6" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Preferences" unique_id=1464515387 instance=ExtResource("7_t6ekg")]
+[node name="PreferenceItem5" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1916416418 instance=ExtResource("7_t6ekg")]
+layout_mode = 2
+title = "Hates ice planets"
+is_positive = false
+preference_text = "It's fucking COLD!"
+
+[node name="PreferenceItem6" parent="SideColumn/VSplit_Main/Margin_Info/TextureRect/VBoxContainer/Interactions" unique_id=1464515387 instance=ExtResource("7_t6ekg")]
 layout_mode = 2
 title = "Hates ice planets"
 is_positive = false
