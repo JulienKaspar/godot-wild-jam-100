@@ -45,6 +45,7 @@ var active_interaction: BodyInteraction:
 	set(value):
 		active_interaction = value
 		interaction_countdown = 2.0
+var interaction_has_barked := false
 
 var mood_meter := 0.0:
 	set(value):
@@ -75,6 +76,7 @@ func _process(delta: float):
 
 	if old_active_interaction and not active_interaction:
 		# The reaction ended and nothing replaced it, so we can shrink the emote.
+		interaction_has_barked = false
 		stopped_reacting.emit()
 
 	# Gradual shift or resetting of the mood

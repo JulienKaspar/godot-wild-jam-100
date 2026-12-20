@@ -279,7 +279,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
 	_body_parts.play_animation(reaction_name)
 
-	if interaction.barks:
+	if interaction.barks and not state.interaction_has_barked:
 		var eligible_barks: Array[Bark]
 		for bark in interaction.barks:
 			if bark.planet_name == name:
@@ -296,7 +296,9 @@ func on_interaction_triggered(interaction: BodyInteraction):
 						break
 
 		if eligible_barks:
-			if Game.level.planets.count() < 3:
+			var planets: Array[Node]
+			planets.assign(Game.level.planets.get_children())
+			if planets.size() < 3:
 				current_bark = eligible_barks[0].line
 			else:
 				current_bark = eligible_barks.pick_random().line
