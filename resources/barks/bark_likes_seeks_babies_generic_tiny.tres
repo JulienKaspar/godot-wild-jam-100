@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://c0p8oskr35gkq"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_r233e"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_fp2qg"]
+
+[sub_resource type="Resource" id="Resource_2gogi"]
+script = ExtResource("2_fp2qg")
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_r233e")
+line = "Wanna play?"
+trait_any = Array[ExtResource("2_fp2qg")]([SubResource("Resource_2gogi")])
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

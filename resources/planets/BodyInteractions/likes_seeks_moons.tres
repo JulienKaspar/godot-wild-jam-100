@@ -1,5 +1,7 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://bjsnnq4p4kqug"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_0s2nd"]
+[ext_resource type="Resource" uid="uid://dwpeqpu80clt" path="res://resources/barks/bark_likes_seeks_moons_generic_1.tres" id="2_f30y0"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_k3olv"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_f30y0"]
 
@@ -18,7 +20,7 @@ script = ExtResource("2_k3olv")
 trait_all = null
 trait_any = Array[ExtResource("3_f30y0")]([SubResource("Resource_545cg"), SubResource("Resource_jh65d")])
 planet_name = null
-strength = 4.0
+strength = 3.0
 distance = null
 outside_trigger = null
 collision = null
@@ -29,5 +31,5 @@ emote = 29
 hidden_from_ui = null
 title = "Moon Lover"
 description = "Seeks planets with moons."
-barks = null
+barks = Array[ExtResource("1_0s2nd")]([ExtResource("2_f30y0")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

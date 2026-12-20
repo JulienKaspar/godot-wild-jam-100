@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_1m8j2"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_7jg7m"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_7jg7m"]
+[ext_resource type="Resource" uid="uid://bqug07nov2lwl" path="res://resources/barks/likes_all_others_Chloe_1.tres" id="2_o2q3m"]
 
 [sub_resource type="Resource" id="Resource_ked10"]
 script = ExtResource("2_7jg7m")
@@ -16,4 +17,5 @@ reaction = 4
 emote = 17
 title = "Lonely"
 description = "Generally likes being around everyone."
+barks = Array[ExtResource("1_7jg7m")]([ExtResource("2_o2q3m")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

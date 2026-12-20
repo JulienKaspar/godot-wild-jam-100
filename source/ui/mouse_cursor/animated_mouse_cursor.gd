@@ -25,7 +25,7 @@ func _ready():
 	update_cursor()
 
 
-func hide_cursor(mode=Input.MOUSE_MODE_CONFINED_HIDDEN):
+func hide_cursor(mode=Input.MOUSE_MODE_HIDDEN):
 	if enable_hardware_mouse:
 		Input.mouse_mode = mode
 	else:

@@ -92,15 +92,25 @@ func curtains_close():
 	credits_ui.hide()
 
 func toggle_credits() -> void:
+	var was_open = credits_ui.visible
+
 	if is_curtain_open:
 		await curtains_close()
+
+	if was_open:
+		return
 
 	credits_ui.show()
 	toggle_curtain_open()
 
 func toggle_settings() -> void:
+	var was_open = settings_ui.visible
+
 	if is_curtain_open:
 		await curtains_close()
+
+	if was_open:
+		return
 
 	settings_ui.show()
 	toggle_curtain_open()

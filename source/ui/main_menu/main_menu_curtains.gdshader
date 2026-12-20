@@ -9,7 +9,7 @@ uniform float wobble_x;
 
 void fragment() {
 	vec2 warped_uv = UV;
-	warped_uv.y += sin(warped_uv.x * frequency + TIME * speed) * amplitude;
+	//warped_uv.y += sin(warped_uv.x * frequency + TIME * speed) * amplitude;
 	
 	warped_uv.x += wobble_x * pow(UV.y, 2.0);
 	warped_uv.x += offset_x;
