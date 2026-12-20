@@ -60,6 +60,17 @@
 [ext_resource type="Texture2D" uid="uid://62ng4kthi41w" path="res://assets/celestial_bodies/animations/faces/sun_bad/sun_bad_0000.png" id="40_58v2x"]
 [ext_resource type="Texture2D" uid="uid://qe0qd18pqhjp" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0000.png" id="41_57kwr"]
 [ext_resource type="Texture2D" uid="uid://fc1sjleltrn1" path="res://assets/celestial_bodies/animations/faces/sun_neutral/sun_neutral_0005.png" id="41_jk866"]
+[ext_resource type="Texture2D" uid="uid://rabp4bpoji6h" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0000.png" id="55_vkmyw"]
+[ext_resource type="Texture2D" uid="uid://vhl3ywj4hgg7" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0001.png" id="56_mdomu"]
+[ext_resource type="Texture2D" uid="uid://batcujbfs8o3n" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0002.png" id="57_wex5p"]
+[ext_resource type="Texture2D" uid="uid://dxmc3q5il4i8j" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0003.png" id="58_wgjs4"]
+[ext_resource type="Texture2D" uid="uid://cp8rawy1kqd27" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0004.png" id="59_74arq"]
+[ext_resource type="Texture2D" uid="uid://dif1ws3keuj7j" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0005.png" id="60_ysp4t"]
+[ext_resource type="Texture2D" uid="uid://bfgvi3rcuttdb" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0006.png" id="61_vhi6j"]
+[ext_resource type="Texture2D" uid="uid://bcdjb7aiayi5o" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0007.png" id="62_06ldx"]
+[ext_resource type="Texture2D" uid="uid://cjl5otbp1tt7o" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0008.png" id="63_407d0"]
+[ext_resource type="Texture2D" uid="uid://owlgbk4nun2v" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0009.png" id="64_43o3o"]
+[ext_resource type="Texture2D" uid="uid://c8sat6t0yxpdr" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0010.png" id="65_l7u7s"]
 
 [resource]
 resource_local_to_scene = true
@@ -365,6 +376,44 @@ animations = [{
 "loop": 1,
 "name": &"sun_good",
 "speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_vkmyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_mdomu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_wex5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_wgjs4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_74arq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ysp4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_vhi6j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_06ldx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_407d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_43o3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_l7u7s")
+}],
+"loop": 1,
+"name": &"sun_jollified",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 5.0,
