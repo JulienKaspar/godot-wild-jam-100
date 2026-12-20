@@ -806,7 +806,7 @@ Vector2i(7, 8): {
 Vector2i(7, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(7, 10): {
@@ -872,7 +872,7 @@ Vector2i(8, 8): {
 Vector2i(8, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(8, 10): {
