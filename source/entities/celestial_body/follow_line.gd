@@ -25,8 +25,8 @@ func _process(delta: float) -> void:
 	
 func compute_step_index_based(delta:float):
 	var distance := velocity * delta
-	var point_count = (distance + distance_from_point) / Game.orbit_solver.cStep
-	distance_from_point = fmod(distance, Game.orbit_solver.cStep)
+	var point_count = (distance + distance_from_point) / Game.level.orbit_solver.get_step_duration()
+	distance_from_point = fmod(distance, Game.level.orbit_solver.get_step_duration())
 	var new_id = min(point_id + point_count, line.points.size()-1)
 	
 	# We're finished with this animation, remove the sprite and stop now

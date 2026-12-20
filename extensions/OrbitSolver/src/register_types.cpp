@@ -8,15 +8,18 @@
 
 using namespace godot;
 
-void initialize_example_module(ModuleInitializationLevel p_level) {
+void initialize_example_module(ModuleInitializationLevel p_level) 
+{
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
 
-	GDREGISTER_RUNTIME_CLASS(GDExample);
+	GDREGISTER_RUNTIME_CLASS(OrbitSolver);
+	GDREGISTER_RUNTIME_CLASS(OrbitalInteractionResource);
 }
 
-void uninitialize_example_module(ModuleInitializationLevel p_level) {
+void uninitialize_example_module(ModuleInitializationLevel p_level) 
+{
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
