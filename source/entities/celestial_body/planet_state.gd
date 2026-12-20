@@ -4,7 +4,6 @@ class_name PlanetState
 signal returned_to_happy
 signal returned_to_sad
 signal returned_to_neutral
-signal reacted(reaction: Reactions)
 signal stopped_reacting
 signal interaction_triggered(BodyInteraction)
 
@@ -108,17 +107,14 @@ func _process(delta: float):
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
 
-# TODO: This is starting to get messy :D
 func _handle_reactions_by_priority():
-	# How this shall work:
-	# Every reaction candidate for this frame has been collected in received_interactions.
-	# We keep track of the currently running reaction, if any.
-	# A higher priority reaction is allowed to cancel and overwrite a currently running reaction.
-	# Otherwise, the reaction lasts as long as it lasts.
+	# Some notes on how this is meant to work:
+	# `active_interaction` tracks the currently running reaction, if any.
+	# A higher priority reaction is allowed to cancel and overwrite it.
+	# Otherwise, it lasts until `interaction_countdown` ticks down to 0.
 
-	# From a neutral state (no reaction is currently active)
 	for reaction_type in reaction_priority:
-		# We iterate over reactions by type (NOTE: Would be faster if we sorted them instead)
+		# We iterate over reactions by type.
 		# Only the first reaction actually triggers because we always return after resolving one,
 		# that's where priority matters.
 
@@ -127,15 +123,11 @@ func _handle_reactions_by_priority():
 			# active reaction.
 			continue
 
+		# Every reaction candidate for this frame has been collected in received_interactions.
 		for interaction in filter_interactions_by_reaction(received_interactions, reaction_type):
-			var reaction_name : String = Reactions.find_key(interaction.reaction)
-			reaction_name = reaction_name.to_lower()
-			reacted.emit(reaction_name)
-
 			active_interaction = interaction
-			interaction_triggered.emit(interaction)
 			reaction_effects[reaction_type].call(interaction)
-
+			interaction_triggered.emit(interaction)
 			# If any reaction triggered this frame, we don't trigger any others.
 			break
 

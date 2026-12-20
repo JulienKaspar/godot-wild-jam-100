@@ -243,7 +243,6 @@ func _ready() -> void:
 	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
 	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
 	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
-	state.reacted.connect(_body_parts.play_animation)
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
@@ -271,6 +270,8 @@ func on_zoom_change(new_zoom: float):
 
 func on_interaction_triggered(interaction: BodyInteraction):
 	interaction.has_triggered = true
+	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
+	_body_parts.play_animation(reaction_name)
 	if Game.selected_body == self:
 		Game.ui.side_column.show_planet_in_ui(self)
 
