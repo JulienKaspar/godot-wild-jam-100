@@ -44,7 +44,7 @@ shader = ExtResource("12_ma1nx")
 shader_parameter/opacity = 0.5
 shader_parameter/strength = 6.08
 shader_parameter/scale = 1.01
-shader_parameter/offset = Vector2(0.004, -0.047)
+shader_parameter/offset = Vector2(0.004, -0.03)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ma1nx"]
 shader = ExtResource("12_ma1nx")
