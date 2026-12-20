@@ -27,14 +27,6 @@ func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
 			spawn_planet(Vector2(50, 50))
 
-func ready_to_spawn() -> bool:
-	var seconds_since_spawn = (Time.get_ticks_msec() - last_spawn) / 1000.0
-	
-	if seconds_since_spawn > SPAWNER_COOLDOWN:
-		last_spawn = Time.get_ticks_msec()
-		return true
-	return false 
-
 
 func prepare_random_spawn() -> void:
 	prepare_spawn(
