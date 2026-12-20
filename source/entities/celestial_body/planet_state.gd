@@ -92,7 +92,7 @@ func _process(delta: float):
 				mood_weight -= 1
 			if body.state.mood_meter > 0.9:
 				mood_weight += 1
-		
+
 		if mood_weight == 0:
 			pass
 		elif mood_weight < planet_count * 0.333:
@@ -112,8 +112,39 @@ func _process(delta: float):
 			else:
 				planet._body_parts.stop_emotes()
 
+		_set_sun_bark()
+
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
+
+func _set_sun_bark():
+	var early_bark = _sun_get_early_bark()
+
+	if mood_meter > 0.3:
+		if early_bark:
+			planet.current_bark = early_bark
+		else:
+			planet.current_bark = "What a great party! I shall invite more guests!"
+	elif mood_meter < -0.3:
+		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAV!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
+	else:
+		if early_bark:
+			planet.current_bark = early_bark
+		else:
+			planet.current_bark = "Ah, the party is not catastrophic. I am whelmed."
+
+func _sun_get_early_bark() -> String:
+	var guests: Array[CelestialBody]
+	guests.assign(Game.level.planets.get_children())
+	match guests.size():
+		0:
+			return planet.default_bark
+		1:
+			return "Welcome, {guest_name}, you're my first guest! The others will arrive shortly.".format({"guest_name": guests[0].name})
+		2, 3:
+			return "Time to get this [wave amp=50.0 freq=5.0]ball[/wave] rolling. More guests!"
+
+	return ""
 
 func _handle_reactions_by_priority():
 	# Some notes on how this is meant to work:

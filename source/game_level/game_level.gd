@@ -47,6 +47,7 @@ func _enter_tree() -> void:
 func _ready():
 	EventBus.button_clicked.connect(speed_button_click)
 	Game.game_state = Game.GameState.PLAYING
+	Game.selected_body = sun
 	Game.ui.side_column.show_planet_in_ui(sun)
 	Game.set_paused(false)
 	Game.ui.pause_menu.resume()
