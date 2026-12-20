@@ -33,7 +33,7 @@ func set_enabled(enabled: bool):
 		Audio.play_ui_audio(Audio.UI_SOUNDS.HELP_OPEN, 1.0)
 		_animate_appearing()
 	else:
-		if Game.game_state != Game.GameState.PAUSED:
+		if not Game.ui.pause_menu.visible:
 			Game.set_paused(false)
 		Audio.play_ui_audio(Audio.UI_SOUNDS.HELP_CLOSE, 1.0)
 		_animate_disappearing()

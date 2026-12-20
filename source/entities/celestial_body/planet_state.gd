@@ -131,7 +131,7 @@ func _set_sun_bark():
 		else:
 			planet.current_bark = "What a great party! I shall invite more guests!"
 	elif mood_meter < -0.3:
-		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAV!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
+		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
 	else:
 		if early_bark:
 			planet.current_bark = early_bark
