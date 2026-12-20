@@ -148,6 +148,7 @@ var current_bark: String
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
+@export var planet_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -249,6 +250,7 @@ func _ready() -> void:
 
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
+		interactions.append(planet_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
