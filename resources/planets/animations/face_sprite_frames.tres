@@ -76,7 +76,7 @@
 [ext_resource type="Texture2D" uid="uid://bc37e1dgby30i" path="res://assets/celestial_bodies/animations/faces/sun_aggravated/sun_aggravated_0000.png" id="39_rd81t"]
 [ext_resource type="Texture2D" uid="uid://bhy3opjo510b" path="res://assets/celestial_bodies/animations/faces/sun_neutral/sun_neutral_0000.png" id="40_57kwr"]
 [ext_resource type="Texture2D" uid="uid://62ng4kthi41w" path="res://assets/celestial_bodies/animations/faces/sun_bad/sun_bad_0000.png" id="40_58v2x"]
-[ext_resource type="Texture2D" uid="uid://qe0qd18pqhjp" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0000.png" id="41_57kwr"]
+[ext_resource type="Texture2D" uid="uid://btv61lfbk7nl6" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0000.png" id="41_57kwr"]
 [ext_resource type="Texture2D" uid="uid://fc1sjleltrn1" path="res://assets/celestial_bodies/animations/faces/sun_neutral/sun_neutral_0005.png" id="41_jk866"]
 [ext_resource type="Texture2D" uid="uid://rabp4bpoji6h" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0000.png" id="55_vkmyw"]
 [ext_resource type="Texture2D" uid="uid://vhl3ywj4hgg7" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0001.png" id="56_mdomu"]
@@ -126,16 +126,15 @@
 [ext_resource type="Texture2D" uid="uid://boesoa3kocabh" path="res://assets/celestial_bodies/animations/faces/sun_day_night_cycle_spin_face/sun_day_night_cycle_spin_face_0020.png" id="90_33s1u"]
 [ext_resource type="Texture2D" uid="uid://q4mln742d2i7" path="res://assets/celestial_bodies/animations/faces/sun_day_night_cycle_spin_face/sun_day_night_cycle_spin_face_0021.png" id="91_gqy3k"]
 [ext_resource type="Texture2D" uid="uid://ctqtxa541yp0g" path="res://assets/celestial_bodies/animations/faces/sun_day_night_cycle_spin_face/sun_day_night_cycle_spin_face_0022.png" id="92_uh4hn"]
-[ext_resource type="Texture2D" uid="uid://c7kphb5sd2sj6" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0000.png" id="94_8ts0f"]
-[ext_resource type="Texture2D" uid="uid://b0v3t2cy2vrqq" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0001.png" id="95_llt3t"]
-[ext_resource type="Texture2D" uid="uid://c26yumqcdjpew" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0002.png" id="96_1bews"]
-[ext_resource type="Texture2D" uid="uid://tlwsnn8o41hw" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0003.png" id="97_g1kd0"]
-[ext_resource type="Texture2D" uid="uid://cg73k8b72gqq3" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0004.png" id="98_hs5gm"]
-[ext_resource type="Texture2D" uid="uid://dqc3xlts50l5v" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0005.png" id="99_o6r0b"]
-[ext_resource type="Texture2D" uid="uid://jjj8ehab6lhh" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0006.png" id="100_h1r02"]
-[ext_resource type="Texture2D" uid="uid://csjmps5y4nb58" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0007.png" id="101_33s1u"]
-[ext_resource type="Texture2D" uid="uid://d335efs6pqggq" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0008.png" id="102_gqy3k"]
-[ext_resource type="Texture2D" uid="uid://bqcevpire70aa" path="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0009.png" id="103_uh4hn"]
+[ext_resource type="Texture2D" uid="uid://cjm6448a65xcq" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0001.png" id="99_hs5gm"]
+[ext_resource type="Texture2D" uid="uid://dbiojxy8e6qvg" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0002.png" id="100_o6r0b"]
+[ext_resource type="Texture2D" uid="uid://bgril1boeqoum" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0003.png" id="101_h1r02"]
+[ext_resource type="Texture2D" uid="uid://crtdrjj6x5fcc" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0004.png" id="102_33s1u"]
+[ext_resource type="Texture2D" uid="uid://dl6c8k7ph28a5" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0005.png" id="103_gqy3k"]
+[ext_resource type="Texture2D" uid="uid://dl8lgbqvvrq6d" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0006.png" id="104_uh4hn"]
+[ext_resource type="Texture2D" uid="uid://dnpym87yqvr3r" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0007.png" id="105_fm4o1"]
+[ext_resource type="Texture2D" uid="uid://cs5j4vxuchr7o" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0008.png" id="106_m4yp0"]
+[ext_resource type="Texture2D" uid="uid://q5cmyvkwt273" path="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0009.png" id="107_2u3e1"]
 
 [resource]
 resource_local_to_scene = true
@@ -592,46 +591,38 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("41_57kwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_hs5gm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_o6r0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_h1r02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_33s1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_gqy3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_uh4hn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_fm4o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_m4yp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_2u3e1")
 }],
 "loop": 1,
 "name": &"sun_good",
-"speed": 30.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("94_8ts0f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("95_llt3t")
-}, {
-"duration": 1.0,
-"texture": ExtResource("96_1bews")
-}, {
-"duration": 1.0,
-"texture": ExtResource("97_g1kd0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("98_hs5gm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("99_o6r0b")
-}, {
-"duration": 1.0,
-"texture": ExtResource("100_h1r02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("101_33s1u")
-}, {
-"duration": 1.0,
-"texture": ExtResource("102_gqy3k")
-}, {
-"duration": 1.0,
-"texture": ExtResource("103_uh4hn")
-}],
-"loop": 1,
-"name": &"sun_gooder",
 "speed": 4.0
 }, {
 "frames": [{
