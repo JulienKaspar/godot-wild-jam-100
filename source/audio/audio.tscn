@@ -110,6 +110,13 @@
 [ext_resource type="AudioStream" uid="uid://rn524bqr725g" path="res://assets/audio/ui/ui_help_open.ogg" id="94_w1j3b"]
 [ext_resource type="AudioStream" uid="uid://nhiw2o3caupl" path="res://assets/audio/ui/ui_help_close.ogg" id="95_8a45i"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wa2du"]
+random_pitch = 1.0398196
+streams_count = 3
+stream_0/stream = ExtResource("6_wa2du")
+stream_1/stream = ExtResource("7_a15kg")
+stream_2/stream = ExtResource("8_t7y8d")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_go4tc"]
 random_pitch = 1.0651697
 streams_count = 1
@@ -1326,7 +1333,7 @@ script = ExtResource("1_f7g1b")
 sfx_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_anc4k"),
 1: ExtResource("3_38r0y"),
-2: null,
+2: SubResource("AudioStreamRandomizer_wa2du"),
 3: SubResource("AudioStreamRandomizer_go4tc"),
 4: ExtResource("5_e4m1i"),
 5: null,
@@ -1386,7 +1393,7 @@ bus = &"UI"
 bus = &"SFX"
 
 [node name="EmoteCooldown" type="Timer" parent="." unique_id=1019425793]
-wait_time = 2.0
+wait_time = 0.5
 one_shot = true
 
 [node name="Gustav" type="AudioStreamPlayer" parent="." unique_id=1393395553]
