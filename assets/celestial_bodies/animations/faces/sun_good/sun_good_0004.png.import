@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqc3xlts50l5v"
-path="res://.godot/imported/sun_gooder_0005.png-41f225192b3d94cb3bdde1b68aa832b8.ctex"
+uid="uid://crtdrjj6x5fcc"
+path="res://.godot/imported/sun_good_0004.png-6ffcb8b2912eb4ed6bf72f24765e452b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/faces/sun_gooder/sun_gooder_0005.png"
-dest_files=["res://.godot/imported/sun_gooder_0005.png-41f225192b3d94cb3bdde1b68aa832b8.ctex"]
+source_file="res://assets/celestial_bodies/animations/faces/sun_good/sun_good_0004.png"
+dest_files=["res://.godot/imported/sun_good_0004.png-6ffcb8b2912eb4ed6bf72f24765e452b.ctex"]
 
 [params]
 
