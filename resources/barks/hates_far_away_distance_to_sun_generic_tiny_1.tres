@@ -11,5 +11,5 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 [resource]
 script = ExtResource("1_jxv8b")
 line = "I love the sun THIS much!"
-trait_all = Array[ExtResource("2_r3muh")]([SubResource("Resource_m365x")])
+trait_any = Array[ExtResource("2_r3muh")]([SubResource("Resource_m365x")])
 metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
