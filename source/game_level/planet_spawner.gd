@@ -20,6 +20,7 @@ func _ready() -> void:
 	clickable_area.input_event.connect(input_event)
 	EventBus.debug_spawn_planet.connect(prepare_next_spawn)
 	prepare_next_spawn.call_deferred()
+	planets = _load_planets()
 
 func input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton:
@@ -93,6 +94,8 @@ func spawn_planet(initial_vel: Vector2) -> void:
 	last_spawn = Time.get_ticks_msec()
 
 	curtains.animation = "curtain_anim"
+	
+	game_level.sun.state.mood_meter = 0.0
 
 	visible = false
 	planet_to_spawn = null
@@ -121,9 +124,10 @@ static func _load_planets() -> Array[LoadedPlanet]:
 	# Find all planets and load them
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
-			var planet_name := file.get_basename().capitalize()
 			var scene: PackedScene = load(PLANET_DIR + file)
-			var spawn_distance: float = scene.instantiate().spawning_distance
+			var planet_instance := scene.instantiate()
+			var planet_name := planet_instance.name
+			var spawn_distance: float = planet_instance.spawning_distance
 			
 			var tutorial_sequence: String
 			var tutorial_step: int

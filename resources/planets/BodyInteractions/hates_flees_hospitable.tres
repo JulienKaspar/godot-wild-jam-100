@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://k28fhas8pxjd"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_l8ind"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_u2y2t"]
+[ext_resource type="Resource" uid="uid://su5usamacs01" path="res://resources/barks/hates_flees_hospitable_generic_1.tres" id="2_cqtl2"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_md6dk"]
+[ext_resource type="Resource" uid="uid://bvd18pci3v8kj" path="res://resources/barks/hates_flees_hospitable_generic_tiny_1.tres" id="3_sp54l"]
 
 [sub_resource type="Resource" id="Resource_l8ind"]
 script = ExtResource("2_md6dk")
@@ -10,10 +13,8 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_u2y2t")
-trait_all = null
 trait_any = Array[ExtResource("2_md6dk")]([SubResource("Resource_l8ind")])
-planet_name = null
-strength = -4.0
+strength = -1.0
 distance = null
 outside_trigger = null
 collision = null
@@ -24,5 +25,5 @@ emote = 12
 hidden_from_ui = null
 title = "Germophobe"
 description = "Disgusted of life."
-barks = null
+barks = Array[ExtResource("1_l8ind")]([ExtResource("2_cqtl2"), ExtResource("3_sp54l")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

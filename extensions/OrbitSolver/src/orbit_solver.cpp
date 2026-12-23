@@ -186,12 +186,8 @@ void OrbitSolver::solve_step(int prev_cache_start, int current_cache_start)
 		all_interactions[total_interaction_count] = possible_interaction;
 		total_interaction_count += 1;
 		
-		if (possible_interaction.interaction->strength > 0.0)
-		{
-			actual_interactions[actual_interaction_count] = possible_interaction;
-			actual_interaction_count += 1;
-		}
-		
+		actual_interactions[actual_interaction_count] = possible_interaction;
+		actual_interaction_count += 1;
 	}
 	
 	for (Ref<SimulatedBody> const& body : bodies)
@@ -245,7 +241,7 @@ void OrbitSolver::solve_step(int prev_cache_start, int current_cache_start)
 					float velocity_a = dir.dot(new_state_b.velocity) * found_interaction.interaction->bounce_percent;
 					float velocity_b = dir.dot(new_state_a.velocity) * found_interaction.interaction->bounce_percent;
 					new_state_a.velocity += dir * velocity_a;
-					new_state_b.velocity -= dir * velocity_b;
+					new_state_b.velocity += dir * velocity_b;
 					
 					// resolve_penetration
 					new_state_a.position -= dir * Math::sqrt(penetration_sq) / 2;

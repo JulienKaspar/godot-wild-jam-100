@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dbiige5sex6px"]
 
 [ext_resource type="Script" uid="uid://rpk7h7eb8edb" path="res://source/ui/failure.gd" id="1_jbpat"]
-[ext_resource type="Texture2D" uid="uid://dvvh1biq58jly" path="res://assets/failure_message/failure_message.png" id="1_q1fcg"]
-[ext_resource type="Texture2D" uid="uid://cp4ywa0kbrhem" path="res://assets/failure_message/retry_button_neutral.png" id="2_jbpat"]
-[ext_resource type="Texture2D" uid="uid://cgqr0q0b4nnq6" path="res://assets/failure_message/quit_after_failure_button_neutral.png" id="3_rchet"]
+[ext_resource type="Texture2D" uid="uid://qvu0yw3vnj2c" path="res://assets/failure_message/final_failure/failure_message_empty.png" id="2_4wx1k"]
+[ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="3_r48te"]
+[ext_resource type="Texture2D" uid="uid://bfic36yu0ycug" path="res://assets/failure_message/final_failure/retry_neutral.png" id="4_n4urm"]
+[ext_resource type="Texture2D" uid="uid://be01co8mpou4o" path="res://assets/failure_message/final_failure/main_menu_neutral.png" id="4_r48te"]
+[ext_resource type="Texture2D" uid="uid://djrv5rmilh6k" path="res://assets/failure_message/final_failure/main_menu_hovered.png" id="5_n4urm"]
+[ext_resource type="Texture2D" uid="uid://baeiistyb6hfi" path="res://assets/failure_message/final_failure/retry_hovered.png" id="5_yhow5"]
+[ext_resource type="Texture2D" uid="uid://d2n51rhvu1d80" path="res://assets/failure_message/final_failure/gold_medal_final_asset.png" id="8_n4urm"]
 
 [node name="Failure" type="ColorRect" unique_id=1894269855]
 anchors_preset = 15
@@ -21,10 +25,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -347.5
-offset_top = -387.5
-offset_right = 347.5
-offset_bottom = 387.5
+offset_left = -578.87744
+offset_top = -455.0
+offset_right = 578.87744
+offset_bottom = 455.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -37,10 +41,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 17
-texture = ExtResource("1_q1fcg")
+texture = ExtResource("2_4wx1k")
 expand_mode = 1
 stretch_mode = 4
-metadata/_edit_lock_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=627391354]
 layout_mode = 1
@@ -57,12 +60,61 @@ grow_horizontal = 2
 grow_vertical = 0
 metadata/_edit_lock_ = true
 
-[node name="Retry" type="TextureButton" parent="Control/HBoxContainer" unique_id=505125886]
+[node name="Retry" parent="Control/HBoxContainer" unique_id=1442871199 instance=ExtResource("3_r48te")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 75)
 layout_mode = 2
-texture_normal = ExtResource("2_jbpat")
+texture_normal = ExtResource("4_n4urm")
+texture_hover = ExtResource("5_yhow5")
 
-[node name="Quit" type="TextureButton" parent="Control/HBoxContainer" unique_id=1567967396]
+[node name="Quit" parent="Control/HBoxContainer" unique_id=163363639 instance=ExtResource("3_r48te")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 75)
 layout_mode = 2
-texture_normal = ExtResource("3_rchet")
+texture_normal = ExtResource("4_r48te")
+texture_hover = ExtResource("5_n4urm")
+
+[node name="EndGameMessage" type="RichTextLabel" parent="Control" unique_id=1495467309]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 187.87744
+offset_top = 412.0
+offset_right = 970.87744
+offset_bottom = 641.0
+theme_override_colors/default_color = Color(0.5372549, 0.41568628, 0.07058824, 1)
+text = "# planets joined your ball. A meek performance."
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 90
+
+[node name="Win" type="Control" parent="Control" unique_id=1043504246]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GoldMedalFinalAsset" type="Sprite2D" parent="Control/Win" unique_id=1981952275]
+position = Vector2(384.87744, 255.99997)
+rotation = -0.3228859
+scale = Vector2(0.39875388, 0.39875394)
+texture = ExtResource("8_n4urm")
+
+[node name="GoldMedalFinalAsset2" type="Sprite2D" parent="Control/Win" unique_id=336990709]
+position = Vector2(512.87744, 243)
+rotation = 0.13962634
+scale = Vector2(0.39875388, 0.39875394)
+texture = ExtResource("8_n4urm")
+
+[node name="GoldMedalFinalAsset3" type="Sprite2D" parent="Control/Win" unique_id=1439357766]
+position = Vector2(619.87744, 243.00003)
+rotation = -0.18325958
+scale = Vector2(0.39875388, 0.39875394)
+texture = ExtResource("8_n4urm")
+
+[node name="GoldMedalFinalAsset4" type="Sprite2D" parent="Control/Win" unique_id=640484646]
+position = Vector2(754.87744, 251)
+rotation = 0.18675023
+scale = Vector2(0.39875388, 0.39875394)
+texture = ExtResource("8_n4urm")

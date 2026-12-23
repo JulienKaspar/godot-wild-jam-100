@@ -4,6 +4,8 @@ class_name FailureMenu
 
 @onready var but_retry: TextureButton = %Retry
 @onready var but_quit: TextureButton = %Quit
+@onready var message_ui: RichTextLabel = %EndGameMessage
+@onready var win_ui: Control = %Win
 
 func _ready():
 	but_retry.pressed.connect(Game.start_game)
@@ -12,5 +14,24 @@ func _ready():
 		# Let devs continue after fail
 		EventBus.pressed_escape.connect(toggle)
 
+	update_end_screen()
+
+func update_end_screen():
+	if not (Game.level and Game.level.planets):
+		return
+	win_ui.visible = false
+	var num_planets:int = Game.level.planets.get_children().size()
+	var msg := ""
+	match num_planets:
+		1, 2, 3, 4, 5:
+			msg = "{num} planets joined your ball. A meek performance."
+		5, 6, 7, 8, 9:
+			msg = "{num} guests had a good time. Almost a crowd."
+		_:
+			win_ui.visible = true
+			msg = "{num} guests revelled in her majesty's glorious warmth! What an illustrious celebration!"
+	message_ui.text = msg.format({"num": num_planets})
+
 func toggle():
+	update_end_screen()
 	visible = not visible

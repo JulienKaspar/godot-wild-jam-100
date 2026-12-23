@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://dw2uhg4x12vcv"]
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_3ftip"]
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_7caam"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_7caam"]
+[ext_resource type="Resource" uid="uid://bd0pbi8ksvq3a" path="res://resources/barks/bark_likes_seeks_babies_sir_chamaeleontis_1.tres" id="2_hqef1"]
+[ext_resource type="Resource" uid="uid://c0p8oskr35gkq" path="res://resources/barks/bark_likes_seeks_babies_generic_tiny.tres" id="3_g5a7g"]
 
 [sub_resource type="Resource" id="Resource_hqef1"]
 script = ExtResource("2_7caam")
@@ -10,19 +13,11 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_3ftip")
-trait_all = null
 trait_any = Array[ExtResource("2_7caam")]([SubResource("Resource_hqef1")])
-planet_name = null
-strength = 4.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
+strength = 3.0
 reaction = 4
 emote = 4
-hidden_from_ui = null
 title = "Play Partners"
 description = "Enjoys the playful crowd."
-barks = null
+barks = Array[ExtResource("1_7caam")]([ExtResource("2_hqef1"), ExtResource("3_g5a7g")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

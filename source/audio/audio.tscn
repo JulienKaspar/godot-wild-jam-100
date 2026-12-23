@@ -6,9 +6,12 @@
 [ext_resource type="AudioStream" uid="uid://od1l2gjsycpa" path="res://assets/audio/ui/ui_hover.ogg" id="3_8gs74"]
 [ext_resource type="AudioStream" uid="uid://kneveifpy5m" path="res://assets/audio/sfx/sfx_spawner_spawn_planet.ogg" id="3_38r0y"]
 [ext_resource type="AudioStream" uid="uid://0rbmgb60qp0m" path="res://assets/audio/sfx/sfx_gustav_the_moon_guy_writes.ogg" id="5_e4m1i"]
+[ext_resource type="AudioStream" uid="uid://dh18elqrtdjfy" path="res://assets/audio/emote/emote_crowd_gasp1.ogg" id="6_wa2du"]
+[ext_resource type="AudioStream" uid="uid://62lmk8mwy2nh" path="res://assets/audio/emote/emote_crowd_gasp2.ogg" id="7_a15kg"]
 [ext_resource type="AudioStream" uid="uid://ddwojqg83icno" path="res://assets/audio/music/loop_main_menu.ogg" id="8_5e477"]
 [ext_resource type="AudioStream" uid="uid://bktlpgootk44v" path="res://assets/audio/emote/emote_fem_teen_positive1.ogg" id="8_ehar2"]
 [ext_resource type="AudioStream" uid="uid://dhpm3d61js0y8" path="res://assets/audio/ui/ui_planet_pickup.ogg" id="8_eo8fy"]
+[ext_resource type="AudioStream" uid="uid://cn8k0e1v70fk3" path="res://assets/audio/emote/emote_crowd_gasp3.ogg" id="8_t7y8d"]
 [ext_resource type="AudioStream" uid="uid://ddw4s8e6w0na" path="res://assets/audio/music/loop_neutral1.ogg" id="8_yxn8h"]
 [ext_resource type="AudioStream" uid="uid://8i8s72x3bfhy" path="res://assets/audio/ui/ui_planet_putdown.ogg" id="9_5g0nf"]
 [ext_resource type="AudioStream" uid="uid://dfo1pcxh8riji" path="res://assets/audio/emote/emote_fem_teen_positive2.ogg" id="9_q20p0"]
@@ -107,10 +110,23 @@
 [ext_resource type="AudioStream" uid="uid://rn524bqr725g" path="res://assets/audio/ui/ui_help_open.ogg" id="94_w1j3b"]
 [ext_resource type="AudioStream" uid="uid://nhiw2o3caupl" path="res://assets/audio/ui/ui_help_close.ogg" id="95_8a45i"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wa2du"]
+random_pitch = 1.0398196
+streams_count = 3
+stream_0/stream = ExtResource("6_wa2du")
+stream_1/stream = ExtResource("7_a15kg")
+stream_2/stream = ExtResource("8_t7y8d")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_go4tc"]
 random_pitch = 1.0651697
 streams_count = 1
 stream_0/stream = ExtResource("2_r88ro")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_w1j3b"]
+streams_count = 3
+stream_0/stream = ExtResource("6_wa2du")
+stream_1/stream = ExtResource("7_a15kg")
+stream_2/stream = ExtResource("8_t7y8d")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fg5er"]
 streams_count = 3
@@ -355,7 +371,7 @@ Vector2i(-1, 8): {
 Vector2i(-1, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(-1, 10): {
@@ -511,7 +527,7 @@ Vector2i(1, 8): {
 Vector2i(1, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(1, 10): {
@@ -589,7 +605,7 @@ Vector2i(2, 8): {
 Vector2i(2, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(2, 10): {
@@ -667,7 +683,7 @@ Vector2i(3, 8): {
 Vector2i(3, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(3, 10): {
@@ -745,7 +761,7 @@ Vector2i(4, 8): {
 Vector2i(4, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(4, 10): {
@@ -823,7 +839,7 @@ Vector2i(5, 8): {
 Vector2i(5, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(5, 10): {
@@ -901,7 +917,7 @@ Vector2i(6, 8): {
 Vector2i(6, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(6, 10): {
@@ -979,7 +995,7 @@ Vector2i(7, 8): {
 Vector2i(7, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(7, 10): {
@@ -1075,157 +1091,157 @@ Vector2i(8, 11): {
 Vector2i(9, -1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 0): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 2): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 3): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 4): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 5): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 6): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 7): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 8): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 10): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(9, 11): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, -1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 0): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 1): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 2): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 3): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 4): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 5): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 6): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 7): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 8): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 9): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 10): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(10, 11): {
 "fade_beats": 0.3,
 "fade_mode": 3,
-"from_time": 2,
+"from_time": 0,
 "to_time": 1
 },
 Vector2i(11, -1): {
@@ -1317,7 +1333,7 @@ script = ExtResource("1_f7g1b")
 sfx_sound_selector = Dictionary[int, AudioStream]({
 0: ExtResource("2_anc4k"),
 1: ExtResource("3_38r0y"),
-2: null,
+2: SubResource("AudioStreamRandomizer_wa2du"),
 3: SubResource("AudioStreamRandomizer_go4tc"),
 4: ExtResource("5_e4m1i"),
 5: null,
@@ -1325,7 +1341,7 @@ sfx_sound_selector = Dictionary[int, AudioStream]({
 7: null
 })
 emote_sound_selector = Dictionary[int, AudioStream]({
-0: null,
+0: SubResource("AudioStreamRandomizer_w1j3b"),
 1: SubResource("AudioStreamRandomizer_fg5er"),
 2: SubResource("AudioStreamRandomizer_f2mpq"),
 3: SubResource("AudioStreamRandomizer_ygw4l"),
@@ -1377,7 +1393,7 @@ bus = &"UI"
 bus = &"SFX"
 
 [node name="EmoteCooldown" type="Timer" parent="." unique_id=1019425793]
-wait_time = 10.0
+wait_time = 0.5
 one_shot = true
 
 [node name="Gustav" type="AudioStreamPlayer" parent="." unique_id=1393395553]

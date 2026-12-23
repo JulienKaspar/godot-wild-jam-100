@@ -153,7 +153,6 @@ var current_bark: String:
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
-@export var planet_interaction : BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -255,7 +254,6 @@ func _ready() -> void:
 
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
-		interactions.append(planet_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
@@ -279,8 +277,32 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
 	_body_parts.play_animation(reaction_name)
 
-	if interaction.barks:
-		current_bark = interaction.barks.pick_random().line
+	if interaction.barks and not state.interaction_has_barked:
+		var eligible_barks: Array[Bark]
+		for bark in interaction.barks:
+			if bark.planet_name == name:
+				eligible_barks.append(bark)
+				continue
+			if bark.trait_any:
+				for bark_trait: BodyTraits in bark.trait_any:
+					if (
+						(bark_trait.planet_type != traits.PlanetTypes.NONE and bark_trait.planet_type == traits.planet_type) or
+						(bark_trait.satelite != traits.Satelites.NONE and bark_trait.satelite == traits.satelite) or 
+						(bark_trait.size != traits.Sizes.NONE and bark_trait.size == traits.size)
+					):
+						eligible_barks.append(bark)
+						break
+			else:
+				eligible_barks.append(bark)
+
+		if eligible_barks:
+			var planets: Array[Node]
+			planets.assign(Game.level.planets.get_children())
+			if planets.size() < 3:
+				current_bark = eligible_barks[0].line
+			else:
+				current_bark = eligible_barks.pick_random().line
+			state.interaction_has_barked = true
 	elif name != "Sun":
 		current_bark = default_bark
 
@@ -342,9 +364,7 @@ func _update_orbit_and_position(delta: float) -> void:
 			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
 			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		var game_speed_correction := 1.0
-		if Game.level.game_speed < 1.0:
-			game_speed_correction = (1.0 / Game.level.game_speed) * 3.0
+		var game_speed_correction := 1.0 / Game.level.game_speed
 		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
 	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)

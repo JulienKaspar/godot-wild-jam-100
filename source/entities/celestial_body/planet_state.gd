@@ -45,6 +45,7 @@ var active_interaction: BodyInteraction:
 	set(value):
 		active_interaction = value
 		interaction_countdown = 2.0
+var interaction_has_barked := false
 
 var mood_meter := 0.0:
 	set(value):
@@ -55,6 +56,8 @@ var sun_mood_countdown := 2.0
 
 @onready var planet: CelestialBody = owner
 
+# SUper hacky sun face fix 1h before submit
+var _sun_face := ""
 
 ## Careful! Received every tick.
 func receive_body_interaction(interaction: BodyInteraction):
@@ -75,6 +78,7 @@ func _process(delta: float):
 
 	if old_active_interaction and not active_interaction:
 		# The reaction ended and nothing replaced it, so we can shrink the emote.
+		interaction_has_barked = false
 		stopped_reacting.emit()
 
 	# Gradual shift or resetting of the mood
@@ -113,6 +117,7 @@ func _process(delta: float):
 				planet._body_parts.stop_emotes()
 
 		_set_sun_bark()
+		_set_sun_face()
 
 	elif mood_meter > 0.0:
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
@@ -126,12 +131,23 @@ func _set_sun_bark():
 		else:
 			planet.current_bark = "What a great party! I shall invite more guests!"
 	elif mood_meter < -0.3:
-		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAV!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
+		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
 	else:
 		if early_bark:
 			planet.current_bark = early_bark
 		else:
 			planet.current_bark = "Ah, the party is not catastrophic. I am whelmed."
+
+func _set_sun_face():
+	var face := "neutral"
+	if mood_meter > 0.3:
+		face = "good"
+	elif mood_meter < -0.3:
+		face = "bad"
+	
+	if face != _sun_face:
+		_sun_face = face
+		planet._body_parts.play_animation(face)
 
 func _sun_get_early_bark() -> String:
 	var guests: Array[CelestialBody]

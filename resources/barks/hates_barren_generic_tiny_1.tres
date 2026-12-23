@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://gyboqrqd11cj"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_ra8yp"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_u4xmq"]
+
+[sub_resource type="Resource" id="Resource_dbomr"]
+script = ExtResource("2_u4xmq")
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_ra8yp")
+line = "Clumpy Bumpy bleh."
+trait_any = Array[ExtResource("2_u4xmq")]([SubResource("Resource_dbomr")])
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

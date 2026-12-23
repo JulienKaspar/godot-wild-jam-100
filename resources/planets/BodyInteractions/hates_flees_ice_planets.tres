@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://ch1vqc6et1cgl"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_84u3l"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_7w54c"]
+[ext_resource type="Resource" uid="uid://q24oxs7088n0" path="res://resources/barks/hates_flees_ice_planets_generic_1.tres" id="2_ccvad"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_ccvad"]
+[ext_resource type="Resource" uid="uid://xc6ykrqoqsrh" path="res://resources/barks/hates_flees_ice_planets_generic_tiny_1.tres" id="3_ttyiu"]
 
 [sub_resource type="Resource" id="Resource_sybam"]
 script = ExtResource("3_ccvad")
@@ -10,10 +13,8 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_7w54c")
-trait_all = null
 trait_any = Array[ExtResource("3_ccvad")]([SubResource("Resource_sybam")])
-planet_name = null
-strength = -4.0
+strength = -1.0
 distance = null
 outside_trigger = null
 collision = null
@@ -24,5 +25,5 @@ emote = 16
 hidden_from_ui = null
 title = "Once of a Kind"
 description = "Only one can sparkel in this crowd."
-barks = null
+barks = Array[ExtResource("1_84u3l")]([ExtResource("2_ccvad"), ExtResource("3_ttyiu")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

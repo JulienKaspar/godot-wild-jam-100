@@ -90,8 +90,8 @@ private:
 	double time_passed;
 
 	static float constexpr cGravPull = 10;
-	static float constexpr step_duration = 0.033;
-	int substep_frequency = 2;
+	static float constexpr step_duration = 0.016;
+	int substep_frequency = 1;
 
 	float dt_mult = 1.0;
 	float compute_ahead_time = 20;

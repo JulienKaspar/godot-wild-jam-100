@@ -4,7 +4,7 @@ extends Node
 enum SFX_SOUNDS {
 	SPAWNER_APPEAR = 0,
 	SPAWNER_SPAWN = 1,
-	SWISH = 2, 
+	REACT_CROWD_GASP = 2, 
 	SLAP = 3,
 	GUSTAV_WRITES = 4
 }
@@ -44,6 +44,8 @@ enum EMOTE_SOUNDS {
 	SUN_EXPLODE = 22
 }
 @export var emote_sound_selector: Dictionary[EMOTE_SOUNDS, AudioStream]
+
+var last_emote_played: EMOTE_SOUNDS
 
 @export_group("UI")
 enum UI_SOUNDS {
@@ -156,67 +158,53 @@ func ui_button_sounds(button: TextureButton):
 	var game_speed = Game.level.game_speed
 	if game_speed <= paused:
 		if is_pause_button:
-			#print("No sound")
 			pass
 		elif is_play_button:
-			#print("Unpause Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_UNPAUSE, 1.0)
 		elif is_faster_button:
-			#print("Increase Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
 		elif is_fastest_button:
-			#print("Increase Pitched Up Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
 		
 	# Normal State
 	if game_speed < faster && game_speed >= normal:
 		if is_pause_button:
-			#print("Pause Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 1.0)
 		elif is_play_button:
-			#print("No Sound")
 			pass
 		elif is_faster_button:
-			#print("Increase Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.0)
 		elif is_fastest_button:
-			#print("Increase Pitched Up Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
 			
 	# Faster State
 	if game_speed < fastest && game_speed >= faster:
 		if is_pause_button:
-			#print("Pause Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 0.75)
 		elif is_play_button:
-			#print("Decrease Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, 1.0)
 		elif is_faster_button:
-			#print("No Sound")
 			pass
 		elif is_fastest_button:
-			#print("Increase Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_INCREASE, 1.5)
 
 	#Fastest State
 	if game_speed >= fastest:
 		if is_pause_button:
-			#print("Pause Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_PAUSE, 0.75)
 		elif is_play_button:
-			#print("Decrease Pitched Down Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, .75)
 		elif is_faster_button:
-			#print("Decrease Sound")
 			play_ui_audio(UI_SOUNDS.SPEED_DECREASE, 1.0)
 		elif is_fastest_button:
-			#print("No Sound")
 			pass
 
 #endregion
 
 #region Emotes
 func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
+	if audio == last_emote_played or not emote_cooldown.is_stopped():
+		return
 	var audio_player = AudioStreamPlayer2D.new()
 	add_child(audio_player)
 	audio_player.bus = "SFX"
@@ -224,6 +212,8 @@ func play_emote(audio: EMOTE_SOUNDS, position: Vector2) -> void:
 	audio_player.stream = emote_sound_selector[audio]
 	audio_player.finished.connect(audio_player.queue_free)
 	audio_player.play()
+	last_emote_played = audio
+	emote_cooldown.start()
 
 
 func play_planet_emote(planet: CelestialBody) -> void:
@@ -280,6 +270,7 @@ func play_planet_emote(planet: CelestialBody) -> void:
 
 func play_planet_reaction(planet: CelestialBody, reaction: PlanetState.Reactions) -> void:
 	var sounds := _get_reaction_sounds(planet)
+
 	match reaction:
 		PlanetState.Reactions.JOLLIFIED:
 			play_emote(sounds[0], planet.global_position)
@@ -293,6 +284,7 @@ func _get_reaction_sounds(planet: CelestialBody) -> Array[EMOTE_SOUNDS]:
 	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
 	var is_female := planet.gender == "Female"
 
+		
 	if "TINY" in body_type:
 		return [EMOTE_SOUNDS.REACT_BABY_POSITIVE, EMOTE_SOUNDS.REACT_BABY_NEGATIVE, EMOTE_SOUNDS.REACT_BABY_KERFUFFLE]
 	if "SENIOR" in body_type:
@@ -316,7 +308,7 @@ func play_sfx(audio: SFX_SOUNDS, position: Vector2) -> void:
 	
 func play_sfx_sun_slap(planet: CelestialBody) -> void:
 	play_sfx(SFX_SOUNDS.SLAP, planet.global_position)
-	play_emote(EMOTE_SOUNDS.REACT_CROWD_GASP, planet.global_position)
+	play_sfx(SFX_SOUNDS.REACT_CROWD_GASP, planet.global_position)
 
 func play_sfx_spawner_appear(spawner: PlanetSpawner) -> void:
 	play_sfx(SFX_SOUNDS.SPAWNER_APPEAR, spawner.global_position)
@@ -375,17 +367,12 @@ func update_music() -> void:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUS
 		if sun_happyness <= -0.6 && sun_happyness > -1:
 			cue_track = MUSIC_TRACKS.LOOP_MOOD_MINUSMINUSMINUS
-	elif main_menu:
+	if main_menu:
 		cue_track = MUSIC_TRACKS.LOOP_MENU_MAIN
-	elif game_lose:
+	if game_lose:
 		cue_track = MUSIC_TRACKS.EVENT_GAME_LOSE
-	elif game_win:
-		cue_track = MUSIC_TRACKS.EVENT_GAME_WIN
-	elif credits:
-		cue_track = MUSIC_TRACKS.EVENT_CREDITS
 
 	if cue_track != current_track:
-		print("Track to cue: " + str(cue_track))
 		cue_music_track(cue_track)
 	else:
 		return

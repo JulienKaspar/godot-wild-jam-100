@@ -13,5 +13,9 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		position = Vector2.ZERO
 
-	help_menu.visible = false
-	help_butt.pressed.connect(help_menu.set_enabled.bind(true))
+	help_butt.pressed.connect(func():
+		help_menu.set_enabled(true)
+		help_menu.butt_party.press()
+	)
+	help_butt.press()
+	help_menu.butt_control.press()

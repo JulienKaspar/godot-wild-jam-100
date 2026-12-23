@@ -4,18 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
 [ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor_spinning.gd" id="3_6urwd"]
 [ext_resource type="Texture2D" uid="uid://ran7u23qmq06" path="res://assets/patterns/floor_with_zones/ice_zone.png" id="3_mr547"]
-[ext_resource type="Texture2D" uid="uid://cltgjxvs835b3" path="res://assets/asteroid_belt/m2.png" id="3_mrs7f"]
 [ext_resource type="Texture2D" uid="uid://byes86fjed5n8" path="res://assets/patterns/floor_with_zones/life_zone.png" id="4_jw4jj"]
 [ext_resource type="Texture2D" uid="uid://d2aykes4i4ok8" path="res://assets/patterns/floor_with_zones/fire_zone.png" id="5_wxy64"]
+[ext_resource type="Texture2D" uid="uid://cdmkt3yusr3fd" path="res://assets/asteroid_belt/big/big_atlas.png" id="6_wxy64"]
+[ext_resource type="Texture2D" uid="uid://0n6pettoa8by" path="res://assets/asteroid_belt/medium/medium_atlas.png" id="7_1gjhm"]
+[ext_resource type="Texture2D" uid="uid://boxiw8bnwiga2" path="res://assets/asteroid_belt/small/small_atlas.png" id="8_84138"]
 [ext_resource type="Texture2D" uid="uid://cb01v26c5mwik" path="res://assets/patterns/fog_anim/blue_fog.png" id="15_xfm72"]
 [ext_resource type="Texture2D" uid="uid://bmgp1wi6hk0il" path="res://assets/patterns/fog_anim/pink_fog.png" id="16_h14lq"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1gjhm"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sj3vb"]
+particle_flag_rotate_y = true
 particle_flag_disable_z = true
 emission_shape = 6
 emission_ring_axis = Vector3(0, 0, 1)
 emission_ring_height = 25.91
-emission_ring_radius = 1300.0
+emission_ring_radius = 1400.0
 emission_ring_inner_radius = 1600.0
 emission_ring_cone_angle = 90.0
 angle_min = -31.79999
@@ -26,6 +35,57 @@ angular_velocity_max = 10.299984
 orbit_velocity_min = 0.010000096
 orbit_velocity_max = 0.016000096
 gravity = Vector3(0, 0, 0)
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wxy64"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1gjhm"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 25.91
+emission_ring_radius = 1350.0
+emission_ring_inner_radius = 1600.0
+emission_ring_cone_angle = 90.0
+angle_min = -31.79999
+angle_max = 1.0728835e-05
+direction = Vector3(0, 0, 0)
+angular_velocity_min = -10.750016
+angular_velocity_max = 10.299984
+orbit_velocity_min = 0.010000096
+orbit_velocity_max = 0.016000096
+gravity = Vector3(0, 0, 0)
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jw4jj"]
+particles_animation = true
+particles_anim_h_frames = 14
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wxy64"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 25.91
+emission_ring_radius = 1200.0
+emission_ring_inner_radius = 1600.0
+emission_ring_cone_angle = 90.0
+angle_min = -31.79999
+angle_max = 1.0728835e-05
+direction = Vector3(0, 0, 0)
+angular_velocity_min = -10.750016
+angular_velocity_max = 10.299984
+orbit_velocity_min = 0.010000096
+orbit_velocity_max = 0.016000096
+gravity = Vector3(0, 0, 0)
+anim_offset_max = 1.0
 
 [node name="Background" type="Node2D" unique_id=2091759681]
 
@@ -52,6 +112,7 @@ script = ExtResource("3_6urwd")
 speed = 0.4
 
 [node name="IceZone" type="Sprite2D" parent="IceZonePivot" unique_id=534461710]
+modulate = Color(0.83033526, 0.83033514, 0.83033514, 1)
 scale = Vector2(1.9501536, 1.9501536)
 texture = ExtResource("3_mr547")
 
@@ -60,6 +121,7 @@ script = ExtResource("3_6urwd")
 speed = -1.2
 
 [node name="Life Zone" type="Sprite2D" parent="LifeZonePivot" unique_id=473141213]
+modulate = Color(0.8047426, 0.80474263, 0.8047426, 1)
 scale = Vector2(1.4176024, 1.4176024)
 texture = ExtResource("4_jw4jj")
 
@@ -67,6 +129,7 @@ texture = ExtResource("4_jw4jj")
 script = ExtResource("3_6urwd")
 
 [node name="FireZone" type="Sprite2D" parent="FireZonePivot" unique_id=2109919651]
+modulate = Color(0.7162962, 0.7162962, 0.7162962, 1)
 scale = Vector2(0.57753295, 0.57753295)
 texture = ExtResource("5_wxy64")
 
@@ -78,13 +141,32 @@ position = Vector2(950, 0)
 
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
-amount = 300
-texture = ExtResource("3_mrs7f")
+[node name="AssteroidsBig" type="GPUParticles2D" parent="Pivot" unique_id=1732319934]
+material = SubResource("CanvasItemMaterial_1gjhm")
+amount = 30
+texture = ExtResource("6_wxy64")
 lifetime = 500.0
 explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_sj3vb")
+
+[node name="AssteroidsMedium" type="GPUParticles2D" parent="Pivot" unique_id=132017096]
+material = SubResource("CanvasItemMaterial_wxy64")
+amount = 70
+texture = ExtResource("7_1gjhm")
+lifetime = 500.0
+explosiveness = 1.0
+visibility_rect = Rect2(-2000, -2000, 4000, 4000)
+process_material = SubResource("ParticleProcessMaterial_1gjhm")
+
+[node name="AssteroidsSmall" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
+material = SubResource("CanvasItemMaterial_jw4jj")
+amount = 250
+texture = ExtResource("8_84138")
+lifetime = 500.0
+explosiveness = 1.0
+visibility_rect = Rect2(-2000, -2000, 4000, 4000)
+process_material = SubResource("ParticleProcessMaterial_wxy64")
 
 [node name="StarsParallax" type="Parallax2D" parent="Pivot" unique_id=1625584715]
 z_index = 10

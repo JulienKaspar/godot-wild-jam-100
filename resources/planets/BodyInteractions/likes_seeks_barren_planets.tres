@@ -1,5 +1,7 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://c2flc3aqll8k0"]
 
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_u7k3w"]
+[ext_resource type="Resource" uid="uid://pwec724eu6sc" path="res://resources/barks/bark_likes_seeks_barren_planets_Guyus_1.tres" id="2_cc37g"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_rce8n"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_cc37g"]
 
@@ -10,19 +12,11 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_rce8n")
-trait_all = null
 trait_any = Array[ExtResource("3_cc37g")]([SubResource("Resource_w18t3")])
-planet_name = null
-strength = 4.0
-distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
+strength = 3.0
 reaction = 4
 emote = 1
-hidden_from_ui = null
 title = "Terraforming"
 description = "Seeks barren planets."
-barks = null
+barks = Array[ExtResource("1_u7k3w")]([ExtResource("2_cc37g")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
