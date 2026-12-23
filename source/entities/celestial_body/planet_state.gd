@@ -159,7 +159,7 @@ func _sun_get_early_bark() -> String:
 	guests.assign(Game.level.planets.get_children())
 	match guests.size():
 		0:
-			return planet.default_bark
+			return planet.default_bark_regular
 		1:
 			return "Welcome, {guest_name}, you're my first guest! The others will arrive shortly.".format({"guest_name": guests[0].name})
 		2, 3:

@@ -81,7 +81,9 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var default_bark := "What a lovely day and night cycle!"
+@export var default_bark_regular := "There must be someone I could dance with?"
+@export var default_bark_happy := "This is the best party ever!"
+@export var default_bark_sad := "YOUR MAJESTY! THIS PARTY IS TERRIBLE!"
 var current_bark: String:
 	set(value):
 		var changed = value != current_bark
@@ -252,7 +254,7 @@ func _ready() -> void:
 	EventBus.zoom_changed.connect(on_zoom_change)
 	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
 
-	current_bark = default_bark
+	current_bark = default_bark_regular
 
 func on_toggle_debug_clickable_areas(enable: bool):
 	clickable_area_debug.visible = enable
@@ -311,7 +313,13 @@ func on_interaction_triggered(interaction: BodyInteraction):
 			state.interaction_has_barked = true
 	
 	elif name != "Sun":
-		current_bark = default_bark
+		if state.mood_meter >= state.happy_threshold:
+			current_bark = default_bark_happy
+		elif state.mood_meter <= state.sad_threshold:
+			current_bark = default_bark_sad
+		else:
+			current_bark = default_bark_regular
+		
 
 	var interaction_discovered = not interaction.has_triggered
 	interaction.has_triggered = true

@@ -19,7 +19,9 @@ atmosphere_type = 5
 interactions = Array[ExtResource("2_loqkw")]([ExtResource("3_05twe")])
 lore = "The star and center of the event."
 gender = "Female"
-default_bark = "I can't wait for the first guest to arrive!"
+default_bark_regular = "I can't wait for the first guest to arrive!"
+default_bark_happy = ""
+default_bark_sad = ""
 atmosphere_scale = 2.0
 initial_velocity = Vector2(0, 0)
 sun_interaction = null
@@ -35,19 +37,19 @@ texture_scale = 50.0
 scale = Vector2(2.326416, 2.326416)
 
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
-modulate = Color(1, 1, 1, 0.6409986)
-scale = Vector2(0.4614796, 0.4614796)
+modulate = Color(1, 1, 1, 0.6977402)
+scale = Vector2(0.47736725, 0.47736725)
 animation = &"atmosphere_sun"
-frame_progress = 0.65233856
+frame_progress = 0.048605144
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 material = SubResource("ShaderMaterial_e5g6p")
 animation = &"sun_neutral"
-frame_progress = 0.39342037
+frame_progress = 0.28189033
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.19482769
+frame_progress = 0.05002783
 
 [node name="Emotes" parent="BodyParts/EmotesPivot" parent_id_path=PackedInt32Array(91464269) index="0" unique_id=1009490546]
 visible = true
@@ -56,6 +58,3 @@ scale = Vector2(0.2320613, 0.2320613)
 
 [node name="SunSlap" parent="BodyParts" index="5" unique_id=1143011268]
 frame_progress = 0.0
-
-[node name="ProgressBar" parent="." index="7" unique_id=593559541]
-unique_name_in_owner = true
