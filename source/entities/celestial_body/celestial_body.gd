@@ -275,7 +275,8 @@ func on_zoom_change(new_zoom: float):
 
 func on_interaction_triggered(interaction: BodyInteraction):
 	var reaction_name: String = PlanetState.Reactions.find_key(interaction.reaction).to_lower()
-	_body_parts.play_animation(reaction_name)
+	if not _body_parts.face.animation.contains(reaction_name):
+		_body_parts.play_animation(reaction_name)
 
 	if interaction.barks and not state.interaction_has_barked:
 		var eligible_barks: Array[Bark]
