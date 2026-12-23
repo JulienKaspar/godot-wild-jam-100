@@ -124,9 +124,10 @@ static func _load_planets() -> Array[LoadedPlanet]:
 	# Find all planets and load them
 	for file in ResourceLoader.list_directory(PLANET_DIR):
 		if file.ends_with(".tscn"):
-			var planet_name := file.get_basename().capitalize()
 			var scene: PackedScene = load(PLANET_DIR + file)
-			var spawn_distance: float = scene.instantiate().spawning_distance
+			var planet_instance := scene.instantiate()
+			var planet_name := planet_instance.name
+			var spawn_distance: float = planet_instance.spawning_distance
 			
 			var tutorial_sequence: String
 			var tutorial_step: int
