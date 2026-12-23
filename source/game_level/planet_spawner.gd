@@ -184,6 +184,7 @@ static func _load_planets() -> Array[LoadedPlanet]:
 			print("Filtered out again = " + str(next_planet.name))
 			last_planets.append(next_planet)
 	
+	last_planets.shuffle()
 	for last_planet in last_planets:
 		print("Finally added = " + str(last_planet.name))
 		sorted_list.append(last_planet)
