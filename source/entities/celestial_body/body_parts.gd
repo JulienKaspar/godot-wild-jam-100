@@ -80,10 +80,6 @@ func wait_for_slap_impact() -> void:
 		sun_slap_impacted.emit()
 
 
-func init_body_tint(color: Color) -> void:
-	body.modulate = color
-
-
 ## Set a default body animation based on the set type. 
 ## As long as the animation name matches the enum key name it all works automagically.
 func init_body_type(type: CelestialBody.BodyTypes) -> void:

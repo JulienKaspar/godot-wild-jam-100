@@ -35,16 +35,16 @@ gradient = SubResource("Gradient_josephine")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.258552, 0.258552)
 animation = &"atmosphere_radioactive_glow"
-frame_progress = 0.57212126
+frame_progress = 0.816146
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.85, 1, 0.96999997, 1)
 animation = &"radioactive_body_tiny_neutral"
-frame_progress = 0.8129788
+frame_progress = 0.23011057
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.5449656
+frame_progress = 0.7889915
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"
@@ -54,27 +54,23 @@ frame_progress = 0.24028204
 z_index = 1
 
 [node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("5_5tub8")]
-tint = Color(0.75249994, 1, 0.73, 1)
 size = 0.135
 speed_multiplier = 3.57
 distance = 60.0
 
 [node name="Moon3" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="1" unique_id=645132110 instance=ExtResource("5_5tub8")]
-tint = Color(0.69, 0.8295001, 1, 1)
 size = 0.16
 speed_multiplier = 2.305
 distance = 82.85
 angle = 30.0
 
 [node name="Moon2" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="2" unique_id=497251818 instance=ExtResource("5_5tub8")]
-tint = Color(1, 0.83533335, 0.62, 1)
 size = 0.109
 speed_multiplier = 1.26
 distance = 110.0
 angle = 90.0
 
 [node name="Moon4" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="3" unique_id=1460642999 instance=ExtResource("5_5tub8")]
-tint = Color(0.82266665, 0.62, 1, 1)
 size = 0.109
 speed_multiplier = 1.26
 distance = 130.0

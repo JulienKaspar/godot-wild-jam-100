@@ -58,11 +58,6 @@ enum Atmospheres {
 
 # Configuration
 @export_group("Personality")
-@export var color_tint := Color.WHITE:
-	set(value):
-		color_tint = value
-		if _body_parts:
-			_body_parts.init_body_tint(value)
 @export var body_type := BodyTypes.WATER_BODY_ADULT:
 	set(value):
 		body_type = value
@@ -147,7 +142,6 @@ var current_bark: String:
 @onready var state: PlanetState = $PlanetState
 @onready var traits := BodyTraits.new()
 @onready var drag_highlight: Sprite2D = %DragHighlight
-@onready var progress_bar: ProgressBar = %ProgressBar
 
 @export_group("Orbit Physics")
 @export var initial_velocity := Vector2.RIGHT * 10.0
@@ -224,18 +218,12 @@ func _draw():
 				10, Color.AQUAMARINE, 2, true)
 
 func _ready() -> void:
-	_body_parts.init_body_tint(color_tint)
 	_body_parts.init_body_type(body_type)
 	_body_parts.init_face_type(face_type)
 	_body_parts.init_atmpshere_type(atmosphere_type)
 	_body_parts.init_ring_type(ring_type)
 	
 	if Engine.is_editor_hint(): return
-	
-	if state._is_sun():
-		if progress_bar: progress_bar.show()
-	else:
-		if progress_bar: progress_bar.hide()
 	
 	drag_highlight.visible = false
 	traits.init_from_starting_configuration(self)

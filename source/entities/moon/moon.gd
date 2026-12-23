@@ -7,11 +7,6 @@ enum MoonType {
 	PUPPY_MOON_MEDIUM = 1,
 }
 
-@export var tint := Color.WHITE:
-	set(value):
-		tint = value
-		if moon_sprite:
-			_update_moon_tint(value)
 @export var moon_type: MoonType = MoonType.MOON_GREY_MEDIUM:
 	set(value):
 		moon_type = value
@@ -39,7 +34,6 @@ enum MoonType {
 
 
 func _ready() -> void:
-	_update_moon_tint(tint)
 	_update_moon_size(size)
 	_update_moon_type(moon_type)
 	moon_sprite.play()

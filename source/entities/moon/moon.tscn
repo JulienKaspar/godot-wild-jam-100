@@ -20,17 +20,17 @@ size = 0.25
 [node name="MoonSprite" type="AnimatedSprite2D" parent="." unique_id=792251697]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_htk73")
-position = Vector2(5.4547286, -99.85111)
+position = Vector2(-74.97244, 66.175)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("2_htk73")
 animation = &"moon_grey_medium"
-frame_progress = 0.5493236
+frame_progress = 0.5456401
 script = ExtResource("7_3xemp")
 frames_folder = "res://assets/celestial_bodies/animations/moons"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MoonPivot" type="Node2D" parent="." unique_id=641479534]
-rotation = 17.333334
+rotation = 77.816666
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("2_jjo2c")
 metadata/_custom_type_script = "uid://lxna2fkdamkd"
