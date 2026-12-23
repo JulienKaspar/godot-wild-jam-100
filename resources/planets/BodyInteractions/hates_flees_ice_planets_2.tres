@@ -13,18 +13,11 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_pei86")
-trait_all = null
 trait_any = Array[ExtResource("3_i0uqj")]([SubResource("Resource_bmph8")])
-planet_name = null
 strength = -1.0
 distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 3
 emote = 6
-hidden_from_ui = null
 title = "Hate Snobs!"
 description = "Hates coldhearted rich people."
 barks = Array[ExtResource("1_5u32k")]([ExtResource("2_i0uqj"), ExtResource("3_l2hiw")])

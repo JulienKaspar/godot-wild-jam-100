@@ -22,18 +22,11 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_av5c5")
-trait_all = null
 trait_any = Array[ExtResource("2_ucijv")]([SubResource("Resource_5547o")])
-planet_name = null
 strength = -1.0
 distance = null
-outside_trigger = null
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 3
 emote = 5
-hidden_from_ui = null
 title = "Tiny Devils"
 description = "Annoyed by offspring."
 barks = Array[ExtResource("1_ucijv")]([ExtResource("2_wssdt"), ExtResource("3_2isa3"), ExtResource("4_436tf"), ExtResource("5_xuife"), ExtResource("6_86kfy"), SubResource("Resource_35jw7")])

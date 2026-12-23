@@ -13,18 +13,12 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("2_5yj3m")
-trait_all = null
 trait_any = Array[ExtResource("3_jclr2")]([SubResource("Resource_hqef1")])
-planet_name = null
 strength = 0.0
 distance = null
 outside_trigger = true
-collision = null
-bounce_percent = null
-collision_distance_percent = null
 reaction = 4
 emote = 24
-hidden_from_ui = null
 title = "Goldilocks"
 description = "Enjoys a temperate orbit."
 barks = Array[ExtResource("1_gedvc")]([ExtResource("2_jclr2"), ExtResource("3_eqnk7")])
