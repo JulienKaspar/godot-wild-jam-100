@@ -59,6 +59,8 @@ enum EmoteTypes {
 
 @onready var original_scale := self.scale
 
+var permanently_flipped_face := false
+
 var current_animation_priority = 0
 
 func _ready() -> void:
@@ -94,6 +96,9 @@ func init_face_type(type: CelestialBody.FaceTypes) -> void:
 	var enum_name : String = CelestialBody.FaceTypes.find_key(type)
 	face_prefix = enum_name.to_lower()
 	play_animation("neutral")
+	
+	if face_prefix == "hugo":
+		permanently_flipped_face = true
 
 
 ## Set a default face animation based on the set type.
