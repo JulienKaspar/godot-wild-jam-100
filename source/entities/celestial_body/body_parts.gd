@@ -210,12 +210,12 @@ func play_emote(animation_name: String) -> void:
 	_play_if_exists(emotes, animation_name, true)
 	
 	# Actually player the max mood heart instead
-	if planet.state.mood_meter == 1.0:
+	if planet.state.mood_meter >= PlanetState.happy_threshold:
 		emotes.hide()
 		mood_maxed.show()
 		if not mood_maxed.is_playing():
 			mood_maxed.play("mood_perfect_heart_2")
-	elif planet.state.mood_meter == -1.0:
+	elif planet.state.mood_meter <= PlanetState.sad_threshold:
 		emotes.hide()
 		mood_maxed.show()
 		if not mood_maxed.is_playing():

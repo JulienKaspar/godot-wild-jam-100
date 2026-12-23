@@ -1,6 +1,11 @@
 extends Node2D
 class_name PlanetState
 
+const happy_threshold := 0.8
+const sad_threshold := -0.8
+const sun_happy_threshold := 0.3
+const sun_sad_threshold := -0.3
+
 signal returned_to_happy
 signal returned_to_sad
 signal returned_to_neutral
@@ -92,9 +97,9 @@ func _process(delta: float):
 		for child in planets:
 			if child is not CelestialBody: continue
 			var body: CelestialBody = child
-			if body.state.mood_meter < -0.9:
+			if body.state.mood_meter <= PlanetState.sad_threshold:
 				mood_weight -= 1
-			if body.state.mood_meter > 0.9:
+			if body.state.mood_meter >= PlanetState.happy_threshold:
 				mood_weight += 1
 
 		if mood_weight == 0:
@@ -125,12 +130,12 @@ func _process(delta: float):
 func _set_sun_bark():
 	var early_bark = _sun_get_early_bark()
 
-	if mood_meter > 0.3:
+	if mood_meter >= PlanetState.happy_threshold:
 		if early_bark:
 			planet.current_bark = early_bark
 		else:
 			planet.current_bark = "What a great party! I shall invite more guests!"
-	elif mood_meter < -0.3:
+	elif mood_meter <= PlanetState.sad_threshold:
 		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
 	else:
 		if early_bark:
@@ -140,9 +145,9 @@ func _set_sun_bark():
 
 func _set_sun_face():
 	var face := "neutral"
-	if mood_meter > 0.3:
+	if mood_meter > sun_happy_threshold:
 		face = "good"
-	elif mood_meter < -0.3:
+	elif mood_meter < sun_sad_threshold:
 		face = "bad"
 	
 	if face != _sun_face:
@@ -200,9 +205,9 @@ func filter_interactions_by_reaction(interactions: Array[BodyInteraction], react
 	return ret
 
 func _reset_reaction():
-	if mood_meter > 0.3:
+	if mood_meter > sun_happy_threshold:
 		returned_to_happy.emit()
-	elif mood_meter < -0.3:
+	elif mood_meter < sun_sad_threshold:
 		returned_to_sad.emit()
 	else:
 		returned_to_neutral.emit()
