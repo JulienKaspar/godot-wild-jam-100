@@ -268,22 +268,39 @@ func on_interaction_triggered(interaction: BodyInteraction):
 
 	if interaction.barks and not state.interaction_has_barked:
 		var eligible_barks: Array[Bark]
+		var specific_barks: Array[Bark]
+		var generic_barks: Array[Bark]
 		for bark in interaction.barks:
 			if bark.planet_name == name:
-				eligible_barks.append(bark)
+				specific_barks.append(bark)
 				continue
 			if bark.trait_any:
 				for bark_trait: BodyTraits in bark.trait_any:
-					if (
-						(bark_trait.planet_type != traits.PlanetTypes.NONE and bark_trait.planet_type == traits.planet_type) or
-						(bark_trait.satelite != traits.Satelites.NONE and bark_trait.satelite == traits.satelite) or 
-						(bark_trait.size != traits.Sizes.NONE and bark_trait.size == traits.size)
-					):
-						eligible_barks.append(bark)
+					var is_match := (
+						(bark_trait.planet_type == BodyTraits.PlanetTypes.NONE or bark_trait.planet_type == traits.planet_type) and
+						(bark_trait.satelite == BodyTraits.Satelites.NONE or bark_trait.satelite == traits.satelite) and 
+						(bark_trait.size == BodyTraits.Sizes.NONE or bark_trait.size == traits.size)
+					)
+					var is_generic := (
+						bark_trait.planet_type == BodyTraits.PlanetTypes.NONE and 
+						bark_trait.satelite == BodyTraits.Satelites.NONE and 
+						bark_trait.size == BodyTraits.Sizes.NONE
+					)
+					if is_match and not is_generic:
+						specific_barks.append(bark)
+						break
+					if is_match and is_generic:
+						generic_barks.append(bark)
 						break
 			else:
-				eligible_barks.append(bark)
-
+				generic_barks.append(bark)
+		
+		# Prefer specific barks over generic ones
+		if specific_barks:
+			eligible_barks.assign(specific_barks)
+		else:
+			eligible_barks.assign(generic_barks)
+		
 		if eligible_barks:
 			var planets: Array[Node]
 			planets.assign(Game.level.planets.get_children())
@@ -292,6 +309,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 			else:
 				current_bark = eligible_barks.pick_random().line
 			state.interaction_has_barked = true
+	
 	elif name != "Sun":
 		current_bark = default_bark
 
