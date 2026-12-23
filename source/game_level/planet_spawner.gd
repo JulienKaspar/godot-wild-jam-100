@@ -216,20 +216,22 @@ static func check_if_planet_can_be_happy(inspected_planet: LoadedPlanet, already
 		var any_matching_positive_interactions := false
 		
 		var picked_planet_instance: CelestialBody = picked_planet.scene.instantiate()
-		for interaction in picked_planet_instance.interactions:
+		for interaction in inspected_planet_instance.interactions:
+			if interaction.reaction == PlanetState.Reactions.NONE:
+				continue
+			
 			for body_trait in interaction.trait_any:
 				# Check if there's a matching interaction
-				if not (
-					(body_trait.planet_type == BodyTraits.PlanetTypes.NONE or body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(inspected_planet_instance)) and
-					(body_trait.satelite == BodyTraits.Satelites.NONE or body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(inspected_planet_instance)) and
-					(body_trait.size == BodyTraits.Sizes.NONE or body_trait.size == BodyTraits.get_size_from_celestial_body(inspected_planet_instance))
+				if (
+					(body_trait.planet_type == BodyTraits.PlanetTypes.NONE or body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(picked_planet_instance)) and
+					(body_trait.satelite == BodyTraits.Satelites.NONE or body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(picked_planet_instance)) and
+					(body_trait.size == BodyTraits.Sizes.NONE or body_trait.size == BodyTraits.get_size_from_celestial_body(picked_planet_instance))
 				):
+					if interaction.reaction == PlanetState.Reactions.JOLLIFIED: 
+						any_matching_positive_interactions = true
+					else:
+						any_matching_negative_interactions = true
 					break
-			
-				if interaction.reaction != PlanetState.Reactions.JOLLIFIED: 
-					any_matching_negative_interactions = true
-				else:
-					any_matching_positive_interactions = true
 		
 		if any_matching_positive_interactions and not any_matching_negative_interactions: 
 			if check_if_other_planet_hates_them(inspected_planet, picked_planet):
@@ -238,6 +240,7 @@ static func check_if_planet_can_be_happy(inspected_planet: LoadedPlanet, already
 			print("Yes")
 			return true
 		print("Nope")
+	
 	print("They would like nobody")
 	return false
 
@@ -248,18 +251,17 @@ static func check_if_other_planet_hates_them(inspected_planet: LoadedPlanet, pic
 	
 	var any_matching_negative_interactions := false
 	
-	for interaction in inspected_planet_instance.interactions:
+	for interaction in picked_planet_instance.interactions:
 		for body_trait in interaction.trait_any:
 			# Check if there's a matching interaction
 			if (
-				(body_trait.planet_type == BodyTraits.PlanetTypes.NONE or body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(picked_planet_instance)) and
-				(body_trait.satelite == BodyTraits.Satelites.NONE or body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(picked_planet_instance)) and
-				(body_trait.size == BodyTraits.Sizes.NONE or body_trait.size == BodyTraits.get_size_from_celestial_body(picked_planet_instance))
+				(body_trait.planet_type == BodyTraits.PlanetTypes.NONE or body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(inspected_planet_instance)) and
+				(body_trait.satelite == BodyTraits.Satelites.NONE or body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(inspected_planet_instance)) and
+				(body_trait.size == BodyTraits.Sizes.NONE or body_trait.size == BodyTraits.get_size_from_celestial_body(inspected_planet_instance))
 			):
+				if interaction.reaction != PlanetState.Reactions.JOLLIFIED: 
+					any_matching_negative_interactions = true
 				break
-		
-			if interaction.reaction != PlanetState.Reactions.JOLLIFIED: 
-				any_matching_negative_interactions = true
 	
 	if any_matching_negative_interactions: 
 		return true
