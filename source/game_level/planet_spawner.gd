@@ -169,7 +169,7 @@ static func _load_planets() -> Array[LoadedPlanet]:
 		
 		if check_if_planet_can_be_happy(next_planet, sorted_list):
 			sorted_list.append(next_planet)
-			print("Next planet = " + next_planet.name)
+			print("Picked planet = " + next_planet.name)
 		else:
 			unused_planets.append(next_planet)
 			print("Filtered out planet = " + next_planet.name)
@@ -198,10 +198,20 @@ static func check_if_planet_can_be_happy(inspected_planet: LoadedPlanet, already
 	# Ice, fire and life planets can always be happy from the sun
 	var body_type_string: String = inspected_planet_instance.BodyTypes.find_key(inspected_planet_instance.body_type)
 	if body_type_string.contains("WATER") or body_type_string.contains("ICE") or body_type_string.contains("FIRE"):
+		print("Zoned planets can always be happy")
 		return true
+	
+	if body_type_string.contains("RADIOACTIVE"):
+		if count_radioactive_planets(already_picked_planets) >= 1:
+			print("No more than one radioactive around the sun early on")
+			return false
+		else:
+			print("One radioactive planet allowed around the sun")
+			return true
 	
 	# Check every picked planet if it can match with the inspected planet
 	for picked_planet in already_picked_planets:
+		print("Checking if " + str(inspected_planet.name) + " can like " + str(picked_planet.name))
 		var any_matching_negative_interactions := false
 		var any_matching_positive_interactions := false
 		
@@ -222,8 +232,48 @@ static func check_if_planet_can_be_happy(inspected_planet: LoadedPlanet, already
 					any_matching_positive_interactions = true
 		
 		if any_matching_positive_interactions and not any_matching_negative_interactions: 
+			if check_if_other_planet_hates_them(inspected_planet, picked_planet):
+				print("Yeah, but it's not mutual.")
+				break
+			print("Yes")
 			return true
+		print("Nope")
+	print("They would like nobody")
 	return false
+
+
+static func check_if_other_planet_hates_them(inspected_planet: LoadedPlanet, picked_planet: LoadedPlanet) -> bool:
+	var inspected_planet_instance: CelestialBody = inspected_planet.scene.instantiate()
+	var picked_planet_instance: CelestialBody = picked_planet.scene.instantiate()
+	
+	var any_matching_negative_interactions := false
+	
+	for interaction in inspected_planet_instance.interactions:
+		for body_trait in interaction.trait_any:
+			# Check if there's a matching interaction
+			if (
+				(body_trait.planet_type == BodyTraits.PlanetTypes.NONE or body_trait.planet_type == BodyTraits.get_planet_type_from_celestial_body(picked_planet_instance)) and
+				(body_trait.satelite == BodyTraits.Satelites.NONE or body_trait.satelite == BodyTraits.get_satelite_from_celestial_body(picked_planet_instance)) and
+				(body_trait.size == BodyTraits.Sizes.NONE or body_trait.size == BodyTraits.get_size_from_celestial_body(picked_planet_instance))
+			):
+				break
+		
+			if interaction.reaction != PlanetState.Reactions.JOLLIFIED: 
+				any_matching_negative_interactions = true
+	
+	if any_matching_negative_interactions: 
+		return true
+	return false
+
+
+static func count_radioactive_planets(loaded_planets: Array[LoadedPlanet]) -> int:
+	var counter := 0
+	
+	for planet in loaded_planets:
+		if planet.file_name.contains("radioactive"):
+			counter += 1
+	
+	return counter
 
 
 class LoadedPlanet:
