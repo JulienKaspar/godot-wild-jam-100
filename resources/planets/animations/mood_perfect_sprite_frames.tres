@@ -12,6 +12,13 @@
 [ext_resource type="Texture2D" uid="uid://d26kr6emskvca" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0001.png" id="10_xmf7m"]
 [ext_resource type="Texture2D" uid="uid://baqloj2yi3847" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0002.png" id="11_cocbj"]
 [ext_resource type="Texture2D" uid="uid://b8dktutsklnmo" path="res://assets/celestial_bodies/animations/mood_particles/mood_perfect_sparkle_1/mood_perfect_sparkle_1_0003.png" id="12_3b3j3"]
+[ext_resource type="Texture2D" uid="uid://ca3qwh8b3du7v" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0000.png" id="13_knvb4"]
+[ext_resource type="Texture2D" uid="uid://kly8vebsqgyd" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0001.png" id="14_cd4i1"]
+[ext_resource type="Texture2D" uid="uid://cst2nd55rd3dp" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0002.png" id="15_xmf7m"]
+[ext_resource type="Texture2D" uid="uid://d2n2y1cdv1wh8" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0003.png" id="16_cocbj"]
+[ext_resource type="Texture2D" uid="uid://dho0r8lwepk4v" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0004.png" id="17_3b3j3"]
+[ext_resource type="Texture2D" uid="uid://fgsn38l1wvev" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0005.png" id="18_rhqgb"]
+[ext_resource type="Texture2D" uid="uid://d2401wc04faa" path="res://assets/celestial_bodies/animations/mood_particles/mood_sad_heart_1/mood_sad_heart_1_0006.png" id="19_p1hb6"]
 
 [resource]
 animations = [{
@@ -70,4 +77,35 @@ animations = [{
 "loop": 1,
 "name": &"mood_perfect_sparkle_1",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_knvb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cd4i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xmf7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cocbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_3b3j3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rhqgb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_p1hb6")
+}],
+"loop": 1,
+"name": &"mood_sad_heart_1",
+"speed": 4.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"source",
+"speed": 30.0
 }]

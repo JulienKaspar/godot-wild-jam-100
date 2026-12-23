@@ -259,7 +259,8 @@ script = ExtResource("4_5glci")
 frames_folder = "res://assets/handdrawn_fx/kerfuffles"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="MoodPerfect" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
+[node name="MoodMaxed" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_uhmfg")
 position = Vector2(43, -90.00001)
 scale = Vector2(1.1059444, 1.1059444)
