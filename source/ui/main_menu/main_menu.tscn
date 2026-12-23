@@ -173,29 +173,32 @@ offset_right = -86.0
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchor_left = 0.21041666
+anchor_right = 0.7291667
 anchor_bottom = 1.0
-offset_left = 404.0
-offset_right = -520.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CreditsUI" unique_id=1456569719]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = -0.089351855
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 1.0893519
+offset_top = 96.5
+offset_bottom = -96.5
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CreditsUI/VBoxContainer" unique_id=274959637]
+[node name="Title" type="MarginContainer" parent="CreditsUI/VBoxContainer" unique_id=274959637]
 layout_mode = 2
 theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 116
-theme_override_constants/margin_bottom = 106
+theme_override_constants/margin_top = 97
+theme_override_constants/margin_bottom = 39
 
-[node name="Title" type="Label" parent="CreditsUI/VBoxContainer/MarginContainer" unique_id=62348419]
+[node name="Title" type="Label" parent="CreditsUI/VBoxContainer/Title" unique_id=62348419]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
 theme_override_font_sizes/font_size = 90
@@ -270,7 +273,7 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
 theme_override_font_sizes/font_size = 52
-text = "Art TD and Programming"
+text = "Art TD & Programming"
 
 [node name="Sandra" type="Label" parent="CreditsUI/VBoxContainer/GridContainer" unique_id=408903781]
 layout_mode = 2
@@ -303,6 +306,32 @@ offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
 theme_override_font_sizes/font_size = 52
 text = "Art, Fonts & Animations"
+
+[node name="MarginContainer" type="MarginContainer" parent="CreditsUI/VBoxContainer" unique_id=1975206252]
+layout_mode = 2
+theme_override_constants/margin_top = 67
+
+[node name="GridContainer2" type="GridContainer" parent="CreditsUI/VBoxContainer" unique_id=140614776]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 3
+columns = 2
+
+[node name="Mark" type="Label" parent="CreditsUI/VBoxContainer/GridContainer2" unique_id=908373845]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Mark van de Ruit"
+horizontal_alignment = 2
+
+[node name="what" type="Label" parent="CreditsUI/VBoxContainer/GridContainer2" unique_id=1057453456]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Lending His Voice"
 
 [node name="GustavButt" type="TextureButton" parent="." unique_id=1853800553]
 unique_name_in_owner = true
