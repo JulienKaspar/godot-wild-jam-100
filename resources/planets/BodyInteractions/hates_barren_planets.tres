@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://c3ho0oltmsk7s"]
 
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_cjska"]
-[ext_resource type="Resource" uid="uid://bmqhlnv603h6r" path="res://resources/barks/hates_barren_generic_1.tres" id="2_b1r8t"]
+[ext_resource type="Resource" uid="uid://bmqhlnv603h6r" path="res://resources/barks/bark_hates_barren_generic_1.tres" id="2_b1r8t"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_bby87"]
-[ext_resource type="Resource" uid="uid://gyboqrqd11cj" path="res://resources/barks/hates_barren_generic_tiny_1.tres" id="3_50b3j"]
+[ext_resource type="Resource" uid="uid://gyboqrqd11cj" path="res://resources/barks/bark_hates_barren_generic_tiny_1.tres" id="3_50b3j"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_b1r8t"]
 
 [sub_resource type="Resource" id="Resource_8ot5m"]

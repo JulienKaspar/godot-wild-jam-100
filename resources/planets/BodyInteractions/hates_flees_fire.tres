@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_bybgv"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_sj4sw"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aqccm"]
-[ext_resource type="Resource" uid="uid://dgxe3vjys8vl1" path="res://resources/barks/hates_flees_fire_generic_1.tres" id="2_l0ptf"]
-[ext_resource type="Resource" uid="uid://b650dhyjivph3" path="res://resources/barks/hates_flees_fire_generic_tiny_1.tres" id="3_fmaif"]
+[ext_resource type="Resource" uid="uid://dgxe3vjys8vl1" path="res://resources/barks/bark_hates_flees_fire_generic_1.tres" id="2_l0ptf"]
+[ext_resource type="Resource" uid="uid://b650dhyjivph3" path="res://resources/barks/bark_hates_flees_fire_generic_tiny_1.tres" id="3_fmaif"]
 [ext_resource type="Resource" uid="uid://c0irhil62ampc" path="res://resources/barks/bark_hates_flees_fire_generic_2.tres" id="3_gik7u"]
 [ext_resource type="Resource" uid="uid://duox5n0uswrvv" path="res://resources/barks/bark_hates_flees_fire_generic_3.tres" id="4_dg2u4"]
 
