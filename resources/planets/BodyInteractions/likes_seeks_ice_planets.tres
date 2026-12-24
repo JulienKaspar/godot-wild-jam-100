@@ -20,5 +20,5 @@ reaction = 4
 emote = 7
 title = "So Cool!"
 description = "Likes and seeks ice."
-barks = Array[ExtResource("1_74ch8")]([ExtResource("2_wcxvu"), ExtResource("3_j4wb2"), ExtResource("4_u8k2d"), null])
+barks = Array[ExtResource("1_74ch8")]([ExtResource("2_wcxvu"), ExtResource("3_j4wb2"), ExtResource("4_u8k2d")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
