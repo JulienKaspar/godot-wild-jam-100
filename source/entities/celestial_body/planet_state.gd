@@ -138,16 +138,16 @@ func _set_sun_bark():
 
 	if mood_meter >= PlanetState.happy_threshold:
 		if early_bark:
-			planet.current_bark = early_bark
+			planet.current_barks = [early_bark]
 		else:
-			planet.current_bark = "What a great party! I shall invite more guests!"
+			planet.current_barks = ["What a great party! I shall invite more guests!"]
 	elif mood_meter <= PlanetState.sad_threshold:
-		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"
+		planet.current_barks = ["Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"]
 	else:
 		if early_bark:
-			planet.current_bark = early_bark
+			planet.current_barks = [early_bark]
 		else:
-			planet.current_bark = "Ah, the party is not catastrophic. I am whelmed."
+			planet.current_barks = ["Ah, the party is not catastrophic. I am whelmed."]
 
 func _set_sun_face():
 	var face := "neutral"
