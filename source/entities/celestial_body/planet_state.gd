@@ -33,7 +33,13 @@ enum Reactions {
 	KERFUFFLED = 6,
 	SUN_SLAP = 22,
 }
-const reaction_priority = [Reactions.SUN_SLAP, Reactions.KERFUFFLING, Reactions.KERFUFFLED, Reactions.AGGRAVATED, Reactions.JOLLIFIED]
+const reaction_priority = [
+	Reactions.SUN_SLAP, 
+	Reactions.KERFUFFLING, 
+	Reactions.KERFUFFLED, 
+	Reactions.AGGRAVATED, 
+	Reactions.JOLLIFIED
+]
 var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.NONE 			: func no_reaction(): pass,
 	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
