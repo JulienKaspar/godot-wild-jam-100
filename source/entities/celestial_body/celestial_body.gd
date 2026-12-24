@@ -310,7 +310,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 			if planets.size() < 3:
 				current_barks = [eligible_barks[0].line]
 			else:
-				current_barks = []
+				current_barks.clear()
 				for bark in eligible_barks:
 					current_barks.append(bark.line)
 			state.interaction_has_barked = true
