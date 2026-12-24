@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_ftiev"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_xk8vj"]
-[ext_resource type="Resource" uid="uid://bp5lu13sx08o1" path="res://resources/barks/bark_hates_flees_radioactivity_generic_1.tres" id="2_nyhaq"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_xk8vj"]
-[ext_resource type="Resource" uid="uid://gwrimej0bu25" path="res://resources/barks/bark_hates_flees_radioactivity_generic_2.tres" id="3_bjdfi"]
-[ext_resource type="Resource" uid="uid://c42pox1px7ibp" path="res://resources/barks/bark_hates_flees_radioactivity_generic_3.tres" id="4_xlvxd"]
+[ext_resource type="Resource" uid="uid://bp5lu13sx08o1" path="res://resources/barks/bark_hates_flees_radioactivity_generic_1.tres" id="2_xlvxd"]
+[ext_resource type="Resource" uid="uid://gwrimej0bu25" path="res://resources/barks/bark_hates_flees_radioactivity_generic_2.tres" id="3_iuhxx"]
+[ext_resource type="Resource" uid="uid://c42pox1px7ibp" path="res://resources/barks/bark_hates_flees_radioactivity_generic_3.tres" id="4_dp275"]
+[ext_resource type="Resource" uid="uid://chav5eedhtfyx" path="res://resources/barks/bark_hates_flees_radioactive_corentin_1.tres" id="5_oqvud"]
+[ext_resource type="Resource" uid="uid://cngcpg6taw0nr" path="res://resources/barks/bark_hates_flees_radioactive_guyus_1.tres" id="6_dp275"]
+[ext_resource type="Resource" uid="uid://wgqmw0pcrfox" path="res://resources/barks/bark_hates_flees_radioactive_guyus_2.tres" id="7_oqvud"]
+[ext_resource type="Resource" uid="uid://doakpc40uvdfh" path="res://resources/barks/bark_hates_flees_radioactive_chamaeleontis_1.tres" id="8_oqvud"]
+[ext_resource type="Resource" uid="uid://bfqbjs5p0bs4l" path="res://resources/barks/bark_hates_flees_radioactive_keplerette_1.tres" id="9_hgqut"]
+[ext_resource type="Resource" uid="uid://dm5xg1djrmdnr" path="res://resources/barks/bark_hates_flees_radioactive_keplerette_2.tres" id="10_8ta2f"]
 
 [sub_resource type="Resource" id="Resource_mvw6r"]
 script = ExtResource("2_xk8vj")
@@ -21,5 +27,5 @@ reaction = 3
 emote = 18
 title = "Such Weirdos!"
 description = "Avoid exposure to radiation."
-barks = Array[ExtResource("1_xk8vj")]([ExtResource("2_nyhaq"), ExtResource("3_bjdfi"), ExtResource("4_xlvxd")])
+barks = Array[ExtResource("1_xk8vj")]([ExtResource("2_xlvxd"), ExtResource("3_iuhxx"), ExtResource("4_dp275"), ExtResource("5_oqvud"), ExtResource("6_dp275"), ExtResource("7_oqvud"), ExtResource("8_oqvud"), ExtResource("9_hgqut"), ExtResource("10_8ta2f")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

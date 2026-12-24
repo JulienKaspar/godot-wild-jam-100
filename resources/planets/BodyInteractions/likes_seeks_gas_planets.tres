@@ -5,6 +5,9 @@
 [ext_resource type="Resource" uid="uid://c4iow4c27278r" path="res://resources/barks/bark_likes_seeks_gas_planets_generic_1.tres" id="2_1swtu"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_puw5t"]
 [ext_resource type="Resource" uid="uid://bw85b5ps3l7ql" path="res://resources/barks/bark_likes_seeks_gas_planets_generic_tiny_1.tres" id="3_285gu"]
+[ext_resource type="Resource" uid="uid://koq27bdee6p4" path="res://resources/barks/bark_likes_seeks_gas_planets_corentin_1.tres" id="4_5u3r0"]
+[ext_resource type="Resource" uid="uid://cw2pd18w6evmh" path="res://resources/barks/bark_likes_seeks_gas_planets_corentin_2.tres" id="5_bdpb3"]
+[ext_resource type="Resource" uid="uid://dbjbivxbo4aej" path="res://resources/barks/bark_likes_seeks_gas_planets_corentin_3.tres" id="6_rp5e6"]
 
 [sub_resource type="Resource" id="Resource_eiswq"]
 script = ExtResource("2_puw5t")
@@ -19,5 +22,5 @@ reaction = 4
 emote = 27
 title = "Firestarter"
 description = "Chases after gas planets."
-barks = Array[ExtResource("1_8lghh")]([ExtResource("2_1swtu"), ExtResource("3_285gu")])
+barks = Array[ExtResource("1_8lghh")]([ExtResource("2_1swtu"), ExtResource("3_285gu"), ExtResource("4_5u3r0"), ExtResource("5_bdpb3"), ExtResource("6_rp5e6")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

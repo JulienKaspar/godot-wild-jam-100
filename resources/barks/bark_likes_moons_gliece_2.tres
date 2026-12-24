@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://c2s067dhq6s72"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_iv0d5"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_5hbot"]
+
+[resource]
+script = ExtResource("1_iv0d5")
+line = "Do a rotation!! Awww, good moon!"
+planet_name = "Madame Gliece"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

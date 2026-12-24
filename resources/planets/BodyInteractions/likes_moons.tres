@@ -8,6 +8,13 @@
 [ext_resource type="Resource" uid="uid://bw6qp1lo3ieab" path="res://resources/barks/bark_likes_moons_generic_3.tres" id="4_clsg8"]
 [ext_resource type="Resource" uid="uid://bym7aadis4eam" path="res://resources/barks/bark_likes_moons_generic_tiny_1.tres" id="5_clsg8"]
 [ext_resource type="Resource" uid="uid://d10ssm038ak14" path="res://resources/barks/bark_likes_moons_generic_tiny_2.tres" id="6_8jkbo"]
+[ext_resource type="Resource" uid="uid://bup2dg4ahfex7" path="res://resources/barks/bark_likes_moons_guyus_1.tres" id="7_ayw4u"]
+[ext_resource type="Resource" uid="uid://dqm4s7sg0pu6i" path="res://resources/barks/bark_likes_moons_guyus_2.tres" id="8_s8ty2"]
+[ext_resource type="Resource" uid="uid://bffo1tyhp681q" path="res://resources/barks/bark_likes_moons_guyus_3.tres" id="9_m4pir"]
+[ext_resource type="Resource" uid="uid://q72n3c0jbkjy" path="res://resources/barks/bark_likes_moons_gliece_1.tres" id="10_xc4bh"]
+[ext_resource type="Resource" uid="uid://c2s067dhq6s72" path="res://resources/barks/bark_likes_moons_gliece_2.tres" id="11_lbgbx"]
+[ext_resource type="Resource" uid="uid://da86f7hdwwt0y" path="res://resources/barks/bark_likes_moons_gliece_3.tres" id="12_jdmet"]
+[ext_resource type="Resource" uid="uid://w33575km4n53" path="res://resources/barks/bark_likes_moons_remi_1.tres" id="13_lbgbx"]
 
 [sub_resource type="Resource" id="Resource_nddi7"]
 script = ExtResource("2_hiv42")
@@ -27,5 +34,5 @@ reaction = 4
 emote = 29
 title = "Moon Gazing"
 description = "Likes moons."
-barks = Array[ExtResource("1_hiv42")]([ExtResource("2_jydop"), ExtResource("3_6la2n"), ExtResource("4_clsg8"), ExtResource("5_clsg8"), ExtResource("6_8jkbo")])
+barks = Array[ExtResource("1_hiv42")]([ExtResource("2_jydop"), ExtResource("3_6la2n"), ExtResource("4_clsg8"), ExtResource("5_clsg8"), ExtResource("6_8jkbo"), ExtResource("7_ayw4u"), ExtResource("8_s8ty2"), ExtResource("9_m4pir"), ExtResource("10_xc4bh"), ExtResource("11_lbgbx"), ExtResource("12_jdmet"), ExtResource("13_lbgbx")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

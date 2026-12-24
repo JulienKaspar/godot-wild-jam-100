@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://bh7garc3lcl4i"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_yifgp"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_65fe8"]
+
+[resource]
+script = ExtResource("1_yifgp")
+line = "Can you hook me up?"
+planet_name = "Rémi"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_akdgr"]
 [ext_resource type="Resource" uid="uid://16fqaq4cirr" path="res://resources/barks/bark_likes_rings_generic_1.tres" id="2_nyhad"]
 [ext_resource type="Resource" uid="uid://bwxujxutklycs" path="res://resources/barks/bark_likes_rings_generic_2.tres" id="3_tdygm"]
+[ext_resource type="Resource" uid="uid://yj6vqcdm3a84" path="res://resources/barks/bark_likes_rings_keplerette_1.tres" id="4_p8spa"]
+[ext_resource type="Resource" uid="uid://bwpm37p1cdm5u" path="res://resources/barks/bark_likes_rings_keplerette_2.tres" id="5_atw85"]
+[ext_resource type="Resource" uid="uid://dpxen4qmiscir" path="res://resources/barks/bark_likes_rings_keplerette_3.tres" id="6_7vbhr"]
+[ext_resource type="Resource" uid="uid://dd6x38putyuec" path="res://resources/barks/bark_likes_rings_keplerette_4.tres" id="7_s3auq"]
+[ext_resource type="Resource" uid="uid://bbolgk2c1ssek" path="res://resources/barks/bark_likes_rings_keplerette_5.tres" id="8_atw85"]
 
 [sub_resource type="Resource" id="Resource_3vpt3"]
 script = ExtResource("2_akdgr")
@@ -19,5 +24,5 @@ reaction = 4
 emote = 14
 title = "Oppulence"
 description = "Likes beautiful rings."
-barks = Array[ExtResource("1_akdgr")]([ExtResource("2_nyhad"), ExtResource("3_tdygm")])
+barks = Array[ExtResource("1_akdgr")]([ExtResource("2_nyhad"), ExtResource("3_tdygm"), ExtResource("4_p8spa"), ExtResource("5_atw85"), ExtResource("6_7vbhr"), ExtResource("7_s3auq"), ExtResource("8_atw85")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

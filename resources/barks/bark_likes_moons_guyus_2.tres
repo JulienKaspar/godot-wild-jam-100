@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://dqm4s7sg0pu6i"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_mmj0c"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_y3y33"]
+
+[resource]
+script = ExtResource("1_mmj0c")
+line = "They just raise my ocean, awww."
+planet_name = "Guyus"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

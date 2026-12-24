@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_6kaeb"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_naxlb"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_6kaeb"]
-[ext_resource type="Resource" uid="uid://b02myplx457xo" path="res://resources/barks/bark_hates_far_away_distance_to_sun_generic_1.tres" id="2_15m6n"]
-[ext_resource type="Resource" uid="uid://y7xx36vff3o2" path="res://resources/barks/bark_hates_far_away_distance_to_sun_generic_tiny_1.tres" id="3_kgjqr"]
+[ext_resource type="Resource" uid="uid://b02myplx457xo" path="res://resources/barks/bark_hates_far_away_distance_to_sun_generic_1.tres" id="2_kgjqr"]
+[ext_resource type="Resource" uid="uid://y7xx36vff3o2" path="res://resources/barks/bark_hates_far_away_distance_to_sun_generic_tiny_1.tres" id="3_ma70a"]
+[ext_resource type="Resource" uid="uid://4v6yhio0n8qh" path="res://resources/barks/bark_hates_far_away_distance_to_sun_corentin.tres" id="4_n6dgk"]
+[ext_resource type="Resource" uid="uid://dgoya61inscv" path="res://resources/barks/bark_hates_far_away_distance_to_sun_guyus.tres" id="5_ma70a"]
 
 [sub_resource type="Resource" id="Resource_s7hgn"]
 script = ExtResource("2_6kaeb")
@@ -22,5 +24,5 @@ emote = 22
 hidden_from_ui = true
 title = "Too Cold!"
 description = "Can't be far away from the sun."
-barks = Array[ExtResource("1_6kaeb")]([ExtResource("2_15m6n"), ExtResource("3_kgjqr")])
+barks = Array[ExtResource("1_6kaeb")]([ExtResource("2_kgjqr"), ExtResource("3_ma70a"), ExtResource("4_n6dgk"), ExtResource("5_ma70a")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

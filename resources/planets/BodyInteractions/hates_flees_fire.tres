@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_bybgv"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_sj4sw"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aqccm"]
-[ext_resource type="Resource" uid="uid://dgxe3vjys8vl1" path="res://resources/barks/bark_hates_flees_fire_generic_1.tres" id="2_l0ptf"]
-[ext_resource type="Resource" uid="uid://b650dhyjivph3" path="res://resources/barks/bark_hates_flees_fire_generic_tiny_1.tres" id="3_fmaif"]
+[ext_resource type="Resource" uid="uid://dgxe3vjys8vl1" path="res://resources/barks/bark_hates_flees_fire_generic_1.tres" id="2_dg2u4"]
 [ext_resource type="Resource" uid="uid://c0irhil62ampc" path="res://resources/barks/bark_hates_flees_fire_generic_2.tres" id="3_gik7u"]
 [ext_resource type="Resource" uid="uid://duox5n0uswrvv" path="res://resources/barks/bark_hates_flees_fire_generic_3.tres" id="4_dg2u4"]
+[ext_resource type="Resource" uid="uid://b650dhyjivph3" path="res://resources/barks/bark_hates_flees_fire_generic_tiny_1.tres" id="5_on3re"]
+[ext_resource type="Resource" uid="uid://ded5bjwaxu36y" path="res://resources/barks/bark_hates_flees_fire_guyus_1.tres" id="6_y3o3g"]
+[ext_resource type="Resource" uid="uid://drhrtpvy1v0h4" path="res://resources/barks/bark_hates_flees_fire_chamaeleontis_1.tres" id="7_u7n3d"]
+[ext_resource type="Resource" uid="uid://ckyqjb10x6ugi" path="res://resources/barks/bark_hates_flees_fire_chamaeleontis_2.tres" id="8_j1816"]
+[ext_resource type="Resource" uid="uid://brpo53brca167" path="res://resources/barks/bark_hates_flees_fire_keplerette_1.tres" id="9_j1816"]
+[ext_resource type="Resource" uid="uid://wv35kvk60s7k" path="res://resources/barks/bark_hates_flees_fire_keplerette_2.tres" id="10_m2ebc"]
+[ext_resource type="Resource" uid="uid://bahjqpo0gx6ti" path="res://resources/barks/bark_hates_flees_fire_keplerette_3.tres" id="11_m2ebc"]
 
 [sub_resource type="Resource" id="Resource_8bpli"]
 resource_local_to_scene = true
@@ -22,5 +28,5 @@ reaction = 3
 emote = 8
 title = "Pyrophobia"
 description = "Afraid of fire hazards."
-barks = Array[ExtResource("1_sj4sw")]([ExtResource("2_l0ptf"), ExtResource("3_gik7u"), ExtResource("4_dg2u4"), ExtResource("3_fmaif")])
+barks = Array[ExtResource("1_sj4sw")]([ExtResource("2_dg2u4"), ExtResource("3_gik7u"), ExtResource("4_dg2u4"), ExtResource("5_on3re"), ExtResource("6_y3o3g"), ExtResource("7_u7n3d"), ExtResource("8_j1816"), ExtResource("9_j1816"), ExtResource("10_m2ebc"), ExtResource("11_m2ebc")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

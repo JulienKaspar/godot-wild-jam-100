@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://doakpc40uvdfh"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_uin4u"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_u0v5v"]
+
+[resource]
+script = ExtResource("1_uin4u")
+line = "I have poor resistance to radiation."
+planet_name = "Sir Chamaeleontis"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

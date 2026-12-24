@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_2q2m2"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_8f3qg"]
-[ext_resource type="Resource" uid="uid://ci2edtr6jyo5c" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_1.tres" id="2_3nrlr"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_8f3qg"]
-[ext_resource type="Resource" uid="uid://c5l05c0ype7pd" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_2.tres" id="3_c38dm"]
-[ext_resource type="Resource" uid="uid://d3kknvivtof6x" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_tiny_1.tres" id="3_m6dod"]
-[ext_resource type="Resource" uid="uid://iqdb533731as" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_3.tres" id="4_c38dm"]
-[ext_resource type="Resource" uid="uid://bcrkuoyf7ufv" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_4.tres" id="5_krlln"]
-[ext_resource type="Resource" uid="uid://xs7lrkprvvgd" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_5.tres" id="6_16iid"]
+[ext_resource type="Resource" uid="uid://ci2edtr6jyo5c" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_1.tres" id="2_16iid"]
+[ext_resource type="Resource" uid="uid://c5l05c0ype7pd" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_2.tres" id="3_s3iea"]
+[ext_resource type="Resource" uid="uid://iqdb533731as" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_3.tres" id="4_kjg0h"]
+[ext_resource type="Resource" uid="uid://bcrkuoyf7ufv" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_4.tres" id="5_lflow"]
+[ext_resource type="Resource" uid="uid://xs7lrkprvvgd" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_5.tres" id="6_q23ct"]
+[ext_resource type="Resource" uid="uid://d3kknvivtof6x" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_tiny_1.tres" id="7_vp6w7"]
+[ext_resource type="Resource" uid="uid://cm3rjla5roj3v" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_kepletrette_1.tres" id="8_kjg0h"]
+[ext_resource type="Resource" uid="uid://bhkafnnlvvrse" path="res://resources/barks/bark_hates_close_distance_to_sun_generic_kepletrette_2.tres" id="9_lflow"]
 
 [sub_resource type="Resource" id="Resource_v0mym"]
 script = ExtResource("2_8f3qg")
@@ -24,5 +26,5 @@ emote = 25
 hidden_from_ui = true
 title = "Too Hot!"
 description = "Afraid of being to close to the sun."
-barks = Array[ExtResource("1_8f3qg")]([ExtResource("2_3nrlr"), ExtResource("3_c38dm"), ExtResource("4_c38dm"), ExtResource("5_krlln"), ExtResource("6_16iid"), ExtResource("3_m6dod")])
+barks = Array[ExtResource("1_8f3qg")]([ExtResource("2_16iid"), ExtResource("3_s3iea"), ExtResource("4_kjg0h"), ExtResource("5_lflow"), ExtResource("6_q23ct"), ExtResource("7_vp6w7"), ExtResource("8_kjg0h"), ExtResource("9_lflow")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

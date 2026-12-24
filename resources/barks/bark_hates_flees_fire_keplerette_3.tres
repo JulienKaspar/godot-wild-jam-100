@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://bahjqpo0gx6ti"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_wttoi"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_7ausn"]
+
+[resource]
+script = ExtResource("1_wttoi")
+line = "Some help please? The hot air is melting me!"
+planet_name = "Baroness Kepletrette"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_1xcqg"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_q6jph"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_1xcqg"]
+[ext_resource type="Resource" uid="uid://d2r3cdrqxdjnr" path="res://resources/barks/bark_likes_close_to_the_sun_corentin_1.tres" id="2_bbseh"]
+[ext_resource type="Resource" uid="uid://bea0tqy1lrl8u" path="res://resources/barks/bark_likes_close_to_the_sun_corentin_2.tres" id="3_ioij7"]
 
 [sub_resource type="Resource" id="Resource_aq4dj"]
 resource_local_to_scene = true
@@ -18,4 +20,5 @@ reaction = 4
 emote = 24
 title = "Hearth"
 description = "Likes being close to the sun."
+barks = Array[ExtResource("1_1xcqg")]([ExtResource("2_bbseh"), ExtResource("3_ioij7")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
