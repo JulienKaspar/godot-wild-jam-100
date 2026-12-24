@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_74ch8"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_74ch8"]
 [ext_resource type="Resource" uid="uid://cqvtdwd0jcav0" path="res://resources/barks/bark_likes_seeks_ice_planets_generic_1.tres" id="2_wcxvu"]
+[ext_resource type="Resource" uid="uid://buuxytxdpy7p7" path="res://resources/barks/bark_likes_seeks_ice_planets_generic_2.tres" id="3_j4wb2"]
 
 [sub_resource type="Resource" id="Resource_jo3a0"]
 script = ExtResource("2_74ch8")
@@ -18,5 +19,5 @@ reaction = 4
 emote = 7
 title = "So Cool!"
 description = "Likes and seeks ice."
-barks = Array[ExtResource("1_74ch8")]([ExtResource("2_wcxvu")])
+barks = Array[ExtResource("1_74ch8")]([ExtResource("2_wcxvu"), ExtResource("3_j4wb2")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

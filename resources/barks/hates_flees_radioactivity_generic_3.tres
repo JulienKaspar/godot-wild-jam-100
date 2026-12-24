@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://c42pox1px7ibp"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_0ehor"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_j4h5u"]
+
+[resource]
+script = ExtResource("1_0ehor")
+line = "I just saw someone else I need to talk to!"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

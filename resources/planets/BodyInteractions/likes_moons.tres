@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_6ab64"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_hiv42"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_hiv42"]
+[ext_resource type="Resource" uid="uid://bnmbun3s63e28" path="res://resources/barks/bark_likes_moons_generic_1.tres" id="2_jydop"]
+[ext_resource type="Resource" uid="uid://ckbmiehokkhff" path="res://resources/barks/bark_likes_moons_generic_2.tres" id="3_6la2n"]
+[ext_resource type="Resource" uid="uid://bw6qp1lo3ieab" path="res://resources/barks/bark_likes_moons_generic_3.tres" id="4_clsg8"]
+[ext_resource type="Resource" uid="uid://bym7aadis4eam" path="res://resources/barks/bark_likes_moons_generic_tiny_1.tres" id="5_clsg8"]
+[ext_resource type="Resource" uid="uid://d10ssm038ak14" path="res://resources/barks/bark_likes_moons_generic_tiny_2.tres" id="6_8jkbo"]
 
 [sub_resource type="Resource" id="Resource_nddi7"]
 script = ExtResource("2_hiv42")
@@ -22,4 +27,5 @@ reaction = 4
 emote = 29
 title = "Moon Gazing"
 description = "Likes moons."
+barks = Array[ExtResource("1_hiv42")]([ExtResource("2_jydop"), ExtResource("3_6la2n"), ExtResource("4_clsg8"), ExtResource("5_clsg8"), ExtResource("6_8jkbo")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

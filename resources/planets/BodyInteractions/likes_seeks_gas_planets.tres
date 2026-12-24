@@ -18,6 +18,6 @@ strength = 3.0
 reaction = 4
 emote = 27
 title = "Firestarter"
-description = "Seeks gas planets."
+description = "Chases after gas planets."
 barks = Array[ExtResource("1_8lghh")]([ExtResource("2_1swtu"), ExtResource("3_285gu")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

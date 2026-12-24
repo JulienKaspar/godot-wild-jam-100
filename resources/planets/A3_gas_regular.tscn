@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://brb7uqlrpp7kp" path="res://resources/planets/BodyInteractions/likes_rings.tres" id="3_wy71m"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="4_fay5e"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="5_ejylt"]
-[ext_resource type="Resource" uid="uid://c3ho0oltmsk7s" path="res://resources/planets/BodyInteractions/hate_barren_planets.tres" id="5_wy71m"]
+[ext_resource type="Resource" uid="uid://c3ho0oltmsk7s" path="res://resources/planets/BodyInteractions/hates_barren_planets.tres" id="5_wy71m"]
 
 [sub_resource type="Gradient" id="Gradient_henri"]
 offsets = PackedFloat32Array(0, 0.8, 1)

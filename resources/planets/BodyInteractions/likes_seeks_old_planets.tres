@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_b0mru"]
 [ext_resource type="Resource" uid="uid://bqwnf6vubey8w" path="res://resources/barks/bark_likes_seeks_old_planets_generic_1.tres" id="2_n1mv8"]
 [ext_resource type="Resource" uid="uid://bbu38vidrdrbh" path="res://resources/barks/bark_likes_seeks_old_planets_generic_tiny.tres" id="3_06nfy"]
+[ext_resource type="Resource" uid="uid://buf5y4ti3jtbv" path="res://resources/barks/bark_likes_seeks_old_planets_generic_2.tres" id="3_l877r"]
+[ext_resource type="Resource" uid="uid://ck454kljpxb6y" path="res://resources/barks/bark_likes_seeks_old_planets_generic_3.tres" id="4_syxxg"]
 
 [sub_resource type="Resource" id="Resource_22hta"]
 script = ExtResource("2_b0mru")
@@ -18,6 +20,6 @@ strength = 3.0
 reaction = 4
 emote = 20
 title = "Role Models"
-description = "Seeks old planets."
-barks = Array[ExtResource("1_d6jfc")]([ExtResource("2_n1mv8"), ExtResource("3_06nfy")])
+description = "Seeks out older company"
+barks = Array[ExtResource("1_d6jfc")]([ExtResource("2_n1mv8"), ExtResource("3_l877r"), ExtResource("4_syxxg"), ExtResource("3_06nfy")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

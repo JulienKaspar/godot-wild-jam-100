@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_xk8vj"]
 [ext_resource type="Resource" uid="uid://bp5lu13sx08o1" path="res://resources/barks/hates_flees_radioactivity_generic_1.tres" id="2_nyhaq"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_xk8vj"]
+[ext_resource type="Resource" uid="uid://gwrimej0bu25" path="res://resources/barks/hates_flees_radioactivity_generic_2.tres" id="3_bjdfi"]
+[ext_resource type="Resource" uid="uid://c42pox1px7ibp" path="res://resources/barks/hates_flees_radioactivity_generic_3.tres" id="4_xlvxd"]
 
 [sub_resource type="Resource" id="Resource_mvw6r"]
 script = ExtResource("2_xk8vj")
@@ -18,6 +20,6 @@ distance = null
 reaction = 3
 emote = 18
 title = "Such Weirdos!"
-description = "Hates beign around radioactivity."
-barks = Array[ExtResource("1_xk8vj")]([ExtResource("2_nyhaq")])
+description = "Avoid exposure to radiation."
+barks = Array[ExtResource("1_xk8vj")]([ExtResource("2_nyhaq"), ExtResource("3_bjdfi"), ExtResource("4_xlvxd")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

@@ -37,19 +37,19 @@ texture_scale = 50.0
 scale = Vector2(2.326416, 2.326416)
 
 [node name="Atmospheres" parent="BodyParts" index="0" unique_id=1429480509]
-modulate = Color(1, 1, 1, 0.6977402)
-scale = Vector2(0.47736725, 0.47736725)
+modulate = Color(1, 1, 1, 0.60023034)
+scale = Vector2(0.4500645, 0.4500645)
 animation = &"atmosphere_sun"
-frame_progress = 0.048605144
+frame_progress = 0.37888008
 
 [node name="Body" parent="BodyParts" index="1" unique_id=337055998]
 material = SubResource("ShaderMaterial_e5g6p")
 animation = &"sun_neutral"
-frame_progress = 0.28189033
+frame_progress = 0.5456591
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"sun_neutral"
-frame_progress = 0.05002783
+frame_progress = 0.69338125
 
 [node name="Emotes" parent="BodyParts/EmotesPivot" parent_id_path=PackedInt32Array(91464269) index="0" unique_id=1009490546]
 visible = true

@@ -13,7 +13,6 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 
 [node name="Tess" unique_id=1609519883 instance=ExtResource("1_r58ei")]
 visibility_layer = 1
-color_tint = Color(0.66999996, 1, 0.8955, 1)
 body_type = 300
 face_type = 2
 atmosphere_type = 4
@@ -26,22 +25,19 @@ light_color = Color(0.83, 0.65072, 0.5312, 1)
 [node name="CelestialLight" parent="." index="0" unique_id=1315607134]
 color = Color(0.83, 0.65072, 0.5312, 1)
 
-[node name="DragHighlight" parent="." index="1" unique_id=909347490]
-visible = false
-
 [node name="OrbitLine" parent="." index="3" unique_id=686229439]
 gradient = SubResource("Gradient_josephine")
 
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.24922802, 0.24922802)
 animation = &"atmosphere_fire"
-frame_progress = 0.5540536
+frame_progress = 0.6475677
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 modulate = Color(0.66999996, 1, 0.8955, 1)
 animation = &"fire_body_tiny_neutral"
-frame_progress = 0.5524194
+frame_progress = 0.6459337
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"bubu_neutral"
-frame_progress = 0.6695335
+frame_progress = 0.5258597

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://duox5n0uswrvv"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_3qfes"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_rrn4t"]
+
+[resource]
+script = ExtResource("1_3qfes")
+line = "That heatbag is getting too close for comfort. "
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"

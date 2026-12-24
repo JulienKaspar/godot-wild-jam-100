@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_agcv4"]
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_dwed8"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_dwed8"]
+[ext_resource type="Resource" uid="uid://chc5mg3hmkbyb" path="res://resources/barks/bark_likes_far_distance_to_sun_generic_1.tres" id="2_veukr"]
+[ext_resource type="Resource" uid="uid://cwmu0mwh8s75m" path="res://resources/barks/bark_likes_far_distance_to_sun_generic_2.tres" id="3_dikxc"]
+[ext_resource type="Resource" uid="uid://cqd4tuetxg2cp" path="res://resources/barks/bark_likes_far_distance_to_sun_generic_tiny_1.tres" id="4_dikxc"]
 
 [sub_resource type="Resource" id="Resource_3vpt3"]
 script = ExtResource("2_dwed8")
@@ -19,4 +22,5 @@ reaction = 4
 emote = 23
 title = "Drawn to Darkness"
 description = "Likes a distant orbit to the sun."
+barks = Array[ExtResource("1_dwed8")]([ExtResource("2_veukr"), ExtResource("3_dikxc"), ExtResource("4_dikxc")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

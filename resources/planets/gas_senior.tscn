@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://dw2uhg4x12vcv" path="res://resources/planets/BodyInteractions/likes_seeks_babies.tres" id="3_7totb"]
 [ext_resource type="Resource" uid="uid://bv5xn032bjfk5" path="res://resources/planets/BodyInteractions/likes_old_planets.tres" id="4_wfu58"]
 [ext_resource type="Resource" uid="uid://cc2u5b74q3jvq" path="res://resources/planets/BodyInteractions/hates_flees_fire.tres" id="5_1l07h"]
-[ext_resource type="Resource" uid="uid://c3ho0oltmsk7s" path="res://resources/planets/BodyInteractions/hate_barren_planets.tres" id="7_7totb"]
+[ext_resource type="Resource" uid="uid://c3ho0oltmsk7s" path="res://resources/planets/BodyInteractions/hates_barren_planets.tres" id="7_7totb"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="7_ev4al"]
 
 [sub_resource type="Gradient" id="Gradient_henri"]

@@ -16,6 +16,6 @@ strength = 3.0
 reaction = 4
 emote = 17
 title = "Lonely"
-description = "Generally likes being around everyone."
+description = "Desperate for company"
 barks = Array[ExtResource("1_7jg7m")]([ExtResource("2_o2q3m")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"

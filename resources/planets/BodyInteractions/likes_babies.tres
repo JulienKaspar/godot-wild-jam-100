@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_ew1xi"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_jkdee"]
+[ext_resource type="Resource" uid="uid://bsv11cu4wbahx" path="res://resources/barks/bark_likes_babies_generic_1.tres" id="2_coi4h"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_ew1xi"]
+[ext_resource type="Resource" uid="uid://borehyjws2k5o" path="res://resources/barks/bark_likes_babies_generic_2.tres" id="3_2bix7"]
 
 [sub_resource type="Resource" id="Resource_5547o"]
 script = ExtResource("2_ew1xi")
@@ -17,4 +19,5 @@ reaction = 4
 emote = 4
 title = "So Cute!"
 description = "Loves babies!"
+barks = Array[ExtResource("1_ew1xi")]([ExtResource("2_coi4h"), ExtResource("3_2bix7")])
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
