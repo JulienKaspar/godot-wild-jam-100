@@ -273,8 +273,9 @@ func on_interaction_triggered(interaction: BodyInteraction):
 		var specific_barks: Array[Bark]
 		var generic_barks: Array[Bark]
 		for bark in interaction.barks:
-			if bark.planet_name == name:
-				specific_barks.append(bark)
+			if bark.planet_name and not bark.planet_name.is_empty():
+				if bark.planet_name == name:
+					specific_barks.append(bark)
 				continue
 			if bark.trait_any:
 				for bark_trait: BodyTraits in bark.trait_any:
