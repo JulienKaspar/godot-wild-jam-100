@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlhfawdgxom4a"
-path="res://.godot/imported/bubu_attack_0003.png-62ffefeb6af38caf1fce5132ff129d58.ctex"
+uid="uid://bfqaic5u1cxgd"
+path="res://.godot/imported/hugo_kerfuffling_0002.png-b67f8a10198b5ffd3b353d9dbd0c3564.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/celestial_bodies/animations/faces/bubu_attack/bubu_attack_0003.png"
-dest_files=["res://.godot/imported/bubu_attack_0003.png-62ffefeb6af38caf1fce5132ff129d58.ctex"]
+source_file="res://assets/celestial_bodies/animations/faces/hugo_kerfuffling/hugo_kerfuffling_0002.png"
+dest_files=["res://.godot/imported/hugo_kerfuffling_0002.png-b67f8a10198b5ffd3b353d9dbd0c3564.ctex"]
 
 [params]
 
