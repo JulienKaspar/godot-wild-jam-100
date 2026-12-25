@@ -149,6 +149,8 @@ var current_bark: String:
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
+@export var corentin_bully_interaction: BodyInteraction
+@export var zaza_bully_interaction: BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -241,9 +243,15 @@ func _ready() -> void:
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
-
+	
+	# Add some inherent BodyInteractions
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
+	var body_type_string: String = BodyTypes.find_key(body_type)
+	if body_type_string.contains("WATER") or body_type_string.contains("GAS") or body_type_string.contains("ICE") or body_type_string.contains("RADIOACTIVE"):
+		interactions.append(corentin_bully_interaction)
+	if body_type_string.contains("ADULT") or body_type_string.contains("SENIOR"):
+		interactions.append(zaza_bully_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!

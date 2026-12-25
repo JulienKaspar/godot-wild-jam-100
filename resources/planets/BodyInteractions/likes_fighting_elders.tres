@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://cnr6fw1oh06sf"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_3a5vg"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_fll7w"]
+[ext_resource type="Resource" uid="uid://brhn3hvtn8rbr" path="res://resources/barks/bark_likes_fighting_elders_zaza_1.tres" id="2_imamg"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="3_imamg"]
+
+[sub_resource type="Resource" id="Resource_42qjg"]
+script = ExtResource("3_imamg")
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[sub_resource type="Resource" id="Resource_rbf6d"]
+script = ExtResource("3_imamg")
+size = 3
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("2_fll7w")
+trait_any = Array[ExtResource("3_imamg")]([SubResource("Resource_42qjg"), SubResource("Resource_rbf6d")])
+strength = 3.0
+distance = 80.0
+collision = true
+bounce_percent = 1.0
+reaction = 5
+emote = 33
+title = "Temper Tantrum!"
+description = "Bullies adults and elders."
+barks = Array[ExtResource("1_3a5vg")]([ExtResource("2_imamg")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

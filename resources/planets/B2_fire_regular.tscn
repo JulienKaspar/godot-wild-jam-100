@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c76mbq0t7m5ei" path="res://source/entities/celestial_body/celestial_body.tscn" id="1_bpr3v"]
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="2_okbdl"]
 [ext_resource type="Resource" uid="uid://bvi7od840y2ud" path="res://resources/planets/BodyInteractions/likes_close_to_sun.tres" id="3_s3c4f"]
+[ext_resource type="Resource" uid="uid://bd2weq6tukngd" path="res://resources/planets/BodyInteractions/likes_fighting_others.tres" id="4_bpr3v"]
 [ext_resource type="PackedScene" uid="uid://b54b1xv1kjp4s" path="res://source/entities/moon/moon.tscn" id="6_8w0fj"]
 [ext_resource type="Resource" uid="uid://bdep0m8uv5pyf" path="res://resources/planets/BodyInteractions/hates_flees_radioactivity.tres" id="6_etbct"]
 [ext_resource type="Resource" uid="uid://kvp23bvokm51" path="res://resources/planets/BodyInteractions/hates_far_away_distance_to_sun.tres" id="8_okbdl"]
@@ -15,7 +16,7 @@ colors = PackedColorArray(0.92, 0.29639336, 0.15640002, 1, 0.55, 0.068658344, 0.
 body_type = 3
 face_type = 3
 atmosphere_type = 4
-interactions = Array[ExtResource("2_okbdl")]([ExtResource("3_s3c4f"), ExtResource("6_etbct"), ExtResource("8_okbdl")])
+interactions = Array[ExtResource("2_okbdl")]([ExtResource("3_s3c4f"), ExtResource("4_bpr3v"), ExtResource("6_etbct"), ExtResource("8_okbdl")])
 lore = "Just gotta be close to the star of the event."
 atmosphere_scale = 1.3159999999999998
 spawning_distance = 500.0
@@ -30,15 +31,15 @@ gradient = SubResource("Gradient_josephine")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.331632, 0.331632)
 animation = &"atmosphere_fire"
-frame_progress = 0.8526612
+frame_progress = 0.15654121
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"fire_body_adult_neutral"
-frame_progress = 0.3246363
+frame_progress = 0.6285175
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"hugo_neutral"
-frame_progress = 0.447872
+frame_progress = 0.27149624
 
 [node name="Moon" parent="Moons" parent_id_path=PackedInt32Array(838857290) index="0" unique_id=454407711 instance=ExtResource("6_8w0fj")]
 size = 0.175
