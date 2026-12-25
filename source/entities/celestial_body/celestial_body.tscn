@@ -171,7 +171,7 @@ position = Vector2(-1.0000001, 1.0000001)
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("6_5a4we")
 animation = &"atmosphere_water"
-frame_progress = 0.7456327
+frame_progress = 0.52634573
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/atmospheres"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -183,7 +183,7 @@ material = SubResource("ShaderMaterial_43lyl")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_body_adult_neutral"
-frame_progress = 0.94251955
+frame_progress = 0.4792306
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -199,7 +199,7 @@ material = ExtResource("13_m2wam")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.16300179
+frame_progress = 0.69788116
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -215,6 +215,17 @@ animation = &"pink_ring"
 frame_progress = 0.0501138
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/rings"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Kerfuffle" type="AnimatedSprite2D" parent="BodyParts" unique_id=438518534]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.72464263, 0.7246426, 0.7246426, 1)
+scale = Vector2(0.49475104, 0.49475104)
+sprite_frames = SubResource("SpriteFrames_s6h5l")
+animation = &"kerfuffle_fx_1"
+script = ExtResource("4_5glci")
+frames_folder = "res://assets/handdrawn_fx/kerfuffles"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="EmotesPivot" type="Node2D" parent="BodyParts" unique_id=91464269]
@@ -242,17 +253,6 @@ animation = &"slap_anim"
 frame_progress = 0.35498297
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/sun_specials"
-metadata/_custom_type_script = "uid://xgf8acx1rhak"
-
-[node name="Kerfuffle" type="AnimatedSprite2D" parent="BodyParts" unique_id=438518534]
-unique_name_in_owner = true
-visible = false
-modulate = Color(0.72464263, 0.7246426, 0.7246426, 1)
-scale = Vector2(0.49475104, 0.49475104)
-sprite_frames = SubResource("SpriteFrames_s6h5l")
-animation = &"kerfuffle_fx_1"
-script = ExtResource("4_5glci")
-frames_folder = "res://assets/handdrawn_fx/kerfuffles"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MoodMaxed" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
