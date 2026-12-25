@@ -5,7 +5,9 @@
 [ext_resource type="Resource" uid="uid://c3o1fis0nxh53" path="res://resources/planets/BodyInteractions/sun_gravity.tres" id="2_isgb7"]
 [ext_resource type="SpriteFrames" uid="uid://c1ju1bcknwm06" path="res://resources/planets/animations/body_sprite_frames.tres" id="3_boabu"]
 [ext_resource type="Texture2D" uid="uid://dl8c301ha36q4" path="res://assets/lighting/PointGradient.tres" id="3_eujp8"]
+[ext_resource type="Resource" uid="uid://ci4bdh3qy3lsj" path="res://resources/planets/BodyInteractions/gets_fought_by_corentin.tres" id="3_uhmfg"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="4_5glci"]
+[ext_resource type="Resource" uid="uid://dwk85fg0ce1al" path="res://resources/planets/BodyInteractions/gets_fought_by_zaza.tres" id="4_f1hnw"]
 [ext_resource type="Texture2D" uid="uid://d05b04scju8jl" path="res://assets/celestial_bodies/animations/atmospheres/atmosphere_sun/atmosphere_sun_0000.png" id="4_h7pn5"]
 [ext_resource type="Texture2D" uid="uid://dfcm5hwu0nuhu" path="res://assets/ui/trail.png" id="4_wm8xj"]
 [ext_resource type="SpriteFrames" uid="uid://ois8uqawlji7" path="res://resources/planets/animations/atmospheres_sprite_frames.tres" id="6_5a4we"]
@@ -126,6 +128,8 @@ script = ExtResource("1_ao8w3")
 atmosphere_type = 6
 initial_velocity = Vector2(3, 0)
 sun_interaction = ExtResource("2_isgb7")
+corentin_bully_interaction = ExtResource("3_uhmfg")
+zaza_bully_interaction = ExtResource("4_f1hnw")
 light_radius = 7.0
 light_color = Color(0.834375, 0.834375, 0.834375, 1)
 metadata/_custom_type_script = "uid://b8c3j8mx8lql"
@@ -171,7 +175,7 @@ position = Vector2(-1.0000001, 1.0000001)
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("6_5a4we")
 animation = &"atmosphere_water"
-frame_progress = 0.7456327
+frame_progress = 0.45462373
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/atmospheres"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -183,7 +187,7 @@ material = SubResource("ShaderMaterial_43lyl")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("3_boabu")
 animation = &"water_body_adult_neutral"
-frame_progress = 0.94251955
+frame_progress = 0.79299456
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/bodies"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -199,7 +203,7 @@ material = ExtResource("13_m2wam")
 scale = Vector2(0.252, 0.252)
 sprite_frames = ExtResource("12_5a4we")
 animation = &"jules_neutral"
-frame_progress = 0.16300179
+frame_progress = 0.2761676
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/celestial_bodies/animations/faces"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -227,7 +231,7 @@ visible = false
 position = Vector2(5.000002, -51)
 scale = Vector2(0.53239584, 0.53239584)
 sprite_frames = ExtResource("9_fgwbo")
-animation = &"sun_is_good"
+animation = &"fight"
 script = ExtResource("4_5glci")
 frames_folder = "res://assets/handdrawn_fx/emotes"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"

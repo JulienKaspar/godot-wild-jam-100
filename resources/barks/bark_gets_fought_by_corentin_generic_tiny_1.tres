@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Bark" format=3 uid="uid://bkp2gu6ryp6pk"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_gkatk"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_73x3t"]
+
+[sub_resource type="Resource" id="Resource_qtpn0"]
+script = ExtResource("2_73x3t")
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("1_gkatk")
+trait_any = Array[ExtResource("2_73x3t")]([SubResource("Resource_qtpn0")])
+planet_name = "Ow ow ow! Corentin stop!"
+metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
