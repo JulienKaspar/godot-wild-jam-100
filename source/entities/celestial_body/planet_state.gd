@@ -49,7 +49,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
 }
 ## Received every game tick but processed only once per frame for performance reasons
-var received_interactions : Array[BodyInteraction]
+var received_interactions : Array[ReceivedInteractions]
 
 var interaction_countdown := 2.0
 var active_interaction: BodyInteraction:
@@ -71,7 +71,7 @@ var sun_mood_countdown := 2.0
 var _sun_face := ""
 
 ## Careful! Received every tick.
-func receive_body_interaction(interaction: BodyInteraction):
+func receive_body_interaction(interaction: ReceivedInteractions):
 	received_interactions.append(interaction)
 
 
@@ -201,13 +201,13 @@ func _handle_reactions_by_priority():
 	received_interactions.clear()
 
 
-func filter_interactions_by_reaction(interactions: Array[BodyInteraction], reaction_type: Reactions) -> Array[BodyInteraction]:
+func filter_interactions_by_reaction(interactions: Array[ReceivedInteractions], reaction_type: Reactions) -> Array[BodyInteraction]:
 	var ret: Array[BodyInteraction] = []
 	for interaction in interactions:
-		if not interaction.reaction:
+		if not interaction.body_interaction.reaction:
 			continue
-		if interaction.reaction == reaction_type:
-			ret.append(interaction)
+		if interaction.body_interaction.reaction == reaction_type:
+			ret.append(interaction.body_interaction)
 	return ret
 
 func _reset_reaction():
@@ -264,3 +264,14 @@ func _reaction_with_emote(interaction: BodyInteraction):
 
 func _is_sun() -> bool:
 	return planet.body_type == CelestialBody.BodyTypes.SUN
+
+
+class ReceivedInteractions:
+	var body_interaction: BodyInteraction
+	var body_a: CelestialBody
+	var body_b: CelestialBody
+	
+	func _init(_body_interaction: BodyInteraction, _body_a: CelestialBody, _body_b: CelestialBody) -> void:
+		body_interaction = _body_interaction
+		body_a = _body_a
+		body_b = _body_b

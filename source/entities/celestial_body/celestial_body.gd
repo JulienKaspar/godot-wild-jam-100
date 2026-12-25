@@ -414,7 +414,12 @@ func explode():
 ## Passes the relevent information on.
 func interaction_found(body_a:CelestialBody, body_b:CelestialBody, interaction: BodyInteraction) -> void:
 	if interaction.reaction:
-		state.receive_body_interaction(interaction)
+		var received_interaction := PlanetState.ReceivedInteractions.new(
+			interaction,
+			body_a,
+			body_b
+		)
+		state.receive_body_interaction(received_interaction)
 	if interaction.reaction == PlanetState.Reactions.KERFUFFLING:
 		body_a._body_parts.kerfuffle_contact()
 		body_b._body_parts.kerfuffle_contact()
