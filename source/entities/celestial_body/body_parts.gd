@@ -8,7 +8,6 @@ enum EmoteTypes {
 	NONE = 0,
 	EXCLAMATION = 1,
 	DARKNESS = 2,
-	FIGHT = 3, 
 	BABIES_ARE_CUTE = 4,
 	BABIES_ARE_THE_DEVIL = 5,
 	COLD_IS_BAD = 6,
@@ -37,6 +36,8 @@ enum EmoteTypes {
 	MOON_LOVER = 29,
 	LIKE_UNKNOWN = 30,
 	DISLIKE_UNKNOWN = 31,
+	FIGHT = 32,
+	FIGHTS_ARE_EPIC = 33,
 }
 
 # Reference variables
