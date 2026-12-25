@@ -10,6 +10,7 @@ metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
 [resource]
 script = ExtResource("1_gkatk")
+line = "Ow ow ow! Corenting stop it!"
 trait_any = Array[ExtResource("2_73x3t")]([SubResource("Resource_qtpn0")])
 planet_name = "Ow ow ow! Corentin stop!"
 metadata/_custom_type_script = "uid://bsn2k0w8x6f1f"
