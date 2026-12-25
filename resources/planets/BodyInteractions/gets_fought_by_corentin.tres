@@ -7,8 +7,15 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="5_juinp"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="6_58qgw"]
 
+[sub_resource type="Resource" id="Resource_d8aa7"]
+script = ExtResource("6_58qgw")
+planet_type = 6
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
 [resource]
 script = ExtResource("5_juinp")
+trait_all = Array[ExtResource("6_58qgw")]([SubResource("Resource_d8aa7")])
 planet_name = "Corentin"
 strength = 0.0
 distance = 80.0

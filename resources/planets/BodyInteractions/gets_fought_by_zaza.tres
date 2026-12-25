@@ -6,8 +6,15 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="4_64ox7"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="5_c0740"]
 
+[sub_resource type="Resource" id="Resource_thc5x"]
+script = ExtResource("5_c0740")
+planet_type = 3
+size = 2
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
 [resource]
 script = ExtResource("4_64ox7")
+trait_all = Array[ExtResource("5_c0740")]([SubResource("Resource_thc5x")])
 planet_name = "Zaza"
 strength = 0.0
 distance = 80.0
