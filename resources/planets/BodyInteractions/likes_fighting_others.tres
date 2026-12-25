@@ -4,11 +4,6 @@
 [ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="1_k7qex"]
 [ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="2_aa5r3"]
 
-[sub_resource type="Resource" id="Resource_k7qex"]
-script = ExtResource("2_aa5r3")
-planet_type = 1
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
 [sub_resource type="Resource" id="Resource_aa5r3"]
 script = ExtResource("2_aa5r3")
 planet_type = 2
@@ -24,31 +19,20 @@ script = ExtResource("2_aa5r3")
 planet_type = 4
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_tksvx"]
-script = ExtResource("2_aa5r3")
-planet_type = 6
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
 [sub_resource type="Resource" id="Resource_0ofum"]
 script = ExtResource("2_aa5r3")
 planet_type = 7
 metadata/_custom_type_script = "uid://hx5ncr5xitjh"
 
-[sub_resource type="Resource" id="Resource_l8ind"]
-script = ExtResource("2_aa5r3")
-planet_type = 9
-metadata/_custom_type_script = "uid://hx5ncr5xitjh"
-
 [resource]
 script = ExtResource("1_k7qex")
-trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_k7qex"), SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_tksvx"), SubResource("Resource_0ofum"), SubResource("Resource_l8ind")])
-strength = 20.0
-distance = 100.0
+trait_any = Array[ExtResource("2_aa5r3")]([SubResource("Resource_aa5r3"), SubResource("Resource_knyw2"), SubResource("Resource_nbfx4"), SubResource("Resource_0ofum")])
+strength = 3.0
+distance = 80.0
 collision = true
-bounce_percent = 0.3
-collision_distance_percent = 0.5
+bounce_percent = 1.0
 reaction = 5
 emote = 3
-title = "Short Fuse"
-description = "Gets a kick from picking fights."
+title = "Bully!"
+description = "Bullies planets that aren't barren or fire."
 metadata/_custom_type_script = "uid://cr2klyvwguep0"
