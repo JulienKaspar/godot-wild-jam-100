@@ -151,6 +151,7 @@ var current_bark: String:
 @export var sun_interaction : BodyInteraction
 @export var corentin_bully_interaction: BodyInteraction
 @export var zaza_bully_interaction: BodyInteraction
+@export var slapped_by_sun_reaction: BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -411,6 +412,8 @@ func _update_orbit_and_position(delta: float) -> void:
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
 	Game.level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
+	# Trigger sun slapped reaction
+	planet.interaction_found(planet, Game.level.sun, slapped_by_sun_reaction)
 
 func explode():
 	Audio.play_emote(Audio.EMOTE_SOUNDS.SUN_EXPLODE, global_position)

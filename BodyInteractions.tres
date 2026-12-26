@@ -21,6 +21,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://bd2weq6tukngd": &"likes_fighting_others",
 &"uid://bdep0m8uv5pyf": &"hates_flees_radioactivity",
 &"uid://beene6hy8vdrd": &"likes_moons",
+&"uid://bepy2jq7p3tb6": &"slapped_by_sun",
 &"uid://bguxr4ooj4tix": &"likes_seeks_hospitable",
 &"uid://bjsnnq4p4kqug": &"likes_seeks_moons",
 &"uid://brb7uqlrpp7kp": &"likes_rings",
@@ -83,5 +84,6 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"likes_seeks_moons": &"uid://bjsnnq4p4kqug",
 &"likes_seeks_old_planets": &"uid://5aooim1ud67x",
 &"likes_seeks_radioactive": &"uid://b1140bjeqwmkl",
+&"slapped_by_sun": &"uid://bepy2jq7p3tb6",
 &"sun_gravity": &"uid://c3o1fis0nxh53"
 })

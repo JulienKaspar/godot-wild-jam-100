@@ -32,11 +32,13 @@ enum Reactions {
 	KERFUFFLING = 5,
 	KERFUFFLED = 6,
 	SUN_SLAP = 22,
+	SLAPPED = 23,
 }
 const reaction_priority = [
 	Reactions.SUN_SLAP, 
-	Reactions.KERFUFFLING, 
+	Reactions.SLAPPED,
 	Reactions.KERFUFFLED, 
+	Reactions.KERFUFFLING, 
 	Reactions.AGGRAVATED, 
 	Reactions.JOLLIFIED
 ]
@@ -47,6 +49,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.KERFUFFLED	: _trigger_one_off_bad,
 	Reactions.JOLLIFIED 	: _trigger_one_off_good,
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
+	Reactions.SLAPPED		: _trigger_one_off_bad,
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interactions : Array[BodyInteraction]

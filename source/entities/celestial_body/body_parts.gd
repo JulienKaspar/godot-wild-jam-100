@@ -150,6 +150,10 @@ func play_animation(animation_name: String, _animation_priority = 0) -> void:
 		return
 	current_animation_priority = _animation_priority
 	
+	# This special reaction can be easily overruled if it is not allowed to finish
+	if face.animation.contains("slapped") and face.is_playing():
+		return
+	
 	if body_prefix:
 		await _play_if_exists(body, body_prefix + "_" + animation_name)
 	if face_prefix:
