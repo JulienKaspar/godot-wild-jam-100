@@ -54,6 +54,7 @@ self_register_physics = true
 unique_name_in_owner = true
 visibility_layer = 5
 z_index = 25
+y_sort_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=421814679]
 
