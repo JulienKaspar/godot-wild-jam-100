@@ -11,7 +11,9 @@
 [ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="5_q8285"]
 [ext_resource type="Texture2D" uid="uid://bdoa72pt80r8e" path="res://assets/ui/help_screen/orbital_controls_neutral.png" id="6_p4y3w"]
 [ext_resource type="Texture2D" uid="uid://chna0etapuqd6" path="res://assets/ui/help_screen/orbital_controls_active.png" id="7_ghjff"]
+[ext_resource type="Texture2D" uid="uid://cgo1oto8iukey" path="res://assets/ui/help_screen/how_to_party_hovered.png" id="10_erkq7"]
 [ext_resource type="Texture2D" uid="uid://oo63gbhnumqw" path="res://assets/ui/help_screen/close_button_hovered.png" id="10_jda15"]
+[ext_resource type="Texture2D" uid="uid://bcev3ksr42r4d" path="res://assets/ui/help_screen/orbital_controls_hovered.png" id="13_etadr"]
 [ext_resource type="Texture2D" uid="uid://bgjqib7t40t55" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0000.png" id="13_krsho"]
 [ext_resource type="Texture2D" uid="uid://bcakjamfs4ir4" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0002.png" id="14_k28wu"]
 [ext_resource type="Texture2D" uid="uid://dsykueumen234" path="res://assets/ui/help_screen/orbital_controls_animations/orbital_controls_animation_0003.png" id="15_erkq7"]
@@ -122,6 +124,7 @@ button_pressed = true
 button_group = ExtResource("3_cq44w")
 texture_normal = ExtResource("3_a2n8y")
 texture_pressed = ExtResource("4_cq44w")
+texture_hover = ExtResource("10_erkq7")
 ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("5_q8285")
@@ -141,6 +144,7 @@ button_mask = 3
 button_group = ExtResource("3_cq44w")
 texture_normal = ExtResource("6_p4y3w")
 texture_pressed = ExtResource("7_ghjff")
+texture_hover = ExtResource("13_etadr")
 ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("5_q8285")
