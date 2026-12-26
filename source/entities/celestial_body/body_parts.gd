@@ -192,7 +192,6 @@ func play_kerfuffle_smoke() -> void:
 
 	kerfuffle.show()
 	kerfuffle.play(kerfuffle_animations.pick_random())
-	kerfuffle.rotation = randf_range(-PI, PI)
 	kerfuffle.flip_h = bool(randi_range(0, 1))
 
 func play_emote(animation_name: String) -> void:
