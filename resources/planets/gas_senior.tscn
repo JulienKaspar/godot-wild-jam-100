@@ -34,11 +34,11 @@ frame_progress = 0.5595715
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"gas_body_senior_neutral"
-frame_progress = 0.55608875
+frame_progress = 0.63441896
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"henri_neutral"
-frame_progress = 0.94353694
+frame_progress = 0.32498565
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 animation = &"sparkly_ice_ring"

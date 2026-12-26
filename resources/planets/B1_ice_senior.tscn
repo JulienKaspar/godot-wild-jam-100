@@ -17,7 +17,7 @@ body_type = 50
 face_type = 7
 ring_type = 2
 atmosphere_type = 1
-interactions = Array[ExtResource("2_82rek")]([ExtResource("3_kv4ai"), ExtResource("5_yb40n"), ExtResource("6_8e1ch"), ExtResource("7_82rek"), ExtResource("8_h7xw2")])
+interactions = Array[ExtResource("2_82rek")]([ExtResource("3_kv4ai"), ExtResource("6_8e1ch"), ExtResource("7_82rek"), ExtResource("8_h7xw2"), ExtResource("5_yb40n")])
 lore = "Values class and isolation."
 gender = "Female"
 atmosphere_scale = 1.543
@@ -35,17 +35,17 @@ gradient = SubResource("Gradient_josephine")
 [node name="Atmospheres" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="0" unique_id=1429480509]
 scale = Vector2(0.388836, 0.388836)
 animation = &"atmosphere_ice"
-frame_progress = 0.6934993
+frame_progress = 0.706851
 
 [node name="Body" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="1" unique_id=337055998]
 animation = &"ice_body_senior_neutral"
-frame_progress = 0.20131479
+frame_progress = 0.61733496
 
 [node name="Face" parent="BodyParts/FacePivot" parent_id_path=PackedInt32Array(1121051676) index="0" unique_id=1779542436]
 animation = &"marguerite_neutral"
-frame_progress = 0.9995712
+frame_progress = 0.84737134
 
 [node name="Rings" parent="BodyParts" parent_id_path=PackedInt32Array(607762987) index="3" unique_id=1800163153]
 visible = true
 animation = &"sparkly_ice_ring"
-frame_progress = 0.32960725
+frame_progress = 0.35630003
