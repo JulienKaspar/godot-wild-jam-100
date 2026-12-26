@@ -252,6 +252,7 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 unique_name_in_owner = true
 visible = false
 modulate = Color(0.72464263, 0.7246426, 0.7246426, 1)
+position = Vector2(8, 35)
 scale = Vector2(0.49475104, 0.49475104)
 sprite_frames = SubResource("SpriteFrames_s6h5l")
 animation = &"kerfuffle_fx_1"
