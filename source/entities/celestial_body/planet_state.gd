@@ -184,7 +184,7 @@ func _handle_reactions_by_priority():
 		# Only the first reaction actually triggers because we always return after resolving one,
 		# that's where priority matters.
 
-		if active_interaction != null and reaction_priority.find(reaction_type) >= reaction_priority.find(active_interaction.reaction):
+		if active_interaction != null and reaction_priority.find(reaction_type) <= reaction_priority.find(active_interaction.reaction):
 			# Ignore any reactions whose priority is lower or the same as the currently
 			# active reaction.
 			continue
