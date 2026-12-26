@@ -2,7 +2,8 @@ extends Camera2D
 
 class_name ZoomyCam
 
-const ZOOM_MIN := 0.4
+const ZOOM_ALL := 0.4
+const ZOOM_MIN := 0.75
 const ZOOM_MAX := 2.0
 
 # How much to zoom on mouse scroll.
@@ -36,7 +37,7 @@ var prev_mouse_pos: Vector2
 # We smoothly zoom towards this in _process
 var goal_zoom_level := 1.0:
 	set(value):
-		goal_zoom_level = clampf(value, ZOOM_MIN, ZOOM_MAX)
+		goal_zoom_level = clampf(value, ZOOM_ALL, ZOOM_MAX)
 
 var goal_offset := Vector2.ZERO
 
@@ -61,6 +62,10 @@ func _process(delta: float) -> void:
 	var mouse_ratio := get_mouse_as_ratio()
 
 	### ZOOMIES
+	var whiplash_speed := 3.0
+	if goal_zoom_level < ZOOM_MIN:
+		goal_zoom_level = lerp(goal_zoom_level, ZOOM_MIN, whiplash_speed * delta)
+	
 	if abs(zoom.x - goal_zoom_level) > 0.01:
 		var flip_sign := 1
 		if zoom.x > goal_zoom_level:
@@ -69,10 +74,10 @@ func _process(delta: float) -> void:
 		# How much zoom needs to change still, before it can come to rest.
 		var zoom_delta: float = abs(zoom.x - goal_zoom_level)
 		# If we have to zoom a lot, do it faster.
-		var zoom_hurry: float = zoom_delta / (ZOOM_MAX / ZOOM_MIN)
+		var zoom_hurry: float = zoom_delta / (ZOOM_MAX / ZOOM_ALL)
 		var zoom_speed: float = lerp(ZOOM_SPEED_MIN, ZOOM_SPEED_MAX, zoom_hurry) * delta * flip_sign
 
-		var new_zoom: float = clamp(zoom.x + zoom_speed, ZOOM_MIN, ZOOM_MAX)
+		var new_zoom: float = clamp(zoom.x + zoom_speed, ZOOM_ALL, ZOOM_MAX)
 		var prev_zoom = zoom.x
 		zoom = Vector2(new_zoom, new_zoom)
 		EventBus.zoom_changed.emit(new_zoom)
@@ -93,7 +98,7 @@ func _process(delta: float) -> void:
 			update_input_timestamp()
 		goal_offset += Vector2(move_x, move_y) * wasd_speed * delta
 
-		var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_MIN - 1.0 / zoom.x)
+		var offset_limit: Vector2 = screen_size / 2.0 * (1.0 / ZOOM_ALL - 1.0 / zoom.x)
 		goal_offset = goal_offset.clamp(-offset_limit, offset_limit)
 
 		var any_mouse_drag = false
