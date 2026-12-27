@@ -40,6 +40,63 @@ shader_parameter/amplitude = 0.002000000095
 shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
 
+[sub_resource type="Animation" id="Animation_e5g6p"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Gustav:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(150, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(-0.033333335)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Gustav:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_w1jib"]
+resource_name = "gustave_hopping"
+length = 9.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Gustav:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(150, -0.25, 0, 0.25, 0, 150, 0, 0, 0, 0, 593.53, -0.25, 0, 0.25, 0, 593.53, 0, 0, 0, 0, 1016.25525, -0.25, 0, 0.25, 0, 1016.25525, 0, 0, 0, 0, 1271.7229, 0, 0, 0.2665038, -542.00714, 146.28159, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.266667, 5.5000005, 5.737762, 6.9, 6.9553137, 7.766667, 8.366667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Gustav:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 539.8408, -0.45555308, 6.9046006, 0.345, -5.229, 539.8408, -0.12846325, -73.103004, 0.1941328, 110.47278, 940.3044, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.266667, 4.8883185, 5.5000005, 5.7333336, 6.354985, 6.9, 6.9541025, 7.766667, 7.779187, 8.366667)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e5g6p"]
+_data = {
+&"RESET": SubResource("Animation_e5g6p"),
+&"gustave_hopping": SubResource("Animation_w1jib")
+}
+
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
 anchors_preset = 15
@@ -169,19 +226,9 @@ position = Vector2(2139.9998, 784.99994)
 scale = Vector2(53.8872, 53.8872)
 texture = ExtResource("13_lvym2")
 
-[node name="Gustav" type="AnimatedSprite2D" parent="IntroSequence" unique_id=889365061]
-unique_name_in_owner = true
-position = Vector2(189, 969)
-scale = Vector2(0.3546845, 0.3546845)
-sprite_frames = ExtResource("11_5isbv")
-animation = &"gustave_idle_writing"
-autoplay = "gustave_idle_writing"
-script = ExtResource("21_uav36")
-frames_folder = "res://assets/intro_art/gustave_animations"
-metadata/_custom_type_script = "uid://xgf8acx1rhak"
-
 [node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
 unique_name_in_owner = true
+visible = false
 position = Vector2(953, 830)
 scale = Vector2(0.77659893, 0.77659893)
 texture = ExtResource("5_vm7io")
@@ -247,3 +294,20 @@ offset_bottom = 147.0
 texture_normal = ExtResource("21_w1jib")
 script = ExtResource("17_1hbnq")
 metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="IntroPlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=70896643]
+unique_name_in_owner = true
+callback_mode_method = 1
+callback_mode_discrete = 2
+libraries/ = SubResource("AnimationLibrary_e5g6p")
+
+[node name="Gustav" type="AnimatedSprite2D" parent="." unique_id=889365061]
+unique_name_in_owner = true
+position = Vector2(150, 939.37)
+scale = Vector2(0.3546845, 0.3546845)
+sprite_frames = ExtResource("11_5isbv")
+animation = &"gustave_idle_writing"
+autoplay = "gustave_idle_writing"
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/intro_art/gustave_animations"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"

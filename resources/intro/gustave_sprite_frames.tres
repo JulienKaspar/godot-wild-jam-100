@@ -160,6 +160,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("35_53gsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_4dpok")
 }],
 "loop": 0,
 "name": &"gustave_anim_intro",

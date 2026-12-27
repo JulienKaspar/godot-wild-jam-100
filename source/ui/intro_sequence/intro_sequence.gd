@@ -14,6 +14,7 @@ class_name IntroSequence
 
 @onready var gustav: ImportableSprite2D = %Gustav
 @onready var majesty: ImportableSprite2D = %Majesty
+@onready var intro_player: AnimationPlayer = %IntroPlayer
 
 @onready var sun_speech_bubble: Sprite2D = %SunSpeechBubble
 @onready var dialogue_label: RichTextLabel = %DialogueLabel
@@ -27,6 +28,8 @@ var next_slide_callback: Callable
 
 func _ready() -> void:
 	hide()
+	gustav.play("gustave_idle_writing")
+	intro_player.play("RESET")
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
 	skip_button.pressed.connect(_intro_conclude)
@@ -90,13 +93,18 @@ func progress_sun_animation() -> void:
 
 
 func _intro_gustave_hopping_start() -> void:
+	var time_until_sun_reveal := 7.7667
 	current_slide = IntroSlide.new(
-		2.0, 
-		2.0, 
+		time_until_sun_reveal, 
+		time_until_sun_reveal, 
 		func(): pass, 
 		_intro_sun_welcome
 	)
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
+	intro_player.play("gustave_hopping")
+	gustav.play("gustave_anim_intro")
+	gustav.scale *= 2.1
+	
 	majesty.hide()
 	sun_speech_bubble.hide()
 

@@ -33,6 +33,7 @@ func _ready():
 	settings_ui.hide()
 	credits_ui.hide()
 
+
 func toggle_curtain_open():
 	if is_curtain_open:
 		curtains_close()
