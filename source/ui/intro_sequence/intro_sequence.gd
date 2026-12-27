@@ -3,6 +3,7 @@ class_name IntroSequence
 
 
 # Node reference variables
+@onready var main_menu: MainMenu = owner
 @onready var gustav_butt: TextureButton = %GustavButt
 @onready var button_start: Button = %Button_Start
 @onready var button_settings: Button = %Button_Settings
@@ -88,6 +89,9 @@ func _intro_sun_welcome() -> void:
 	)
 	majesty.show()
 	sun_speech_bubble.show()
+	main_menu.toggle_curtain_open()
+	main_menu.curtains_open_right()
+	
 	dialogue_label.text = "WELCOM-"
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
 

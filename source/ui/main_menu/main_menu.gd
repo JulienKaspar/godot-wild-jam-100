@@ -1,4 +1,5 @@
 extends Control
+class_name MainMenu
 
 const GAME_SCENE := preload("res://source/main/main.tscn")
 
@@ -129,9 +130,6 @@ func curtains_close():
 
 func start_intro() -> void:
 	await curtains_close()
-	
-	toggle_curtain_open()
-	curtains_open_right()
 	
 	Game.game_state = Game.GameState.INTRO
 	intro_sequence.init_intro_sequence()
