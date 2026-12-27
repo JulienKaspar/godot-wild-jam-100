@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bv7ogyfdncsoa" path="res://assets/ui/main_menu_art/curtain_left.png" id="1_wor5h"]
 [ext_resource type="Script" uid="uid://iuqao4f6of1w" path="res://source/ui/main_menu/main_menu.gd" id="1_wv2uj"]
+[ext_resource type="Script" uid="uid://wii6cnwowofj" path="res://source/ui/intro_sequence/intro_sequence.gd" id="2_dhpof"]
 [ext_resource type="Shader" uid="uid://dixl51stvhnau" path="res://source/ui/main_menu/main_menu_curtains.gdshader" id="2_skqte"]
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
@@ -100,6 +101,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wv2uj")
+
+[node name="IntroSequence" type="Node" parent="." unique_id=1951794025]
+script = ExtResource("2_dhpof")
+metadata/_custom_type_script = "uid://wii6cnwowofj"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=631600751]
 z_index = -100
