@@ -2,15 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://bv7ogyfdncsoa" path="res://assets/ui/main_menu_art/curtain_left.png" id="1_wor5h"]
 [ext_resource type="Script" uid="uid://iuqao4f6of1w" path="res://source/ui/main_menu/main_menu.gd" id="1_wv2uj"]
+[ext_resource type="Script" uid="uid://wii6cnwowofj" path="res://source/ui/intro_sequence/intro_sequence.gd" id="2_dhpof"]
 [ext_resource type="Shader" uid="uid://dixl51stvhnau" path="res://source/ui/main_menu/main_menu_curtains.gdshader" id="2_skqte"]
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
 [ext_resource type="Script" uid="uid://dher56sk114iq" path="res://source/ui/main_menu/sun_ray.gd" id="5_bh56w"]
+[ext_resource type="Texture2D" uid="uid://dptucbso6l4o0" path="res://assets/intro_art/text_scroll_backdrop.png" id="5_vm7io"]
 [ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
 [ext_resource type="PackedScene" uid="uid://dexe5ia88a87m" path="res://source/ui/settings/settings_ui.tscn" id="9_bh56w"]
 [ext_resource type="PackedScene" uid="uid://cvj5781sarel3" path="res://source/ui/main_menu/credits_ui.tscn" id="9_qvnab"]
 [ext_resource type="SpriteFrames" uid="uid://bldjyubyjk6en" path="res://resources/intro/gustave_sprite_frames.tres" id="11_5isbv"]
+[ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="13_lvym2"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_1hbnq"]
+[ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="17_gusoj"]
+[ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
+[ext_resource type="Texture2D" uid="uid://cd83uou0j0hfj" path="res://assets/intro_art/button_intro_alt_1.png" id="17_ucn6k"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
+[ext_resource type="Texture2D" uid="uid://dmtr1w3tk00kl" path="res://assets/intro_art/x_button_intro.png" id="21_w1jib"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
 
@@ -31,6 +39,63 @@ shader_parameter/frequency = 5.0000002375
 shader_parameter/amplitude = 0.002000000095
 shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
+
+[sub_resource type="Animation" id="Animation_e5g6p"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Gustav:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(150, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(-0.033333335)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Gustav:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_w1jib"]
+resource_name = "gustave_hopping"
+length = 9.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Gustav:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(150, -0.25, 0, 0.25, 0, 150, 0, 0, 0, 0, 593.53, -0.25, 0, 0.25, 0, 593.53, 0, 0, 0, 0, 1016.25525, -0.25, 0, 0.25, 0, 1016.25525, 0, 0, 0, 0, 1271.7229, 0, 0, 0.2665038, -542.00714, 146.28159, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.266667, 5.5000005, 5.737762, 6.9, 6.9553137, 7.766667, 8.366667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Gustav:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 539.8408, -0.45555308, 6.9046006, 0.345, -5.229, 539.8408, -0.12846325, -73.103004, 0.1941328, 110.47278, 940.3044, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.266667, 4.8883185, 5.5000005, 5.7333336, 6.354985, 6.9, 6.9541025, 7.766667, 7.779187, 8.366667)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e5g6p"]
+_data = {
+&"RESET": SubResource("Animation_e5g6p"),
+&"gustave_hopping": SubResource("Animation_w1jib")
+}
 
 [node name="MainMenu" type="Control" unique_id=1221513418]
 layout_mode = 3
@@ -63,11 +128,13 @@ offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
 [node name="SunRay" type="TextureRect" parent="." unique_id=284896454]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 838.0
 offset_top = -185.0
 offset_right = 1648.0
 offset_bottom = 967.0
+offset_transform_enabled = true
 texture = ExtResource("2_w5x38")
 script = ExtResource("5_bh56w")
 
@@ -82,11 +149,13 @@ offset_bottom = 1068.0
 texture = ExtResource("3_k7kgj")
 
 [node name="MainButtons_VBox" type="VBoxContainer" parent="." unique_id=1966107992]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1515.0
 offset_top = 214.0
 offset_right = 1919.0
 offset_bottom = 623.0
+offset_transform_enabled = true
 theme_override_constants/separation = -5
 
 [node name="Button_Start" parent="MainButtons_VBox" unique_id=1839206629 instance=ExtResource("6_w5x38")]
@@ -125,16 +194,6 @@ offset_right = 288.0
 offset_bottom = 1073.0
 mouse_default_cursor_shape = 2
 
-[node name="Gustav" type="AnimatedSprite2D" parent="GustavButt" unique_id=889365061]
-position = Vector2(101, 81)
-scale = Vector2(0.3546845, 0.3546845)
-sprite_frames = ExtResource("11_5isbv")
-animation = &"gustave_idle_writing"
-autoplay = "gustave_idle_writing"
-script = ExtResource("21_uav36")
-frames_folder = "res://assets/intro_art/gustave_animations"
-metadata/_custom_type_script = "uid://xgf8acx1rhak"
-
 [node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
 unique_name_in_owner = true
 visible = false
@@ -155,3 +214,100 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("23_kbapc")
 metadata/_edit_lock_ = true
+
+[node name="IntroSequence" type="Node2D" parent="." unique_id=65545860]
+unique_name_in_owner = true
+script = ExtResource("2_dhpof")
+metadata/_custom_type_script = "uid://wii6cnwowofj"
+
+[node name="TmpBg" type="Sprite2D" parent="IntroSequence" unique_id=1176509060]
+modulate = Color(1, 1, 1, 0.21176471)
+position = Vector2(2139.9998, 784.99994)
+scale = Vector2(53.8872, 53.8872)
+texture = ExtResource("13_lvym2")
+
+[node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
+unique_name_in_owner = true
+position = Vector2(953, 830)
+scale = Vector2(0.77659893, 0.77659893)
+texture = ExtResource("5_vm7io")
+
+[node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SunSpeechBubble" unique_id=692155289]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.009748874
+anchor_top = -0.012000984
+anchor_right = 0.38300553
+anchor_bottom = -0.012000984
+offset_left = -573.0113
+offset_top = -164.82123
+offset_right = -7.0112915
+offset_bottom = 183.17877
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("17_gusoj")
+bbcode_enabled = true
+text = "It is [u]your duty[/u] to set them on satisfying obrits ..."
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 362
+visible_characters_behavior = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="NextSlideButton" type="TextureButton" parent="IntroSequence/SunSpeechBubble" unique_id=1116179691]
+unique_name_in_owner = true
+offset_left = 600.05237
+offset_top = 91.424286
+offset_right = 735.05237
+offset_bottom = 202.42429
+texture_normal = ExtResource("17_ucn6k")
+script = ExtResource("17_1hbnq")
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence" unique_id=1404576918]
+unique_name_in_owner = true
+position = Vector2(1104.0001, 522)
+scale = Vector2(0.75946814, 0.75946814)
+sprite_frames = ExtResource("17_skqte")
+animation = &"sun_1_loop"
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/intro_art/sun_animations"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Skip" type="Node2D" parent="IntroSequence" unique_id=1725448124]
+
+[node name="SkipText" type="Label" parent="IntroSequence/Skip" unique_id=1569869191]
+offset_left = 1678.0
+offset_top = 148.0
+offset_right = 1899.0
+offset_bottom = 214.0
+theme_override_font_sizes/font_size = 54
+text = "Skip Intro"
+horizontal_alignment = 1
+
+[node name="SkipButton" type="TextureButton" parent="IntroSequence/Skip" unique_id=10006160]
+unique_name_in_owner = true
+offset_left = 1721.0
+offset_top = 36.0
+offset_right = 1856.0
+offset_bottom = 147.0
+texture_normal = ExtResource("21_w1jib")
+script = ExtResource("17_1hbnq")
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="IntroPlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=70896643]
+unique_name_in_owner = true
+callback_mode_method = 1
+callback_mode_discrete = 2
+libraries/ = SubResource("AnimationLibrary_e5g6p")
+
+[node name="Gustav" type="AnimatedSprite2D" parent="." unique_id=889365061]
+unique_name_in_owner = true
+position = Vector2(150, 939.37)
+scale = Vector2(0.3546845, 0.3546845)
+sprite_frames = ExtResource("11_5isbv")
+animation = &"gustave_idle_writing"
+autoplay = "gustave_idle_writing"
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/intro_art/gustave_animations"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
