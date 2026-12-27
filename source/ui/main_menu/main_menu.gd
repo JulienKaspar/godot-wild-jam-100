@@ -14,6 +14,8 @@ const GAME_SCENE := preload("res://source/main/main.tscn")
 
 @onready var curtain_left = %Curtain_Left
 @onready var curtain_right = %Curtain_Right
+@onready var sun_ray: SunRay = %SunRay
+
 var is_curtain_open := false
 
 func _ready():
@@ -59,6 +61,35 @@ func open_curtain_a_bit():
 		curtain_left.material.set_shader_parameter("wobble_x", value)
 		,0.03, 0.0, 0.2
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+
+
+func curtains_open_right() -> void:
+	var tween2 = create_tween()
+	tween2.tween_method(func(value):
+		curtain_right.material.set_shader_parameter("offset_x", value)
+		,0.0, -0.8, 0.6
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+	var tween_wobble2 = create_tween()
+	tween_wobble2.tween_method(func(value):
+		curtain_right.material.set_shader_parameter("wobble_x", value)
+		,0.0, 0.1, 0.3
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble2.tween_method(func(value):
+		curtain_right.material.set_shader_parameter("wobble_x", value)
+		,0.1, -0.03, 0.25
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	tween_wobble2.tween_method(func(value):
+		curtain_right.material.set_shader_parameter("wobble_x", value)
+		,-0.03, 0.0, 0.2
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	
+	sun_ray.disabled = true
+	var tween_curtain := create_tween()
+	tween_curtain.tween_property(sun_ray, "offset_transform_position:x", 1000, 0.6)
+	tween_curtain.set_parallel(true)
+	tween_curtain.tween_property(sun_ray, "modulate:a", 0.0, 0.3)
+
 
 func curtains_close():
 	if not is_curtain_open:

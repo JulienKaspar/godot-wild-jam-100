@@ -8,7 +8,8 @@ enum GameState {
 	MAIN_MENU = 0,
 	PLAYING = 1,
 	PAUSED = 2,
-	GAME_OVER = 3
+	GAME_OVER = 3,
+	INTRO = 4,
 }
 
 @export var pulse_timer:float = 8.0

@@ -121,11 +121,13 @@ offset_transform_enabled = true
 texture = ExtResource("1_wor5h")
 
 [node name="SunRay" type="TextureRect" parent="." unique_id=284896454]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 838.0
 offset_top = -185.0
 offset_right = 1648.0
 offset_bottom = 967.0
+offset_transform_enabled = true
 texture = ExtResource("2_w5x38")
 script = ExtResource("5_bh56w")
 
