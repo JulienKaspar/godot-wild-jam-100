@@ -50,14 +50,14 @@ func _process(_delta: float):
 	update_highlight()
 
 func update_mood_bar():
-	if Engine.is_editor_hint() or not Game.level.selected_body:
+	if Engine.is_editor_hint() or not (Game.level and Game.level.selected_body):
 		return
 	var mood_as_factor = (Game.level.selected_body.state.mood_meter+1.0)/2.0
 	mood_bar.position.x = lerp(-420.0, 0.0, mood_as_factor)
 	mood_bar.modulate = COLOR_MOOD_BAD.lerp(COLOR_MOOD_GOOD, mood_as_factor)
 
 func update_highlight():
-	if Engine.is_editor_hint() or not Game.level.selected_body:
+	if Engine.is_editor_hint() or not (Game.level and Game.level.selected_body):
 		return
 	var body: CelestialBody = Game.level.selected_body
 	var active_inter: BodyInteraction = body.state.active_interaction
@@ -72,7 +72,7 @@ func show_planet_in_ui(planet: CelestialBody):
 	_update_info_display(planet)
 
 func update_bark_label():
-	if not Game.level.selected_body:
+	if not (Game.level and Game.level.selected_body):
 		bark_label.visible = false
 		return
 	bark_label.visible = true
