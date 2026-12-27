@@ -7,7 +7,7 @@ extends Control
 func button_click(button: Control):
 	match button.name:
 		"Resume":
-			toggle()
+			resume()
 		"Retry":
 			Game.start_game()
 		"HelpBut":
