@@ -81,7 +81,7 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var default_bark_regular := "There must be someone I could dance with?"
+@export var default_bark_regular := "Hmm this is not my ideal orbit."
 @export var default_bark_happy := "This is the best party ever!"
 @export var default_bark_sad := "YOUR MAJESTY! THIS PARTY IS TERRIBLE!"
 var current_bark: String:
