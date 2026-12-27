@@ -29,9 +29,8 @@ func init_drag(planet: CelestialBody):
 		hide_mode = Input.MOUSE_MODE_CAPTURED
 	EventBus.hide_cursor_request.emit(hide_mode)
 
-func end_drag(planet: CelestialBody):
+func end_drag(_planet: CelestialBody):
 	visible = false
-	planet.is_dragged = false
 	EventBus.show_cursor_request.emit()
 
 func _process(_delta: float):

@@ -75,8 +75,6 @@ func _ready() -> void:
 	mood_maxed.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
-	clickable_area.mouse_entered.connect(_hover_over_start)
-	clickable_area.mouse_exited.connect(_hover_over_end)
 
 
 func wait_for_slap_impact() -> void:
@@ -253,19 +251,19 @@ func play_sun_slap() -> void:
 	await sun_slap.animation_finished
 	sun_slap.hide()
 
-func _hover_over_start() -> void:
-	if planet.state._is_sun(): return
-	
+func anim_hover_scale() -> void:
+	var target_scale = 1.2
+	if planet.state._is_sun():
+		target_scale = 1.05
+
 	var tween: Tween
 	tween = get_tree().create_tween()
-	tween.tween_property(self, "scale", original_scale * 1.2, 0.1)
+	tween.tween_property(self, "scale", original_scale * target_scale, 0.1)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_BOUNCE)
 
 
-func _hover_over_end() -> void:
-	if planet.state._is_sun(): return
-	
+func anim_unhover_scale() -> void:
 	var tween: Tween
 	tween = get_tree().create_tween()
 	tween.tween_property(self, "scale", original_scale, 0.1)

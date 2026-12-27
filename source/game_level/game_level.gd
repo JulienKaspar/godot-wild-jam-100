@@ -21,13 +21,31 @@ var orbit_solver: OrbitSolver
 @onready var planet_spawner: PlanetSpawner = %PlanetSpawner
 @onready var zoomy_cam: ZoomyCam = %ZoomyCam
 
-var grabbed_body: CelestialBody = null
+
+var hovered_body: CelestialBody = null:
+	set(value):
+		if hovered_body and value != hovered_body:
+			hovered_body.is_hovered = false
+			EventBus.body_unhovered.emit(hovered_body)
+
+		hovered_body = value
+
+		if value:
+			hovered_body.is_hovered = true
+			EventBus.body_hovered.emit(hovered_body)
+
 var selected_body: CelestialBody = null:
 	set(value):
 		if value == selected_body:
 			return
 		selected_body = value
 		EventBus.planet_selected.emit(value)
+
+# Note: If there is a grabbed_body, avoid setting a hovered_body.
+var grabbed_body: CelestialBody = null:
+	set(value):
+		grabbed_body = value
+		hovered_body = null
 
 @export var camera_pan_accept_radius:float = 100.0
 
@@ -79,7 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			EventBus.body_grab_end.emit(grabbed_body)
 			grabbed_body.drag_highlight.visible = false
 			grabbed_body = null
-
+	
 
 func grab_body(planet: CelestialBody):
 	grabbed_body = planet
@@ -110,6 +128,35 @@ func _process(_delta: float) -> void:
 	var sun_happiness := sun.state.mood_meter
 	if sun_happiness == 1.0 and not planet_spawner.visible:
 		planet_spawner.prepare_next_spawn()
-		
+
+	if not grabbed_body:
+		# Determine planet hover/unhover.
+		# Only one planet hovered at a time!
+		# No planet is hovered while a planet is grabbed!
+		var closest_to_cursor: CelestialBody = null
+		var least_distance_to_cursor := 10000.0
+		var hoverables: Array[CelestialBody]
+		hoverables.append_array(planets.get_children())
+		hoverables.append(sun)
+		for planet: CelestialBody in hoverables:
+			if not planet.is_potentially_hovered:
+				continue
+			var planet_distance_to_cursor = (planet.global_position - get_global_mouse_position()).length()
+			if planet_distance_to_cursor < least_distance_to_cursor:
+				closest_to_cursor = planet
+				least_distance_to_cursor = planet_distance_to_cursor
+
+		if closest_to_cursor != hovered_body:
+			if (Input.is_action_pressed("grab")
+				and hovered_body
+				and hovered_body.draggable
+				and hovered_body.is_potentially_hovered
+			):
+				# If a draggable body is already being clicked and a drag is about to be initiated,
+				# do not allow another body to yoink the grab action.
+				pass
+			else:
+				hovered_body = closest_to_cursor
+
 	if !game_over_playing and is_equal_approx(sun_happiness, -1.0) and Game.game_state == Game.GameState.PLAYING:
 		_death_anim()
