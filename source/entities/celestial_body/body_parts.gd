@@ -38,6 +38,8 @@ enum EmoteTypes {
 	DISLIKE_UNKNOWN = 31,
 	FIGHT = 32,
 	FIGHTS_ARE_EPIC = 33,
+	SPACE_TATERS_LOVER = 34,
+	SPACE_TATERS_HATER = 35,
 }
 
 # Reference variables
