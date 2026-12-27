@@ -20,7 +20,7 @@ var is_curtain_open := false
 
 func _ready():
 	but_quit.pressed.connect(Game.quit)
-	but_start.pressed.connect(Game.start_game)
+	but_start.pressed.connect(start_intro)
 	but_settings.pressed.connect(toggle_settings)
 	but_credits.pressed.connect(toggle_credits)
 	Audio.play_sfx_gustav_writes(true)
@@ -121,6 +121,14 @@ func curtains_close():
 	await tween_wobble.finished
 	settings_ui.hide()
 	credits_ui.hide()
+
+func start_intro() -> void:
+	await curtains_close()
+	
+	toggle_curtain_open()
+	curtains_open_right()
+	
+	Game.game_state = Game.GameState.INTRO
 
 func toggle_credits() -> void:
 	var was_open = credits_ui.visible
