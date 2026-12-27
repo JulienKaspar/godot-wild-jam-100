@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
+resource_local_to_scene = true
 shader = ExtResource("2_skqte")
 shader_parameter/speed = 3.0000001425
 shader_parameter/frequency = 5.0000002375
@@ -34,6 +35,7 @@ shader_parameter/offset_x = 0.0
 shader_parameter/wobble_x = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sac2w"]
+resource_local_to_scene = true
 shader = ExtResource("2_skqte")
 shader_parameter/speed = 3.0000001425
 shader_parameter/frequency = 5.0000002375
