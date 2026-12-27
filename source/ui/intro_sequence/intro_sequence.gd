@@ -93,8 +93,102 @@ func _intro_sun_welcome() -> void:
 
 
 func _intro_sun_dialogue_1() -> void:
-	# TMP
-	enable_progress_button()
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_2
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "Ah Gustave! I thought it was a guest ..."
+
+
+func _intro_sun_dialogue_2() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_3
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "Well! Soon enough planets will arrive for the ball!"
+
+
+func _intro_sun_dialogue_3() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_4
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "It shall be [wave amp=50.0 freq=5.0 connected=1]your duty[/wave] to set them on satisfying orbits!"
+
+
+func _intro_sun_dialogue_4() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_5
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "Cater to their silly [color={FUCHSIA}]LIKES[/color] and [color={LIME_GREEN}]DISLIKES[/color]."
+
+
+func _intro_sun_dialogue_5() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_6
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "As the mightiest MOON in MY star system."
+
+
+func _intro_sun_dialogue_6() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_7
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "That should be well within your powers."
+
+
+func _intro_sun_dialogue_7() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_8
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "Anyways! Don't forget it is all about [u]ME[/u] actually!"
+
+
+func _intro_sun_dialogue_8() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_sun_dialogue_9
+	)
+	current_slide.wait_time_ended.connect(enable_progress_button)
+	dialogue_label.text = "It is my 16 Billionth birthday after all!!"
+
+
+func _intro_sun_dialogue_9() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		5.0, 
+		func(): pass, 
+		_intro_conclude
+	)
+	current_slide.wait_time_ended.connect(progress_to_next_slide)
+	dialogue_label.text = "La-di-daa! <3 <3"
 
 
 func _intro_conclude() -> void:
@@ -127,10 +221,12 @@ class IntroSlide:
 		end_callback = _end_callback
 	
 	func process(delta: float) -> void:
+		var already_waited := minimum_wait_time == 0.0
+		var already_looping := time_until_looping == 0.0
 		minimum_wait_time -= delta
 		time_until_looping -= delta
 		
-		if minimum_wait_time <= 0.0:
+		if not already_waited and minimum_wait_time <= 0.0:
 			wait_time_ended.emit()
-		if time_until_looping <= 0.0:
+		if not already_looping and time_until_looping <= 0.0:
 			loop_started.emit()
