@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 class_name IntroSequence
 
 
@@ -36,6 +36,10 @@ var current_time_until_looping := 5.0
 @onready var credits_ui: Control = %CreditsUI
 
 
+func _ready() -> void:
+	hide()
+
+
 func init_intro_sequence() -> void:
 	
 	# Disable all buttons
@@ -43,11 +47,13 @@ func init_intro_sequence() -> void:
 	button_start.disabled = true
 	button_settings.disabled = true
 	button_credits.disabled = true
-	button_quit.disabled =true
+	button_quit.disabled = true
 	
 	# Just to be sure, if not already hidden
 	settings_ui.hide()
 	credits_ui.hide()
+	
+	show()
 
 
 func progress_to_next_slide() -> void:

@@ -16,6 +16,9 @@ const GAME_SCENE := preload("res://source/main/main.tscn")
 @onready var curtain_right = %Curtain_Right
 @onready var sun_ray: SunRay = %SunRay
 
+@onready var intro_sequence: IntroSequence = %IntroSequence
+@onready var main_buttons_v_box: VBoxContainer = %MainButtons_VBox
+
 var is_curtain_open := false
 
 func _ready():
@@ -69,6 +72,8 @@ func curtains_open_right() -> void:
 		curtain_right.material.set_shader_parameter("offset_x", value)
 		,0.0, -0.8, 0.6
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween2.set_parallel(true)
+	tween2.tween_property(main_buttons_v_box, "offset_transform_position:x", 1000 ,0.6)
 
 	var tween_wobble2 = create_tween()
 	tween_wobble2.tween_method(func(value):
@@ -129,6 +134,8 @@ func start_intro() -> void:
 	curtains_open_right()
 	
 	Game.game_state = Game.GameState.INTRO
+	intro_sequence.init_intro_sequence()
+	
 
 func toggle_credits() -> void:
 	var was_open = credits_ui.visible

@@ -7,10 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://f85xuctgylnh" path="res://assets/ui/main_menu_art/curtain_sun_ray.png" id="2_w5x38"]
 [ext_resource type="Texture2D" uid="uid://bl5n5x314hoas" path="res://assets/ui/main_menu_art/curtain_right.png" id="3_k7kgj"]
 [ext_resource type="Script" uid="uid://dher56sk114iq" path="res://source/ui/main_menu/sun_ray.gd" id="5_bh56w"]
+[ext_resource type="Texture2D" uid="uid://dptucbso6l4o0" path="res://assets/intro_art/text_scroll_backdrop.png" id="5_vm7io"]
 [ext_resource type="PackedScene" uid="uid://d0gwkelcb2p23" path="res://source/ui/main_menu/main_menu_but.tscn" id="6_w5x38"]
 [ext_resource type="PackedScene" uid="uid://dexe5ia88a87m" path="res://source/ui/settings/settings_ui.tscn" id="9_bh56w"]
 [ext_resource type="PackedScene" uid="uid://cvj5781sarel3" path="res://source/ui/main_menu/credits_ui.tscn" id="9_qvnab"]
 [ext_resource type="SpriteFrames" uid="uid://bldjyubyjk6en" path="res://resources/intro/gustave_sprite_frames.tres" id="11_5isbv"]
+[ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="13_lvym2"]
+[ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
@@ -41,10 +44,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wv2uj")
-
-[node name="IntroSequence" type="Node" parent="." unique_id=1951794025]
-script = ExtResource("2_dhpof")
-metadata/_custom_type_script = "uid://wii6cnwowofj"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=631600751]
 z_index = -100
@@ -89,11 +88,13 @@ offset_bottom = 1068.0
 texture = ExtResource("3_k7kgj")
 
 [node name="MainButtons_VBox" type="VBoxContainer" parent="." unique_id=1966107992]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1515.0
 offset_top = 214.0
 offset_right = 1919.0
 offset_bottom = 623.0
+offset_transform_enabled = true
 theme_override_constants/separation = -5
 
 [node name="Button_Start" parent="MainButtons_VBox" unique_id=1839206629 instance=ExtResource("6_w5x38")]
@@ -132,16 +133,6 @@ offset_right = 288.0
 offset_bottom = 1073.0
 mouse_default_cursor_shape = 2
 
-[node name="Gustav" type="AnimatedSprite2D" parent="GustavButt" unique_id=889365061]
-position = Vector2(101, 81)
-scale = Vector2(0.3546845, 0.3546845)
-sprite_frames = ExtResource("11_5isbv")
-animation = &"gustave_idle_writing"
-autoplay = "gustave_idle_writing"
-script = ExtResource("21_uav36")
-frames_folder = "res://assets/intro_art/gustave_animations"
-metadata/_custom_type_script = "uid://xgf8acx1rhak"
-
 [node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
 unique_name_in_owner = true
 visible = false
@@ -162,3 +153,40 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("23_kbapc")
 metadata/_edit_lock_ = true
+
+[node name="IntroSequence" type="Node2D" parent="." unique_id=65545860]
+unique_name_in_owner = true
+script = ExtResource("2_dhpof")
+metadata/_custom_type_script = "uid://wii6cnwowofj"
+
+[node name="TmpBg" type="Sprite2D" parent="IntroSequence" unique_id=1176509060]
+modulate = Color(1, 1, 1, 0.21176471)
+position = Vector2(2139.9998, 784.99994)
+scale = Vector2(53.8872, 53.8872)
+texture = ExtResource("13_lvym2")
+
+[node name="Gustav" type="AnimatedSprite2D" parent="IntroSequence" unique_id=889365061]
+unique_name_in_owner = true
+position = Vector2(189, 969)
+scale = Vector2(0.3546845, 0.3546845)
+sprite_frames = ExtResource("11_5isbv")
+animation = &"gustave_idle_writing"
+autoplay = "gustave_idle_writing"
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/intro_art/gustave_animations"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="TextBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
+position = Vector2(953, 830)
+scale = Vector2(0.77659893, 0.77659893)
+texture = ExtResource("5_vm7io")
+
+[node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence" unique_id=1404576918]
+unique_name_in_owner = true
+position = Vector2(1104.0001, 522)
+scale = Vector2(0.75946814, 0.75946814)
+sprite_frames = ExtResource("17_skqte")
+animation = &"sun_1_loop"
+script = ExtResource("21_uav36")
+frames_folder = "res://assets/intro_art/sun_animations"
+metadata/_custom_type_script = "uid://xgf8acx1rhak"
