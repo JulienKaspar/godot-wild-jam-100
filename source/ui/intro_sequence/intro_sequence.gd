@@ -1,6 +1,8 @@
 extends Node2D
 class_name IntroSequence
 
+const default_wait_time_to_progress := 1.0
+
 
 # Node reference variables
 @onready var main_menu: MainMenu = owner
@@ -96,7 +98,6 @@ func _intro_gustave_hopping_start() -> void:
 	var time_until_sun_reveal := 7.7667
 	current_slide = IntroSlide.new(
 		time_until_sun_reveal, 
-		time_until_sun_reveal, 
 		func(): pass, 
 		_intro_sun_welcome
 	)
@@ -111,8 +112,7 @@ func _intro_gustave_hopping_start() -> void:
 
 func _intro_sun_welcome() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		2.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_1
 	)
@@ -128,8 +128,7 @@ func _intro_sun_welcome() -> void:
 
 func _intro_sun_dialogue_1() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_2
 	)
@@ -140,8 +139,7 @@ func _intro_sun_dialogue_1() -> void:
 
 func _intro_sun_dialogue_2() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_3
 	)
@@ -152,8 +150,7 @@ func _intro_sun_dialogue_2() -> void:
 
 func _intro_sun_dialogue_3() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_4
 	)
@@ -164,8 +161,7 @@ func _intro_sun_dialogue_3() -> void:
 
 func _intro_sun_dialogue_4() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_5
 	)
@@ -176,8 +172,7 @@ func _intro_sun_dialogue_4() -> void:
 
 func _intro_sun_dialogue_5() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_6
 	)
@@ -188,8 +183,7 @@ func _intro_sun_dialogue_5() -> void:
 
 func _intro_sun_dialogue_6() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_7
 	)
@@ -200,8 +194,7 @@ func _intro_sun_dialogue_6() -> void:
 
 func _intro_sun_dialogue_7() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_8
 	)
@@ -212,8 +205,7 @@ func _intro_sun_dialogue_7() -> void:
 
 func _intro_sun_dialogue_8() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_sun_dialogue_9
 	)
@@ -224,8 +216,7 @@ func _intro_sun_dialogue_8() -> void:
 
 func _intro_sun_dialogue_9() -> void:
 	current_slide = IntroSlide.new(
-		2.0, 
-		5.0, 
+		default_wait_time_to_progress, 
 		func(): pass, 
 		_intro_conclude
 	)
@@ -242,36 +233,26 @@ func _intro_conclude() -> void:
 
 class IntroSlide:
 	signal wait_time_ended
-	signal loop_started
 	
 	var minimum_wait_time := 3.0:
 		set(value):
 			minimum_wait_time = maxf(value, 0.0)
-	var time_until_looping := 5.0:
-		set(value):
-			time_until_looping = maxf(value, 0.0)
 	
 	var process_callback: Callable
 	var end_callback: Callable
 	
 	func _init(
 			_minimum_wait_time: float, 
-			_time_until_looping: float,
 			_process_callback: Callable,
 			_end_callback: Callable
 	) -> void:
 		minimum_wait_time = _minimum_wait_time
-		time_until_looping = _time_until_looping
 		process_callback = _process_callback
 		end_callback = _end_callback
 	
 	func process(delta: float) -> void:
 		var already_waited := minimum_wait_time == 0.0
-		var already_looping := time_until_looping == 0.0
 		minimum_wait_time -= delta
-		time_until_looping -= delta
 		
 		if not already_waited and minimum_wait_time <= 0.0:
 			wait_time_ended.emit()
-		if not already_looping and time_until_looping <= 0.0:
-			loop_started.emit()
