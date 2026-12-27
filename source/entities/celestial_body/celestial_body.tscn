@@ -263,6 +263,7 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MoodMaxed" type="AnimatedSprite2D" parent="BodyParts" unique_id=410470143]
 unique_name_in_owner = true
+visible = false
 material = SubResource("ShaderMaterial_uhmfg")
 position = Vector2(43, -90.00001)
 scale = Vector2(1.1059444, 1.1059444)
