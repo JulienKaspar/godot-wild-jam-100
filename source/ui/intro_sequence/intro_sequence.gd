@@ -2,30 +2,6 @@ extends Node2D
 class_name IntroSequence
 
 
-enum IntroSlides {
-	GUSTAVE_HOPPING = 0,
-	SUN_ENTERS = 1,
-	SUN_DIALOGUE_1 = 2,
-	SUN_DIALOGUE_2 = 3,
-	SUN_DIALOGUE_3 = 4,
-	SUN_DIALOGUE_4 = 5,
-	SUN_DIALOGUE_5 = 6,
-	SUN_DIALOGUE_6 = 7,
-	SUN_DIALOGUE_7 = 8,
-	SUN_DIALOGUE_8 = 9,
-	SUN_DIALOGUE_9 = 10,
-	CONCLUDE = 11
-}
-var current_slide := IntroSlides.GUSTAVE_HOPPING
-
-var intro_slide_calls: Dictionary[IntroSlides, Callable] = {
-	IntroSlides.GUSTAVE_HOPPING : _intro_gustave_hopping_start,
-	IntroSlides.CONCLUDE : _intro_conclude
-}
-
-var current_minimum_wait_time := 3.0
-var current_time_until_looping := 5.0
-
 # Node reference variables
 @onready var gustav_butt: TextureButton = %GustavButt
 @onready var button_start: Button = %Button_Start
@@ -35,9 +11,27 @@ var current_time_until_looping := 5.0
 @onready var settings_ui: Control = %SettingsUI
 @onready var credits_ui: Control = %CreditsUI
 
+@onready var gustav: ImportableSprite2D = %Gustav
+@onready var majesty: ImportableSprite2D = %Majesty
+
+@onready var sun_speech_bubble: Sprite2D = %SunSpeechBubble
+@onready var dialogue_label: RichTextLabel = %DialogueLabel
+@onready var next_slide_button: CuteButt = %NextSlideButton
+
+
+@onready var current_slide: IntroSlide
+var next_slide_callback: Callable
+
 
 func _ready() -> void:
 	hide()
+	
+	next_slide_button.pressed.connect(progress_to_next_slide)
+
+
+func _process(delta: float) -> void:
+	if current_slide:
+		current_slide.process(delta)
 
 
 func init_intro_sequence() -> void:
@@ -54,20 +48,89 @@ func init_intro_sequence() -> void:
 	credits_ui.hide()
 	
 	show()
+	progress_to_next_slide()
 
 
 func progress_to_next_slide() -> void:
-	var current_slide_idx: int = current_slide
-	var next_slide := current_slide_idx + 1
+	next_slide_button.disabled = true
+	next_slide_button.hide()
+	if current_slide:
+		current_slide.end_callback.call()
+		return
 	
-	current_slide = next_slide as IntroSlides
-	intro_slide_calls[next_slide].call()
+	_intro_gustave_hopping_start()
+
+
+func enable_progress_button() -> void:
+	next_slide_button.disabled = false
+	next_slide_button.show()
 
 
 func _intro_gustave_hopping_start() -> void:
-	current_minimum_wait_time = 15.0
-	current_time_until_looping = 10.0
+	current_slide = IntroSlide.new(
+		2.0, 
+		2.0, 
+		func(): pass, 
+		_intro_sun_welcome
+	)
+	current_slide.wait_time_ended.connect(progress_to_next_slide)
+	majesty.hide()
+	sun_speech_bubble.hide()
+	
+
+
+func _intro_sun_welcome() -> void:
+	current_slide = IntroSlide.new(
+		2.0, 
+		2.0, 
+		func(): pass, 
+		_intro_sun_dialogue_1
+	)
+	majesty.show()
+	sun_speech_bubble.show()
+	dialogue_label.text = "WELCOM-"
+	current_slide.wait_time_ended.connect(progress_to_next_slide)
+
+
+func _intro_sun_dialogue_1() -> void:
+	# TMP
+	enable_progress_button()
 
 
 func _intro_conclude() -> void:
 	Game.start_game()
+
+
+class IntroSlide:
+	signal wait_time_ended
+	signal loop_started
+	
+	var minimum_wait_time := 3.0:
+		set(value):
+			minimum_wait_time = maxf(value, 0.0)
+	var time_until_looping := 5.0:
+		set(value):
+			time_until_looping = maxf(value, 0.0)
+	
+	var process_callback: Callable
+	var end_callback: Callable
+	
+	func _init(
+			_minimum_wait_time: float, 
+			_time_until_looping: float,
+			_process_callback: Callable,
+			_end_callback: Callable
+	) -> void:
+		minimum_wait_time = _minimum_wait_time
+		time_until_looping = _time_until_looping
+		process_callback = _process_callback
+		end_callback = _end_callback
+	
+	func process(delta: float) -> void:
+		minimum_wait_time -= delta
+		time_until_looping -= delta
+		
+		if minimum_wait_time <= 0.0:
+			wait_time_ended.emit()
+		if time_until_looping <= 0.0:
+			loop_started.emit()

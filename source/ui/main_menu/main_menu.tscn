@@ -13,7 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://cvj5781sarel3" path="res://source/ui/main_menu/credits_ui.tscn" id="9_qvnab"]
 [ext_resource type="SpriteFrames" uid="uid://bldjyubyjk6en" path="res://resources/intro/gustave_sprite_frames.tres" id="11_5isbv"]
 [ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="13_lvym2"]
+[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_1hbnq"]
+[ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="17_gusoj"]
 [ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
+[ext_resource type="Texture2D" uid="uid://cd83uou0j0hfj" path="res://assets/intro_art/button_intro_alt_1.png" id="17_ucn6k"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
@@ -176,10 +179,41 @@ script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/gustave_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
-[node name="TextBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
+[node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
+unique_name_in_owner = true
 position = Vector2(953, 830)
 scale = Vector2(0.77659893, 0.77659893)
 texture = ExtResource("5_vm7io")
+
+[node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SunSpeechBubble" unique_id=692155289]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_right = 0.40087843
+anchor_bottom = -0.012000984
+offset_left = -573.0113
+offset_top = -164.82123
+offset_right = -7.0112915
+offset_bottom = 183.17877
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("17_gusoj")
+bbcode_enabled = true
+text = "It is [u]your duty[/u] to set them on satisfying obrits ..."
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 362
+visible_characters_behavior = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="NextSlideButton" type="TextureButton" parent="IntroSequence/SunSpeechBubble" unique_id=1116179691]
+unique_name_in_owner = true
+offset_left = 503.47742
+offset_top = 104.30095
+offset_right = 638.4774
+offset_bottom = 215.30095
+texture_normal = ExtResource("17_ucn6k")
+script = ExtResource("17_1hbnq")
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
 [node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence" unique_id=1404576918]
 unique_name_in_owner = true
