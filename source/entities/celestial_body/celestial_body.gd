@@ -177,7 +177,6 @@ var current_bark: String:
 
 var is_physics_registered := false
 
-var is_dragged := false
 var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
@@ -185,11 +184,25 @@ var drag_length := 0.0
 var _last_frame_position: Vector2
 var motion_frame_delta: Vector2
 
-var selected :bool:
-	get:
-		return Game.selected_body == self
-var hovered := false
 var solver_interactions:Array[OrbitalInteractionResource]
+
+var is_potentially_hovered := false
+var is_hovered := false:
+	get:
+		return Game.level.hovered_body == self
+	set(value):
+		if value:
+			z_index = 1
+			_body_parts.anim_hover_scale()
+		else:
+			z_index = 0
+			_body_parts.anim_unhover_scale()
+var is_selected :bool:
+	get:
+		return Game.level.selected_body == self
+var is_grabbed := false:
+	get:
+		return Game.level.grabbed_body == self
 
 # Position on previous frame. Used to accumulate total distance travelled.
 # (Which is used to keep the trail looking sexy.)
@@ -204,7 +217,7 @@ func _draw():
 	if !OS.has_feature("editor"):
 		return
 
-	if not (Game.debug_show_interaction_lines and hovered and is_physics_registered):
+	if not (Game.debug_show_interaction_lines and is_hovered and is_physics_registered):
 		return
 
 	for i in range(interactions.size()):
@@ -364,7 +377,7 @@ func _register_in_orbit_solver() -> void:
 	is_physics_registered = true
 
 func _input(event:InputEvent) -> void:
-	if is_dragged and event is InputEventMouseMotion:
+	if is_grabbed and event is InputEventMouseMotion:
 		drag_offset_accumulate += event.relative
 
 func _process(delta: float) -> void:
@@ -376,13 +389,13 @@ func _process(delta: float) -> void:
 	motion_frame_delta = global_position - _last_frame_position
 	_last_frame_position = global_position
 
-	if selected or hovered:
+	if is_selected or is_hovered:
 		queue_redraw()
 
 func _update_orbit_and_position(delta: float) -> void:
 	if not Game.level.orbit_solver: return
 
-	if draggable and is_dragged:
+	if draggable and is_grabbed:
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
@@ -434,22 +447,28 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
 		return
 
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+	if (event is InputEventMouseButton
+		and event.is_pressed()
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and is_hovered
+	):
 		Audio.play_ui_audio(Audio.UI_SOUNDS.PLANET_PICKUP, 1.0)
-		if Game.selected_body != self:
-			EventBus.planet_selected.emit(self)
-
+		Game.level.selected_body = self
 
 func _on_hovered() -> void:
-	hovered = true
-	EventBus.body_hovered.emit(self)
-
+	# game_level.gd gets final say on which planet gets actually hovered, to reconcile overlaps based on distance.
+	is_potentially_hovered = true
 
 func _on_unhovered() -> void:
-	hovered = false
-	EventBus.body_unhovered.emit(self)
-	if is_physics_registered and Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
+	if (is_physics_registered
+		and Game.level.game_speed != 0.0
+		and draggable
+		and is_hovered
+		and Input.is_action_pressed("grab")
+		and Game.level.grabbed_body == null
+	):
 		EventBus.body_grab_start.emit(self)
-		is_dragged = true
 		drag_highlight.visible = true
+
+	is_potentially_hovered = false
 	queue_redraw()

@@ -34,13 +34,13 @@ func _ready():
 	bark_area.mouse_exited.connect(bark_fade.bind(0.8))
 
 func on_interaction_discovered(planet: CelestialBody, _interaction: BodyInteraction):
-	if planet != Game.selected_body:
+	if planet != Game.level.selected_body:
 		return
 
 	update_interactions(planet)
 
 func on_planet_bark_updated(planet: CelestialBody):
-	if planet != Game.selected_body:
+	if planet != Game.level.selected_body:
 		return
 
 	update_bark_label()
@@ -50,16 +50,16 @@ func _process(_delta: float):
 	update_highlight()
 
 func update_mood_bar():
-	if Engine.is_editor_hint() or not Game.selected_body:
+	if Engine.is_editor_hint() or not (Game.level and Game.level.selected_body):
 		return
-	var mood_as_factor = (Game.selected_body.state.mood_meter+1.0)/2.0
+	var mood_as_factor = (Game.level.selected_body.state.mood_meter+1.0)/2.0
 	mood_bar.position.x = lerp(-420.0, 0.0, mood_as_factor)
 	mood_bar.modulate = COLOR_MOOD_BAD.lerp(COLOR_MOOD_GOOD, mood_as_factor)
 
 func update_highlight():
-	if Engine.is_editor_hint() or not Game.selected_body:
+	if Engine.is_editor_hint() or not (Game.level and Game.level.selected_body):
 		return
-	var body: CelestialBody = Game.selected_body
+	var body: CelestialBody = Game.level.selected_body
 	var active_inter: BodyInteraction = body.state.active_interaction
 	if active_inter and active_inter.emote and not body._body_parts.emotes.visible:
 		# The emote is hidden (e.g. mood already full), so don't highlight it either.
@@ -72,11 +72,11 @@ func show_planet_in_ui(planet: CelestialBody):
 	_update_info_display(planet)
 
 func update_bark_label():
-	if not Game.selected_body:
+	if not (Game.level and Game.level.selected_body):
 		bark_label.visible = false
 		return
 	bark_label.visible = true
-	bark_label.text = Game.selected_body.current_bark
+	bark_label.text = Game.level.selected_body.current_bark
 	var tween = create_tween()
 	bark_label.visible_ratio = 0
 	tween.tween_property(bark_label, "visible_ratio", 1.0, 0.5)

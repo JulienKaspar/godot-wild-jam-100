@@ -115,10 +115,10 @@ func _ready() -> void:
 	emote_cooldown.start()
 	
 	
-func _process(delta: float) -> void:
-	if Game.grabbed_body:
-		ui.pitch_scale = remap(Game.grabbed_body.drag_length, 0, 2000, 0.8, 1.2)
-		ui.volume_linear = remap(Game.grabbed_body.drag_length, 0, 200, 0, 0.5)
+func _process(_delta: float) -> void:
+	if Game.level and Game.level.grabbed_body:
+		ui.pitch_scale = remap(Game.level.grabbed_body.drag_length, 0, 2000, 0.8, 1.2)
+		ui.volume_linear = remap(Game.level.grabbed_body.drag_length, 0, 200, 0, 0.5)
 	
 #region UI Audio
 func play_ui_audio(index: UI_SOUNDS, pitch: float) -> void:
