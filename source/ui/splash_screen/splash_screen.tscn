@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlmpleigfaofk"]
 
-[ext_resource type="Script" uid="uid://dmyxcofji42mf" path="res://splash_screen.gd" id="1_8lbb8"]
+[ext_resource type="Script" uid="uid://dmyxcofji42mf" path="res://source/ui/splash_screen/splash_screen.gd" id="1_8lbb8"]
 [ext_resource type="Texture2D" uid="uid://bp2iqrt50lp8v" path="res://assets/splash_screen_art/splash_screen_empty.png" id="2_p5sl6"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="2_u4vvl"]
 [ext_resource type="Texture2D" uid="uid://dkfqb003s2rib" path="res://assets/splash_screen_art/godot_logo_anim_splash_screen/godot_logo_anim_splash_screen_0000.png" id="3_jw5ek"]
