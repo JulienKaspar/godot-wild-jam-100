@@ -187,7 +187,7 @@ var motion_frame_delta: Vector2
 
 var selected :bool:
 	get:
-		return Game.selected_body == self
+		return Game.level.selected_body == self
 var hovered := false
 var solver_interactions:Array[OrbitalInteractionResource]
 
@@ -436,8 +436,7 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		Audio.play_ui_audio(Audio.UI_SOUNDS.PLANET_PICKUP, 1.0)
-		if Game.selected_body != self:
-			EventBus.planet_selected.emit(self)
+		Game.level.selected_body = self
 
 
 func _on_hovered() -> void:
@@ -448,7 +447,7 @@ func _on_hovered() -> void:
 func _on_unhovered() -> void:
 	hovered = false
 	EventBus.body_unhovered.emit(self)
-	if is_physics_registered and Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
+	if is_physics_registered and Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.level.grabbed_body == null:
 		EventBus.body_grab_start.emit(self)
 		is_dragged = true
 		drag_highlight.visible = true

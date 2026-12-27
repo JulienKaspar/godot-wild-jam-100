@@ -35,11 +35,11 @@ func end_drag(planet: CelestialBody):
 	EventBus.show_cursor_request.emit()
 
 func _process(_delta: float):
-	if not (is_node_ready() and visible and dots and Game.grabbed_body):
+	if not (is_node_ready() and visible and dots and Game.level.grabbed_body):
 		return
-	start_pos = Game.grabbed_body.position
+	start_pos = Game.level.grabbed_body.position
 	if Game.use_relative_drag:
-		end_pos = start_pos + Game.grabbed_body.drag_offset_accumulate
+		end_pos = start_pos + Game.level.grabbed_body.drag_offset_accumulate
 	else:
 		end_pos = get_global_mouse_position()
 	var vector: Vector2 = end_pos - start_pos

@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
 
 	### FOLLOW
 	var idle_seconds := (Time.get_ticks_msec() - timestamp_last_camera_input) / 1000.0
-	var target_planet = Game.selected_body
+	var target_planet = Game.level.selected_body
 	var following := idle_seconds > CAMERA_FOLLOW_TIMEOUT
 	if following and target_planet and Game.debug_enable_follow_cam:
 		var rect := Rect2(target_planet.line.points[0], Vector2.ZERO)
