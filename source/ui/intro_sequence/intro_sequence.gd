@@ -18,6 +18,7 @@ class_name IntroSequence
 @onready var sun_speech_bubble: Sprite2D = %SunSpeechBubble
 @onready var dialogue_label: RichTextLabel = %DialogueLabel
 @onready var next_slide_button: CuteButt = %NextSlideButton
+@onready var skip_button: CuteButt = %SkipButton
 
 
 @onready var current_slide: IntroSlide
@@ -28,12 +29,22 @@ func _ready() -> void:
 	hide()
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
+	skip_button.pressed.connect(_intro_conclude)
 	majesty.animation_finished.connect(progress_sun_animation)
 
 
 func _process(delta: float) -> void:
+	
 	if current_slide:
+		process_inputs(delta)
 		current_slide.process(delta)
+
+
+func process_inputs(_delta: float) -> void:
+	var allowed_to_progress := next_slide_button.visible and not next_slide_button.disabled
+	
+	if Input.is_action_just_released("progress_intro") and allowed_to_progress:
+		progress_to_next_slide()
 
 
 func init_intro_sequence() -> void:

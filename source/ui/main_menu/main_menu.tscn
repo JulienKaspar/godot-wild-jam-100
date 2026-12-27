@@ -18,6 +18,7 @@
 [ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
 [ext_resource type="Texture2D" uid="uid://cd83uou0j0hfj" path="res://assets/intro_art/button_intro_alt_1.png" id="17_ucn6k"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
+[ext_resource type="Texture2D" uid="uid://dmtr1w3tk00kl" path="res://assets/intro_art/x_button_intro.png" id="21_w1jib"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="22_e5g6p"]
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
 
@@ -188,6 +189,7 @@ texture = ExtResource("5_vm7io")
 [node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SunSpeechBubble" unique_id=692155289]
 unique_name_in_owner = true
 anchors_preset = -1
+anchor_top = -0.012000984
 anchor_right = 0.40087843
 anchor_bottom = -0.012000984
 offset_left = -573.0113
@@ -224,3 +226,24 @@ animation = &"sun_1_loop"
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/sun_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="Skip" type="Node2D" parent="IntroSequence" unique_id=1725448124]
+
+[node name="SkipText" type="Label" parent="IntroSequence/Skip" unique_id=1569869191]
+offset_left = 1678.0
+offset_top = 148.0
+offset_right = 1899.0
+offset_bottom = 214.0
+theme_override_font_sizes/font_size = 54
+text = "Skip Intro"
+horizontal_alignment = 1
+
+[node name="SkipButton" type="TextureButton" parent="IntroSequence/Skip" unique_id=10006160]
+unique_name_in_owner = true
+offset_left = 1721.0
+offset_top = 36.0
+offset_right = 1856.0
+offset_bottom = 147.0
+texture_normal = ExtResource("21_w1jib")
+script = ExtResource("17_1hbnq")
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
