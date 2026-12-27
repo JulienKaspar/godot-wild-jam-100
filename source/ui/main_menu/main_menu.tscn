@@ -228,7 +228,6 @@ texture = ExtResource("13_lvym2")
 
 [node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
 unique_name_in_owner = true
-visible = false
 position = Vector2(953, 830)
 scale = Vector2(0.77659893, 0.77659893)
 texture = ExtResource("5_vm7io")
@@ -236,8 +235,9 @@ texture = ExtResource("5_vm7io")
 [node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SunSpeechBubble" unique_id=692155289]
 unique_name_in_owner = true
 anchors_preset = -1
+anchor_left = 0.009748874
 anchor_top = -0.012000984
-anchor_right = 0.40087843
+anchor_right = 0.38300553
 anchor_bottom = -0.012000984
 offset_left = -573.0113
 offset_top = -164.82123
@@ -256,10 +256,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="NextSlideButton" type="TextureButton" parent="IntroSequence/SunSpeechBubble" unique_id=1116179691]
 unique_name_in_owner = true
-offset_left = 503.47742
-offset_top = 104.30095
-offset_right = 638.4774
-offset_bottom = 215.30095
+offset_left = 600.05237
+offset_top = 91.424286
+offset_right = 735.05237
+offset_bottom = 202.42429
 texture_normal = ExtResource("17_ucn6k")
 script = ExtResource("17_1hbnq")
 metadata/_custom_type_script = "uid://dja0x68vsc3p5"
