@@ -52,9 +52,13 @@ func init_intro_sequence() -> void:
 	# Disable all buttons
 	gustav_butt.disabled = true
 	button_start.disabled = true
+	button_start.hide()
 	button_settings.disabled = true
+	button_settings.hide()
 	button_credits.disabled = true
+	button_credits.hide()
 	button_quit.disabled = true
+	button_quit.hide()
 	
 	# Just to be sure, if not already hidden
 	settings_ui.hide()
