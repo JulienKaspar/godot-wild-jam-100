@@ -228,10 +228,11 @@ func _trigger_one_off_bad(interaction: BodyInteraction):
 	_reaction_with_emote(interaction)
 
 func _trigger_one_off_good(interaction: BodyInteraction):
-	var was_already_full := mood_meter > 0.9
+	# NOTE: Commented out bits hide emotes when they're repeating on a max happy planet.
+	# This could be un-commented if we could indicate max happy planets some other way.
+
+	#var was_already_full := mood_meter > 0.9
 	mood_meter += 0.4
-	# TODO: If we could indicate max happy planets some other way, this could be re-enabled.
-	# (this hides emotes when they're repeating on a max happy planet)
 
 	# if was_already_full and interaction.has_triggered: 
 	# 	planet._body_parts.stop_emotes()

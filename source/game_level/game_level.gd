@@ -73,7 +73,7 @@ func _enter_tree() -> void:
 	Game.level = self
 
 func _ready():
-	EventBus.planet_selected.connect(func(planet): selected_body=planet)
+	EventBus.planet_selected.connect(func(planet: CelestialBody): selected_body=planet)
 
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(_fade_in_orbit_lines)
@@ -107,14 +107,14 @@ func grab_body(planet: CelestialBody):
 	_fade_out_orbit_lines()
 
 func _fade_out_orbit_lines():
-	var tween = create_tween().set_parallel(true)
 	for body: CelestialBody in planets.get_children():
 		if body != grabbed_body:
+			var tween = create_tween().set_parallel(true)
 			tween.tween_property(body.line, "modulate:a", 0.3, 0.4)
 
 func _fade_in_orbit_lines(_planet: CelestialBody):
-	var tween = create_tween().set_parallel(true)
 	for body: CelestialBody in planets.get_children():
+		var tween = create_tween().set_parallel(true)
 		tween.tween_property(body.line, "modulate:a", 1.0, 0.4)
 
 func _death_anim():

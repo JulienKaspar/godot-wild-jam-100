@@ -132,12 +132,12 @@ func play_ui_focus():
 var drag_stream: int = 0
 var last_game_speed: float = 1.0
 
-func init_planet_drag(planet: CelestialBody):
+func init_planet_drag(_planet: CelestialBody):
 	play_ui_audio(UI_SOUNDS.PLANET_PICKUP, 1.0)
 	if ui_audio_player:
 		drag_stream = ui_audio_player.play_stream(ui_sound_selector[UI_SOUNDS.PLANET_DRAG])
 
-func end_planet_drag(planet: CelestialBody):
+func end_planet_drag(_planet: CelestialBody):
 	ui_audio_player.stop_stream(drag_stream)
 	play_ui_audio(UI_SOUNDS.PLANET_PUTDOWN, 1.0)
 	
@@ -337,19 +337,20 @@ func stop_music_player() -> void:
 	music.stop()
 	
 func update_music() -> void:
-	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU) 
-	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING) 
-	var game_win: bool  = false
+	var main_menu: bool = (Game.game_state == Game.GameState.MAIN_MENU)
+	var game_playing: bool = (Game.game_state == Game.GameState.PLAYING)
 	var game_lose:bool  = (Game.game_state == Game.GameState.GAME_OVER)
-	var credits: bool = true
-	
+
+	#var game_win: bool  = false
+	#var credits: bool = true
+
 	var sun_happyness: float
-	
+
 	if Game.level:
 		sun_happyness = Game.level.sun.state.mood_meter
 	else:
 		sun_happyness = 0.0
-	 
+ 
 	var cue_track: MUSIC_TRACKS = current_track
 
 	if game_playing:

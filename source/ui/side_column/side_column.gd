@@ -150,6 +150,9 @@ func _update_traits(planet: CelestialBody):
 		traits_ui.remove_child(child)
 		child.queue_free()
 
+	if planet.state._is_sun():
+		return
+
 	var body_type: String = CelestialBody.BodyTypes.find_key(planet.body_type)
 	var element_name = body_type.split("_")[0].to_lower()
 	_make_tag("res://assets/ui/tags/{element_name}.png".format({"element_name": element_name}))

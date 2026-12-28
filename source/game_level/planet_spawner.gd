@@ -22,7 +22,7 @@ func _ready() -> void:
 	prepare_next_spawn.call_deferred()
 	planets = _load_planets()
 
-func input_event(viewport: Node, event: InputEvent, shape_idx: int):
+func input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
