@@ -104,7 +104,6 @@ func _intro_gustave_hopping_start() -> void:
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
 	intro_player.play("gustave_hopping")
 	gustav.play("gustave_anim_intro")
-	gustav.scale *= 2.1
 	
 	majesty.hide()
 	sun_speech_bubble.hide()
