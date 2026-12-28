@@ -230,6 +230,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="Curtain_Left" type="TextureRect" parent="." unique_id=824296926]
 unique_name_in_owner = true
+z_index = 10
 material = SubResource("ShaderMaterial_icbpb")
 layout_mode = 0
 offset_left = -38.0
@@ -241,6 +242,7 @@ texture = ExtResource("1_wor5h")
 
 [node name="SunRay" type="TextureRect" parent="." unique_id=284896454]
 unique_name_in_owner = true
+z_index = 20
 layout_mode = 0
 offset_left = 838.0
 offset_top = -185.0
@@ -252,6 +254,7 @@ script = ExtResource("5_bh56w")
 
 [node name="Curtain_Right" type="TextureRect" parent="." unique_id=396550939]
 unique_name_in_owner = true
+z_index = 30
 material = SubResource("ShaderMaterial_sac2w")
 layout_mode = 0
 offset_left = 1441.0
@@ -262,6 +265,7 @@ texture = ExtResource("3_k7kgj")
 
 [node name="MainButtons_VBox" type="VBoxContainer" parent="." unique_id=1966107992]
 unique_name_in_owner = true
+z_index = 40
 layout_mode = 0
 offset_left = 1515.0
 offset_top = 214.0
@@ -309,6 +313,7 @@ mouse_default_cursor_shape = 2
 [node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("22_e5g6p")]
 unique_name_in_owner = true
 visible = false
+z_index = 50
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -317,6 +322,7 @@ grow_horizontal = 1
 grow_vertical = 1
 
 [node name="MainMenuFrame" type="TextureRect" parent="." unique_id=491743287]
+z_index = 51
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -340,6 +346,7 @@ texture = ExtResource("13_lvym2")
 
 [node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
 unique_name_in_owner = true
+z_index = 27
 position = Vector2(953, 830)
 scale = Vector2(0.77659893, 0.77659893)
 texture = ExtResource("5_vm7io")
@@ -379,6 +386,7 @@ metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
 [node name="MajestyPivot" type="Node2D" parent="IntroSequence" unique_id=167939672]
 unique_name_in_owner = true
+z_index = 29
 position = Vector2(2195, 522)
 
 [node name="MajestySquashBottomPivot" type="Marker2D" parent="IntroSequence/MajestyPivot" unique_id=1140807609]
@@ -400,6 +408,7 @@ frames_folder = "res://assets/intro_art/sun_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="Skip" type="Node2D" parent="IntroSequence" unique_id=1725448124]
+z_index = 60
 
 [node name="SkipText" type="Label" parent="IntroSequence/Skip" unique_id=1569869191]
 offset_left = 1678.0
@@ -433,6 +442,7 @@ libraries/ = SubResource("AnimationLibrary_qvnab")
 
 [node name="GustavePivot" type="Node2D" parent="." unique_id=600711155]
 unique_name_in_owner = true
+z_index = 28
 position = Vector2(150, 939.37)
 
 [node name="GustaveSquashPivot" type="Marker2D" parent="GustavePivot" unique_id=1765230036]
