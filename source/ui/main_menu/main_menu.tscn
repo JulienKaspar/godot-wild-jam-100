@@ -237,7 +237,6 @@ metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
 [node name="MajestyPivot" type="Node2D" parent="IntroSequence" unique_id=167939672]
 unique_name_in_owner = true
-z_index = 29
 position = Vector2(2195, 522)
 
 [node name="MajestySquashBottomPivot" type="Marker2D" parent="IntroSequence/MajestyPivot" unique_id=1140807609]
@@ -250,6 +249,7 @@ position = Vector2(0, -369)
 
 [node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot" unique_id=1404576918]
 unique_name_in_owner = true
+z_index = 26
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
 sprite_frames = ExtResource("17_skqte")
