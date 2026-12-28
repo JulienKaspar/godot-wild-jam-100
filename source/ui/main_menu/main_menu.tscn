@@ -177,6 +177,116 @@ tracks/6/keys = {
 "update": 0,
 "values": []
 }
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("%MajestySquashBottomPivot:scale:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("%MajestySquashBottomPivot:scale:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("%MajestySquashCenterPivot:scale:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("%MajestySquashCenterPivot:scale:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("%SpeechBubblePivot:position:x")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(2872, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("%SpeechBubblePivot:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1037, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("%SunSpeechBubble:position:x")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-652, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("%SunSpeechBubble:position:y")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-220, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/15/type = "bezier"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("%SpeechBubblePivot:scale:x")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/16/type = "bezier"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("%SpeechBubblePivot:scale:y")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
 [sub_resource type="Animation" id="Animation_qvnab"]
 resource_name = "sun_welcome"
@@ -201,6 +311,50 @@ tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 2),
 "points": PackedFloat32Array(522, 0, 0, 0.12777779, 0, 522, -0.12777779, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.7666667)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%SpeechBubblePivot:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(3687.0186, -0.25, 0, 0.2, -1562.9421, 1554.2538, -0.07572791, 58.4318, 0.08439916, -65.12256, 1573.0771, -0.053986788, -43.338867, 0, 0),
+"times": PackedFloat32Array(0, 0.6, 0.8)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%SpeechBubblePivot:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(1037, -0.25, 0, 0.25, 0, 1035, -0.11111112, 0.33333337, 0, 0, 1035, -0.014751038, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6666667, 0.8)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("%SpeechBubblePivot:scale:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(0.9335639, 0, 0, 0.6, -0.013459265, 1.075, -0.09999996, 0.00017130369, 0.06666666, -0.0001142025, 1.0032616, -0.01968407, 0.026462182, 0.020141244, -0.02707678, 1.0032616, -0.0061087906, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6666667, 0.8, 0.83665276)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%SpeechBubblePivot:scale:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(1.1691005, 0, 0, 0.5794927, -0.017945647, 0.9016471, -0.11333313, 0.0024683748, 0.07949269, -0.0017313361, 1, -0.013814967, -0.043671396, 0.020141244, 0.0636698, 1, -0.0061087906, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6666667, 0.8, 0.83665276)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qvnab"]
@@ -344,14 +498,18 @@ position = Vector2(2139.9998, 784.99994)
 scale = Vector2(53.8872, 53.8872)
 texture = ExtResource("13_lvym2")
 
-[node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence" unique_id=1860791631]
+[node name="SpeechBubblePivot" type="Node2D" parent="IntroSequence" unique_id=1736455062]
 unique_name_in_owner = true
 z_index = 27
-position = Vector2(953, 830)
+position = Vector2(2872, 1037)
+
+[node name="SunSpeechBubble" type="Sprite2D" parent="IntroSequence/SpeechBubblePivot" unique_id=1860791631]
+unique_name_in_owner = true
+position = Vector2(-652, -220)
 scale = Vector2(0.77659893, 0.77659893)
 texture = ExtResource("5_vm7io")
 
-[node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SunSpeechBubble" unique_id=692155289]
+[node name="DialogueLabel" type="RichTextLabel" parent="IntroSequence/SpeechBubblePivot/SunSpeechBubble" unique_id=692155289]
 unique_name_in_owner = true
 anchors_preset = -1
 anchor_left = 0.009748874
@@ -373,7 +531,7 @@ maximum_font_size = 362
 visible_characters_behavior = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="NextSlideButton" type="TextureButton" parent="IntroSequence/SunSpeechBubble" unique_id=1116179691]
+[node name="NextSlideButton" type="TextureButton" parent="IntroSequence/SpeechBubblePivot/SunSpeechBubble" unique_id=1116179691]
 unique_name_in_owner = true
 offset_left = 600.05237
 offset_top = 91.424286
