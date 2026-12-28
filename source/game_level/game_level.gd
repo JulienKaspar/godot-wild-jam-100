@@ -79,7 +79,7 @@ func _enter_tree() -> void:
 	Game.level = self
 
 func _ready():
-	EventBus.planet_selected.connect(func(planet: CelestialBody): selected_body=planet)
+	EventBus.request_planet_select.connect(func(planet: CelestialBody): selected_body=planet)
 
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(_fade_in_orbit_lines)
