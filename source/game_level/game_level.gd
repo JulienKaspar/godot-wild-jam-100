@@ -44,6 +44,12 @@ var selected_body: CelestialBody = null:
 # Note: If there is a grabbed_body, avoid setting a hovered_body.
 var grabbed_body: CelestialBody = null:
 	set(value):
+		if value:
+			value.drag_length = 0.0
+			value.drag_highlight.visible = false
+		else:
+			EventBus.body_grab_end.emit(grabbed_body)
+
 		grabbed_body = value
 		hovered_body = null
 
@@ -78,6 +84,9 @@ func _ready():
 	EventBus.body_grab_start.connect(grab_body)
 	EventBus.body_grab_end.connect(_fade_in_orbit_lines)
 
+	# Opening menus might ask us to release the grabbed planet, to recover mouse cursor.
+	EventBus.request_grab_release.connect(func(): grabbed_body = null)
+
 	EventBus.button_clicked.connect(speed_button_click)
 
 	Game.game_state = Game.GameState.PLAYING
@@ -95,9 +104,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		EventBus.pressed_escape.emit()
 	if event.is_action_released("grab"):
 		if grabbed_body:
-			grabbed_body.drag_length = 0.0
-			EventBus.body_grab_end.emit(grabbed_body)
-			grabbed_body.drag_highlight.visible = false
 			grabbed_body = null
 	
 

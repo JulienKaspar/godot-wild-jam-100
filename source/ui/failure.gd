@@ -35,6 +35,8 @@ func update_end_screen():
 func toggle():
 	update_end_screen()
 	visible = not visible
+	if visible:
+		EventBus.request_grab_release.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape") and OS.has_feature("editor"):

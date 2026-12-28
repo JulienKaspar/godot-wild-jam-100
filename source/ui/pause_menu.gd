@@ -28,6 +28,8 @@ func toggle():
 		return
 	visible = not visible
 	Game.set_paused(visible)
+	if visible:
+		EventBus.request_grab_release.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape") and not event.is_echo() and Game.game_state != Game.GameState.GAME_OVER:
