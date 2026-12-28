@@ -48,6 +48,14 @@
 [ext_resource type="Texture2D" uid="uid://dyiy2jkn3e35w" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0000.png" id="27_fqpn5"]
 [ext_resource type="Texture2D" uid="uid://cpqnecub4oc58" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0003.png" id="28_1t850"]
 [ext_resource type="Texture2D" uid="uid://i0khojib7bqh" path="res://assets/intro_art/sun_animations/sun_9_loop/sun_9_loop_0002.png" id="28_hmpv5"]
+[ext_resource type="Texture2D" uid="uid://db7anc4e235pd" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0000.png" id="31_ol5hd"]
+[ext_resource type="Texture2D" uid="uid://bctbht32upvso" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0001.png" id="32_gpqgk"]
+[ext_resource type="Texture2D" uid="uid://bxnqco146e4ki" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0002.png" id="33_q610x"]
+[ext_resource type="Texture2D" uid="uid://5smkekcyudky" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0003.png" id="34_54x76"]
+[ext_resource type="Texture2D" uid="uid://dl8mwymoo4vqd" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0004.png" id="35_ygnk5"]
+[ext_resource type="Texture2D" uid="uid://dmejysny4dqro" path="res://assets/intro_art/sun_animations/sun_4_loop_above/sun_4_in_above_0005.png" id="36_ceqw0"]
+[ext_resource type="Texture2D" uid="uid://ke8048iutot3" path="res://assets/intro_art/sun_animations/sun_4_loop_below/sun_4_in_below_0000.png" id="37_q610x"]
+[ext_resource type="Texture2D" uid="uid://03oq8ep000u8" path="res://assets/intro_art/sun_animations/sun_4_loop_below/sun_4_in_below_0003.png" id="38_54x76"]
 
 [resource]
 animations = [{
@@ -194,6 +202,40 @@ animations = [{
 }],
 "loop": 1,
 "name": &"sun_4_loop",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_ol5hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_gpqgk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_q610x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_54x76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_ygnk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ceqw0")
+}],
+"loop": 1,
+"name": &"sun_4_loop_above",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("37_q610x")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_54x76")
+}],
+"loop": 1,
+"name": &"sun_4_loop_below",
 "speed": 4.0
 }, {
 "frames": [{
