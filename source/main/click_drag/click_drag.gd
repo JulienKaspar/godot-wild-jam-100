@@ -31,7 +31,8 @@ func init_drag(planet: CelestialBody):
 
 func end_drag(planet: CelestialBody):
 	visible = false
-	planet.drag_highlight.visible = false
+	if planet:
+		planet.drag_highlight.visible = false
 	EventBus.show_cursor_request.emit()
 
 func _process(_delta: float):
