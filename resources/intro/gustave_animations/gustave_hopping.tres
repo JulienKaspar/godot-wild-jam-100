@@ -1,0 +1,27 @@
+[gd_resource type="Animation" format=3 uid="uid://nn16wfvjmq1a"]
+
+[resource]
+resource_name = "gustave_hopping"
+length = 9.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%GustavePivot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(150, -0.25, 0, 0.25, 0, 150, 0, 0, 0, 0, 593.53, -0.25, 0, 0.25, 0, 593.53, 0, 0, 0, 0, 1016.25525, -0.25, 0, 0.25, 0, 1016.25525, 0, 0, 0, 0, 1271.7229, 0, 0, 0.2665038, -542.00714, 146.28159, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.6666665, 5.9, 6.1377616, 7.2999997, 7.3553133, 8.166666, 8.766666)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%GustavePivot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 539.8408, -0.45555308, 6.9046006, 0.345, -5.229, 539.8408, -0.12846325, -73.103004, 0.1941328, 110.47278, 940.3044, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.6666665, 5.288318, 5.9, 6.133333, 6.754985, 7.2999997, 7.354102, 8.166666, 8.179187, 8.766666)
+}
