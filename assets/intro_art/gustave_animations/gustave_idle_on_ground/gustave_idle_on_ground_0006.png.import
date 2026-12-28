@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hket6rb0m7y"
-path="res://.godot/imported/gustave_idle_writing_0007.png-733bd26142a1dadae012b86c01790cc6.ctex"
+uid="uid://btikaw63hyiub"
+path="res://.godot/imported/gustave_idle_on_ground_0006.png-31e395973344a94d2aef32dd9256972b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/intro_art/gustave_animations/gustave_idle_writing/gustave_idle_writing_0007.png"
-dest_files=["res://.godot/imported/gustave_idle_writing_0007.png-733bd26142a1dadae012b86c01790cc6.ctex"]
+source_file="res://assets/intro_art/gustave_animations/gustave_idle_on_ground/gustave_idle_on_ground_0006.png"
+dest_files=["res://.godot/imported/gustave_idle_on_ground_0006.png-31e395973344a94d2aef32dd9256972b.ctex"]
 
 [params]
 
