@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://burvinkaahkrc"
-path="res://.godot/imported/life.png-2e50fb5137f70cd2b11d031189586163.ctex"
+path="res://.godot/imported/water.png-215f95bd198ba3d4879a677b627c1070.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/tags/life.png"
-dest_files=["res://.godot/imported/life.png-2e50fb5137f70cd2b11d031189586163.ctex"]
+source_file="res://assets/ui/tags/water.png"
+dest_files=["res://.godot/imported/water.png-215f95bd198ba3d4879a677b627c1070.ctex"]
 
 [params]
 

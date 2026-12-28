@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cf22kirjahj5p" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_portrait_backdrop.png" id="7_c5ej2"]
 [ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/interaction_ui.tscn" id="7_t6ekg"]
 [ext_resource type="Texture2D" uid="uid://d33tafm4bug2e" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodbar_backdrop.png" id="8_7anja"]
+[ext_resource type="PackedScene" uid="uid://dtugspb64k7it" path="res://source/ui/side_column/trait_ui.tscn" id="8_wooko"]
 [ext_resource type="Texture2D" uid="uid://cx6cq15s4bf5t" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodsoup_fill.png" id="9_sac2w"]
 [ext_resource type="Texture2D" uid="uid://l5xjlji5gyo4" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_text_backdrop.png" id="10_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://cmgn6ymtwl53q" path="res://assets/ui/cleaned_up_gameplay_ui_bits/magenta_broken_heart.png" id="10_sac2w"]
@@ -85,6 +86,20 @@ offset_top = 29.0
 offset_right = 1888.0
 offset_bottom = 1084.0
 script = ExtResource("5_g8w03")
+
+[node name="Traits" type="HBoxContainer" parent="SideColumn" unique_id=1036527331]
+unique_name_in_owner = true
+z_index = 3
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 0
+offset_left = -6.0
+offset_top = 293.0
+offset_right = 394.0
+offset_bottom = 334.0
+alignment = 2
+
+[node name="Trait_UI" parent="SideColumn/Traits" unique_id=121580417 instance=ExtResource("8_wooko")]
+layout_mode = 2
 
 [node name="VSplit_Main" type="VSplitContainer" parent="SideColumn" unique_id=1375244680]
 layout_mode = 0
