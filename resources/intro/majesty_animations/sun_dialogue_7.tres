@@ -5,44 +5,88 @@ resource_name = "sun_dialogue_7"
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("%MajestyPivot:position:x")
+tracks/0/path = NodePath("%SpeechBubblePivot:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1084.6655, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(1654.4805, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%MajestyPivot:position:y")
+tracks/1/path = NodePath("%SpeechBubblePivot:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(528.572, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(1035, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("%SpeechBubblePivot:position:x")
+tracks/2/path = NodePath("%MajestyPivot:position:x")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1654.4805, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(1084.6655, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("%SpeechBubblePivot:position:y")
+tracks/3/path = NodePath("%MajestyPivot:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1035, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(528.572, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("%SpeechBubblePivot:scale:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.0064814063, 0, 0, 0, 1, -0.00695798, 0, 0, 0, 1, -0.002001611, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.038888436, 0.080636315, 0.09264598)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%SpeechBubblePivot:scale:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(1, 2, 2, 1),
+"points": PackedFloat32Array(0.925, 0, 0, 0, 0, 1.065, -0.012962813, 0, 0.01391596, 0, 0.98440117, -0.01391596, 0, 0.004003222, 0, 1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.038888436, 0.080636315, 0.09264598)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%MajestySquashBottomPivot:scale:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.013172245, 0, 1, -0.013172245, 0, 0.013721089, 0, 1, -0.013721089, 0, 0.0039791167, 0, 1, -0.0039791167, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.039516732, 0.08068, 0.09261735)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("%MajestySquashBottomPivot:scale:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(1, 2, 2, 1),
+"points": PackedFloat32Array(0.96, 0, 0, 0, 0, 1.045, -0.013172245, 0, 0.013721089, 0, 0.9853525, -0.013721089, 0, 0.0039791167, 0, 1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.039516732, 0.08068, 0.09261735)
 }
