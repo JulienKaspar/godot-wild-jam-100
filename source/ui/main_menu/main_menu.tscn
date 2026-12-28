@@ -33,6 +33,7 @@
 [ext_resource type="Animation" uid="uid://ds0t3asc7nq5l" path="res://resources/intro/majesty_animations/sun_dialogue_4.tres" id="27_knpja"]
 [ext_resource type="Animation" uid="uid://cg1y12auwadp3" path="res://resources/intro/majesty_animations/sun_dialogue_5.tres" id="28_kyjms"]
 [ext_resource type="Animation" uid="uid://0f1sbpitetio" path="res://resources/intro/majesty_animations/sun_dialogue_8.tres" id="31_i7fox"]
+[ext_resource type="Animation" uid="uid://bvdib3ybh8mvc" path="res://resources/intro/majesty_animations/sun_dialogue_9.tres" id="32_kyjms"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 resource_local_to_scene = true
@@ -69,6 +70,7 @@ _data = {
 &"sun_dialogue_6": ExtResource("27_45scu"),
 &"sun_dialogue_7": ExtResource("26_45scu"),
 &"sun_dialogue_8": ExtResource("31_i7fox"),
+&"sun_dialogue_9": ExtResource("32_kyjms"),
 &"sun_welcome": ExtResource("22_qvnab")
 }
 

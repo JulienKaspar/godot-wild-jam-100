@@ -196,6 +196,7 @@ func _intro_sun_dialogue_5() -> void:
 		_intro_sun_dialogue_6
 	)
 	majesty_back.play("sun_6_loop")
+	majesty_player.play("sun_dialogue_5")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "As the mightiest MOON in MY star system."
 
@@ -207,6 +208,7 @@ func _intro_sun_dialogue_6() -> void:
 		_intro_sun_dialogue_7
 	)
 	majesty_back.play("sun_7_in")
+	majesty_player.play("sun_dialogue_6")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "That should be well within your powers."
 
@@ -218,6 +220,7 @@ func _intro_sun_dialogue_7() -> void:
 		_intro_sun_dialogue_8
 	)
 	majesty_back.play("sun_8_loop")
+	majesty_player.play("sun_dialogue_7")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Anyways! Don't forget it is all about [u]ME[/u] actually!"
 
@@ -229,6 +232,7 @@ func _intro_sun_dialogue_8() -> void:
 		_intro_sun_dialogue_9
 	)
 	majesty_back.play("sun_9_in")
+	majesty_player.play("sun_dialogue_8")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "It is my 16 Billionth birthday after all!!"
 
@@ -240,6 +244,7 @@ func _intro_sun_dialogue_9() -> void:
 		_intro_conclude
 	)
 	majesty_back.play("sun_10_loop")
+	majesty_player.play("sun_dialogue_8")
 	next_slide_button.hide()
 	next_slide_button.disabled = true
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
