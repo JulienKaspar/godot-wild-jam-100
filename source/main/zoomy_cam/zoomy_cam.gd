@@ -3,8 +3,8 @@ extends Camera2D
 class_name ZoomyCam
 
 const ZOOM_ALL := 0.4
-const ZOOM_FAR_CAP := 0.6
-const ZOOM_FAR := 0.75
+const ZOOM_FAR_CAP := 0.5
+const ZOOM_FAR := 0.65
 const ZOOM_CLOSE := 2.0
 
 # How much to zoom on mouse scroll.
