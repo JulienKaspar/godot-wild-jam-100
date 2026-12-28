@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://jlqdvo4y8im2"]
 
+[ext_resource type="Script" uid="uid://cyytdvywubbyt" path="res://source/ui/background.gd" id="1_1gjhm"]
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
 [ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor_spinning.gd" id="3_6urwd"]
@@ -89,6 +90,7 @@ gravity = Vector3(0, 0, 0)
 anim_offset_max = 1.0
 
 [node name="Background" type="Node2D" unique_id=2091759681]
+script = ExtResource("1_1gjhm")
 
 [node name="FloorParallax" type="Parallax2D" parent="." unique_id=13845963]
 z_index = -2000
@@ -142,7 +144,10 @@ position = Vector2(950, 0)
 
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 
-[node name="AssteroidsBig" type="GPUParticles2D" parent="Pivot" unique_id=1732319934]
+[node name="Asteroids" type="Node2D" parent="Pivot" unique_id=1211246014]
+unique_name_in_owner = true
+
+[node name="AssteroidsBig" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=1732319934]
 material = SubResource("CanvasItemMaterial_1gjhm")
 amount = 120
 texture = ExtResource("6_wxy64")
@@ -151,7 +156,7 @@ explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_sj3vb")
 
-[node name="AssteroidsMedium" type="GPUParticles2D" parent="Pivot" unique_id=132017096]
+[node name="AssteroidsMedium" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=132017096]
 material = SubResource("CanvasItemMaterial_wxy64")
 amount = 150
 texture = ExtResource("7_1gjhm")
@@ -160,7 +165,7 @@ explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_1gjhm")
 
-[node name="AssteroidsSmall" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
+[node name="AssteroidsSmall" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=1137552081]
 material = SubResource("CanvasItemMaterial_jw4jj")
 amount = 500
 texture = ExtResource("8_84138")

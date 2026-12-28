@@ -67,6 +67,8 @@ func speed_button_click(button: TextureButton):
 		"Speed3Button":
 			game_speed = game_speed_max
 
+	EventBus.speed_changed.emit(game_speed)
+
 func _enter_tree() -> void:
 	Game.level = self
 

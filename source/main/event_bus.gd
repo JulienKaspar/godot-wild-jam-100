@@ -24,6 +24,7 @@ signal planet_spawner_appears(PlanetSpawner)
 signal planet_spawner_activates(PlanetSpawner, CelestialBody)
 
 signal zoom_changed(float)
+signal speed_changed(float)
 
 signal debug_toggle_clickable_areas(bool)
 signal debug_spawn_planet()
