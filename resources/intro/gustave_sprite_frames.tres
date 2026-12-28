@@ -35,8 +35,10 @@
 [ext_resource type="Texture2D" uid="uid://25gqgnc0vf6" path="res://assets/intro_art/gustave_animations/gustave_anim_intro/gustave_anim_intro_0034.png" id="33_t08t3"]
 [ext_resource type="Texture2D" uid="uid://cvlc6gvw7tf8k" path="res://assets/intro_art/gustave_animations/gustave_anim_intro/gustave_anim_intro_0035.png" id="34_4dpok"]
 [ext_resource type="Texture2D" uid="uid://dp8iiymeoa45h" path="res://assets/intro_art/gustave_animations/gustave_anim_intro/gustave_anim_intro_0036.png" id="35_53gsu"]
+[ext_resource type="Texture2D" uid="uid://kv1dye2hf70j" path="res://assets/intro_art/gustave_animations/gustave_anim_intro/gustave_anim_intro_0037.png" id="36_5w81x"]
 [ext_resource type="Texture2D" uid="uid://brlkqhibpkm3" path="res://assets/intro_art/gustave_animations/gustave_idle_writing/gustave_idle_writing_0000.png" id="36_d0d0d"]
 [ext_resource type="Texture2D" uid="uid://w4jfh2dlxb30" path="res://assets/intro_art/gustave_animations/gustave_idle_on_ground/gustave_idle_on_ground_0000.png" id="36_q5iuy"]
+[ext_resource type="Texture2D" uid="uid://dljf17s65on6r" path="res://assets/intro_art/gustave_animations/gustave_anim_intro/gustave_anim_intro_0038.png" id="37_4bas7"]
 [ext_resource type="Texture2D" uid="uid://c14jo3ruxgmmq" path="res://assets/intro_art/gustave_animations/gustave_idle_on_ground/gustave_idle_on_ground_0005.png" id="37_b3e5x"]
 [ext_resource type="Texture2D" uid="uid://d0i2lqp0cj8yr" path="res://assets/intro_art/gustave_animations/gustave_idle_writing/gustave_idle_writing_0002.png" id="38_h807i"]
 [ext_resource type="Texture2D" uid="uid://btikaw63hyiub" path="res://assets/intro_art/gustave_animations/gustave_idle_on_ground/gustave_idle_on_ground_0006.png" id="38_xyb8l"]
@@ -161,6 +163,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("35_53gsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_5w81x")
+}, {
+"duration": 0.01,
+"texture": ExtResource("37_4bas7")
 }],
 "loop": 0,
 "name": &"gustave_anim_intro",
