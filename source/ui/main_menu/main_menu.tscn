@@ -286,12 +286,16 @@ metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
 [node name="GustavePlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=70896643]
 unique_name_in_owner = true
+deterministic = true
 callback_mode_method = 1
 callback_mode_discrete = 2
 libraries/ = SubResource("AnimationLibrary_e5g6p")
 
 [node name="MajestyPlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=2016960038]
+deterministic = true
 root_node = NodePath("../GustavePlayer")
+callback_mode_method = 1
+callback_mode_discrete = 2
 libraries/ = SubResource("AnimationLibrary_qvnab")
 
 [node name="GustavePivot" type="Node2D" parent="." unique_id=600711155]

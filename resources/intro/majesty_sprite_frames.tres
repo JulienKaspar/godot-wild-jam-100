@@ -72,7 +72,7 @@ animations = [{
 "duration": 2.0,
 "texture": ExtResource("3_p1au3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sun_2_in",
 "speed": 4.0
 }, {
