@@ -19,9 +19,9 @@ const TRAIT_UI_SCENE: PackedScene = preload("res://source/ui/side_column/trait_u
 const COLOR_MOOD_BAD = Color(0.931, 0.258, 0.774, 1.0)
 const COLOR_MOOD_GOOD = Color(0.267, 0.691, 0.222, 1.0)
 
-@onready var bark_bubble = %BarkBubble
-@onready var bark_label = %BarkLabel
-@onready var bark_area = %BarkBubbleArea
+@onready var bark_bubble: Control = %BarkBubble
+@onready var bark_label: RichTextLabel = %BarkLabel
+@onready var bark_area: Area2D = %BarkBubbleArea
 var bark_alpha_tween: Tween
 
 @onready var traits_ui = %Traits
@@ -85,10 +85,10 @@ func _update_bark_label():
 	tween.tween_property(bark_label, "visible_ratio", 1.0, 0.5)
 
 	tween = create_tween()
-	tween.tween_property(bark_bubble, "scale", Vector2(0.6, 0.6), 0.1)\
+	tween.tween_property(bark_bubble, "scale", Vector2(1.2, 1.2), 0.1)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_IN)
-	tween.tween_property(bark_bubble, "scale", Vector2(0.5, 0.5), 0.1)\
+	tween.tween_property(bark_bubble, "scale", Vector2(1.0, 1.0), 0.1)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
 
