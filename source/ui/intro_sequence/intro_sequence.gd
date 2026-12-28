@@ -95,9 +95,11 @@ func enable_progress_button() -> void:
 
 
 func progress_sun_animation() -> void:
-	if majesty_front.animation.contains("_in"):
-		var next_animation := majesty_front.animation.replace("_in", "_loop")
-		majesty_front.play(next_animation)
+	var majesty_animations: Array[ImportableSprite2D] = [majesty_front, majesty_back]
+	for majesty_anim in majesty_animations:
+		if majesty_anim.animation.contains("_in"):
+			var next_animation := majesty_anim.animation.replace("_in", "_loop")
+			majesty_anim.play(next_animation)
 
 
 func _intro_gustave_hopping_start() -> void:
