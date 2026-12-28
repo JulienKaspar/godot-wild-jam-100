@@ -30,6 +30,6 @@ func toggle():
 	Game.set_paused(visible)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("escape") and not event.is_echo():
+	if event.is_action_pressed("escape") and not event.is_echo() and Game.game_state != Game.GameState.GAME_OVER:
 		toggle()
 		get_viewport().set_input_as_handled()
