@@ -25,6 +25,7 @@
 [ext_resource type="Animation" uid="uid://cujny3m3b0gkx" path="res://resources/intro/majesty_animations/sun_welcome.tres" id="22_qvnab"]
 [ext_resource type="Animation" uid="uid://nn16wfvjmq1a" path="res://resources/intro/gustave_animations/gustave_hopping.tres" id="22_tlp16"]
 [ext_resource type="Texture2D" uid="uid://c3a0q7abviju7" path="res://assets/ui/main_menu_art/frame_main_menu.png" id="23_kbapc"]
+[ext_resource type="Animation" uid="uid://dsgtxrfaiduyj" path="res://resources/intro/majesty_animations/sun_dialogue_1.res" id="24_tlp16"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icbpb"]
 resource_local_to_scene = true
@@ -53,6 +54,7 @@ _data = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qvnab"]
 _data = {
 &"RESET": ExtResource("21_kbapc"),
+&"sun_dialogue_1": ExtResource("24_tlp16"),
 &"sun_welcome": ExtResource("22_qvnab")
 }
 
@@ -146,6 +148,7 @@ offset_right = -86.0
 
 [node name="CreditsUI" parent="." unique_id=915841495 instance=ExtResource("9_qvnab")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="GustavButt" type="TextureButton" parent="." unique_id=1853800553]
@@ -253,7 +256,7 @@ z_index = 26
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
 sprite_frames = ExtResource("17_skqte")
-animation = &"sun_1_loop"
+animation = &"sun_2_in"
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/sun_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"

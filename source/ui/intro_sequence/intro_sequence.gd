@@ -138,6 +138,7 @@ func _intro_sun_dialogue_1() -> void:
 		_intro_sun_dialogue_2
 	)
 	majesty.play("sun_2_in")
+	majesty_player.play("sun_dialogue_1")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Ah Gustave! I thought it was a guest ..."
 

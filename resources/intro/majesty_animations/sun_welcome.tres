@@ -9,9 +9,9 @@ tracks/0/path = NodePath("%MajestyPivot:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(2195.0002, 0, 0, 0.13333334, -564.1216, 1084.6655, -0.16666669, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.6666667)
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(2195.0002, 0, 0, 0.13333334, -564.1216, 1501.8906, -0.046137344, 76.84184, 0.06497377, -108.21395, 1084.6655, -0.16666669, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.27682406, 0.6666667)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
@@ -20,9 +20,9 @@ tracks/1/path = NodePath("%MajestyPivot:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(522, 0, 0, 0.12777779, 0, 522, -0.12777779, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.7666667)
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(522, 0, 0, 0.04328015, -70.59363, 407.4831, -0.110294946, -2.664482, 0.13333333, 3.2210388, 528.572, -0.0900532, -79.82767, 0, 0),
+"times": PackedFloat32Array(0, 0.26666668, 0.6666667)
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -32,7 +32,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(3687.0186, -0.25, 0, 0.2, -1562.9421, 1554.2538, -0.07572791, 58.4318, 0.08439916, -65.12256, 1573.0771, -0.053986788, -43.338867, 0, 0),
+"points": PackedFloat32Array(3687.0186, -0.25, 0, 0.2, -1562.9421, 1635.6571, -0.07572791, 58.4318, 0.08439916, -65.12256, 1654.4805, -0.053986788, -43.338867, 0, 0),
 "times": PackedFloat32Array(0, 0.6, 0.8)
 }
 tracks/3/type = "bezier"
@@ -67,4 +67,26 @@ tracks/5/keys = {
 "handle_modes": PackedInt32Array(2, 2, 2, 2),
 "points": PackedFloat32Array(1.1691005, 0, 0, 0.5794927, -0.017945647, 0.9016471, -0.11333313, 0.0024683748, 0.07949269, -0.0017313361, 1, -0.013814967, -0.043671396, 0.020141244, 0.0636698, 1, -0.0061087906, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.6666667, 0.8, 0.83665276)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%MajestySquashBottomPivot:scale:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.039009877, 0, 0, 0, 1, -0.07210124, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.23405924, 0.6666667)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("%MajestySquashBottomPivot:scale:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.06666667, 0.0530746, 1.0792365, -0.100865185, 0, 0.155, 0, 1, -0.06666666, 0.03319156, 0, 0),
+"times": PackedFloat32Array(0, 0.26666668, 0.6666667)
 }
