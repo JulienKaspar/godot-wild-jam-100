@@ -16,7 +16,8 @@ const default_wait_time_to_progress := 1.0
 
 @onready var gustave: ImportableSprite2D = %Gustave
 @onready var majesty: ImportableSprite2D = %Majesty
-@onready var intro_player: AnimationPlayer = %IntroPlayer
+@onready var gustave_player: AnimationPlayer = %GustavePlayer
+@onready var majesty_player: AnimationPlayer = $MajestyPlayer
 
 @onready var sun_speech_bubble: Sprite2D = %SunSpeechBubble
 @onready var dialogue_label: RichTextLabel = %DialogueLabel
@@ -34,7 +35,8 @@ func _ready() -> void:
 	gustave.animation_finished.connect(
 		func():gustave.play("gustave_idle_on_ground")
 	)
-	intro_player.play("RESET")
+	gustave_player.play("RESET")
+	majesty_player.play("RESET")
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
 	skip_button.pressed.connect(_intro_conclude)
@@ -98,14 +100,14 @@ func progress_sun_animation() -> void:
 
 
 func _intro_gustave_hopping_start() -> void:
-	var time_until_sun_reveal := 7.7667
+	var time_until_sun_reveal := 8.1667
 	current_slide = IntroSlide.new(
 		time_until_sun_reveal, 
 		func(): pass, 
 		_intro_sun_welcome
 	)
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
-	intro_player.play("gustave_hopping")
+	gustave_player.play("gustave_hopping")
 	gustave.play("gustave_anim_intro")
 	
 	majesty.hide()
@@ -124,6 +126,7 @@ func _intro_sun_welcome() -> void:
 	main_menu.curtains_open_right()
 	
 	majesty.play("sun_1_loop")
+	majesty_player.play("sun_welcome")
 	dialogue_label.text = "WELCOM-"
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
 

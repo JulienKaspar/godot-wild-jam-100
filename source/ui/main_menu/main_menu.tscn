@@ -45,7 +45,7 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("%Gustave:position:x")
+tracks/0/path = NodePath("%GustavePivot:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -56,7 +56,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%Gustave:position:y")
+tracks/1/path = NodePath("%GustavePivot:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -71,30 +71,142 @@ length = 9.0
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("%Gustave:position:x")
+tracks/0/path = NodePath("%GustavePivot:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2),
 "points": PackedFloat32Array(150, -0.25, 0, 0.25, 0, 150, 0, 0, 0, 0, 593.53, -0.25, 0, 0.25, 0, 593.53, 0, 0, 0, 0, 1016.25525, -0.25, 0, 0.25, 0, 1016.25525, 0, 0, 0, 0, 1271.7229, 0, 0, 0.2665038, -542.00714, 146.28159, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 4.266667, 5.5000005, 5.737762, 6.9, 6.9553137, 7.766667, 8.366667)
+"times": PackedFloat32Array(0, 4.6666665, 5.9, 6.1377616, 7.2999997, 7.3553133, 8.166666, 8.766666)
 }
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("%Gustave:position:y")
+tracks/1/path = NodePath("%GustavePivot:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
 "points": PackedFloat32Array(939.37, -0.25, 0, 0.25, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 671.715, -0.345, 0, 0.345, 0, 939.37, 0, 0, 0, 0, 939.37, 0, 0, 0, 0, 539.8408, -0.45555308, 6.9046006, 0.345, -5.229, 539.8408, -0.12846325, -73.103004, 0.1941328, 110.47278, 940.3044, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 4.266667, 4.8883185, 5.5000005, 5.7333336, 6.354985, 6.9, 6.9541025, 7.766667, 7.779187, 8.366667)
+"times": PackedFloat32Array(0, 4.6666665, 5.288318, 5.9, 6.133333, 6.754985, 7.2999997, 7.354102, 8.166666, 8.179187, 8.766666)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e5g6p"]
 _data = {
 &"RESET": SubResource("Animation_e5g6p"),
 &"gustave_hopping": SubResource("Animation_w1jib")
+}
+
+[sub_resource type="Animation" id="Animation_kbapc"]
+resource_name = "RESET"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%MajestyPivot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2195, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%MajestyPivot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(522, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%MajestySquashBottomPivot:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%MajestySquashBottomPivot:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(494, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("%MajestySquashCenterPivot:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%MajestySquashCenterPivot:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-369, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%Majesty:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_qvnab"]
+resource_name = "sun_welcome"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%MajestyPivot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(2195.0002, 0, 0, 0.13333334, -564.1216, 1084.6655, -0.16666669, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6666667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%MajestyPivot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(522, 0, 0, 0.12777779, 0, 522, -0.12777779, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7666667)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qvnab"]
+_data = {
+&"RESET": SubResource("Animation_kbapc"),
+&"sun_welcome": SubResource("Animation_qvnab")
 }
 
 [node name="MainMenu" type="Control" unique_id=1221513418]
@@ -246,7 +358,7 @@ offset_bottom = 183.17877
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("17_gusoj")
 bbcode_enabled = true
-text = "It is [u]your duty[/u] to set them on satisfying obrits ..."
+text = "It is [u]your duty[/u] to set them on satisfying orbits ..."
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
@@ -265,9 +377,21 @@ texture_normal = ExtResource("17_ucn6k")
 script = ExtResource("17_1hbnq")
 metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
-[node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence" unique_id=1404576918]
+[node name="MajestyPivot" type="Node2D" parent="IntroSequence" unique_id=167939672]
 unique_name_in_owner = true
-position = Vector2(1104.0001, 522)
+position = Vector2(2195, 522)
+
+[node name="MajestySquashBottomPivot" type="Marker2D" parent="IntroSequence/MajestyPivot" unique_id=1140807609]
+unique_name_in_owner = true
+position = Vector2(0, 494)
+
+[node name="MajestySquashCenterPivot" type="Marker2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot" unique_id=67769325]
+unique_name_in_owner = true
+position = Vector2(0, -369)
+
+[node name="Majesty" type="AnimatedSprite2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot" unique_id=1404576918]
+unique_name_in_owner = true
+position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
 sprite_frames = ExtResource("17_skqte")
 animation = &"sun_1_loop"
@@ -297,18 +421,29 @@ texture_normal = ExtResource("21_w1jib")
 script = ExtResource("17_1hbnq")
 metadata/_custom_type_script = "uid://dja0x68vsc3p5"
 
-[node name="IntroPlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=70896643]
+[node name="GustavePlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=70896643]
 unique_name_in_owner = true
 callback_mode_method = 1
 callback_mode_discrete = 2
 libraries/ = SubResource("AnimationLibrary_e5g6p")
 
-[node name="Gustave" type="AnimatedSprite2D" parent="." unique_id=889365061]
+[node name="MajestyPlayer" type="AnimationPlayer" parent="IntroSequence" unique_id=2016960038]
+root_node = NodePath("../GustavePlayer")
+libraries/ = SubResource("AnimationLibrary_qvnab")
+
+[node name="GustavePivot" type="Node2D" parent="." unique_id=600711155]
 unique_name_in_owner = true
 position = Vector2(150, 939.37)
+
+[node name="GustaveSquashPivot" type="Marker2D" parent="GustavePivot" unique_id=1765230036]
+position = Vector2(0.31523132, 116.68207)
+
+[node name="Gustave" type="AnimatedSprite2D" parent="GustavePivot/GustaveSquashPivot" unique_id=889365061]
+unique_name_in_owner = true
+position = Vector2(-0.3152313, -117.051994)
 scale = Vector2(0.3546845, 0.3546845)
 sprite_frames = ExtResource("11_5isbv")
-animation = &"gustave_idle_writing"
+animation = &"gustave_anim_intro"
 autoplay = "gustave_idle_writing"
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/gustave_animations"
