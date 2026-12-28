@@ -171,7 +171,10 @@ func _intro_sun_dialogue_3() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_4
 	)
-	majesty_back.play("sun_4_loop")
+	majesty_front.show()
+	majesty_back.show()
+	majesty_front.play("sun_4_loop_above")
+	majesty_back.play("sun_4_loop_below")
 	majesty_player.play("sun_dialogue_3")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "     It shall be [wave amp=50.0 freq=5.0 connected=1]your duty[/wave] to set them on satisfying orbits!"
@@ -184,6 +187,7 @@ func _intro_sun_dialogue_4() -> void:
 		_intro_sun_dialogue_5
 	)
 	majesty_back.play("sun_5_loop")
+	majesty_front.hide()
 	majesty_player.play("sun_dialogue_4")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Cater to their silly [color={FUCHSIA}]LIKES[/color] and [color={LIME_GREEN}]DISLIKES[/color]."
@@ -210,7 +214,7 @@ func _intro_sun_dialogue_6() -> void:
 	majesty_back.play("sun_7_in")
 	majesty_player.play("sun_dialogue_6")
 	current_slide.wait_time_ended.connect(enable_progress_button)
-	dialogue_label.text = "That should be well within your powers."
+	dialogue_label.text = "     That should be well within your powers."
 
 
 func _intro_sun_dialogue_7() -> void:
@@ -234,7 +238,7 @@ func _intro_sun_dialogue_8() -> void:
 	majesty_back.play("sun_9_in")
 	majesty_player.play("sun_dialogue_8")
 	current_slide.wait_time_ended.connect(enable_progress_button)
-	dialogue_label.text = "It is my 16 Billionth birthday after all!!"
+	dialogue_label.text = "It is my [wave amp=50.0 freq=5.0 connected=1]16 Billionth[/wave] birthday after all!!"
 
 
 func _intro_sun_dialogue_9() -> void:
