@@ -261,11 +261,11 @@ func _ready() -> void:
 	# Add some inherent BodyInteractions
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
-	var body_type_string: String = BodyTypes.find_key(body_type)
-	if body_type_string.contains("WATER") or body_type_string.contains("GAS") or body_type_string.contains("ICE") or body_type_string.contains("RADIOACTIVE"):
-		interactions.append(corentin_bully_interaction)
-	if body_type_string.contains("ADULT") or body_type_string.contains("SENIOR"):
-		interactions.append(zaza_bully_interaction)
+	#var body_type_string: String = BodyTypes.find_key(body_type)
+	#if body_type_string.contains("WATER") or body_type_string.contains("GAS") or body_type_string.contains("ICE") or body_type_string.contains("RADIOACTIVE"):
+	#	interactions.append(corentin_bully_interaction)
+	#if body_type_string.contains("ADULT") or body_type_string.contains("SENIOR"):
+	#	interactions.append(zaza_bully_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
