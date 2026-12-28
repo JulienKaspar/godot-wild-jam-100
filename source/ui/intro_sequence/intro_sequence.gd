@@ -14,7 +14,7 @@ const default_wait_time_to_progress := 1.0
 @onready var settings_ui: Control = %SettingsUI
 @onready var credits_ui: Control = %CreditsUI
 
-@onready var gustav: ImportableSprite2D = %Gustav
+@onready var gustave: ImportableSprite2D = %Gustave
 @onready var majesty: ImportableSprite2D = %Majesty
 @onready var intro_player: AnimationPlayer = %IntroPlayer
 
@@ -30,7 +30,10 @@ var next_slide_callback: Callable
 
 func _ready() -> void:
 	hide()
-	gustav.play("gustave_idle_writing")
+	gustave.play("gustave_idle_writing")
+	gustave.animation_finished.connect(
+		func():gustave.play("gustave_idle_on_ground")
+	)
 	intro_player.play("RESET")
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
@@ -103,7 +106,7 @@ func _intro_gustave_hopping_start() -> void:
 	)
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
 	intro_player.play("gustave_hopping")
-	gustav.play("gustave_anim_intro")
+	gustave.play("gustave_anim_intro")
 	
 	majesty.hide()
 	sun_speech_bubble.hide()
