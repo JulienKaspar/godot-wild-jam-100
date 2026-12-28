@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="18_3ldab"]
 [ext_resource type="Texture2D" uid="uid://c53yu5g4c8mti" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_hovered.png" id="18_t6ekg"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="20_t6ekg"]
+[ext_resource type="Texture2D" uid="uid://xsvv46g7b4ak" path="res://assets/ui/cleaned_up_gameplay_ui_bits/menu_neutral.png" id="21_twghr"]
+[ext_resource type="Texture2D" uid="uid://c1yqhokdscfrb" path="res://assets/ui/cleaned_up_gameplay_ui_bits/menu_hovered.png" id="22_wooko"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
 
@@ -281,6 +283,19 @@ offset_right = 49.0
 offset_bottom = 257.0
 texture_normal = ExtResource("17_g8w03")
 texture_hover = ExtResource("18_t6ekg")
+script = ExtResource("17_lqemp")
+click_scale = Vector2(1.2, 1.2)
+metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+
+[node name="MenuButt" type="TextureButton" parent="." unique_id=1567940986]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 254.0
+offset_right = 51.0
+offset_bottom = 423.0
+texture_normal = ExtResource("21_twghr")
+texture_hover = ExtResource("22_wooko")
 script = ExtResource("17_lqemp")
 click_scale = Vector2(1.2, 1.2)
 metadata/_custom_type_script = "uid://dja0x68vsc3p5"
