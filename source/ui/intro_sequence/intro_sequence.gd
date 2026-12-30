@@ -41,7 +41,7 @@ func _ready() -> void:
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
 	skip_button.pressed.connect(_intro_conclude)
-	majesty_front.animation_finished.connect(progress_sun_animation)
+	majesty_back.animation_finished.connect(progress_sun_animation)
 
 
 func _process(delta: float) -> void:
@@ -94,6 +94,21 @@ func enable_progress_button() -> void:
 	next_slide_button.show()
 
 
+func play_sun_animation(animation_name: String) -> void:
+	majesty_back.show()
+	majesty_front.show()
+	
+	if not majesty_back.sprite_frames.has_animation(animation_name):
+		animation_name = animation_name.replace("_in", "_loop")
+	
+	if majesty_back.sprite_frames.has_animation(animation_name + "_below"):
+		majesty_front.play(animation_name + "_above")
+		majesty_back.play(animation_name + "_below")
+	else:
+		majesty_back.play(animation_name)
+		majesty_front.hide()
+
+
 func progress_sun_animation() -> void:
 	var majesty_animations: Array[ImportableSprite2D] = [majesty_front, majesty_back]
 	for majesty_anim in majesty_animations:
@@ -124,13 +139,11 @@ func _intro_sun_welcome() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_1
 	)
-	majesty_front.hide()
-	majesty_back.show()
 	sun_speech_bubble.show()
 	main_menu.toggle_curtain_open()
 	main_menu.curtains_open_right()
 	
-	majesty_back.play("sun_1_loop")
+	play_sun_animation("sun_1_in")
 	majesty_player.play("sun_welcome")
 	dialogue_label.text = "WELCOM-"
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
@@ -142,10 +155,7 @@ func _intro_sun_dialogue_1() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_2
 	)
-	majesty_front.show()
-	majesty_back.show()
-	majesty_front.play("sun_2_in_above")
-	majesty_back.play("sun_2_in_below")
+	play_sun_animation("sun_2_in")
 	majesty_player.play("sun_dialogue_1")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Ah Gustave! I thought it was a guest ..."
@@ -157,9 +167,7 @@ func _intro_sun_dialogue_2() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_3
 	)
-	majesty_front.hide()
-	majesty_back.show()
-	majesty_back.play("sun_3_loop")
+	play_sun_animation("sun_3_in")
 	majesty_player.play("sun_dialogue_2")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Well! Soon enough planets will arrive for the ball!"
@@ -171,10 +179,7 @@ func _intro_sun_dialogue_3() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_4
 	)
-	majesty_front.show()
-	majesty_back.show()
-	majesty_front.play("sun_4_loop_above")
-	majesty_back.play("sun_4_loop_below")
+	play_sun_animation("sun_4_in")
 	majesty_player.play("sun_dialogue_3")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "     It shall be [wave amp=50.0 freq=5.0 connected=1]your duty[/wave] to set them on satisfying orbits!"
@@ -186,8 +191,7 @@ func _intro_sun_dialogue_4() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_5
 	)
-	majesty_back.play("sun_5_loop")
-	majesty_front.hide()
+	play_sun_animation("sun_5_in")
 	majesty_player.play("sun_dialogue_4")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Cater to their silly [color={FUCHSIA}]LIKES[/color] and [color={LIME_GREEN}]DISLIKES[/color]."
@@ -199,7 +203,7 @@ func _intro_sun_dialogue_5() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_6
 	)
-	majesty_back.play("sun_6_loop")
+	play_sun_animation("sun_6_in")
 	majesty_player.play("sun_dialogue_5")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "As the mightiest MOON in MY star system."
@@ -211,7 +215,7 @@ func _intro_sun_dialogue_6() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_7
 	)
-	majesty_back.play("sun_7_in")
+	play_sun_animation("sun_7_in")
 	majesty_player.play("sun_dialogue_6")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "     That should be well within your powers."
@@ -223,7 +227,7 @@ func _intro_sun_dialogue_7() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_8
 	)
-	majesty_back.play("sun_8_loop")
+	play_sun_animation("sun_8_in")
 	majesty_player.play("sun_dialogue_7")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "Anyways! Don't forget it is all about [u]ME[/u] actually!"
@@ -235,7 +239,7 @@ func _intro_sun_dialogue_8() -> void:
 		func(): pass, 
 		_intro_sun_dialogue_9
 	)
-	majesty_back.play("sun_9_in")
+	play_sun_animation("sun_9_in")
 	majesty_player.play("sun_dialogue_8")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "It is my [wave amp=50.0 freq=5.0 connected=1]16 Billionth[/wave] birthday after all!!"
@@ -247,7 +251,7 @@ func _intro_sun_dialogue_9() -> void:
 		func(): pass, 
 		_intro_conclude
 	)
-	majesty_back.play("sun_10_loop")
+	play_sun_animation("sun_10_in")
 	majesty_player.play("sun_dialogue_8")
 	next_slide_button.hide()
 	next_slide_button.disabled = true
