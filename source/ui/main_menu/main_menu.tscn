@@ -17,6 +17,8 @@
 [ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="17_gusoj"]
 [ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
 [ext_resource type="Texture2D" uid="uid://cd83uou0j0hfj" path="res://assets/intro_art/button_intro_alt_1.png" id="17_ucn6k"]
+[ext_resource type="Texture2D" uid="uid://vetfgtmuca1r" path="res://assets/intro_art/radial_glow_behind_rising_sun.png" id="20_i7fox"]
+[ext_resource type="Script" uid="uid://b3e3lmeasevfu" path="res://source/ui/main_menu/radial_glow.gd" id="20_u4jrr"]
 [ext_resource type="Animation" uid="uid://0jhl7jptmeba" path="res://resources/intro/gustave_animations/RESET.tres" id="21_dhpof"]
 [ext_resource type="Animation" uid="uid://b57prhpxu111h" path="res://resources/intro/majesty_animations/RESET.tres" id="21_kbapc"]
 [ext_resource type="Script" uid="uid://xgf8acx1rhak" path="res://tools/importable_sprite/importable_sprite_2d.gd" id="21_uav36"]
@@ -267,7 +269,7 @@ z_index = 28
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
 sprite_frames = ExtResource("17_skqte")
-animation = &"sun_7_in"
+animation = &"sun_3_loop"
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/sun_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
@@ -278,10 +280,19 @@ z_index = 26
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
 sprite_frames = ExtResource("17_skqte")
-animation = &"sun_3_loop"
+animation = &"sun_9_in_below"
 script = ExtResource("21_uav36")
 frames_folder = "res://assets/intro_art/sun_animations"
 metadata/_custom_type_script = "uid://xgf8acx1rhak"
+
+[node name="RadialGlowPivot" type="Marker2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot" unique_id=246998598]
+unique_name_in_owner = true
+position = Vector2(26.03003, -145.13754)
+script = ExtResource("20_u4jrr")
+
+[node name="RadialGlowBehindRisingSun" type="Sprite2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot/RadialGlowPivot" unique_id=146006841]
+scale = Vector2(2.6258245, 2.6258247)
+texture = ExtResource("20_i7fox")
 
 [node name="Skip" type="Node2D" parent="IntroSequence" unique_id=1725448124]
 z_index = 60

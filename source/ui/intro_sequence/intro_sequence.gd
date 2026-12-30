@@ -19,6 +19,7 @@ const default_wait_time_to_progress := 1.0
 @onready var majesty_back: ImportableSprite2D = %MajestyBack
 @onready var gustave_player: AnimationPlayer = %GustavePlayer
 @onready var majesty_player: AnimationPlayer = $MajestyPlayer
+@onready var radial_glow_pivot: Marker2D = %RadialGlowPivot
 
 @onready var sun_speech_bubble: Sprite2D = %SunSpeechBubble
 @onready var dialogue_label: RichTextLabel = %DialogueLabel
@@ -38,6 +39,8 @@ func _ready() -> void:
 	)
 	gustave_player.play("RESET")
 	majesty_player.play("RESET")
+	
+	radial_glow_pivot.hide()
 	
 	next_slide_button.pressed.connect(progress_to_next_slide)
 	skip_button.pressed.connect(_intro_conclude)
@@ -244,7 +247,8 @@ func _intro_sun_dialogue_8() -> void:
 	majesty_player.play("sun_dialogue_8")
 	current_slide.wait_time_ended.connect(enable_progress_button)
 	dialogue_label.text = "It is my [wave amp=50.0 freq=5.0 connected=1]16 Billionth[/wave] birthday after all!!"
-
+	
+	radial_glow_pivot.show()
 
 func _intro_sun_dialogue_9() -> void:
 	current_slide = IntroSlide.new(
@@ -258,6 +262,8 @@ func _intro_sun_dialogue_9() -> void:
 	next_slide_button.disabled = true
 	current_slide.wait_time_ended.connect(progress_to_next_slide)
 	dialogue_label.text = "La-di-daa! <3 <3"
+	
+	radial_glow_pivot.hide()
 
 
 func _intro_conclude() -> void:
