@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://dexe5ia88a87m" path="res://source/ui/settings/settings_ui.tscn" id="9_bh56w"]
 [ext_resource type="PackedScene" uid="uid://cvj5781sarel3" path="res://source/ui/main_menu/credits_ui.tscn" id="9_qvnab"]
 [ext_resource type="SpriteFrames" uid="uid://bldjyubyjk6en" path="res://resources/intro/gustave_sprite_frames.tres" id="11_5isbv"]
-[ext_resource type="Texture2D" uid="uid://jmr63q2jqhvt" path="res://assets/celestial_bodies/animations/moons/moon_grey_medium/moon_grey_medium_0000.png" id="13_lvym2"]
 [ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_1hbnq"]
 [ext_resource type="FontFile" uid="uid://dmwk14rlfbgqx" path="res://assets/font/Orbitini19.otf" id="17_gusoj"]
 [ext_resource type="SpriteFrames" uid="uid://decegg3a8gy4c" path="res://resources/intro/majesty_sprite_frames.tres" id="17_skqte"]
@@ -203,13 +202,6 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 script = ExtResource("2_dhpof")
 metadata/_custom_type_script = "uid://wii6cnwowofj"
-
-[node name="TmpBg" type="Sprite2D" parent="IntroSequence" unique_id=1176509060]
-visible = false
-modulate = Color(1, 1, 1, 0.21176471)
-position = Vector2(2139.9998, 784.99994)
-scale = Vector2(53.8872, 53.8872)
-texture = ExtResource("13_lvym2")
 
 [node name="SpeechBubblePivot" type="Node2D" parent="IntroSequence" unique_id=1736455062]
 unique_name_in_owner = true
