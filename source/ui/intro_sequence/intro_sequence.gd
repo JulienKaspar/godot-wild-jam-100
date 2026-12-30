@@ -102,7 +102,7 @@ func play_sun_animation(animation_name: String) -> void:
 	majesty_front.show()
 	
 	if not majesty_back.sprite_frames.has_animation(animation_name)\
-	 	or not majesty_back.sprite_frames.has_animation(animation_name + "_below"):
+	 	and not majesty_back.sprite_frames.has_animation(animation_name + "_below"):
 		animation_name = animation_name.replace("_in", "_loop")
 	
 	if majesty_back.sprite_frames.has_animation(animation_name + "_below"):
