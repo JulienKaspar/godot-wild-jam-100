@@ -39,13 +39,18 @@
 [ext_resource type="Texture2D" uid="uid://cbny8kbqpadxt" path="res://assets/intro_art/sun_animations/sun_7_loop/sun_7_loop_0000.png" id="20_23cu4"]
 [ext_resource type="Texture2D" uid="uid://dpjrvq5ovnngj" path="res://assets/intro_art/sun_animations/sun_7_loop/sun_7_loop_0003.png" id="21_fkcyr"]
 [ext_resource type="Texture2D" uid="uid://b5uhhsusltv6g" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0000.png" id="21_repda"]
+[ext_resource type="Texture2D" uid="uid://pnb0cqu0ppui" path="res://assets/intro_art/sun_animations/sun_2_in_below/sun_2_in_below_0001.png" id="21_xfif7"]
 [ext_resource type="Texture2D" uid="uid://4gxfn2jlqgq" path="res://assets/intro_art/sun_animations/sun_8_loop/sun_8_loop_0000.png" id="22_0jcdr"]
+[ext_resource type="Texture2D" uid="uid://d1da8tgodnfb6" path="res://assets/intro_art/sun_animations/sun_2_in_below/sun_2_in_below_0002.png" id="22_repda"]
 [ext_resource type="Texture2D" uid="uid://bhs7hrgkwyocg" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0001.png" id="22_rewtc"]
 [ext_resource type="Texture2D" uid="uid://645ejp5jntrx" path="res://assets/intro_art/sun_animations/sun_9_in/sun_9_in_0000.png" id="23_55fjb"]
 [ext_resource type="Texture2D" uid="uid://bmtp0pu23xjdm" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0002.png" id="23_fqpn5"]
+[ext_resource type="Texture2D" uid="uid://d1swa4w5dnqnw" path="res://assets/intro_art/sun_animations/sun_2_in_below/sun_2_in_below_0003.png" id="23_rewtc"]
 [ext_resource type="Texture2D" uid="uid://b0506xcjr2rah" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0003.png" id="24_1t850"]
+[ext_resource type="Texture2D" uid="uid://cfl2i7k1dfm88" path="res://assets/intro_art/sun_animations/sun_2_in_below/sun_2_in_below_0004.png" id="24_fqpn5"]
 [ext_resource type="Texture2D" uid="uid://fu6t7r3orhvd" path="res://assets/intro_art/sun_animations/sun_9_in/sun_9_in_0001.png" id="24_mn6u3"]
 [ext_resource type="Texture2D" uid="uid://dv450a1hnaitx" path="res://assets/intro_art/sun_animations/sun_9_in/sun_9_in_0002.png" id="25_0bokc"]
+[ext_resource type="Texture2D" uid="uid://x5bbqlhc5p6a" path="res://assets/intro_art/sun_animations/sun_2_in_below/sun_2_in_below_0005.png" id="25_1t850"]
 [ext_resource type="Texture2D" uid="uid://xfv0y7y3en65" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0004.png" id="25_p1au3"]
 [ext_resource type="Texture2D" uid="uid://b832avcggio2m" path="res://assets/intro_art/sun_animations/sun_2_loop_above/sun_2_loop_above_0005.png" id="26_fb3yl"]
 [ext_resource type="Texture2D" uid="uid://5no8tgolxxh3" path="res://assets/intro_art/sun_animations/sun_9_in/sun_9_in_0003.png" id="26_w4dws"]
@@ -63,18 +68,22 @@
 [ext_resource type="Texture2D" uid="uid://euly4fjf21ih" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0002.png" id="36_ygnk5"]
 [ext_resource type="Texture2D" uid="uid://nqaw5372vrwt" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0003.png" id="37_ceqw0"]
 [ext_resource type="Texture2D" uid="uid://ke8048iutot3" path="res://assets/intro_art/sun_animations/sun_4_loop_below/sun_4_in_below_0000.png" id="37_q610x"]
-[ext_resource type="Texture2D" uid="uid://drctm3eiyodsg" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0004.png" id="38_5hh8y"]
+[ext_resource type="Texture2D" uid="uid://blxr5gvwffmse" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0001.png" id="38_5hh8y"]
 [ext_resource type="Texture2D" uid="uid://03oq8ep000u8" path="res://assets/intro_art/sun_animations/sun_4_loop_below/sun_4_in_below_0003.png" id="38_54x76"]
-[ext_resource type="Texture2D" uid="uid://ckv54tuhwv8ck" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0005.png" id="39_wprd0"]
+[ext_resource type="Texture2D" uid="uid://bwh13v5u16hdm" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0002.png" id="39_wprd0"]
 [ext_resource type="Texture2D" uid="uid://n16co1uv8t4s" path="res://assets/intro_art/sun_animations/sun_5_loop/sun_5_loop_0001.png" id="40_57qec"]
-[ext_resource type="Texture2D" uid="uid://b6nssvo3if2p7" path="res://assets/intro_art/sun_animations/sun_5_loop/sun_5_loop_0003.png" id="42_y2hj8"]
+[ext_resource type="Texture2D" uid="uid://d118xpes3qj3n" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0004.png" id="41_57qec"]
+[ext_resource type="Texture2D" uid="uid://bsinhwjitady1" path="res://assets/intro_art/sun_animations/sun_2_loop_below/sun_2_loop_below_0005.png" id="42_y2hj8"]
 [ext_resource type="Texture2D" uid="uid://ttcgrdlgt2xa" path="res://assets/intro_art/sun_animations/sun_5_loop/sun_5_loop_0004.png" id="43_tjsyt"]
 [ext_resource type="Texture2D" uid="uid://bcmxlpd8blhou" path="res://assets/intro_art/sun_animations/sun_5_loop/sun_5_loop_0005.png" id="44_23cu4"]
+[ext_resource type="Texture2D" uid="uid://drctm3eiyodsg" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0004.png" id="47_fkcyr"]
+[ext_resource type="Texture2D" uid="uid://ckv54tuhwv8ck" path="res://assets/intro_art/sun_animations/sun_3_loop/sun_3_loop_0005.png" id="48_0jcdr"]
 [ext_resource type="Texture2D" uid="uid://boaxlm0ow7mpd" path="res://assets/intro_art/sun_animations/sun_7_in_above/sun_7_in_above_0000.png" id="57_krtsq"]
 [ext_resource type="Texture2D" uid="uid://btmxy82bjrw6k" path="res://assets/intro_art/sun_animations/sun_7_in_above/sun_7_in_above_0001.png" id="58_u8aur"]
 [ext_resource type="Texture2D" uid="uid://c0ninkfbha0p8" path="res://assets/intro_art/sun_animations/sun_7_in_above/sun_7_in_above_0002.png" id="59_jk1ck"]
 [ext_resource type="Texture2D" uid="uid://b11fi8837ptow" path="res://assets/intro_art/sun_animations/sun_7_in_above/sun_7_in_above_0003.png" id="60_n1icb"]
 [ext_resource type="Texture2D" uid="uid://cr7ya64d555tx" path="res://assets/intro_art/sun_animations/sun_6_loop_above/sun_6_loop_above_0000.png" id="61_se4sf"]
+[ext_resource type="Texture2D" uid="uid://b6nssvo3if2p7" path="res://assets/intro_art/sun_animations/sun_5_loop/sun_5_loop_0003.png" id="61_u8aur"]
 [ext_resource type="Texture2D" uid="uid://dhhkt5fplb4rs" path="res://assets/intro_art/sun_animations/sun_6_loop_above/sun_6_loop_above_0001.png" id="62_vvve3"]
 [ext_resource type="Texture2D" uid="uid://bb06mm1kllut2" path="res://assets/intro_art/sun_animations/sun_6_loop_above/sun_6_loop_above_0002.png" id="63_rbml6"]
 [ext_resource type="Texture2D" uid="uid://bg7qardkoq68j" path="res://assets/intro_art/sun_animations/sun_6_loop_above/sun_6_loop_above_0003.png" id="64_lhdew"]
@@ -205,8 +214,23 @@ animations = [{
 "speed": 4.0
 }, {
 "frames": [{
-"duration": 6.0,
+"duration": 1.0,
 "texture": ExtResource("15_rp25t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_xfif7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_repda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_rewtc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_fqpn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_1t850")
 }],
 "loop": 1,
 "name": &"sun_2_in_below",
@@ -256,11 +280,23 @@ animations = [{
 "speed": 4.0
 }, {
 "frames": [{
-"duration": 3.0,
+"duration": 1.0,
 "texture": ExtResource("27_fqpn5")
 }, {
-"duration": 3.0,
+"duration": 1.0,
+"texture": ExtResource("38_5hh8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_wprd0")
+}, {
+"duration": 1.0,
 "texture": ExtResource("28_1t850")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_57qec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_y2hj8")
 }],
 "loop": 1,
 "name": &"sun_2_loop_below",
@@ -280,10 +316,10 @@ animations = [{
 "texture": ExtResource("37_ceqw0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("38_5hh8y")
+"texture": ExtResource("47_fkcyr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("39_wprd0")
+"texture": ExtResource("48_0jcdr")
 }],
 "loop": 1,
 "name": &"sun_3_loop",
@@ -342,7 +378,7 @@ animations = [{
 "texture": ExtResource("12_54x76")
 }, {
 "duration": 1.0,
-"texture": ExtResource("42_y2hj8")
+"texture": ExtResource("61_u8aur")
 }, {
 "duration": 1.0,
 "texture": ExtResource("43_tjsyt")
