@@ -205,6 +205,7 @@ script = ExtResource("2_dhpof")
 metadata/_custom_type_script = "uid://wii6cnwowofj"
 
 [node name="TmpBg" type="Sprite2D" parent="IntroSequence" unique_id=1176509060]
+visible = false
 modulate = Color(1, 1, 1, 0.21176471)
 position = Vector2(2139.9998, 784.99994)
 scale = Vector2(53.8872, 53.8872)
@@ -268,6 +269,7 @@ position = Vector2(0, -369)
 
 [node name="MajestyFront" type="AnimatedSprite2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot" unique_id=1404576918]
 unique_name_in_owner = true
+visible = false
 z_index = 28
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)
@@ -279,7 +281,6 @@ metadata/_custom_type_script = "uid://xgf8acx1rhak"
 
 [node name="MajestyBack" type="AnimatedSprite2D" parent="IntroSequence/MajestyPivot/MajestySquashBottomPivot/MajestySquashCenterPivot" unique_id=2117396466]
 unique_name_in_owner = true
-visible = false
 z_index = 26
 position = Vector2(0.00012207031, -125)
 scale = Vector2(0.75946814, 0.75946814)

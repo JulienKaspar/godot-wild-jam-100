@@ -98,7 +98,8 @@ func play_sun_animation(animation_name: String) -> void:
 	majesty_back.show()
 	majesty_front.show()
 	
-	if not majesty_back.sprite_frames.has_animation(animation_name):
+	if not majesty_back.sprite_frames.has_animation(animation_name)\
+	 	or not majesty_back.sprite_frames.has_animation(animation_name + "_below"):
 		animation_name = animation_name.replace("_in", "_loop")
 	
 	if majesty_back.sprite_frames.has_animation(animation_name + "_below"):
@@ -252,7 +253,7 @@ func _intro_sun_dialogue_9() -> void:
 		_intro_conclude
 	)
 	play_sun_animation("sun_10_in")
-	majesty_player.play("sun_dialogue_8")
+	majesty_player.play("sun_dialogue_9")
 	next_slide_button.hide()
 	next_slide_button.disabled = true
 	current_slide.wait_time_ended.connect(progress_to_next_slide)

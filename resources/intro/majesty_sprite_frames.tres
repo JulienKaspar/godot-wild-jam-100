@@ -450,7 +450,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("79_6lwbx")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sun_7_in_above",
 "speed": 4.0
 }, {
@@ -473,7 +473,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("85_5x8ik")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sun_7_in_below",
 "speed": 4.0
 }, {
