@@ -350,17 +350,18 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	if interaction_discovered:
 		EventBus.interaction_discovered.emit(self, interaction)
 
-
-func _exit_tree():
-	if is_physics_registered:
-		Game.level.orbit_solver.remove_child(self)
+#func _exit_tree():
+#	if is_physics_registered:
+		# NOTE: Not sure what this was intended for, but all it does is an error when restarting/going to main menu.
+		# remove_body() instead also throws index error.
+#		Game.level.orbit_solver.remove_child(self)
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
 	if not Game.level.orbit_solver:
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
-		
+
 	var solver_iteractions:Array[OrbitalInteractionResource]
 	for interaction in interactions:
 		solver_iteractions.append(interaction.to_solver_resource(self))
@@ -395,15 +396,15 @@ func _process(delta: float) -> void:
 func _update_orbit_and_position(delta: float) -> void:
 	if not Game.level.orbit_solver: return
 
-	if draggable and is_grabbed:
+	if draggable and is_grabbed and Game.level.game_speed > 0.0:
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
 		else:
 			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
-			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		var game_speed_correction := 1.0 / Game.level.game_speed
+			drag_length = maxf(mouse_to_object.length() - collision_shape.shape.radius, 0.0)
+		var game_speed_correction := 1.0 / Game.level.game_speed # NOTE: Be wary of division by zero!
 		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
 	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)

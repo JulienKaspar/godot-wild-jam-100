@@ -82,7 +82,9 @@ static func random_planet_name() -> String:
 
 func spawn_planet(initial_vel: Vector2) -> void:
 	if not planet_to_spawn:
-		push_warning("No planet to spawn!")                       
+		# NOTE: This can happen if the curtains are clicked during the fade-in.
+		# Currently player must wait for the fade-in to finish.
+		push_warning("No planet to spawn!")
 		return
 	if curtains.animation == "curtain_opening_anim":
 		return
