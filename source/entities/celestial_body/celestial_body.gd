@@ -81,7 +81,7 @@ enum Atmospheres {
 @export var interactions: Array[BodyInteraction]
 @export var lore: String
 @export_enum("Male", "Female") var gender := "Male"
-@export var default_bark_regular := "There must be someone I could dance with?"
+@export var default_bark_regular := "Hmm, this is not my ideal orbit."
 @export var default_bark_happy := "This is the best party ever!"
 @export var default_bark_sad := "YOUR MAJESTY! THIS PARTY IS TERRIBLE!"
 var current_barks: Array[String]:
@@ -149,6 +149,9 @@ var current_barks: Array[String]:
 @export var initial_velocity := Vector2.RIGHT * 10.0
 @export var spawning_distance := 0.0
 @export var sun_interaction : BodyInteraction
+@export var corentin_bully_interaction: BodyInteraction
+@export var zaza_bully_interaction: BodyInteraction
+@export var slapped_by_sun_reaction: BodyInteraction
 @export var draggable := true
 @export var interaction_arc_radius := 400
 @export var self_register_physics := false
@@ -174,7 +177,6 @@ var current_barks: Array[String]:
 
 var is_physics_registered := false
 
-var is_dragged := false
 var drag_acceleration: float = 10.0
 var drag_start_pos: Vector2
 var drag_offset_accumulate: Vector2
@@ -182,11 +184,25 @@ var drag_length := 0.0
 var _last_frame_position: Vector2
 var motion_frame_delta: Vector2
 
-var selected :bool:
-	get:
-		return Game.selected_body == self
-var hovered := false
 var solver_interactions:Array[OrbitalInteractionResource]
+
+var is_potentially_hovered := false
+var is_hovered := false:
+	get:
+		return Game.level.hovered_body == self
+	set(value):
+		if value:
+			z_index = 1
+			_body_parts.anim_hover_scale()
+		else:
+			z_index = 0
+			_body_parts.anim_unhover_scale()
+var is_selected :bool:
+	get:
+		return Game.level.selected_body == self
+var is_grabbed := false:
+	get:
+		return Game.level.grabbed_body == self
 
 # Position on previous frame. Used to accumulate total distance travelled.
 # (Which is used to keep the trail looking sexy.)
@@ -201,7 +217,7 @@ func _draw():
 	if !OS.has_feature("editor"):
 		return
 
-	if not (Game.debug_show_interaction_lines and hovered and is_physics_registered):
+	if not (Game.debug_show_interaction_lines and is_hovered and is_physics_registered):
 		return
 
 	for i in range(interactions.size()):
@@ -241,9 +257,15 @@ func _ready() -> void:
 	state.stopped_reacting.connect(_body_parts.stop_emotes)
 	
 	state.interaction_triggered.connect(on_interaction_triggered)
-
+	
+	# Add some inherent BodyInteractions
 	if body_type != BodyTypes.SUN: 
 		interactions.append(sun_interaction)
+	#var body_type_string: String = BodyTypes.find_key(body_type)
+	#if body_type_string.contains("WATER") or body_type_string.contains("GAS") or body_type_string.contains("ICE") or body_type_string.contains("RADIOACTIVE"):
+	#	interactions.append(corentin_bully_interaction)
+	#if body_type_string.contains("ADULT") or body_type_string.contains("SENIOR"):
+	#	interactions.append(zaza_bully_interaction)
 
 	if self_register_physics:
 		# NOTE: Make sure this happens after sun interaction has been added!!
@@ -330,17 +352,18 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	if interaction_discovered:
 		EventBus.interaction_discovered.emit(self, interaction)
 
-
-func _exit_tree():
-	if is_physics_registered:
-		Game.level.orbit_solver.remove_child(self)
+#func _exit_tree():
+#	if is_physics_registered:
+		# NOTE: Not sure what this was intended for, but all it does is an error when restarting/going to main menu.
+		# remove_body() instead also throws index error.
+#		Game.level.orbit_solver.remove_child(self)
 
 ## Add it to the orbit solver in the level so that the planets move.
 func _register_in_orbit_solver() -> void:
 	if not Game.level.orbit_solver:
 		printerr("No orbit solver found. Could not register planet to orbit solver!")
 		return
-		
+
 	var solver_iteractions:Array[OrbitalInteractionResource]
 	for interaction in interactions:
 		solver_iteractions.append(interaction.to_solver_resource(self))
@@ -357,7 +380,7 @@ func _register_in_orbit_solver() -> void:
 	is_physics_registered = true
 
 func _input(event:InputEvent) -> void:
-	if is_dragged and event is InputEventMouseMotion:
+	if is_grabbed and event is InputEventMouseMotion:
 		drag_offset_accumulate += event.relative
 
 func _process(delta: float) -> void:
@@ -369,21 +392,21 @@ func _process(delta: float) -> void:
 	motion_frame_delta = global_position - _last_frame_position
 	_last_frame_position = global_position
 
-	if selected or hovered:
+	if is_selected or is_hovered:
 		queue_redraw()
 
 func _update_orbit_and_position(delta: float) -> void:
 	if not Game.level.orbit_solver: return
 
-	if draggable and is_dragged:
+	if draggable and is_grabbed and Game.level.game_speed > 0.0:
 		var direction = drag_offset_accumulate.normalized()
 		if Game.use_relative_drag:
 			drag_length = drag_offset_accumulate.length()
 		else:
 			var mouse_to_object: Vector2 = (get_global_mouse_position() - global_position)
 			direction = mouse_to_object.normalized()
-			drag_length = mouse_to_object.length() - collision_shape.shape.radius
-		var game_speed_correction := 1.0 / Game.level.game_speed
+			drag_length = maxf(mouse_to_object.length() - collision_shape.shape.radius, 0.0)
+		var game_speed_correction := 1.0 / Game.level.game_speed # NOTE: Be wary of division by zero!
 		Game.level.orbit_solver.set_body_acceleration(self, direction * drag_length * drag_acceleration * Game.level.orbit_solver.dt_mult * game_speed_correction * delta)
 
 	var future_pos:PackedVector2Array = Game.level.orbit_solver.get_body_future_state_range(self, 0, Game.level.orbit_solver.compute_ahead_time)
@@ -405,6 +428,8 @@ func _update_orbit_and_position(delta: float) -> void:
 func slap_planet_away(planet: CelestialBody, vector: Vector2) -> void:
 	var impact_force := 10000.0
 	Game.level.orbit_solver.set_body_acceleration(planet, vector.normalized() * impact_force)
+	# Trigger sun slapped reaction
+	planet.interaction_found(planet, Game.level.sun, slapped_by_sun_reaction)
 
 func explode():
 	Audio.play_emote(Audio.EMOTE_SOUNDS.SUN_EXPLODE, global_position)
@@ -425,22 +450,28 @@ func _on_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is not InputEventMouseButton:
 		return
 
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+	if (event is InputEventMouseButton
+		and event.is_pressed()
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and is_hovered
+	):
 		Audio.play_ui_audio(Audio.UI_SOUNDS.PLANET_PICKUP, 1.0)
-		if Game.selected_body != self:
-			EventBus.planet_selected.emit(self)
-
+		Game.level.selected_body = self
 
 func _on_hovered() -> void:
-	hovered = true
-	EventBus.body_hovered.emit(self)
-
+	# game_level.gd gets final say on which planet gets actually hovered, to reconcile overlaps based on distance.
+	is_potentially_hovered = true
 
 func _on_unhovered() -> void:
-	hovered = false
-	EventBus.body_unhovered.emit(self)
-	if is_physics_registered and Game.level.game_speed != 0.0 and draggable and Input.is_action_pressed("grab") and Game.grabbed_body == null:
+	if (is_physics_registered
+		and Game.level.game_speed != 0.0
+		and draggable
+		and is_hovered
+		and Input.is_action_pressed("grab")
+		and Game.level.grabbed_body == null
+	):
 		EventBus.body_grab_start.emit(self)
-		is_dragged = true
 		drag_highlight.visible = true
+
+	is_potentially_hovered = false
 	queue_redraw()

@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://cvj5781sarel3"]
+
+[node name="CreditsUI" type="Control" unique_id=915841495]
+z_index = -1
+layout_mode = 3
+anchor_left = 0.21041666
+anchor_right = 0.7291667
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=756649528]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.089351855
+anchor_right = 1.0
+anchor_bottom = 1.0893519
+offset_top = 96.5
+offset_bottom = -96.5
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="MarginContainer" parent="VBoxContainer" unique_id=326679095]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 97
+theme_override_constants/margin_bottom = 39
+
+[node name="Title" type="Label" parent="VBoxContainer/Title" unique_id=1546727603]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 90
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=467727048]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 3
+columns = 2
+
+[node name="Andy" type="Label" parent="VBoxContainer/GridContainer" unique_id=625793834]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Andy Goralczyk"
+horizontal_alignment = 2
+
+[node name="what" type="Label" parent="VBoxContainer/GridContainer" unique_id=1467059133]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Music & SFX"
+
+[node name="Ben" type="Label" parent="VBoxContainer/GridContainer" unique_id=1083952734]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Benjamin Santerre"
+horizontal_alignment = 2
+
+[node name="what5" type="Label" parent="VBoxContainer/GridContainer" unique_id=721993519]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "C Poo Poo Go BRRRRRRRRR"
+
+[node name="Demeter" type="Label" parent="VBoxContainer/GridContainer" unique_id=1079861040]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Demeter Dzadik"
+horizontal_alignment = 2
+
+[node name="what2" type="Label" parent="VBoxContainer/GridContainer" unique_id=500148691]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "UI/UX Janitor"
+
+[node name="Julien" type="Label" parent="VBoxContainer/GridContainer" unique_id=513423574]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Julien Kaspar"
+horizontal_alignment = 2
+
+[node name="what4" type="Label" parent="VBoxContainer/GridContainer" unique_id=1309972942]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Art TD & Programming"
+
+[node name="Sandra" type="Label" parent="VBoxContainer/GridContainer" unique_id=348563191]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Sandra Denningmann"
+horizontal_alignment = 2
+
+[node name="what6" type="Label" parent="VBoxContainer/GridContainer" unique_id=730157582]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Writing"
+
+[node name="Vivien" type="Label" parent="VBoxContainer/GridContainer" unique_id=1233125428]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Vivien Lulkowski"
+horizontal_alignment = 2
+
+[node name="what3" type="Label" parent="VBoxContainer/GridContainer" unique_id=224959291]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Art, Fonts & Animations"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=44810783]
+layout_mode = 2
+theme_override_constants/margin_top = 67
+
+[node name="GridContainer2" type="GridContainer" parent="VBoxContainer" unique_id=41718954]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 3
+columns = 2
+
+[node name="Mark" type="Label" parent="VBoxContainer/GridContainer2" unique_id=318420824]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70, 0)
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Mark van de Ruit"
+horizontal_alignment = 2
+
+[node name="what" type="Label" parent="VBoxContainer/GridContainer2" unique_id=1993634341]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.5764706, 0.6392157, 0.6745098, 1)
+theme_override_font_sizes/font_size = 52
+text = "Lending His Voice"

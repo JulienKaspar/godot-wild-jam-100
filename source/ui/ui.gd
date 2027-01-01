@@ -8,6 +8,8 @@ class_name GameplayUI
 @onready var help_butt: CuteButt = %HelpButt
 @onready var help_menu: HelpMenu = %HelpMenu
 
+@onready var menu_butt: CuteButt = %MenuButt
+
 func _ready() -> void:
 	Game.ui = self
 	if not Engine.is_editor_hint():
@@ -19,3 +21,5 @@ func _ready() -> void:
 	)
 	help_butt.press()
 	help_menu.butt_control.press()
+
+	menu_butt.pressed.connect(pause_menu.toggle)

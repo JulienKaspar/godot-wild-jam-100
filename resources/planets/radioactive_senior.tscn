@@ -18,7 +18,6 @@ face_type = 7
 ring_type = 3
 atmosphere_type = 3
 interactions = Array[ExtResource("2_w2qcs")]([ExtResource("3_blhag"), ExtResource("3_w2qcs"), ExtResource("4_c5qbj"), ExtResource("3_c5qbj")])
-lore = "A conflicted teenager."
 gender = "Female"
 face_offset = Vector2(0, 10.085)
 atmosphere_scale = 1.345

@@ -10,16 +10,19 @@
 [ext_resource type="Texture2D" uid="uid://cf22kirjahj5p" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_portrait_backdrop.png" id="7_c5ej2"]
 [ext_resource type="PackedScene" uid="uid://fv2xu17ebq65" path="res://source/ui/side_column/interaction_ui.tscn" id="7_t6ekg"]
 [ext_resource type="Texture2D" uid="uid://d33tafm4bug2e" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodbar_backdrop.png" id="8_7anja"]
+[ext_resource type="PackedScene" uid="uid://dtugspb64k7it" path="res://source/ui/side_column/trait_ui.tscn" id="8_wooko"]
 [ext_resource type="Texture2D" uid="uid://cx6cq15s4bf5t" path="res://assets/ui/cleaned_up_gameplay_ui_bits/moodsoup_fill.png" id="9_sac2w"]
 [ext_resource type="Texture2D" uid="uid://l5xjlji5gyo4" path="res://assets/ui/cleaned_up_gameplay_ui_bits/chara_text_backdrop.png" id="10_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://cmgn6ymtwl53q" path="res://assets/ui/cleaned_up_gameplay_ui_bits/magenta_broken_heart.png" id="10_sac2w"]
 [ext_resource type="Texture2D" uid="uid://cleoswqqdsiiv" path="res://assets/ui/cleaned_up_gameplay_ui_bits/green_happy_heart.png" id="11_0ekrk"]
 [ext_resource type="PackedScene" uid="uid://djw8uwc6d81dj" path="res://source/ui/pause_menu.tscn" id="16_0ekrk"]
 [ext_resource type="Texture2D" uid="uid://diu6jpxmj13vm" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_neutral.png" id="17_g8w03"]
-[ext_resource type="Script" uid="uid://dja0x68vsc3p5" path="res://source/ui/button/cute_tex_but.gd" id="17_lqemp"]
 [ext_resource type="Texture2D" uid="uid://nr5bw6ddujuc" path="res://assets/ui/bark_bubble.png" id="18_3ldab"]
 [ext_resource type="Texture2D" uid="uid://c53yu5g4c8mti" path="res://assets/ui/cleaned_up_gameplay_ui_bits/help_hovered.png" id="18_t6ekg"]
+[ext_resource type="PackedScene" uid="uid://cddlhhq62fnei" path="res://source/ui/button/cute_tex_but.tscn" id="19_wooko"]
 [ext_resource type="PackedScene" uid="uid://dwnrx6s43t8eo" path="res://source/ui/help_menu/help_menu.tscn" id="20_t6ekg"]
+[ext_resource type="Texture2D" uid="uid://xsvv46g7b4ak" path="res://assets/ui/cleaned_up_gameplay_ui_bits/menu_neutral.png" id="21_twghr"]
+[ext_resource type="Texture2D" uid="uid://c1yqhokdscfrb" path="res://assets/ui/cleaned_up_gameplay_ui_bits/menu_hovered.png" id="22_wooko"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_viofx"]
 
@@ -56,25 +59,6 @@ visible = false
 layout_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="PauseMenu" parent="." unique_id=998381228 instance=ExtResource("16_0ekrk")]
-unique_name_in_owner = true
-visible = false
-z_index = 10
-layout_mode = 1
-
-[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("20_t6ekg")]
-unique_name_in_owner = true
-visible = false
-z_index = 10
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-grow_horizontal = 1
-grow_vertical = 1
-
 [node name="SideColumn" type="TextureRect" parent="." unique_id=1090117535]
 unique_name_in_owner = true
 layout_mode = 0
@@ -83,6 +67,20 @@ offset_top = 29.0
 offset_right = 1888.0
 offset_bottom = 1084.0
 script = ExtResource("5_g8w03")
+
+[node name="Traits" type="HBoxContainer" parent="SideColumn" unique_id=1036527331]
+unique_name_in_owner = true
+z_index = 3
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 0
+offset_left = -6.0
+offset_top = 293.0
+offset_right = 394.0
+offset_bottom = 334.0
+alignment = 2
+
+[node name="Trait_UI" parent="SideColumn/Traits" unique_id=121580417 instance=ExtResource("8_wooko")]
+layout_mode = 2
 
 [node name="VSplit_Main" type="VSplitContainer" parent="SideColumn" unique_id=1375244680]
 layout_mode = 0
@@ -230,24 +228,43 @@ title = "Hates ice planets"
 is_positive = false
 preference_text = "It's fucking COLD!"
 
-[node name="BarkBubble" type="Sprite2D" parent="SideColumn" unique_id=258964406]
+[node name="BarkBubble" type="Control" parent="SideColumn" unique_id=144221133]
 unique_name_in_owner = true
+anchors_preset = 0
+offset_left = -303.0
+offset_top = 234.0
+offset_right = -26.0
+offset_bottom = 388.0
+pivot_offset_ratio = Vector2(1.165, 0.335)
+mouse_filter = 2
+
+[node name="BarkBubbleSprite" type="Sprite2D" parent="SideColumn/BarkBubble" unique_id=258964406]
 modulate = Color(1, 1, 1, 0.8)
-position = Vector2(45, 193)
+position = Vector2(348, -41)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("18_3ldab")
 offset = Vector2(-380, 240)
 
+[node name="BarkBubbleArea" type="Area2D" parent="SideColumn/BarkBubble/BarkBubbleSprite" unique_id=312486957]
+unique_name_in_owner = true
+
+[node name="BarkBubbleCollision" type="CollisionShape2D" parent="SideColumn/BarkBubble/BarkBubbleSprite/BarkBubbleArea" unique_id=1747306330]
+position = Vector2(-424, 242.33746)
+scale = Vector2(8.535, 8.535)
+shape = SubResource("RectangleShape2D_sac2w")
+
 [node name="BarkLabel" type="RichTextLabel" parent="SideColumn/BarkBubble" unique_id=674212103]
 unique_name_in_owner = true
-offset_left = -696.0
-offset_top = 48.0
-offset_right = -130.0
-offset_bottom = 396.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("6_g8w03")
 bbcode_enabled = true
-text = "Sandra was saying between 40 and 80 but I didn't check."
+text = "Welcome, Tess! You're my first guest! The others will arrive shortly."
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
@@ -255,23 +272,49 @@ maximum_font_size = 77
 visible_characters_behavior = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="BarkBubbleArea" type="Area2D" parent="SideColumn/BarkBubble" unique_id=312486957]
-unique_name_in_owner = true
-
-[node name="BarkBubbleCollision" type="CollisionShape2D" parent="SideColumn/BarkBubble/BarkBubbleArea" unique_id=1747306330]
-position = Vector2(-424, 242.33746)
-scale = Vector2(8.535, 8.535)
-shape = SubResource("RectangleShape2D_sac2w")
-
-[node name="HelpButt" type="TextureButton" parent="." unique_id=1088905733]
+[node name="HelpButt" parent="." unique_id=1442871199 instance=ExtResource("19_wooko")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
-offset_top = 88.0
-offset_right = 49.0
-offset_bottom = 257.0
+offset_top = 92.0
+offset_right = 77.0
+offset_bottom = 255.0
+toggle_mode = false
+action_mode = 1
 texture_normal = ExtResource("17_g8w03")
 texture_hover = ExtResource("18_t6ekg")
-script = ExtResource("17_lqemp")
-click_scale = Vector2(1.2, 1.2)
-metadata/_custom_type_script = "uid://dja0x68vsc3p5"
+click_scale = Vector2(1, 1)
+hover_scale = Vector2(1, 1)
+
+[node name="MenuButt" parent="." unique_id=19673051 instance=ExtResource("19_wooko")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 265.0
+offset_right = 77.0
+offset_bottom = 428.0
+toggle_mode = false
+action_mode = 1
+texture_normal = ExtResource("21_twghr")
+texture_hover = ExtResource("22_wooko")
+click_scale = Vector2(1, 1)
+hover_scale = Vector2(1, 1)
+
+[node name="PauseMenu" parent="." unique_id=998381228 instance=ExtResource("16_0ekrk")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 1
+
+[node name="HelpMenu" parent="." unique_id=791882968 instance=ExtResource("20_t6ekg")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1

@@ -19,3 +19,6 @@ _builds/
 /android/
 extensions/OrbitSolver/.sconsign.dblite
 extensions/OrbitSolver/.vscode/settings.json
+
+# Godot keeps creating and deleting ~orbit_solver_blabla files on windows when launching or quitting the engine.
+bin/~*

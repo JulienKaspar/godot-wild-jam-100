@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cooo40e5uvtb2"]
+
+[node name="Controls_VBox" type="VBoxContainer" unique_id=2112505510]
+unique_name_in_owner = true
+offset_right = 303.0
+offset_bottom = 203.0
+
+[node name="CameraFollow" type="CheckBox" parent="." unique_id=285388747]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+button_pressed = true
+text = "Camera Follow"
+
+[node name="ZoomLimit" type="CheckBox" parent="." unique_id=593136642]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+button_pressed = true
+text = "Zoom Limit"
+
+[node name="SmoothCamera" type="CheckBox" parent="." unique_id=903506191]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+button_pressed = true
+text = "Smooth Camera"

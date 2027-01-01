@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://jlqdvo4y8im2"]
 
+[ext_resource type="Script" uid="uid://cyytdvywubbyt" path="res://source/ui/background.gd" id="1_1gjhm"]
 [ext_resource type="Texture2D" uid="uid://c2naw7iosy4vb" path="res://assets/patterns/ballroom_dance_floor_star.png" id="1_kr6ly"]
 [ext_resource type="PackedScene" uid="uid://cws0uch7bb18q" path="res://source/ui/stars/stars.tscn" id="2_wxy64"]
 [ext_resource type="Script" uid="uid://vstpt4ukrkf" path="res://source/main/floor_spinning.gd" id="3_6urwd"]
@@ -19,21 +20,22 @@ particles_anim_v_frames = 1
 particles_anim_loop = false
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sj3vb"]
+particle_flag_align_y = true
 particle_flag_rotate_y = true
 particle_flag_disable_z = true
 emission_shape = 6
 emission_ring_axis = Vector3(0, 0, 1)
 emission_ring_height = 25.91
-emission_ring_radius = 1400.0
-emission_ring_inner_radius = 1600.0
+emission_ring_radius = 1300.0
+emission_ring_inner_radius = 1900.0
 emission_ring_cone_angle = 90.0
 angle_min = -31.79999
 angle_max = 1.0728835e-05
 direction = Vector3(0, 0, 0)
-angular_velocity_min = -10.750016
-angular_velocity_max = 10.299984
+angular_velocity_min = 4.999984
+angular_velocity_max = 9.999984
 orbit_velocity_min = 0.010000096
-orbit_velocity_max = 0.016000096
+orbit_velocity_max = 0.010000096
 gravity = Vector3(0, 0, 0)
 anim_offset_max = 1.0
 
@@ -49,14 +51,14 @@ particle_flag_disable_z = true
 emission_shape = 6
 emission_ring_axis = Vector3(0, 0, 1)
 emission_ring_height = 25.91
-emission_ring_radius = 1350.0
-emission_ring_inner_radius = 1600.0
+emission_ring_radius = 1380.0
+emission_ring_inner_radius = 1700.0
 emission_ring_cone_angle = 90.0
 angle_min = -31.79999
 angle_max = 1.0728835e-05
 direction = Vector3(0, 0, 0)
-angular_velocity_min = -10.750016
-angular_velocity_max = 10.299984
+angular_velocity_min = 6.999984
+angular_velocity_max = 11.999984
 orbit_velocity_min = 0.010000096
 orbit_velocity_max = 0.016000096
 gravity = Vector3(0, 0, 0)
@@ -74,20 +76,21 @@ particle_flag_disable_z = true
 emission_shape = 6
 emission_ring_axis = Vector3(0, 0, 1)
 emission_ring_height = 25.91
-emission_ring_radius = 1200.0
-emission_ring_inner_radius = 1600.0
+emission_ring_radius = 1300.0
+emission_ring_inner_radius = 1550.0
 emission_ring_cone_angle = 90.0
 angle_min = -31.79999
 angle_max = 1.0728835e-05
 direction = Vector3(0, 0, 0)
-angular_velocity_min = -10.750016
-angular_velocity_max = 10.299984
+angular_velocity_min = 7.999984
+angular_velocity_max = 13.999984
 orbit_velocity_min = 0.010000096
 orbit_velocity_max = 0.016000096
 gravity = Vector3(0, 0, 0)
 anim_offset_max = 1.0
 
 [node name="Background" type="Node2D" unique_id=2091759681]
+script = ExtResource("1_1gjhm")
 
 [node name="FloorParallax" type="Parallax2D" parent="." unique_id=13845963]
 z_index = -2000
@@ -141,29 +144,32 @@ position = Vector2(950, 0)
 
 [node name="Pivot" type="Node2D" parent="." unique_id=2065954707]
 
-[node name="AssteroidsBig" type="GPUParticles2D" parent="Pivot" unique_id=1732319934]
+[node name="Asteroids" type="Node2D" parent="Pivot" unique_id=1211246014]
+unique_name_in_owner = true
+
+[node name="AssteroidsBig" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=1732319934]
 material = SubResource("CanvasItemMaterial_1gjhm")
-amount = 30
+amount = 120
 texture = ExtResource("6_wxy64")
-lifetime = 500.0
+lifetime = 1000000000000.0
 explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_sj3vb")
 
-[node name="AssteroidsMedium" type="GPUParticles2D" parent="Pivot" unique_id=132017096]
+[node name="AssteroidsMedium" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=132017096]
 material = SubResource("CanvasItemMaterial_wxy64")
-amount = 70
+amount = 150
 texture = ExtResource("7_1gjhm")
-lifetime = 500.0
+lifetime = 1000000000000.0
 explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_1gjhm")
 
-[node name="AssteroidsSmall" type="GPUParticles2D" parent="Pivot" unique_id=1137552081]
+[node name="AssteroidsSmall" type="GPUParticles2D" parent="Pivot/Asteroids" unique_id=1137552081]
 material = SubResource("CanvasItemMaterial_jw4jj")
-amount = 250
+amount = 500
 texture = ExtResource("8_84138")
-lifetime = 500.0
+lifetime = 1000000000000.0
 explosiveness = 1.0
 visibility_rect = Rect2(-2000, -2000, 4000, 4000)
 process_material = SubResource("ParticleProcessMaterial_wxy64")

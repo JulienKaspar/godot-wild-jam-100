@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://bug4uuce1ci30" path="res://assets/ui/main_menu_art/settings_menu_art/accessibility_activated.png" id="12_w3dfr"]
 [ext_resource type="Texture2D" uid="uid://73r8uhd2xgpt" path="res://assets/ui/main_menu_art/settings_menu_art/accessibility_hovered.png" id="13_p5am8"]
 [ext_resource type="PackedScene" uid="uid://vwojwjl30bcj" path="res://source/ui/settings/audio_sliders.tscn" id="16_rm65a"]
+[ext_resource type="PackedScene" uid="uid://cooo40e5uvtb2" path="res://source/ui/settings/control_settings.tscn" id="17_ue07v"]
+[ext_resource type="PackedScene" uid="uid://b1cpj41ah5oc6" path="res://source/ui/settings/accessibility_settings.tscn" id="18_0o52g"]
+[ext_resource type="PackedScene" uid="uid://vunvajikhdtw" path="res://source/ui/settings/visual_settings.tscn" id="19_n68d8"]
 
 [node name="SettingsUI" type="Control" unique_id=1411705548]
 layout_mode = 3
@@ -75,9 +78,63 @@ texture_normal = ExtResource("11_p6eee")
 texture_pressed = ExtResource("12_w3dfr")
 texture_hover = ExtResource("13_p5am8")
 
-[node name="AudioSliders_VBox" parent="." unique_id=2112505510 instance=ExtResource("16_rm65a")]
+[node name="Menus" type="Control" parent="." unique_id=1809179994]
+unique_name_in_owner = true
 layout_mode = 1
-offset_left = -463.29413
-offset_top = -151.0
-offset_right = 407.2942
-offset_bottom = 409.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -425.5
+offset_top = -196.0
+offset_right = 425.5
+offset_bottom = 532.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AudioSliders_VBox" parent="Menus" unique_id=2112505510 instance=ExtResource("16_rm65a")]
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+metadata/_edit_lock_ = true
+
+[node name="Controls_VBox" parent="Menus" unique_id=549681997 instance=ExtResource("17_ue07v")]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -313.0
+offset_right = 313.0
+offset_bottom = 287.0
+grow_horizontal = 2
+
+[node name="Visuals_VBox" parent="Menus" unique_id=149504487 instance=ExtResource("19_n68d8")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -313.0
+offset_right = 313.0
+grow_vertical = 1
+
+[node name="Accessibility_VBox" parent="Menus" unique_id=1059056539 instance=ExtResource("18_0o52g")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -314.0
+offset_right = 314.0
+grow_vertical = 1

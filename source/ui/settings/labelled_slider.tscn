@@ -16,13 +16,18 @@ script = ExtResource("1_ve2n3")
 [node name="Label" type="Label" parent="." unique_id=625688251]
 unique_name_in_owner = true
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 14.4)
 theme_override_colors/font_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
 theme_override_font_sizes/font_size = 70
+text = "Label"
 horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="Slider" type="HSlider" parent="." unique_id=636015147]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxTexture_rm65a")
 max_value = 1.0
 step = 0.1

@@ -22,7 +22,7 @@ func _ready() -> void:
 	prepare_next_spawn.call_deferred()
 	planets = _load_planets()
 
-func input_event(viewport: Node, event: InputEvent, shape_idx: int):
+func input_event(_viewport: Node, event: InputEvent, _shape_idx: int):
 	if event is InputEventMouseButton:
 		var e = event as InputEventMouseButton
 		if e.button_index == MOUSE_BUTTON_LEFT and e.is_pressed():
@@ -59,7 +59,6 @@ func prepare_next_spawn() -> void:
 
 func prepare_spawn(pos: Vector2, planet_name: String):
 	position = pos
-	_set_planet_by_name(planet_name)
 
 	# Fade in.
 	EventBus.planet_spawner_appears.emit(self)
@@ -67,6 +66,10 @@ func prepare_spawn(pos: Vector2, planet_name: String):
 	visible = true
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, 1.0)
+
+	await tween.finished
+
+	_set_planet_by_name(planet_name)
 
 
 static func random_point_in_ring(min_radius: float, max_radius: float, center=Vector2.ZERO) -> Vector2:
@@ -79,24 +82,31 @@ static func random_planet_name() -> String:
 
 func spawn_planet(initial_vel: Vector2) -> void:
 	if not planet_to_spawn:
-		push_warning("No planet to spawn!")                       
+		# NOTE: This can happen if the curtains are clicked during the fade-in.
+		# Currently player must wait for the fade-in to finish.
+		push_warning("No planet to spawn!")
 		return
 	if curtains.animation == "curtain_opening_anim":
 		return
 
 	EventBus.planet_spawner_activates.emit(self, planet_to_spawn)
 	curtains.animation = "curtain_opening_anim"
-	await curtains.animation_looped
+
 	planet_to_spawn.reparent(Game.level.planets)
-	# TODO: Maybe initial velocity should just be a float where positive means clockwise, its direction always tangential to the sun.
+	planet_to_spawn.line.visible = true
+
+	# TODO: Maybe initial velocity should just be a float where positive means clockwise, 
+	# its direction always tangential to the sun.
 	planet_to_spawn.initial_velocity = initial_vel
 	planet_to_spawn._register_in_orbit_solver()
+	EventBus.request_planet_select.emit(planet_to_spawn)
 	last_spawn = Time.get_ticks_msec()
 
-	curtains.animation = "curtain_anim"
-	
 	game_level.sun.state.mood_meter = 0.0
 
+	await curtains.animation_looped
+
+	curtains.animation = "curtain_anim"
 	visible = false
 	planet_to_spawn = null
 
@@ -113,6 +123,7 @@ func _set_planet_by_name(planet_name: String) -> CelestialBody:
 	planet_to_spawn = planet_scene.instantiate()
 	add_child(planet_to_spawn)
 	curtains.modulate.a = 1.0
+	planet_to_spawn.line.visible = false
 	return planet_to_spawn
 
 

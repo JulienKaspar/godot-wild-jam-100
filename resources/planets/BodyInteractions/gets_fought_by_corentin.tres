@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BodyInteraction" format=3 uid="uid://ci4bdh3qy3lsj"]
+
+[ext_resource type="Script" uid="uid://bsn2k0w8x6f1f" path="res://source/entities/celestial_body/bark_resource.gd" id="1_qe6ia"]
+[ext_resource type="Resource" uid="uid://dntfhxj3f3kay" path="res://resources/barks/bark_gets_fought_by_corentin_generic_1.tres" id="2_8x1yl"]
+[ext_resource type="Resource" uid="uid://bkp2gu6ryp6pk" path="res://resources/barks/bark_gets_fought_by_corentin_generic_tiny_1.tres" id="3_6axrl"]
+[ext_resource type="Resource" uid="uid://i61tjyq20d3k" path="res://resources/barks/bark_gets_fought_by_corentin_zaza_1.tres" id="4_vpdut"]
+[ext_resource type="Script" uid="uid://cr2klyvwguep0" path="res://assets/level/test_level/ben_test/body_interaction.gd" id="5_juinp"]
+[ext_resource type="Script" uid="uid://hx5ncr5xitjh" path="res://source/entities/celestial_body/body_traits.gd" id="6_58qgw"]
+
+[sub_resource type="Resource" id="Resource_d8aa7"]
+script = ExtResource("6_58qgw")
+planet_type = 6
+size = 1
+metadata/_custom_type_script = "uid://hx5ncr5xitjh"
+
+[resource]
+script = ExtResource("5_juinp")
+trait_all = Array[ExtResource("6_58qgw")]([SubResource("Resource_d8aa7")])
+planet_name = "Corentin"
+strength = 0.0
+distance = 80.0
+reaction = 6
+emote = 32
+hidden_from_ui = true
+title = "(Bullied by Corentin)"
+barks = Array[ExtResource("1_qe6ia")]([ExtResource("2_8x1yl"), ExtResource("3_6axrl"), ExtResource("4_vpdut")])
+metadata/_custom_type_script = "uid://cr2klyvwguep0"

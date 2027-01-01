@@ -64,6 +64,8 @@ static func get_size_from_celestial_body(planet: CelestialBody) -> Sizes:
 		return Sizes.SMALL
 	elif enum_name.contains("senior"):
 		return Sizes.BIG
+	elif enum_name.contains("sun"):
+		return Sizes.NONE
 	else:
 		return Sizes.AVERAGE
 

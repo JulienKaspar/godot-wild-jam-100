@@ -8,7 +8,6 @@ enum EmoteTypes {
 	NONE = 0,
 	EXCLAMATION = 1,
 	DARKNESS = 2,
-	FIGHT = 3, 
 	BABIES_ARE_CUTE = 4,
 	BABIES_ARE_THE_DEVIL = 5,
 	COLD_IS_BAD = 6,
@@ -37,6 +36,10 @@ enum EmoteTypes {
 	MOON_LOVER = 29,
 	LIKE_UNKNOWN = 30,
 	DISLIKE_UNKNOWN = 31,
+	FIGHT = 32,
+	FIGHTS_ARE_EPIC = 33,
+	SPACE_TATERS_LOVER = 34,
+	SPACE_TATERS_HATER = 35,
 }
 
 # Reference variables
@@ -72,8 +75,6 @@ func _ready() -> void:
 	mood_maxed.hide()
 	
 	sun_slap.frame_changed.connect(wait_for_slap_impact)
-	clickable_area.mouse_entered.connect(_hover_over_start)
-	clickable_area.mouse_exited.connect(_hover_over_end)
 
 
 func wait_for_slap_impact() -> void:
@@ -149,6 +150,10 @@ func play_animation(animation_name: String, _animation_priority = 0) -> void:
 		return
 	current_animation_priority = _animation_priority
 	
+	# This special reaction can be easily overruled if it is not allowed to finish
+	if face.animation.contains("slapped") and face.is_playing():
+		return
+	
 	if body_prefix:
 		await _play_if_exists(body, body_prefix + "_" + animation_name)
 	if face_prefix:
@@ -191,7 +196,6 @@ func play_kerfuffle_smoke() -> void:
 
 	kerfuffle.show()
 	kerfuffle.play(kerfuffle_animations.pick_random())
-	kerfuffle.rotation = randf_range(-PI, PI)
 	kerfuffle.flip_h = bool(randi_range(0, 1))
 
 func play_emote(animation_name: String) -> void:
@@ -247,19 +251,19 @@ func play_sun_slap() -> void:
 	await sun_slap.animation_finished
 	sun_slap.hide()
 
-func _hover_over_start() -> void:
-	if planet.state._is_sun(): return
-	
+func anim_hover_scale() -> void:
+	var target_scale = 1.2
+	if planet.state._is_sun():
+		target_scale = 1.05
+
 	var tween: Tween
 	tween = get_tree().create_tween()
-	tween.tween_property(self, "scale", original_scale * 1.2, 0.1)
+	tween.tween_property(self, "scale", original_scale * target_scale, 0.1)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_BOUNCE)
 
 
-func _hover_over_end() -> void:
-	if planet.state._is_sun(): return
-	
+func anim_unhover_scale() -> void:
 	var tween: Tween
 	tween = get_tree().create_tween()
 	tween.tween_property(self, "scale", original_scale, 0.1)

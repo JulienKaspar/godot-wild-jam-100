@@ -121,7 +121,7 @@ animations = [{
 }]
 
 [node name="ClickDrag" type="Node2D" unique_id=104409597]
-z_index = 5
+z_index = 15
 script = ExtResource("1_5hytb")
 
 [node name="Dot" type="Sprite2D" parent="." unique_id=305653509]

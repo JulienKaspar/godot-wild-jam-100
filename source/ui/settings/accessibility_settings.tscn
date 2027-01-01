@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b1cpj41ah5oc6"]
+
+[node name="Accessibility_VBox" type="VBoxContainer" unique_id=2112505510]
+offset_right = 623.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BiggerSelection" type="CheckBox" parent="." unique_id=285388747]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+text = "Bigger Selection Areas"
+
+[node name="ZoomLimit" type="CheckBox" parent="." unique_id=593136642]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+text = "Zen Mode"
+
+[node name="PauseControl" type="CheckBox" parent="." unique_id=903506191]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_colors/font_pressed_color = Color(0.8158153, 0.81581545, 0.8158154, 1)
+theme_override_font_sizes/font_size = 70
+text = "Play While Paused"

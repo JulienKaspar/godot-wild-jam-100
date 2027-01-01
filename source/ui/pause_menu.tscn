@@ -26,12 +26,14 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 17
+mouse_filter = 0
 texture = ExtResource("1_tvwiv")
 expand_mode = 1
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseTexRect" unique_id=1877769188]
+[node name="Buttons" type="VBoxContainer" parent="PauseTexRect" unique_id=1877769188]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1046.0
 offset_top = 319.0
@@ -40,15 +42,23 @@ offset_bottom = 884.0
 theme_override_constants/separation = 29
 alignment = 1
 
-[node name="Retry" parent="PauseTexRect/VBoxContainer" unique_id=1839206629 instance=ExtResource("3_t1bdv")]
+[node name="Resume" parent="PauseTexRect/Buttons" unique_id=1839206629 instance=ExtResource("3_t1bdv")]
+unique_name_in_owner = false
 layout_mode = 2
-text = "Restart Party"
+text = "Resume"
 
-[node name="HelpBut" parent="PauseTexRect/VBoxContainer" unique_id=216208920 instance=ExtResource("3_t1bdv")]
+[node name="Retry" parent="PauseTexRect/Buttons" unique_id=467381209 instance=ExtResource("3_t1bdv")]
+unique_name_in_owner = false
+layout_mode = 2
+text = "Restart"
+
+[node name="HelpBut" parent="PauseTexRect/Buttons" unique_id=216208920 instance=ExtResource("3_t1bdv")]
+unique_name_in_owner = false
 layout_mode = 2
 text = "Help"
 
-[node name="MainMenuBut" parent="PauseTexRect/VBoxContainer" unique_id=806402779 instance=ExtResource("3_t1bdv")]
+[node name="MainMenuBut" parent="PauseTexRect/Buttons" unique_id=806402779 instance=ExtResource("3_t1bdv")]
+unique_name_in_owner = false
 layout_mode = 2
 text = "Main Menu"
 
@@ -69,3 +79,5 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 offset_right = 1920.0
 offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1

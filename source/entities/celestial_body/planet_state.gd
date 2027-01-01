@@ -32,11 +32,13 @@ enum Reactions {
 	KERFUFFLING = 5,
 	KERFUFFLED = 6,
 	SUN_SLAP = 22,
+	SLAPPED = 23,
 }
 const reaction_priority = [
 	Reactions.SUN_SLAP, 
-	Reactions.KERFUFFLING, 
+	Reactions.SLAPPED,
 	Reactions.KERFUFFLED, 
+	Reactions.KERFUFFLING, 
 	Reactions.AGGRAVATED, 
 	Reactions.JOLLIFIED
 ]
@@ -47,6 +49,7 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 	Reactions.KERFUFFLED	: _trigger_one_off_bad,
 	Reactions.JOLLIFIED 	: _trigger_one_off_good,
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
+	Reactions.SLAPPED		: _trigger_one_off_bad,
 }
 ## Received every game tick but processed only once per frame for performance reasons
 var received_interactions : Array[BodyInteraction]
@@ -134,8 +137,11 @@ func _process(delta: float):
 		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
 
 func _set_sun_bark():
-	var early_bark = _sun_get_early_bark()
+	if mood_meter <= PlanetState.sad_threshold:
+		planet.current_bark = "Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30]FIX IT!![/shake]"
+		return
 
+	var early_bark = _sun_get_early_bark()
 	if mood_meter >= PlanetState.happy_threshold:
 		if early_bark:
 			planet.current_barks = [early_bark]
@@ -149,29 +155,29 @@ func _set_sun_bark():
 		else:
 			planet.current_barks = ["Ah, the party is not catastrophic. I am whelmed."]
 
-func _set_sun_face():
-	var face := "neutral"
-	if mood_meter > sun_happy_threshold:
-		face = "good"
-	elif mood_meter < sun_sad_threshold:
-		face = "bad"
-	
-	if face != _sun_face:
-		_sun_face = face
-		planet._body_parts.play_animation(face)
-
 func _sun_get_early_bark() -> String:
 	var guests: Array[CelestialBody]
 	guests.assign(Game.level.planets.get_children())
 	match guests.size():
 		0:
-			return "[shake rate=20.0 level=20]GUSTAVE![/shake]. Would you be so kind to let our first the guest in."
+			return "[wave freq=8.0 amp=20][shake rate=10.0 level=10]Gustave![/shake][/wave]  Would you be so kind as to let our first guest in?"
 		1:
 			return "Welcome, {guest_name}, you're my first guest! The others will arrive shortly.".format({"guest_name": guests[0].name})
 		2, 3:
 			return "Time to get this [wave amp=50.0 freq=5.0]ball[/wave] rolling. More guests!"
 
 	return ""
+
+func _set_sun_face():
+	var new_face := "neutral"
+	if mood_meter > sun_happy_threshold:
+		new_face = "good"
+	elif mood_meter < sun_sad_threshold:
+		new_face = "bad"
+
+	if new_face != _sun_face:
+		_sun_face = new_face
+		planet._body_parts.play_animation(new_face)
 
 func _handle_reactions_by_priority():
 	# Some notes on how this is meant to work:
@@ -224,10 +230,11 @@ func _trigger_one_off_bad(interaction: BodyInteraction):
 	_reaction_with_emote(interaction)
 
 func _trigger_one_off_good(interaction: BodyInteraction):
-	var was_already_full := mood_meter > 0.9
+	# NOTE: Commented out bits hide emotes when they're repeating on a max happy planet.
+	# This could be un-commented if we could indicate max happy planets some other way.
+
+	#var was_already_full := mood_meter > 0.9
 	mood_meter += 0.4
-	# TODO: If we could indicate max happy planets some other way, this could be re-enabled.
-	# (this hides emotes when they're repeating on a max happy planet)
 
 	# if was_already_full and interaction.has_triggered: 
 	# 	planet._body_parts.stop_emotes()
