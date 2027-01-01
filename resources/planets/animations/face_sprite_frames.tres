@@ -268,6 +268,21 @@
 [ext_resource type="Texture2D" uid="uid://ccgdhyc2exdwu" path="res://assets/celestial_bodies/animations/faces/marguerite_aggravated/marguerite_aggravated_0010.png" id="199_rbauf"]
 [ext_resource type="Texture2D" uid="uid://vf1pa26hpx03" path="res://assets/celestial_bodies/animations/faces/marguerite_aggravated/marguerite_aggravated_0011.png" id="200_xq7ga"]
 [ext_resource type="Texture2D" uid="uid://p2pannuieuva" path="res://assets/celestial_bodies/animations/faces/marguerite_aggravated/marguerite_aggravated_0012.png" id="201_hdfay"]
+[ext_resource type="Texture2D" uid="uid://c07kcutt5cy4j" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0000.png" id="207_aehv1"]
+[ext_resource type="Texture2D" uid="uid://bdjbaexudf8ha" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0001.png" id="208_e72ng"]
+[ext_resource type="Texture2D" uid="uid://blp45vi1qdufu" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0002.png" id="209_w8m8k"]
+[ext_resource type="Texture2D" uid="uid://lqlpg4jnq77p" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0003.png" id="210_kt3w1"]
+[ext_resource type="Texture2D" uid="uid://5544fdii3bg4" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0004.png" id="211_x056v"]
+[ext_resource type="Texture2D" uid="uid://drgwnfafyuerp" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0005.png" id="212_38pfx"]
+[ext_resource type="Texture2D" uid="uid://ca4d0g174cbpx" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0006.png" id="213_ripn2"]
+[ext_resource type="Texture2D" uid="uid://dokpkvo3sovik" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0007.png" id="214_0w8vj"]
+[ext_resource type="Texture2D" uid="uid://mdauchy6cqwn" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0008.png" id="215_27vl6"]
+[ext_resource type="Texture2D" uid="uid://saxi8df7yuuk" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0009.png" id="216_axkn3"]
+[ext_resource type="Texture2D" uid="uid://rk4wd5sw28dy" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0010.png" id="217_cg3xx"]
+[ext_resource type="Texture2D" uid="uid://xhh7f5lj040k" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0011.png" id="218_fecxi"]
+[ext_resource type="Texture2D" uid="uid://b3bb7x7fpaki5" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0012.png" id="219_fwepx"]
+[ext_resource type="Texture2D" uid="uid://cgvot5jf4wi8w" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0013.png" id="220_r4swe"]
+[ext_resource type="Texture2D" uid="uid://b3rfil555slbg" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0014.png" id="221_31cns"]
 
 [resource]
 resource_local_to_scene = true
@@ -1089,6 +1104,56 @@ animations = [{
 "loop": 1,
 "name": &"marguerite_good",
 "speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("207_aehv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("208_e72ng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("209_w8m8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("210_kt3w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("211_x056v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("212_38pfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("213_ripn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("214_0w8vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("215_27vl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("216_axkn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("217_cg3xx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("218_fecxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("219_fwepx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("220_r4swe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("221_31cns")
+}],
+"loop": 1,
+"name": &"marguerite_jollified",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
