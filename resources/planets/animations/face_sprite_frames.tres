@@ -340,10 +340,24 @@
 [ext_resource type="Texture2D" uid="uid://b3bb7x7fpaki5" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0012.png" id="219_fwepx"]
 [ext_resource type="Texture2D" uid="uid://cgvot5jf4wi8w" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0013.png" id="220_r4swe"]
 [ext_resource type="Texture2D" uid="uid://b3rfil555slbg" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0014.png" id="221_31cns"]
+[ext_resource type="Texture2D" uid="uid://dlmfr1y5l8akn" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0000.png" id="226_r2n2r"]
+[ext_resource type="Texture2D" uid="uid://b7sp0w287lmi3" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0001.png" id="227_wdqbx"]
+[ext_resource type="Texture2D" uid="uid://ihkstpkw8dkg" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0002.png" id="228_6t0g8"]
+[ext_resource type="Texture2D" uid="uid://bovvymxl571ce" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0003.png" id="229_fk7br"]
+[ext_resource type="Texture2D" uid="uid://c7bwbc6se3niu" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0004.png" id="230_20n36"]
+[ext_resource type="Texture2D" uid="uid://c5e1xvtqli56f" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0005.png" id="231_t5m28"]
 [ext_resource type="Texture2D" uid="uid://17ecq2ymp3i4" path="res://assets/celestial_bodies/animations/faces/marguerite_bad/marguerite_bad_0000.png" id="232_31cns"]
+[ext_resource type="Texture2D" uid="uid://djov725nfffoh" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0006.png" id="232_uqokm"]
 [ext_resource type="Texture2D" uid="uid://cds6ccl71s751" path="res://assets/celestial_bodies/animations/faces/marguerite_bad/marguerite_bad_0001.png" id="233_0dsnk"]
+[ext_resource type="Texture2D" uid="uid://do2swgstwagqu" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0008.png" id="233_qxpck"]
+[ext_resource type="Texture2D" uid="uid://n5hql3pbiary" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0010.png" id="234_7njnp"]
 [ext_resource type="Texture2D" uid="uid://gw8v4igmogb7" path="res://assets/celestial_bodies/animations/faces/marguerite_bad/marguerite_bad_0002.png" id="234_muv0g"]
 [ext_resource type="Texture2D" uid="uid://b1aasgqbtys1x" path="res://assets/celestial_bodies/animations/faces/marguerite_bad/marguerite_bad_0003.png" id="235_a1dko"]
+[ext_resource type="Texture2D" uid="uid://bv3fx0tv6mhpm" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0012.png" id="235_phgtn"]
+[ext_resource type="Texture2D" uid="uid://dh4774hflf3c2" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0014.png" id="236_c767l"]
+[ext_resource type="Texture2D" uid="uid://du2lf2w0vvh5r" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0016.png" id="237_7gtb1"]
+[ext_resource type="Texture2D" uid="uid://ukojj74gfibq" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0018.png" id="238_s7aqc"]
+[ext_resource type="Texture2D" uid="uid://cg8bemade3roi" path="res://assets/celestial_bodies/animations/faces/jules_slapped/jules_slapped_0020.png" id="239_e4ote"]
 [ext_resource type="Texture2D" uid="uid://cm4w1852r17cc" path="res://assets/celestial_bodies/animations/faces/marguerite_good/marguerite_good_0001.png" id="256_ino5e"]
 [ext_resource type="Texture2D" uid="uid://bt3n0x7opkg37" path="res://assets/celestial_bodies/animations/faces/marguerite_good/marguerite_good_0002.png" id="257_tcnu8"]
 [ext_resource type="Texture2D" uid="uid://dyud1rpessd7y" path="res://assets/celestial_bodies/animations/faces/marguerite_good/marguerite_good_0003.png" id="258_u8cve"]
@@ -1221,6 +1235,53 @@ animations = [{
 "loop": 1,
 "name": &"jules_neutral",
 "speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("226_r2n2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("227_wdqbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("228_6t0g8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("229_fk7br")
+}, {
+"duration": 1.0,
+"texture": ExtResource("230_20n36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("231_t5m28")
+}, {
+"duration": 2.0,
+"texture": ExtResource("232_uqokm")
+}, {
+"duration": 2.0,
+"texture": ExtResource("233_qxpck")
+}, {
+"duration": 2.0,
+"texture": ExtResource("234_7njnp")
+}, {
+"duration": 2.0,
+"texture": ExtResource("235_phgtn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("236_c767l")
+}, {
+"duration": 2.0,
+"texture": ExtResource("237_7gtb1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("238_s7aqc")
+}, {
+"duration": 2.0,
+"texture": ExtResource("239_e4ote")
+}],
+"loop": 0,
+"name": &"jules_slapped",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
