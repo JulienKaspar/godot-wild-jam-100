@@ -109,6 +109,7 @@
 [ext_resource type="Texture2D" uid="uid://6wk8ncykj1n5" path="res://assets/celestial_bodies/animations/faces/heloise_good/heloise_good_0007.png" id="45_pnvkb"]
 [ext_resource type="Texture2D" uid="uid://cu0gd8aennvu8" path="res://assets/celestial_bodies/animations/faces/heloise_good/heloise_good_0008.png" id="46_4xfqv"]
 [ext_resource type="Texture2D" uid="uid://dy6ms6kxdeefx" path="res://assets/celestial_bodies/animations/faces/heloise_good/heloise_good_0009.png" id="47_hmre3"]
+[ext_resource type="Texture2D" uid="uid://cxrbjpftm182o" path="res://assets/celestial_bodies/animations/faces/heloise_bad/heloise_bad_0001.png" id="48_ska5d"]
 [ext_resource type="Texture2D" uid="uid://rabp4bpoji6h" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0000.png" id="55_vkmyw"]
 [ext_resource type="Texture2D" uid="uid://vhl3ywj4hgg7" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0001.png" id="56_mdomu"]
 [ext_resource type="Texture2D" uid="uid://0eq4buuqogf0" path="res://assets/celestial_bodies/animations/faces/heloise_jollified/heloise_jollified_0000.png" id="56_vkmyw"]
@@ -501,12 +502,15 @@ animations = [{
 "speed": 7.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("14_0i550")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_ska5d")
 }],
 "loop": 1,
 "name": &"heloise_bad",
-"speed": 30.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
