@@ -330,7 +330,6 @@ func on_interaction_triggered(interaction: BodyInteraction):
 				current_barks.clear()
 				for bark in eligible_barks:
 					current_barks.append(bark.line)
-			state.interaction_has_barked = true
 	
 	elif name != "Sun":
 		if state.mood_meter >= state.happy_threshold:
