@@ -122,8 +122,9 @@ func _process(delta: float):
 		var maximum_happy := mood_meter == 1.0
 		var maximum_sad := mood_meter  == -1.0
 		var just_maxxed_mood := (maximum_happy or maximum_sad) and mood_meter != previous_mood_meter
+		var is_fighting := active_interaction and [Reactions.KERFUFFLING, Reactions.KERFUFFLED].has(active_interaction.reaction)
 		
-		if not active_interaction or just_maxxed_mood:
+		if not active_interaction or (just_maxxed_mood and not is_fighting):
 			set_face_to_mood()
 		if just_maxxed_mood:
 			planet._body_parts.play_maxxed_mood_emote()
