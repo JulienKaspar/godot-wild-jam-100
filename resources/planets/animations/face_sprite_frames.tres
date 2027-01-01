@@ -112,6 +112,7 @@
 [ext_resource type="Texture2D" uid="uid://rabp4bpoji6h" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0000.png" id="55_vkmyw"]
 [ext_resource type="Texture2D" uid="uid://vhl3ywj4hgg7" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0001.png" id="56_mdomu"]
 [ext_resource type="Texture2D" uid="uid://batcujbfs8o3n" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0002.png" id="57_wex5p"]
+[ext_resource type="Texture2D" uid="uid://bsadntfol2mro" path="res://assets/celestial_bodies/animations/faces/henri_bad/henri_bad_0002.png" id="58_jdsid"]
 [ext_resource type="Texture2D" uid="uid://dxmc3q5il4i8j" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0003.png" id="58_wgjs4"]
 [ext_resource type="Texture2D" uid="uid://cp8rawy1kqd27" path="res://assets/celestial_bodies/animations/faces/sun_jollified/sun_jollified_0004.png" id="59_74arq"]
 [ext_resource type="Texture2D" uid="uid://cjugx8rjuvwgk" path="res://assets/celestial_bodies/animations/faces/henri_good/henri_good_0001.png" id="59_y1tc5"]
@@ -468,10 +469,13 @@ animations = [{
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("18_8gi1o")
+}, {
+"duration": 2.0,
+"texture": ExtResource("58_jdsid")
 }],
 "loop": 1,
 "name": &"henri_bad",
-"speed": 30.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
