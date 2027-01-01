@@ -211,14 +211,24 @@
 [ext_resource type="Texture2D" uid="uid://dint6r6jqapmb" path="res://assets/celestial_bodies/animations/faces/jules_jollified/jules_jollified_0019.png" id="138_l3n3a"]
 [ext_resource type="Texture2D" uid="uid://bkaih3rfduj4g" path="res://assets/celestial_bodies/animations/faces/jules_jollified/jules_jollified_0020.png" id="139_nfgtl"]
 [ext_resource type="Texture2D" uid="uid://tc6mer8gi7jw" path="res://assets/celestial_bodies/animations/faces/jules_jollified/jules_jollified_0021.png" id="140_0hxw2"]
+[ext_resource type="Texture2D" uid="uid://huxdj2c4l04n" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0000.png" id="142_s7rua"]
+[ext_resource type="Texture2D" uid="uid://1lxs3hryvqdq" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0001.png" id="143_8wpsc"]
 [ext_resource type="Texture2D" uid="uid://ca8at02tji1bo" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0000.png" id="144_6bviy"]
+[ext_resource type="Texture2D" uid="uid://du08xyw6rv1ws" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0002.png" id="144_rhao8"]
+[ext_resource type="Texture2D" uid="uid://dunxme6scu52a" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0003.png" id="145_6bviy"]
 [ext_resource type="Texture2D" uid="uid://be2jukte3cc6w" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0001.png" id="145_x8jkb"]
+[ext_resource type="Texture2D" uid="uid://k8pjfac4jmq4" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0004.png" id="146_x8jkb"]
 [ext_resource type="Texture2D" uid="uid://djyq7wgvgh1k7" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0002.png" id="146_yld06"]
 [ext_resource type="Texture2D" uid="uid://cdsr2tuv6ravf" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0003.png" id="147_epx6y"]
+[ext_resource type="Texture2D" uid="uid://rff08s461j1m" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0005.png" id="147_yld06"]
+[ext_resource type="Texture2D" uid="uid://bg1dqugty5dbg" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0006.png" id="148_epx6y"]
 [ext_resource type="Texture2D" uid="uid://dsd24q174q5ti" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0004.png" id="148_tqrvc"]
 [ext_resource type="Texture2D" uid="uid://cfmem1xfwlkdh" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0005.png" id="149_l3n3a"]
+[ext_resource type="Texture2D" uid="uid://c66pb56mc7ai7" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0007.png" id="149_tqrvc"]
+[ext_resource type="Texture2D" uid="uid://c4qvgllxtalup" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0008.png" id="150_l3n3a"]
 [ext_resource type="Texture2D" uid="uid://bds7j4m182nwm" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0006.png" id="150_nfgtl"]
 [ext_resource type="Texture2D" uid="uid://dbbx0jmp35fus" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0007.png" id="151_0hxw2"]
+[ext_resource type="Texture2D" uid="uid://bg3psf0nhfnd2" path="res://assets/celestial_bodies/animations/faces/louis_aggravated/louis_aggravated_0009.png" id="151_nfgtl"]
 [ext_resource type="Texture2D" uid="uid://ciw4i1d51b0x1" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0008.png" id="152_bmvtd"]
 [ext_resource type="Texture2D" uid="uid://cu5luvljq56lv" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0009.png" id="153_kxv7l"]
 [ext_resource type="Texture2D" uid="uid://2lqerw3ahmbp" path="res://assets/celestial_bodies/animations/faces/louis_jollified/louis_jollified_0010.png" id="154_u112m"]
@@ -798,6 +808,41 @@ animations = [{
 "loop": 1,
 "name": &"jules_neutral",
 "speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("142_s7rua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_8wpsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_rhao8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_6bviy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_x8jkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_yld06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_epx6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_tqrvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_l3n3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_nfgtl")
+}],
+"loop": 1,
+"name": &"louis_aggravated",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
