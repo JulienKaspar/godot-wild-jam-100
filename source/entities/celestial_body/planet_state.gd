@@ -217,9 +217,9 @@ func filter_interactions_by_reaction(interactions: Array[BodyInteraction], react
 	return ret
 
 func _reset_reaction():
-	if mood_meter > sun_happy_threshold:
+	if mood_meter > happy_threshold:
 		returned_to_happy.emit()
-	elif mood_meter < sun_sad_threshold:
+	elif mood_meter < sad_threshold:
 		returned_to_sad.emit()
 	else:
 		returned_to_neutral.emit()
