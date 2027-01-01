@@ -284,7 +284,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	if not _body_parts.face.animation.contains(reaction_name):
 		_body_parts.play_animation(reaction_name)
 
-	if interaction.barks and not state.interaction_has_barked:
+	if interaction.barks:
 		var eligible_barks: Array[Bark]
 		var specific_barks: Array[Bark]
 		var generic_barks: Array[Bark]

@@ -52,7 +52,6 @@ var received_interactions : Array[BodyInteraction]
 
 var interaction_countdown := 2.0
 var active_interaction: BodyInteraction
-var interaction_has_barked := false
 
 var mood_meter := 0.0:
 	set(value):
@@ -76,14 +75,9 @@ func receive_body_interaction(interaction: BodyInteraction):
 
 func _process(delta: float):
 	var physics_delta = delta * Game.level.game_speed
-	var old_active_interaction = active_interaction
 	interaction_countdown -= physics_delta
 
 	_handle_reactions_by_priority()
-
-	if old_active_interaction and not active_interaction:
-		# The reaction ended and nothing replaced it, so we can shrink the emote.
-		interaction_has_barked = false
 
 	# Gradual shift or resetting of the mood
 	if _is_sun():
