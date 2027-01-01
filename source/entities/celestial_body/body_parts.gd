@@ -146,13 +146,17 @@ func set_current_animation_priority(_animation_priority:int) -> void:
 ## Uses the configured body and face types to choose the matching animation.
 func play_animation(animation_name: String, _animation_priority = 0) -> void:
 	# We have a more important animation running, ignore this one
-	if  _animation_priority < current_animation_priority:
+	if _animation_priority < current_animation_priority:
 		return
 	current_animation_priority = _animation_priority
 	
 	# This special reaction can be easily overruled if it is not allowed to finish
 	if face.animation.contains("slapped") and face.is_playing():
 		return
+	
+	# Same thing
+	if animation_name == "kerfuffled":
+		animation_name = "aggrevated"
 	
 	if body_prefix:
 		await _play_if_exists(body, body_prefix + "_" + animation_name)
