@@ -132,10 +132,13 @@ func _process(delta: float):
 func set_face_to_mood() -> void:
 	if mood_meter > happy_threshold:
 		planet._body_parts.play_animation("good")
+		planet.current_barks = [planet.default_bark_happy]
 	elif mood_meter < sad_threshold:
 		planet._body_parts.play_animation("bad")
+		planet.current_barks = [planet.default_bark_sad]
 	else:
 		planet._body_parts.play_animation("neutral")
+		planet.current_barks = [planet.default_bark_regular]
 
 
 func _continuous_reaction_mood_effects(delta: float) -> void:
