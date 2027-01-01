@@ -1,5 +1,5 @@
 {
-    "fps": 10,
+    "fps": 5,
     "frame_start": 0,
     "frame_end": 10,
     "looping" : true,
