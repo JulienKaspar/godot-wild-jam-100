@@ -6,6 +6,11 @@ class_name FailureMenu
 @onready var but_quit: TextureButton = %Quit
 @onready var message_ui: RichTextLabel = %EndGameMessage
 @onready var win_ui: Control = %Win
+@onready var meek_gustave: Sprite2D = %MeekGustave
+@onready var mid_gustave: Sprite2D = %MidGustave
+@onready var great_gustave: Sprite2D = %GreatGustave
+@onready var epic_gustave: Sprite2D = %EpicGustave
+
 
 func _ready():
 	but_retry.pressed.connect(Game.start_game)
@@ -19,17 +24,25 @@ func _ready():
 func update_end_screen():
 	if not (Game.level and Game.level.planets):
 		return
-	win_ui.visible = false
+	
+	for child in win_ui.get_children():
+		child.hide()
+	
 	var num_planets:int = Game.level.planets.get_children().size()
 	var msg := ""
 	match num_planets:
 		1, 2, 3, 4, 5:
 			msg = "{num} planets joined your ball. A meek performance."
+			meek_gustave.show()
 		5, 6, 7, 8, 9:
 			msg = "{num} guests had a good time. Almost a crowd."
+			mid_gustave.show()
+		18:
+			msg = "All {num} guests somehow participated. A star system for others to envy."
+			epic_gustave.show()
 		_:
-			win_ui.visible = true
 			msg = "{num} guests revelled in her majesty's glorious warmth! What an illustrious celebration!"
+			great_gustave.show()
 	message_ui.text = msg.format({"num": num_planets})
 
 func toggle():

@@ -7,7 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://be01co8mpou4o" path="res://assets/failure_message/final_failure/main_menu_neutral.png" id="4_r48te"]
 [ext_resource type="Texture2D" uid="uid://djrv5rmilh6k" path="res://assets/failure_message/final_failure/main_menu_hovered.png" id="5_n4urm"]
 [ext_resource type="Texture2D" uid="uid://baeiistyb6hfi" path="res://assets/failure_message/final_failure/retry_hovered.png" id="5_yhow5"]
-[ext_resource type="Texture2D" uid="uid://d2n51rhvu1d80" path="res://assets/failure_message/final_failure/gold_medal_final_asset.png" id="8_n4urm"]
+[ext_resource type="Texture2D" uid="uid://c3kt7lhaoimah" path="res://assets/failure_message/meek_gustave.png" id="9_l3lel"]
+[ext_resource type="Texture2D" uid="uid://cdfbky3kfpwe8" path="res://assets/failure_message/mid_gustave.png" id="10_fj6n3"]
+[ext_resource type="Texture2D" uid="uid://coup4kwvlh2f8" path="res://assets/failure_message/great_gustave.png" id="11_7balg"]
+[ext_resource type="Texture2D" uid="uid://cisje41htu6u4" path="res://assets/failure_message/epic_gustave.png" id="12_pbf5b"]
 
 [node name="Failure" type="ColorRect" unique_id=1894269855]
 anchors_preset = 15
@@ -80,11 +83,11 @@ texture_hover = ExtResource("5_n4urm")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 187.87744
-offset_top = 412.0
+offset_top = 390.0
 offset_right = 970.87744
-offset_bottom = 641.0
+offset_bottom = 619.0
 theme_override_colors/default_color = Color(0.5372549, 0.41568628, 0.07058824, 1)
-text = "# planets joined your ball. A meek performance."
+text = "s<dgkjnsgfnidufghdihgfnjbdgjinhbjdkngbjdjgnbkjgdnbkjdnbikdf"
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
@@ -92,31 +95,26 @@ maximum_font_size = 90
 
 [node name="Win" type="Control" parent="Control/Fail" unique_id=1043504246]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="GoldMedalFinalAsset" type="Sprite2D" parent="Control/Fail/Win" unique_id=1981952275]
-position = Vector2(384.87744, 255.99997)
-rotation = -0.3228859
-scale = Vector2(0.39875388, 0.39875394)
-texture = ExtResource("8_n4urm")
+[node name="MeekGustave" type="Sprite2D" parent="Control/Fail/Win" unique_id=728026931]
+unique_name_in_owner = true
+position = Vector2(326.87744, 744)
+texture = ExtResource("9_l3lel")
 
-[node name="GoldMedalFinalAsset2" type="Sprite2D" parent="Control/Fail/Win" unique_id=336990709]
-position = Vector2(512.87744, 243)
-rotation = 0.13962634
-scale = Vector2(0.39875388, 0.39875394)
-texture = ExtResource("8_n4urm")
+[node name="MidGustave" type="Sprite2D" parent="Control/Fail/Win" unique_id=612906249]
+unique_name_in_owner = true
+position = Vector2(951.87744, 716)
+texture = ExtResource("10_fj6n3")
 
-[node name="GoldMedalFinalAsset3" type="Sprite2D" parent="Control/Fail/Win" unique_id=1439357766]
-position = Vector2(619.87744, 243.00003)
-rotation = -0.18325958
-scale = Vector2(0.39875388, 0.39875394)
-texture = ExtResource("8_n4urm")
+[node name="GreatGustave" type="Sprite2D" parent="Control/Fail/Win" unique_id=1831868657]
+unique_name_in_owner = true
+position = Vector2(576.87744, 175)
+texture = ExtResource("11_7balg")
 
-[node name="GoldMedalFinalAsset4" type="Sprite2D" parent="Control/Fail/Win" unique_id=640484646]
-position = Vector2(754.87744, 251)
-rotation = 0.18675023
-scale = Vector2(0.39875388, 0.39875394)
-texture = ExtResource("8_n4urm")
+[node name="EpicGustave" type="Sprite2D" parent="Control/Fail/Win" unique_id=1025101179]
+unique_name_in_owner = true
+position = Vector2(584.87744, 715)
+texture = ExtResource("12_pbf5b")
