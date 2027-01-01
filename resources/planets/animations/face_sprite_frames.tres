@@ -392,12 +392,24 @@
 [ext_resource type="Texture2D" uid="uid://bqcf4iyaw5wlk" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0006.png" id="281_5fonr"]
 [ext_resource type="Texture2D" uid="uid://bb5n6ymncjncs" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0007.png" id="282_3ev4c"]
 [ext_resource type="Texture2D" uid="uid://dqf45tib88i3e" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0009.png" id="283_a4m6f"]
+[ext_resource type="Texture2D" uid="uid://s7tmh5fidmun" path="res://assets/celestial_bodies/animations/faces/louis_bad/louis_bad_0002.png" id="283_m0jha"]
 [ext_resource type="Texture2D" uid="uid://gi48j7tdy118" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0011.png" id="284_6asxn"]
 [ext_resource type="Texture2D" uid="uid://xi16og38vkci" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0013.png" id="285_0deeg"]
+[ext_resource type="Texture2D" uid="uid://66aw0ikecm5j" path="res://assets/celestial_bodies/animations/faces/louis_good/louis_good_0002.png" id="285_t0wpg"]
+[ext_resource type="Texture2D" uid="uid://gs2gtemgvd5k" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0000.png" id="296_1gpi0"]
+[ext_resource type="Texture2D" uid="uid://yqn21r73074u" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0001.png" id="297_vdqkq"]
+[ext_resource type="Texture2D" uid="uid://d2j0fuhj6rmri" path="res://assets/celestial_bodies/animations/faces/louis_neutral/louis_neutral_0002.png" id="298_t3m4r"]
+[ext_resource type="Texture2D" uid="uid://cgjixfjbk0ve3" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0002.png" id="298_wcpsn"]
+[ext_resource type="Texture2D" uid="uid://l5vn5hv8s7kb" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0003.png" id="299_hkj70"]
+[ext_resource type="Texture2D" uid="uid://cc0f82icann7c" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0004.png" id="300_jv6qf"]
 [ext_resource type="Texture2D" uid="uid://c07kcutt5cy4j" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0000.png" id="301_j0upm"]
+[ext_resource type="Texture2D" uid="uid://b55j5xeihbno3" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0005.png" id="301_wclrk"]
 [ext_resource type="Texture2D" uid="uid://bdjbaexudf8ha" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0001.png" id="302_8pdsf"]
+[ext_resource type="Texture2D" uid="uid://bpy1iy03gpb1v" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0007.png" id="302_b3ha0"]
 [ext_resource type="Texture2D" uid="uid://blp45vi1qdufu" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0002.png" id="303_2t4nt"]
+[ext_resource type="Texture2D" uid="uid://c7ofao15xce6e" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0009.png" id="303_17vcv"]
 [ext_resource type="Texture2D" uid="uid://lqlpg4jnq77p" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0003.png" id="304_ewps3"]
+[ext_resource type="Texture2D" uid="uid://b50pqjk713esb" path="res://assets/celestial_bodies/animations/faces/louis_slapped/louis_slapped_0011.png" id="304_hi8r1"]
 [ext_resource type="Texture2D" uid="uid://5544fdii3bg4" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0004.png" id="305_30phb"]
 [ext_resource type="Texture2D" uid="uid://drgwnfafyuerp" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0005.png" id="306_m2vhs"]
 [ext_resource type="Texture2D" uid="uid://ca4d0g174cbpx" path="res://assets/celestial_bodies/animations/faces/marguerite_jollified/marguerite_jollified_0006.png" id="307_romnt"]
@@ -1454,18 +1466,24 @@ animations = [{
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("19_c0mqw")
+}, {
+"duration": 2.0,
+"texture": ExtResource("283_m0jha")
 }],
 "loop": 1,
 "name": &"louis_bad",
-"speed": 30.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("20_1iil1")
+}, {
+"duration": 2.0,
+"texture": ExtResource("285_t0wpg")
 }],
 "loop": 1,
 "name": &"louis_good",
-"speed": 30.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1508,10 +1526,45 @@ animations = [{
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("21_otqr2")
+}, {
+"duration": 2.0,
+"texture": ExtResource("298_t3m4r")
 }],
 "loop": 1,
 "name": &"louis_neutral",
-"speed": 30.0
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("296_1gpi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("297_vdqkq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("298_wcpsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("299_hkj70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("300_jv6qf")
+}, {
+"duration": 2.0,
+"texture": ExtResource("301_wclrk")
+}, {
+"duration": 2.0,
+"texture": ExtResource("302_b3ha0")
+}, {
+"duration": 2.0,
+"texture": ExtResource("303_17vcv")
+}, {
+"duration": 2.0,
+"texture": ExtResource("304_hi8r1")
+}],
+"loop": 0,
+"name": &"louis_slapped",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
