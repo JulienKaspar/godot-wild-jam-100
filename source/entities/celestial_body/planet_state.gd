@@ -58,6 +58,7 @@ var mood_meter := 0.0:
 	set(value):
 		mood_meter = clamp(value, -1.0, 1.0)
 		Audio.update_music()
+var previous_mood_meter := 0.0
 var current_mood := Moods.NEUTRAL
 var sun_mood_countdown := 2.0
 
@@ -122,15 +123,25 @@ func _process(delta: float):
 
 	else:
 		_continuous_reaction_mood_effects(physics_delta)
-		var maximum_happy := mood_meter > happy_threshold
-		var maximum_sad := mood_meter < sad_threshold
-		if not active_interaction or maximum_happy or maximum_sad:
-			if maximum_happy:
-				planet._body_parts.play_animation("good")
-			elif maximum_sad:
-				planet._body_parts.play_animation("bad")
-			else:
-				planet._body_parts.play_animation("neutral")
+		#var maximum_happy := mood_meter > happy_threshold
+		#var maximum_sad := mood_meter < sad_threshold
+		#var just_maxxed_mood := maximum_happy and maximum_sad and mood_meter != previous_mood_meter
+		#
+		#print(just_maxxed_mood)
+		#if not active_interaction or just_maxxed_mood:
+		#	set_face_to_mood()
+
+
+func set_face_to_mood() -> void:
+	var maximum_happy := mood_meter > happy_threshold
+	var maximum_sad := mood_meter < sad_threshold
+	
+	if maximum_happy:
+		planet._body_parts.play_animation("good")
+	elif maximum_sad:
+		planet._body_parts.play_animation("bad")
+	else:
+		planet._body_parts.play_animation("neutral")
 
 
 func _continuous_reaction_mood_effects(delta: float) -> void:
@@ -256,7 +267,9 @@ func _reset_interaction_countdown() -> void:
 
 func _reset_reaction():
 	active_interaction = null
+	set_face_to_mood()
 	planet._body_parts.stop_emotes()
+	
 
 func _trigger_one_off_bad(_interaction: BodyInteraction):
 	mood_meter -= 0.4
