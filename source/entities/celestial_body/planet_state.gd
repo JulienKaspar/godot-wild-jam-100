@@ -6,14 +6,10 @@ const sad_threshold := -0.8
 const sun_happy_threshold := 0.3
 const sun_sad_threshold := -0.3
 
-signal returned_to_happy
-signal returned_to_sad
-signal returned_to_neutral
-signal stopped_reacting
 signal interaction_triggered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
-const mood_change_speed := 0.1
+const mood_change_speed := 0.2
 
 enum Moods {
 	NEUTRAL = 0,
@@ -34,7 +30,7 @@ enum Reactions {
 	SUN_SLAP = 22,
 	SLAPPED = 23,
 }
-const reaction_priority = [
+const reaction_priority_list = [
 	Reactions.SUN_SLAP, 
 	Reactions.SLAPPED,
 	Reactions.KERFUFFLED, 
@@ -43,11 +39,11 @@ const reaction_priority = [
 	Reactions.JOLLIFIED
 ]
 var reaction_effects : Dictionary[Reactions, Callable] = {
-	Reactions.NONE 			: func no_reaction(): pass,
-	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
-	Reactions.KERFUFFLING	: _trigger_one_off_good,
-	Reactions.KERFUFFLED	: _trigger_one_off_bad,
-	Reactions.JOLLIFIED 	: _trigger_one_off_good,
+	Reactions.NONE 			: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.AGGRAVATED 	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.KERFUFFLING	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.KERFUFFLED	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.JOLLIFIED 	: func no_reaction(_interaction: BodyInteraction): pass,
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
 	Reactions.SLAPPED		: _trigger_one_off_bad,
 }
@@ -55,16 +51,15 @@ var reaction_effects : Dictionary[Reactions, Callable] = {
 var received_interactions : Array[BodyInteraction]
 
 var interaction_countdown := 2.0
-var active_interaction: BodyInteraction:
-	set(value):
-		active_interaction = value
-		interaction_countdown = 2.0
-var interaction_has_barked := false
+var active_interaction: BodyInteraction
 
 var mood_meter := 0.0:
 	set(value):
-		mood_meter = clamp(value, -1.0, 1.0)
+		value = clamp(value, -1.0, 1.0)
+		previous_mood_meter = mood_meter
+		mood_meter = value
 		Audio.update_music()
+var previous_mood_meter := 0.0
 var current_mood := Moods.NEUTRAL
 var sun_mood_countdown := 2.0
 
@@ -80,20 +75,9 @@ func receive_body_interaction(interaction: BodyInteraction):
 
 func _process(delta: float):
 	var physics_delta = delta * Game.level.game_speed
-	
-	var old_active_interaction = active_interaction
-
-	if active_interaction:
-		interaction_countdown -= physics_delta
-		if interaction_countdown <= 0.0:
-			_reset_reaction()
+	interaction_countdown -= physics_delta
 
 	_handle_reactions_by_priority()
-
-	if old_active_interaction and not active_interaction:
-		# The reaction ended and nothing replaced it, so we can shrink the emote.
-		interaction_has_barked = false
-		stopped_reacting.emit()
 
 	# Gradual shift or resetting of the mood
 	if _is_sun():
@@ -133,8 +117,42 @@ func _process(delta: float):
 		_set_sun_bark()
 		_set_sun_face()
 
+	else:
+		_continuous_reaction_mood_effects(physics_delta)
+		var maximum_happy := mood_meter == 1.0
+		var maximum_sad := mood_meter  == -1.0
+		var just_maxxed_mood := (maximum_happy or maximum_sad) and mood_meter != previous_mood_meter
+		
+		if not active_interaction or just_maxxed_mood:
+			set_face_to_mood()
+		if just_maxxed_mood:
+			planet._body_parts.play_maxxed_mood_emote()
+
+
+func set_face_to_mood() -> void:
+	if mood_meter > happy_threshold:
+		planet._body_parts.play_animation("good")
+	elif mood_meter < sad_threshold:
+		planet._body_parts.play_animation("bad")
+	else:
+		planet._body_parts.play_animation("neutral")
+
+
+func _continuous_reaction_mood_effects(delta: float) -> void:
+	if active_interaction:
+		match active_interaction.reaction:
+			PlanetState.Reactions.JOLLIFIED:
+				mood_meter += mood_change_speed * delta
+			PlanetState.Reactions.AGGRAVATED:
+				mood_meter -= mood_change_speed * delta
+			PlanetState.Reactions.KERFUFFLING:
+				mood_meter += mood_change_speed * delta
+			PlanetState.Reactions.KERFUFFLED:
+				mood_meter -= mood_change_speed * delta
+	
 	elif mood_meter > 0.0:
-		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
+		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
+
 
 func _set_sun_bark():
 	if mood_meter <= PlanetState.sad_threshold:
@@ -144,14 +162,16 @@ func _set_sun_bark():
 	var early_bark = _sun_get_early_bark()
 	if mood_meter >= PlanetState.happy_threshold:
 		if early_bark:
-			planet.current_bark = early_bark
+			planet.current_barks = [early_bark]
 		else:
-			planet.current_bark = "What a great party! I shall invite more guests!"
+			planet.current_barks = ["What a great party! I shall invite more guests!"]
+	elif mood_meter <= PlanetState.sad_threshold:
+		planet.current_barks = ["Some guests are unhappy! [shake rate=20.0 level=20]GUSTAVE!![/shake] [shake rate=35.0 level=30 connected=1]FIX IT!![/shake]"]
 	else:
 		if early_bark:
-			planet.current_bark = early_bark
+			planet.current_barks = [early_bark]
 		else:
-			planet.current_bark = "Ah, the party is not catastrophic. I am whelmed."
+			planet.current_barks = ["Ah, the party is not catastrophic. I am whelmed."]
 
 func _sun_get_early_bark() -> String:
 	var guests: Array[CelestialBody]
@@ -181,25 +201,45 @@ func _handle_reactions_by_priority():
 	# Some notes on how this is meant to work:
 	# `active_interaction` tracks the currently running reaction, if any.
 	# A higher priority reaction is allowed to cancel and overwrite it.
-	# Otherwise, it lasts until `interaction_countdown` ticks down to 0.
-
-	for reaction_type in reaction_priority:
-		# We iterate over reactions by type.
-		# Only the first reaction actually triggers because we always return after resolving one,
-		# that's where priority matters.
-
-		if active_interaction != null and reaction_priority.find(reaction_type) >= reaction_priority.find(active_interaction.reaction):
-			# Ignore any reactions whose priority is lower or the same as the currently
-			# active reaction.
-			continue
-
+	# Once the `interaction_countdown` runs out a different reaction can replace it or it is reset.
+	
+	# Here we go through each possible interaction by a reaction_priority_list.
+	# We do a bunch of checks and by the end we see if the reaction is actually in the `received_interactions`.
+	# If yes, we update the active interaction.
+	
+	var time_to_replace_reaction := interaction_countdown <= 0.0 and active_interaction
+	
+	var valid_reaction_found := false
+	for reaction_type in reaction_priority_list:
+		
+		if active_interaction:
+			var priority_interaction_received := reaction_priority_list.find(reaction_type) <= reaction_priority_list.find(active_interaction.reaction)
+			if not priority_interaction_received: continue
+		
+			if not time_to_replace_reaction and not priority_interaction_received: break
+		
 		# Every reaction candidate for this frame has been collected in received_interactions.
-		for interaction in filter_interactions_by_reaction(received_interactions, reaction_type):
-			active_interaction = interaction
-			reaction_effects[reaction_type].call(interaction)
-			interaction_triggered.emit(interaction)
-			# If any reaction triggered this frame, we don't trigger any others.
-			break
+		var matching_interactions := filter_interactions_by_reaction(received_interactions, reaction_type)
+		if matching_interactions.is_empty(): continue
+		var first_interaction := matching_interactions[0]
+		
+		var same_reaction_again := active_interaction and first_interaction.reaction == active_interaction.reaction
+		if same_reaction_again: 
+			valid_reaction_found = true
+			continue
+		
+		valid_reaction_found = true
+		active_interaction = first_interaction
+		reaction_effects[reaction_type].call(first_interaction)
+		_reaction_with_emote(first_interaction)
+		interaction_triggered.emit(first_interaction)
+		_reset_interaction_countdown()
+		# If any reaction triggered this frame, we don't trigger any others.
+		break
+	
+	var nothing_to_react_to := time_to_replace_reaction and not valid_reaction_found
+	if nothing_to_react_to: 
+		_reset_reaction()
 
 	# Don't receive interactions while on cooldown!
 	received_interactions.clear()
@@ -214,20 +254,21 @@ func filter_interactions_by_reaction(interactions: Array[BodyInteraction], react
 			ret.append(interaction)
 	return ret
 
+
+func _reset_interaction_countdown() -> void:
+	interaction_countdown = 2.0
+
+
 func _reset_reaction():
-	if mood_meter > sun_happy_threshold:
-		returned_to_happy.emit()
-	elif mood_meter < sun_sad_threshold:
-		returned_to_sad.emit()
-	else:
-		returned_to_neutral.emit()
 	active_interaction = null
+	set_face_to_mood()
+	planet._body_parts.stop_emotes()
+	
 
-func _trigger_one_off_bad(interaction: BodyInteraction):
+func _trigger_one_off_bad(_interaction: BodyInteraction):
 	mood_meter -= 0.4
-	_reaction_with_emote(interaction)
 
-func _trigger_one_off_good(interaction: BodyInteraction):
+func _trigger_one_off_good(_interaction: BodyInteraction):
 	# NOTE: Commented out bits hide emotes when they're repeating on a max happy planet.
 	# This could be un-commented if we could indicate max happy planets some other way.
 
@@ -237,7 +278,6 @@ func _trigger_one_off_good(interaction: BodyInteraction):
 	# if was_already_full and interaction.has_triggered: 
 	# 	planet._body_parts.stop_emotes()
 	# else:
-	_reaction_with_emote(interaction)
 
 func _trigger_sun_slap(interaction: BodyInteraction):
 	mood_meter -= 0.1
@@ -256,7 +296,9 @@ func _trigger_sun_slap(interaction: BodyInteraction):
 		planet.slap_planet_away(victim, victim.global_position - planet.global_position)
 
 func _reaction_with_emote(interaction: BodyInteraction):
-	assert(interaction.emote != BodyParts.EmoteTypes.NONE, "Emote reaction missing emote: " + planet.name)
+	if interaction.emote == BodyParts.EmoteTypes.NONE:
+		planet._body_parts.stop_emotes()
+		return
 
 	var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
 

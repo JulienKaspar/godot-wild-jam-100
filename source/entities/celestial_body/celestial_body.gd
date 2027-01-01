@@ -84,10 +84,10 @@ enum Atmospheres {
 @export var default_bark_regular := "Hmm, this is not my ideal orbit."
 @export var default_bark_happy := "This is the best party ever!"
 @export var default_bark_sad := "YOUR MAJESTY! THIS PARTY IS TERRIBLE!"
-var current_bark: String:
+var current_barks: Array[String]:
 	set(value):
-		var changed = value != current_bark
-		current_bark = value
+		var changed := not is_same(value, current_barks)
+		current_barks = value
 		if changed:
 			EventBus.bark_changed.emit(self)
 
@@ -250,12 +250,6 @@ func _ready() -> void:
 	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
 	
-	# Connect animations playing when state changes
-	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
-	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
-	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
-	state.stopped_reacting.connect(_body_parts.stop_emotes)
-	
 	state.interaction_triggered.connect(on_interaction_triggered)
 	
 	# Add some inherent BodyInteractions
@@ -276,7 +270,7 @@ func _ready() -> void:
 	EventBus.zoom_changed.connect(on_zoom_change)
 	EventBus.debug_toggle_clickable_areas.connect(on_toggle_debug_clickable_areas)
 
-	current_bark = default_bark_regular
+	current_barks = [default_bark_regular]
 
 func on_toggle_debug_clickable_areas(enable: bool):
 	clickable_area_debug.visible = enable
@@ -290,7 +284,7 @@ func on_interaction_triggered(interaction: BodyInteraction):
 	if not _body_parts.face.animation.contains(reaction_name):
 		_body_parts.play_animation(reaction_name)
 
-	if interaction.barks and not state.interaction_has_barked:
+	if interaction.barks:
 		var eligible_barks: Array[Bark]
 		var specific_barks: Array[Bark]
 		var generic_barks: Array[Bark]
@@ -331,18 +325,19 @@ func on_interaction_triggered(interaction: BodyInteraction):
 			var planets: Array[Node]
 			planets.assign(Game.level.planets.get_children())
 			if planets.size() < 3:
-				current_bark = eligible_barks[0].line
+				current_barks = [eligible_barks[0].line]
 			else:
-				current_bark = eligible_barks.pick_random().line
-			state.interaction_has_barked = true
+				current_barks.clear()
+				for bark in eligible_barks:
+					current_barks.append(bark.line)
 	
 	elif name != "Sun":
 		if state.mood_meter >= state.happy_threshold:
-			current_bark = default_bark_happy
+			current_barks = [default_bark_happy]
 		elif state.mood_meter <= state.sad_threshold:
-			current_bark = default_bark_sad
+			current_barks = [default_bark_sad]
 		else:
-			current_bark = default_bark_regular
+			current_barks = [default_bark_regular]
 		
 
 	var interaction_discovered = not interaction.has_triggered
