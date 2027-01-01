@@ -202,7 +202,18 @@ func play_kerfuffle_smoke() -> void:
 	kerfuffle.play(kerfuffle_animations.pick_random())
 	kerfuffle.flip_h = bool(randi_range(0, 1))
 
+func play_maxxed_mood_emote() -> void:
+	emotes.hide()
+	mood_maxed.show()
+	# Actually player the max mood heart instead
+	if planet.state.mood_meter >= PlanetState.happy_threshold:
+		mood_maxed.play("mood_perfect_heart_2")
+	elif planet.state.mood_meter <= PlanetState.sad_threshold:
+		mood_maxed.play("mood_sad_heart_1")
+
 func play_emote(animation_name: String) -> void:
+	mood_maxed.hide()
+	
 	if _emote_tween:
 		_emote_tween.kill()
 
@@ -217,20 +228,6 @@ func play_emote(animation_name: String) -> void:
 		_emote_tween.tween_property(emotes_pivot, "scale", Vector2(1.0, 1.0), 0.1)\
 			.set_ease(Tween.EASE_OUT)
 	_play_if_exists(emotes, animation_name, true)
-	
-	# Actually player the max mood heart instead
-	if planet.state.mood_meter >= PlanetState.happy_threshold:
-		emotes.hide()
-		mood_maxed.show()
-		if mood_maxed.animation != "mood_perfect_heart_2":
-			mood_maxed.play("mood_perfect_heart_2")
-	elif planet.state.mood_meter <= PlanetState.sad_threshold:
-		emotes.hide()
-		mood_maxed.show()
-		if mood_maxed.animation != "mood_sad_heart_1":
-			mood_maxed.play("mood_sad_heart_1")
-	else:
-		mood_maxed.hide()
 
 func stop_emotes() -> void:
 	if _emote_tween:

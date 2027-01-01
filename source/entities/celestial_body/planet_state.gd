@@ -125,6 +125,8 @@ func _process(delta: float):
 		
 		if not active_interaction or just_maxxed_mood:
 			set_face_to_mood()
+		if just_maxxed_mood:
+			planet._body_parts.play_maxxed_mood_emote()
 
 
 func set_face_to_mood() -> void:
