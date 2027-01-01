@@ -56,7 +56,9 @@ var interaction_has_barked := false
 
 var mood_meter := 0.0:
 	set(value):
-		mood_meter = clamp(value, -1.0, 1.0)
+		value = clamp(value, -1.0, 1.0)
+		previous_mood_meter = mood_meter
+		mood_meter = value
 		Audio.update_music()
 var previous_mood_meter := 0.0
 var current_mood := Moods.NEUTRAL
@@ -123,22 +125,18 @@ func _process(delta: float):
 
 	else:
 		_continuous_reaction_mood_effects(physics_delta)
-		#var maximum_happy := mood_meter > happy_threshold
-		#var maximum_sad := mood_meter < sad_threshold
-		#var just_maxxed_mood := maximum_happy and maximum_sad and mood_meter != previous_mood_meter
-		#
-		#print(just_maxxed_mood)
-		#if not active_interaction or just_maxxed_mood:
-		#	set_face_to_mood()
+		var maximum_happy := mood_meter == 1.0
+		var maximum_sad := mood_meter  == -1.0
+		var just_maxxed_mood := (maximum_happy or maximum_sad) and mood_meter != previous_mood_meter
+		
+		if not active_interaction or just_maxxed_mood:
+			set_face_to_mood()
 
 
 func set_face_to_mood() -> void:
-	var maximum_happy := mood_meter > happy_threshold
-	var maximum_sad := mood_meter < sad_threshold
-	
-	if maximum_happy:
+	if mood_meter > happy_threshold:
 		planet._body_parts.play_animation("good")
-	elif maximum_sad:
+	elif mood_meter < sad_threshold:
 		planet._body_parts.play_animation("bad")
 	else:
 		planet._body_parts.play_animation("neutral")
