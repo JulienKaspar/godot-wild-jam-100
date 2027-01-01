@@ -250,12 +250,6 @@ func _ready() -> void:
 	clickable_area.mouse_exited.connect(_on_unhovered)
 	clickable_area.input_event.connect(_on_clicked)
 	
-	# Connect animations playing when state changes
-	state.returned_to_happy.connect(_body_parts.play_animation.bind("good"))
-	state.returned_to_neutral.connect(_body_parts.play_animation.bind("neutral"))
-	state.returned_to_sad.connect(_body_parts.play_animation.bind("bad"))
-	state.stopped_reacting.connect(_body_parts.stop_emotes)
-	
 	state.interaction_triggered.connect(on_interaction_triggered)
 	
 	# Add some inherent BodyInteractions

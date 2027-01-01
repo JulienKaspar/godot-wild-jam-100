@@ -6,10 +6,6 @@ const sad_threshold := -0.8
 const sun_happy_threshold := 0.3
 const sun_sad_threshold := -0.3
 
-signal returned_to_happy
-signal returned_to_sad
-signal returned_to_neutral
-signal stopped_reacting
 signal interaction_triggered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
@@ -85,7 +81,6 @@ func _process(delta: float):
 	if old_active_interaction and not active_interaction:
 		# The reaction ended and nothing replaced it, so we can shrink the emote.
 		interaction_has_barked = false
-		stopped_reacting.emit()
 
 	# Gradual shift or resetting of the mood
 	if _is_sun():
@@ -127,6 +122,15 @@ func _process(delta: float):
 
 	else:
 		_continuous_reaction_mood_effects(physics_delta)
+		var maximum_happy := mood_meter > happy_threshold
+		var maximum_sad := mood_meter < sad_threshold
+		if not active_interaction or maximum_happy or maximum_sad:
+			if maximum_happy:
+				planet._body_parts.play_animation("good")
+			elif maximum_sad:
+				planet._body_parts.play_animation("bad")
+			else:
+				planet._body_parts.play_animation("neutral")
 
 
 func _continuous_reaction_mood_effects(delta: float) -> void:
@@ -222,6 +226,7 @@ func _handle_reactions_by_priority():
 		valid_reaction_found = true
 		active_interaction = first_interaction
 		reaction_effects[reaction_type].call(first_interaction)
+		_reaction_with_emote(first_interaction)
 		interaction_triggered.emit(first_interaction)
 		_reset_interaction_countdown()
 		# If any reaction triggered this frame, we don't trigger any others.
@@ -250,19 +255,13 @@ func _reset_interaction_countdown() -> void:
 
 
 func _reset_reaction():
-	if mood_meter > happy_threshold:
-		returned_to_happy.emit()
-	elif mood_meter < sad_threshold:
-		returned_to_sad.emit()
-	else:
-		returned_to_neutral.emit()
 	active_interaction = null
+	planet._body_parts.stop_emotes()
 
-func _trigger_one_off_bad(interaction: BodyInteraction):
+func _trigger_one_off_bad(_interaction: BodyInteraction):
 	mood_meter -= 0.4
-	_reaction_with_emote(interaction)
 
-func _trigger_one_off_good(interaction: BodyInteraction):
+func _trigger_one_off_good(_interaction: BodyInteraction):
 	# NOTE: Commented out bits hide emotes when they're repeating on a max happy planet.
 	# This could be un-commented if we could indicate max happy planets some other way.
 
@@ -272,7 +271,6 @@ func _trigger_one_off_good(interaction: BodyInteraction):
 	# if was_already_full and interaction.has_triggered: 
 	# 	planet._body_parts.stop_emotes()
 	# else:
-	_reaction_with_emote(interaction)
 
 func _trigger_sun_slap(interaction: BodyInteraction):
 	mood_meter -= 0.1
@@ -291,7 +289,9 @@ func _trigger_sun_slap(interaction: BodyInteraction):
 		planet.slap_planet_away(victim, victim.global_position - planet.global_position)
 
 func _reaction_with_emote(interaction: BodyInteraction):
-	assert(interaction.emote != BodyParts.EmoteTypes.NONE, "Emote reaction missing emote: " + planet.name)
+	if interaction.emote == BodyParts.EmoteTypes.NONE:
+		planet._body_parts.stop_emotes()
+		return
 
 	var emote_name: String = BodyParts.EmoteTypes.find_key(interaction.emote).to_lower()
 
