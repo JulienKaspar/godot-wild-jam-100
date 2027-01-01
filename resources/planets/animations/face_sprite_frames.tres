@@ -336,6 +336,16 @@
 [ext_resource type="Texture2D" uid="uid://bt3n0x7opkg37" path="res://assets/celestial_bodies/animations/faces/marguerite_good/marguerite_good_0002.png" id="257_tcnu8"]
 [ext_resource type="Texture2D" uid="uid://dyud1rpessd7y" path="res://assets/celestial_bodies/animations/faces/marguerite_good/marguerite_good_0003.png" id="258_u8cve"]
 [ext_resource type="Texture2D" uid="uid://cuuhb26hvb44d" path="res://assets/celestial_bodies/animations/faces/marguerite_neutral/marguerite_neutral_0002.png" id="275_2um3d"]
+[ext_resource type="Texture2D" uid="uid://bjs78725a3p1k" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0000.png" id="276_t0wpg"]
+[ext_resource type="Texture2D" uid="uid://d3dijiqvaesdy" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0001.png" id="277_6tw5s"]
+[ext_resource type="Texture2D" uid="uid://0j1osup3v7o1" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0002.png" id="278_lq501"]
+[ext_resource type="Texture2D" uid="uid://dpip8131ba3w0" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0003.png" id="279_vrclv"]
+[ext_resource type="Texture2D" uid="uid://d4nw8xowf646n" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0004.png" id="280_acpfb"]
+[ext_resource type="Texture2D" uid="uid://bqcf4iyaw5wlk" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0006.png" id="281_5fonr"]
+[ext_resource type="Texture2D" uid="uid://bb5n6ymncjncs" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0007.png" id="282_3ev4c"]
+[ext_resource type="Texture2D" uid="uid://dqf45tib88i3e" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0009.png" id="283_a4m6f"]
+[ext_resource type="Texture2D" uid="uid://gi48j7tdy118" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0011.png" id="284_6asxn"]
+[ext_resource type="Texture2D" uid="uid://xi16og38vkci" path="res://assets/celestial_bodies/animations/faces/marguerite_slapped/marguerite_slappedl_0013.png" id="285_0deeg"]
 
 [resource]
 resource_local_to_scene = true
@@ -1394,6 +1404,41 @@ animations = [{
 "loop": 1,
 "name": &"marguerite_neutral",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("276_t0wpg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("277_6tw5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("278_lq501")
+}, {
+"duration": 1.0,
+"texture": ExtResource("279_vrclv")
+}, {
+"duration": 2.0,
+"texture": ExtResource("280_acpfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("281_5fonr")
+}, {
+"duration": 2.0,
+"texture": ExtResource("282_3ev4c")
+}, {
+"duration": 2.0,
+"texture": ExtResource("283_a4m6f")
+}, {
+"duration": 2.0,
+"texture": ExtResource("284_6asxn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("285_0deeg")
+}],
+"loop": 0,
+"name": &"marguerite_slapped",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 2.0,
