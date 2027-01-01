@@ -13,7 +13,7 @@ signal stopped_reacting
 signal interaction_triggered(BodyInteraction)
 
 const idle_mood_deterioration := 0.03
-const mood_change_speed := 0.1
+const mood_change_speed := 0.2
 
 enum Moods {
 	NEUTRAL = 0,
@@ -43,11 +43,11 @@ const reaction_priority_list = [
 	Reactions.JOLLIFIED
 ]
 var reaction_effects : Dictionary[Reactions, Callable] = {
-	Reactions.NONE 			: func no_reaction(): pass,
-	Reactions.AGGRAVATED 	: _trigger_one_off_bad,
-	Reactions.KERFUFFLING	: _trigger_one_off_good,
-	Reactions.KERFUFFLED	: _trigger_one_off_bad,
-	Reactions.JOLLIFIED 	: _trigger_one_off_good,
+	Reactions.NONE 			: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.AGGRAVATED 	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.KERFUFFLING	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.KERFUFFLED	: func no_reaction(_interaction: BodyInteraction): pass,
+	Reactions.JOLLIFIED 	: func no_reaction(_interaction: BodyInteraction): pass,
 	Reactions.SUN_SLAP		: _trigger_sun_slap,
 	Reactions.SLAPPED		: _trigger_one_off_bad,
 }
@@ -125,8 +125,25 @@ func _process(delta: float):
 		_set_sun_bark()
 		_set_sun_face()
 
+	else:
+		_continuous_reaction_mood_effects(physics_delta)
+
+
+func _continuous_reaction_mood_effects(delta: float) -> void:
+	if active_interaction:
+		match active_interaction.reaction:
+			PlanetState.Reactions.JOLLIFIED:
+				mood_meter += mood_change_speed * delta
+			PlanetState.Reactions.AGGRAVATED:
+				mood_meter -= mood_change_speed * delta
+			PlanetState.Reactions.KERFUFFLING:
+				mood_meter += mood_change_speed * delta
+			PlanetState.Reactions.KERFUFFLED:
+				mood_meter -= mood_change_speed * delta
+	
 	elif mood_meter > 0.0:
-		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * physics_delta)
+		mood_meter = lerp(mood_meter, 0.0, idle_mood_deterioration * delta)
+
 
 func _set_sun_bark():
 	if mood_meter <= PlanetState.sad_threshold:
